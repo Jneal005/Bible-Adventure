@@ -17,7 +17,7 @@
 | 2026-12-17 | Babylon built-in collisions instead of Havok physics for the character | No extra download; enough for Phase 1 movement; revisit if physics objects are needed |
 | 2026-12-17 | Vite + Vitest + Playwright + GitHub Actions | Free, standard, fully scriptable |
 | 2026-12-17 | Pure logic modules separate from Babylon classes | Unit-testable without a browser |
-| 2026-12-17 | `window.__game` read-only hooks | Lets browser tests check position and grounding |
+| 2026-12-17 | `window.__game` test hooks, including `simulate(keys, seconds)` | Browser tests check position and run movement for fixed game time, independent of machine speed |
 | 2026-12-17 | Production build uses relative paths (`base: "./"`) | Build works from any host or folder |
 | 2026-12-17 | Playtest builds offered as a private Claude page | Free, private to J; WebGL there still to be confirmed by J |
 

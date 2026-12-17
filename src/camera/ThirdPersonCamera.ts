@@ -34,7 +34,9 @@ export class ThirdPersonCamera {
 
   /** Direction the camera faces, flattened onto the ground. */
   groundForward(): Vec2 {
-    const f = this.camera.target.subtract(this.camera.position);
-    return { x: f.x, z: f.z };
+    // Computed from the orbit angle, not the camera's position, which Babylon
+    // only refreshes when it renders. An ArcRotateCamera sits at
+    // target + (cos alpha, _, sin alpha) * radius, so it looks along the opposite.
+    return { x: -Math.cos(this.camera.alpha), z: -Math.sin(this.camera.alpha) };
   }
 }

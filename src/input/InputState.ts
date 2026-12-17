@@ -18,6 +18,13 @@ export class InputState {
     return codes.some((c) => this.justPressed.has(c));
   }
 
+  /** Test hook: replace the held keys, as if exactly these were down. */
+  setHeld(codes: string[]): void {
+    for (const c of codes) if (!this.pressed.has(c)) this.justPressed.add(c);
+    this.pressed.clear();
+    for (const c of codes) this.pressed.add(c);
+  }
+
   endFrame(): void {
     this.justPressed.clear();
   }

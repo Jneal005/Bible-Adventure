@@ -16,10 +16,9 @@ async function load(page: Page, errors: string[]) {
 
 const pos = (page: Page) => page.evaluate(() => window.__game!.playerPosition()) as Promise<Pos>;
 
-async function hold(page: Page, key: string, ms: number) {
-  await page.keyboard.down(key);
-  await page.waitForTimeout(ms);
-  await page.keyboard.up(key);
+/** Runs the game's update for a fixed amount of game time with keys held, so results don't depend on frame rate. */
+async function simulate(page: Page, keys: string[], seconds: number) {
+  await page.evaluate(([k, s]) => window.__game!.simulate(k as string[], s as number), [keys, seconds] as const);
 }
 
 test("loads with a rendered 3D view and no errors", async ({ page }) => {
@@ -32,19 +31,28 @@ test("loads with a rendered 3D view and no errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("W moves the player forward and Shift runs faster", async ({ page }) => {
+test("the keyboard moves the player forward", async ({ page }) => {
   const errors: string[] = [];
   await load(page, errors);
   const a = await pos(page);
-  await hold(page, "KeyW", 700);
-  const b = await pos(page);
-  expect(b.z - a.z).toBeGreaterThan(0.5);
+  await page.keyboard.down("KeyW");
+  await page.waitForFunction((z0) => window.__game!.playerPosition().z > z0 + 0.5, a.z, { timeout: 10_000 });
+  await page.keyboard.up("KeyW");
+  expect(errors).toEqual([]);
+});
 
-  await page.keyboard.down("ShiftLeft");
-  await hold(page, "KeyW", 700);
-  await page.keyboard.up("ShiftLeft");
+test("running covers about twice the walking distance", async ({ page }) => {
+  const errors: string[] = [];
+  await load(page, errors);
+  const a = await pos(page);
+  await simulate(page, ["KeyW"], 1);
+  const b = await pos(page);
+  await simulate(page, ["KeyW", "ShiftLeft"], 1);
   const c = await pos(page);
-  expect(c.z - b.z).toBeGreaterThan((b.z - a.z) * 1.4);
+  const walk = b.z - a.z;
+  const run = c.z - b.z;
+  expect(walk).toBeGreaterThan(2.5);
+  expect(run).toBeGreaterThan(walk * 1.6);
   expect(errors).toEqual([]);
 });
 
@@ -53,10 +61,8 @@ test("Space jumps and the player lands again", async ({ page }) => {
   await load(page, errors);
   const start = await pos(page);
   await page.keyboard.press("Space");
-  await page.waitForTimeout(250);
-  const mid = await pos(page);
-  expect(mid.y - start.y).toBeGreaterThan(0.4);
-  await page.waitForFunction(() => window.__game!.isGrounded(), null, { timeout: 5_000 });
+  await page.waitForFunction((y0) => window.__game!.playerPosition().y > y0 + 0.4, start.y, { timeout: 10_000 });
+  await page.waitForFunction(() => window.__game!.isGrounded(), null, { timeout: 10_000 });
   const end = await pos(page);
   expect(Math.abs(end.y - start.y)).toBeLessThan(0.2);
   expect(errors).toEqual([]);
@@ -65,9 +71,7 @@ test("Space jumps and the player lands again", async ({ page }) => {
 test("boundary walls stop the player", async ({ page }) => {
   const errors: string[] = [];
   await load(page, errors);
-  await page.keyboard.down("ShiftLeft");
-  await hold(page, "KeyS", 9000); // run backwards toward the south wall at z = -40
-  await page.keyboard.up("ShiftLeft");
+  await simulate(page, ["KeyS", "ShiftLeft"], 8); // run backwards toward the south wall at z = -40
   const p = await pos(page);
   expect(p.z).toBeGreaterThan(-40);
   expect(p.z).toBeLessThan(-37);
@@ -84,14 +88,15 @@ test("H hides and shows the controls help", async ({ page }) => {
   await expect(help).toBeHidden();
   await page.keyboard.press("KeyH");
   await expect(help).toBeVisible();
+  expect(errors).toEqual([]);
 });
 
 test("walks up the ramp onto the raised platform", async ({ page }) => {
   const errors: string[] = [];
   await load(page, errors);
-  await hold(page, "KeyD", 3100); // to x = 10, in line with the ramp
-  await hold(page, "KeyW", 4800); // up the ramp onto the platform (top at y = 2)
-  await page.waitForFunction(() => window.__game!.isGrounded(), null, { timeout: 5_000 });
+  await simulate(page, ["KeyD"], 3.1); // to x = 10, in line with the ramp
+  await simulate(page, ["KeyW"], 4.8); // up the ramp onto the platform (top at y = 2)
+  await simulate(page, [], 0.5);
   const p = await pos(page);
   expect(p.x).toBeGreaterThan(8.5);
   expect(p.x).toBeLessThan(11.5);
@@ -102,8 +107,8 @@ test("walks up the ramp onto the raised platform", async ({ page }) => {
 test("climbs the stairs", async ({ page }) => {
   const errors: string[] = [];
   await load(page, errors);
-  await hold(page, "KeyA", 3100); // to x = -10, in line with the stairs
-  await hold(page, "KeyW", 3600);
+  await simulate(page, ["KeyA"], 3.1); // to x = -10, in line with the stairs
+  await simulate(page, ["KeyW"], 3.6);
   const p = await pos(page);
   expect(p.x).toBeLessThan(-8.5);
   expect(p.y).toBeGreaterThan(1.5);

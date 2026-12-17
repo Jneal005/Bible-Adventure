@@ -19,7 +19,7 @@ Phase 2 core gameplay systems, then Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results (2026-12-17)
-Type check passed; 18/18 unit tests passed; 7/7 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
+Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
 ## Outstanding decisions for J
 - Confirm the playtest link works on your computer (3D in the private Claude page is unconfirmed).

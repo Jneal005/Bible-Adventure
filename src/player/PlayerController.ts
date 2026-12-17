@@ -67,6 +67,9 @@ export class PlayerController {
     // A small downward push while grounded keeps the player stuck to ramps.
     const dy = this.grounded && this.velocityY === 0 ? -0.05 : this.velocityY * dt;
     const before = this.collider.position.y;
+    // Babylon caches world matrices per rendered frame; force a refresh so a
+    // second update in the same frame (tests, catch-up) starts from the true spot.
+    this.collider.computeWorldMatrix(true);
     this.collider.moveWithCollisions(new Vector3(vel.x * dt, dy, vel.z * dt));
 
     // Hitting a ceiling stops upward speed.
