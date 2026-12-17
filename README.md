@@ -1,3 +1,36 @@
-# Bible Adventure
+# By Instruction Brings Life Eternally
 
-By Instruction Brings Life Eternally: a 3D browser game that walks the player through the Bible, Genesis to Revelation (KJV).
+A 3D browser adventure that lets the player live through the story of the Bible, Genesis to Revelation, using the King James Version text.
+
+**Status:** Phase 1 (game foundation). See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+## Play the current build
+- Ask Claude in the project thread for the latest playtest link, or run it locally (below).
+
+## Run locally
+Requires Node.js 20 or newer.
+
+```bash
+npm install
+npm run dev        # open the printed http://localhost address
+```
+
+## Controls (Phase 1 test area)
+| Action | Keys |
+| --- | --- |
+| Move | W A S D or arrow keys |
+| Run | Hold Shift |
+| Jump | Space |
+| Turn camera | Q / E, or drag with the mouse |
+| Zoom | Mouse wheel |
+| Show or hide help | H |
+
+## Build and test
+```bash
+npm run build      # type check + production build in dist/
+npm test           # unit tests
+npm run test:e2e   # browser tests against the production build
+```
+
+## Project documents
+CLAUDE.md (rules for Claude sessions), GAME_DESIGN.md, STORY_ROADMAP.md, BIBLICAL_ACCURACY.md, TECHNICAL_ARCHITECTURE.md, DEVELOPMENT_ROADMAP.md, ART_DIRECTION.md, DECISION_LOG.md, PROJECT_STATUS.md, TESTING_REPORT.md, KNOWN_ISSUES.md, CHANGELOG.md, ASSET_LICENSES.md.

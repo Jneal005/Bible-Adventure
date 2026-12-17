@@ -1,0 +1,32 @@
+# Decision log
+
+## J's approved decisions
+| Date | Decision |
+| --- | --- |
+| 2026-12-17 | Translation: KJV, kept swappable for other translations later |
+| 2026-12-17 | Play style: open exploration action-adventure; art inspired by J's two reference images (original art only) |
+| 2026-12-17 | Combat: full action-adventure, faithful to the text, realistic but never gory |
+| 2026-12-17 | Audience: all ages / families |
+| 2026-12-17 | 3D game, played in the browser |
+| 2026-12-17 | Phase 0 plan approved, keeping J's original phase order; Babylon.js + TypeScript |
+| 2026-12-17 | Repository: Jneal005/Bible-Adventure (public) |
+
+## Claude's technical decisions
+| Date | Decision | Reason |
+| --- | --- | --- |
+| 2026-12-17 | Babylon built-in collisions instead of Havok physics for the character | No extra download; enough for Phase 1 movement; revisit if physics objects are needed |
+| 2026-12-17 | Vite + Vitest + Playwright + GitHub Actions | Free, standard, fully scriptable |
+| 2026-12-17 | Pure logic modules separate from Babylon classes | Unit-testable without a browser |
+| 2026-12-17 | `window.__game` read-only hooks | Lets browser tests check position and grounding |
+| 2026-12-17 | Production build uses relative paths (`base: "./"`) | Build works from any host or folder |
+| 2026-12-17 | Playtest builds offered as a private Claude page | Free, private to J; WebGL there still to be confirmed by J |
+
+## Assumptions (to confirm)
+- KJV 1769 standard text; 66-book canon.
+- J plays on a desktop or laptop browser with keyboard and mouse.
+- Performance target 30+ fps on J's computer.
+
+## Proposals awaiting approval
+- Player role in Genesis 1-3: observer during creation days, then Adam from Genesis 2:7.
+- God shown only through light, voice-as-text and presence.
+- Free-licence (CC0) models and sounds first; hired artist optional later.
