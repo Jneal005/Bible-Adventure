@@ -10,5 +10,7 @@ Every model, texture, sound, font and image used in the game is listed here with
 | Style sample: villager, house, olive tree | Made in code by this project | Project's own | Roblox test area | 2026-12-18 |
 | Sound "Mountain Birds 2 (SFX)", asset 9112832297 | Roblox Creator Store, by Pro Sound Effects (listed as free) | Used under the Roblox Creator Store terms, inside Roblox only | Quiet birds and air in the Roblox test area | 2026-12-18 |
 | Surfaces (sand, plaster, sandstone, limestone, wood, grass, fabric, leather), clouds and light effects | Built into Roblox | Part of Roblox, used inside Roblox only | Style sample, ground and clothing | 2026-12-18 |
+| Sound "Stream Small River 1 (SFX)", asset 9119646932 | Roblox Creator Store, by Pro Sound Effects (listed as free) | Used under the Roblox Creator Store terms, inside Roblox only | The rivers in the Garden of Eden | 2026-12-18 |
+| The Garden of Eden: land, trees, stones | Made in code by this project | Project's own | Garden of Eden | 2026-12-18 |
 
 Third-party libraries (code): Babylon.js (Apache 2.0). Build and test tools: Vite, Vitest, Playwright, TypeScript (MIT / Apache 2.0).

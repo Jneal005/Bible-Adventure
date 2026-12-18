@@ -11,3 +11,4 @@
 | The softer look costs about 5 ms a frame on J's PC when the PC is fully busy (37 to 31 fps). Not yet measured on a quiet PC | May miss 60 fps | Measure again when the PC is quiet, before using the look everywhere |
 | No gamepad or touch controls | Keyboard and mouse only | Postponed |
 | Camera can clip into large trees' leaves | Minor visual | Revisit with real models in Phase 3 |
+| The Garden of Eden was checked by measurement and by my own preview drawings, not seen in Roblox. Its water sound has not been listened to | May need visual or volume changes | Look and listen when the screen is available |

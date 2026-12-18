@@ -62,11 +62,15 @@ local function track(part: Instance)
 	table.insert(clumps[name].parts, part)
 	table.insert(clumps[name].bases, part.CFrame)
 end
-local area = workspace:WaitForChild("TestArea")
-for _, part in area:GetDescendants() do
-	track(part)
+for _, place in { "TestArea", "Eden" } do
+	task.spawn(function()
+		local area = workspace:WaitForChild(place, 120) :: Instance -- the garden takes a few seconds to build
+		for _, part in area:GetDescendants() do
+			track(part)
+		end
+		area.DescendantAdded:Connect(track)
+	end)
 end
-area.DescendantAdded:Connect(track)
 
 local parts: { BasePart }, frames: { CFrame } = {}, {}
 local function place(part: BasePart, frame: CFrame)

@@ -2,6 +2,7 @@
 -- Run from the repo root: luau roblox/tests/layout.test.luau
 local Palette = require("../src/shared/Palette")
 local Layout = require("../src/shared/TestAreaLayout")
+local EdenPlants = require("../src/shared/EdenPlants")
 local StyleSample = require("../src/shared/StyleSample")
 local Scenery = require("../src/shared/Scenery")
 local passed, failed = 0, 0
@@ -92,8 +93,22 @@ test("outline groups stay well under Roblox's Highlight limit", function()
 	end
 	assert(count == 24, "expected 24 outlines, got " .. count)
 	assert(count <= Layout.MAX_OUTLINES - 5, "leave room for characters and props")
+	assert(count + #EdenPlants.GROUPS <= Layout.MAX_OUTLINES, "both places together")
 	assert(Layout.outlineGroup("Trunk3") == Layout.outlineGroup("Trunk4"))
 	assert(Layout.outlineGroup("Step1") ~= Layout.outlineGroup("Step2"))
+end)
+
+test("the scroll and the way to the garden stand clear of everything else", function()
+	local specs = Layout.build()
+	for _, at in { Layout.SCROLL, Layout.EDEN_WAY } do
+		for _, s in specs do
+			if s.collide and not s.hidden and s.size[1] < 30 and s.size[3] < 30 then
+				local dx, dz = math.abs(s.position[1] - at[1]), math.abs(s.position[3] - at[2])
+				local own = dx < 0.1 and dz < 0.1
+				assert(own or dx > s.size[1] / 2 + 1 or dz > s.size[3] / 2 + 1, s.name .. " is too close")
+			end
+		end
+	end
 end)
 
 local function wellFormed(specs: any, groups: { string })

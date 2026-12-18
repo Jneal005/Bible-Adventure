@@ -13,6 +13,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
 
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 local Session = require(script.Parent:WaitForChild("Session"))
+local Travel = require(script.Parent:WaitForChild("Travel"))
 local showMessage = Remotes.event("ShowMessage")
 local openScroll = Remotes.event("Scroll")
 
@@ -31,6 +32,8 @@ local function use(player: Player, interaction: Interactions.Interaction)
 		local scroll = Scrolls[interaction.reads]
 		Session.met(player, Verses.passage(scroll.from, scroll.to))
 		openScroll:FireClient(player, interaction.reads)
+	elseif interaction.goes then
+		task.spawn(Travel.go, player, interaction.goes)
 	else
 		showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)
 	end
@@ -54,12 +57,13 @@ local function addPrompt(part: BasePart, interaction: Interactions.Interaction)
 	prompt.Parent = part
 end
 
-local area = workspace:WaitForChild("TestArea")
-for _, part in area:GetDescendants() do
-	if part:IsA("BasePart") then
-		for _, interaction in Interactions do
-			if string.find(part.Name, interaction.part) then
-				addPrompt(part, interaction)
+for _, place in { "TestArea", "Eden" } do
+	for _, part in workspace:WaitForChild(place, 60):GetDescendants() do
+		if part:IsA("BasePart") then
+			for _, interaction in Interactions do
+				if string.find(part.Name, interaction.part) then
+					addPrompt(part, interaction)
+				end
 			end
 		end
 	end

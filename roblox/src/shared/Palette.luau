@@ -48,6 +48,29 @@ local Palette = {
 	bluePale = "#8ba6c9",
 	yellow = "#d8ab4e",
 	indigoLight = "#5577b5",
+	-- The Garden of Eden
+	lawn = "#9cc45c",
+	lawnDeep = "#7fae4e", -- under the trees and on the hills
+	river = "#5fb3c9",
+	riverBed = "#cdb787",
+	figLeaf = "#6f9f4a",
+	palmLeaf = "#86b04a",
+	carobLeaf = "#4f7f45",
+	vineLeaf = "#93b94f",
+	almondLeaf = "#a6c76b",
+	figFruit = "#6b4a78",
+	pomegranateFruit = "#cc4a3c",
+	dateFruit = "#b5682e",
+	almondFruit = "#c7b377",
+	carobFruit = "#5f3d2a",
+	grapeFruit = "#7a4f94",
+	lifeLeaf = "#a9cf5a", -- the two trees in the midst
+	lifeLeafLight = "#d3e58a",
+	lifeFruit = "#f0c04f",
+	knowLeaf = "#4e9a86",
+	knowLeafLight = "#86c4ac",
+	knowFruit = "#e79a8c",
+	reed = "#8fa552",
 }
 
 export type PaletteKey = string

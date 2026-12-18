@@ -34,6 +34,15 @@ local function fadeIn(seconds: number)
 	TweenService:Create(sheet, TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.Out), { BackgroundTransparency = 1 }):Play()
 end
 fadeIn(1.6)
+-- Covered while travelling, until the new place is ready.
+local travel = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Travel") :: RemoteEvent
+travel.OnClientEvent:Connect(function(covered)
+	if covered then
+		TweenService:Create(sheet, TweenInfo.new(0.35), { BackgroundTransparency = 0 }):Play()
+	else
+		fadeIn(1.2)
+	end
+end)
 player.CharacterAdded:Connect(function()
 	fadeIn(0.9)
 end)
@@ -51,16 +60,20 @@ TweenService:Create(air, TweenInfo.new(4), { Volume = 0.35 }):Play()
 
 -- Outlines: crisp close by, faint far away.
 local outlines: { Highlight } = {}
-local area = workspace:WaitForChild("TestArea")
 local function keep(thing: Instance)
 	if thing:IsA("Highlight") then
 		table.insert(outlines, thing)
 	end
 end
-for _, thing in area:GetDescendants() do
-	keep(thing)
+for _, place in { "TestArea", "Eden" } do
+	task.spawn(function()
+		local area = workspace:WaitForChild(place, 120) :: Instance -- the garden takes a few seconds to build
+		for _, thing in area:GetDescendants() do
+			keep(thing)
+		end
+		area.DescendantAdded:Connect(keep)
+	end)
 end
-area.DescendantAdded:Connect(keep)
 task.spawn(function()
 	while true do
 		local eye = workspace.CurrentCamera.CFrame.Position
@@ -73,6 +86,7 @@ task.spawn(function()
 				local box, size = model:GetBoundingBox()
 				local near = math.max(0, (box.Position - eye).Magnitude - size.Magnitude / 2)
 				outline.OutlineTransparency = Rules.outlineFade(near / S)
+				outline.Enabled = near < 150 * S -- only the place you are in
 			elseif model then
 				outline.OutlineTransparency = 0.45
 			end

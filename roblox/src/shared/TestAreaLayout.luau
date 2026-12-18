@@ -43,7 +43,7 @@ function Layout.outlineGroup(name: string): string
 	elseif string.find(name, "^Villager") then
 		return "Villager"
 	end
-	if string.find(name, "^Scroll") then
+	if string.find(name, "^Scroll") or string.find(name, "^EdenWay") then
 		return "Scroll"
 	elseif string.find(name, "^Ledge") then
 		return "Ledges"
@@ -64,6 +64,7 @@ end
 Layout.TREES = { { -18, -12 }, { -14, 18 }, { 18, -16 }, { 22, 14 }, { -24, 4 }, { 4, -20 } } -- x, z
 Layout.WELL = { -6, -10 } -- x, z
 Layout.SCROLL = { 3, -1.5 } -- x, z
+Layout.EDEN_WAY = { 5.6, -3.5 } -- x, z; a standing stone that leads to the garden
 
 -- Places to come back to after a fall. "at" is where the player stands, in
 -- metres; the marker is a small pile of stones beside it.
@@ -162,6 +163,10 @@ function Layout.build(): { Spec }
 	for i, side in { -1, 1 } do
 		add({ name = "ScrollRoll" .. i, shape = "Cylinder", size = { 0.1, 0.42, 0.1 }, position = { sx + side * 0.33, 0.75, sz }, axis = { 0, 0, 1 }, color = "woolTan", collide = false })
 	end
+
+	local wx, wz = Layout.EDEN_WAY[1], Layout.EDEN_WAY[2]
+	add({ name = "EdenWay", shape = "Block", size = { 0.8, 1.1, 0.4 }, position = { wx, 0.55, wz }, color = "stone", collide = true })
+	add({ name = "EdenWayFoot", shape = "Cylinder", size = { 1.2, 0.12, 1.2 }, position = { wx, 0.06, wz }, color = "stoneDark", collide = false })
 
 	-- The villager you talk to, facing the spawn point (-Z). Scenery draws him.
 	add({ name = "VillagerRobe", shape = "Cylinder", size = { 0.5, 1.5, 0.5 }, position = { -4, 0.75, 1 }, color = "cloth", collide = true, ghost = true })

@@ -3,6 +3,7 @@
 local Interactions = require("../src/shared/Interactions")
 local Rules = require("../src/shared/InteractionRules")
 local Layout = require("../src/shared/TestAreaLayout")
+local EdenPlants = require("../src/shared/EdenPlants")
 local Items = require("../src/shared/Items")
 local Scrolls = require("../src/shared/Scrolls")
 
@@ -21,6 +22,9 @@ end
 local function partNames()
 	local names = {}
 	for _, s in Layout.build() do
+		table.insert(names, s.name)
+	end
+	for _, s in EdenPlants.build() do
 		table.insert(names, s.name)
 	end
 	return names
@@ -57,6 +61,7 @@ test("bad data is reported", function()
 	assert(#Rules.validate({ sample(), sample() }, names) == 1, "duplicate id")
 	assert(#Rules.validate({ sample({ part = "^Nothing$" }) }, names) == 1, "missing part")
 	assert(#Rules.validate({ sample({ gives = "gold" }) }, names, Items) == 1, "unknown item")
+	assert(#Rules.validate({ sample({ goes = "nowhere" }) }, names) == 1, "unknown place")
 	assert(#Rules.validate({ sample({ reads = "nothing" }) }, names, Items, Scrolls) == 1, "unknown scroll")
 	assert(#Rules.validate({ sample({ range = 0 }) }, names) == 1, "range")
 	assert(#Rules.validate({ sample({ lines = {} }) }, names) == 1, "no lines")

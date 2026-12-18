@@ -1,0 +1,30 @@
+# The Garden of Eden, first version (Phase 5)
+
+Built from `roblox/src/shared/Eden.luau` (land, rivers, where things stand) and `EdenPlants.luau` (how things look).
+Status: built and tested by measurement. **Not yet seen on screen in Roblox, and not published.**
+
+## What is in it, and where it comes from
+
+| Thing | Label | Source |
+| --- | --- | --- |
+| A garden planted eastward in Eden | Scripture | Gen 2:8 |
+| Every tree pleasant to the sight and good for food; the tree of life in the midst; the tree of knowledge of good and evil | Scripture | Gen 2:9 |
+| One river that waters the garden, then parts into four heads | Scripture | Gen 2:10 |
+| Pison, Gihon, Hiddekel, Euphrates | Scripture | Gen 2:11-14 |
+| Eating freely of the trees | Scripture | Gen 2:16 |
+| Which fruits grow: fig, date palm, pomegranate, olive, almond, carob, grapevine | Historical context (native to the lands of the Bible); that they grew here is Creative reconstruction | Period guide |
+| The garden's size, hills, lawns, flowers, and which way each river runs | Creative reconstruction. The map matches no modern place | none |
+| How the two trees look, and their fruit | Creative reconstruction. The text names no species and no fruit, so neither does the game, and neither looks like an apple | none |
+| Stepping stones, lookouts, verse stones, the standing stone that takes you there and back | Gameplay addition | none |
+
+## Rules kept
+- Pressing E at the tree of knowledge only opens Genesis 2:16-17. Nothing in the garden can be eaten from that tree. A test checks this.
+- The player sees the garden through their own eyes (first person). This is one of the four provisional choices J still has to confirm.
+- God is not drawn anywhere.
+
+## Size and cost
+- About 150 m across between the hills, 600 m from the test area, so only one of them loads at a time.
+- About 3,200 simple parts, real Roblox ground and water, 4 outlines.
+
+## Not done yet
+- Animals, the day's light, reeds in other kinds, willows and poplars, the channel puzzle, and the story scenes.

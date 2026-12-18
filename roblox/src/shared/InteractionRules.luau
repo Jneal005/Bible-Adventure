@@ -11,6 +11,8 @@ Rules.LABELS = {
 	["Gameplay addition"] = true,
 }
 
+Rules.PLACES = { eden = true, home = true } -- where a "goes" can lead (Travel)
+
 -- Which line to show, given how many times this was used before.
 function Rules.lineFor(interaction: any, timesUsed: number): any
 	return interaction.lines[math.min(timesUsed + 1, #interaction.lines)]
@@ -46,6 +48,9 @@ function Rules.validate(interactions: { any }, partNames: { string }, items: { [
 		end
 		if it.reads and not (scrolls and scrolls[it.reads]) then
 			table.insert(problems, it.id .. ": reads unknown scroll " .. it.reads)
+		end
+		if it.goes and not Rules.PLACES[it.goes] then
+			table.insert(problems, it.id .. ": goes to unknown place " .. it.goes)
 		end
 		local found = false
 		for _, name in partNames do

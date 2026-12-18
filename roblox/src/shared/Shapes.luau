@@ -7,7 +7,7 @@ type Point = { number }
 return function(): any
 	local specs: { any } = {}
 	local count = 0
-	local group, gx, gz, flip = "", 0, 0, 1
+	local group, gx, gy, gz, flip = "", 0, 0, 0, 1
 	local kit: any = { specs = specs }
 	-- How the parts being added move, the point they move around, and whose
 	-- body they are (see Motion.client).
@@ -15,9 +15,10 @@ return function(): any
 	kit.pivot = nil :: Point?
 	kit.person = nil :: number?
 
-	-- Begin a thing at x, z (world metres). It faces +Z, or -Z when turned.
-	local function start(name: string, x: number, z: number, turnedRound: boolean?)
-		group, gx, gz, flip = name, x, z, if turnedRound then -1 else 1
+	-- Begin a thing at x, z (world metres), standing on ground of height y. It
+	-- faces +Z, or -Z when turned.
+	local function start(name: string, x: number, z: number, turnedRound: boolean?, y: number?)
+		group, gx, gy, gz, flip = name, x, y or 0, z, if turnedRound then -1 else 1
 	end
 	local function add(shape: string, size: Point, at: Point, color: string, extra: any?): any
 		count += 1
@@ -26,7 +27,7 @@ return function(): any
 			group = group,
 			shape = shape,
 			size = size,
-			position = { gx + at[1] * flip, at[2], gz + at[3] * flip },
+			position = { gx + at[1] * flip, gy + at[2], gz + at[3] * flip },
 			color = color,
 			collide = false,
 			move = kit.move,
