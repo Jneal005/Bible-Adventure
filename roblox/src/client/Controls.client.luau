@@ -18,10 +18,14 @@ local function humanoid(): Humanoid?
 	return c and c:FindFirstChildOfClass("Humanoid") or nil
 end
 
-local function setRunning(on: boolean)
+-- Reads the keys rather than tracking presses, so it stays right with two Shift
+-- keys and when Shift is held through a respawn.
+local function updateSpeed()
+	local running = UserInputService:IsKeyDown(Enum.KeyCode.LeftShift)
+		or UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
 	local h = humanoid()
 	if h then
-		h.WalkSpeed = if on then RUN else WALK
+		h.WalkSpeed = if running then RUN else WALK
 	end
 end
 
@@ -32,9 +36,10 @@ end
 
 -- Start each life with the camera behind the character. Roblox's camera does not
 -- turn to match the spawn point by itself.
-local function cameraBehind(character: Model)
+local function onSpawn(character: Model)
 	local root = character:WaitForChild("HumanoidRootPart") :: BasePart
 	local h = character:WaitForChild("Humanoid") :: Humanoid
+	updateSpeed()
 	local camera = workspace.CurrentCamera
 	while character.Parent and camera.CameraSubject ~= h do
 		task.wait()
@@ -43,9 +48,9 @@ local function cameraBehind(character: Model)
 	local target = root.Position + Vector3.new(0, 1.5, 0)
 	camera.CFrame = CFrame.lookAt(target - root.CFrame.LookVector * 12 + Vector3.new(0, 4, 0), target)
 end
-player.CharacterAdded:Connect(cameraBehind)
+player.CharacterAdded:Connect(onSpawn)
 if player.Character then
-	task.spawn(cameraBehind, player.Character)
+	task.spawn(onSpawn, player.Character)
 end
 
 -- Help panel
@@ -85,10 +90,10 @@ title.Text = "Bible: The Game"
 title.Parent = panel
 
 local rows = {
-	{ "Move", "W A S D / arrows" },
+	{ "Move", "W A S D" },
 	{ "Run", "Hold Shift" },
 	{ "Jump", "Space" },
-	{ "Camera", "Right-drag" },
+	{ "Camera", "Right-drag / left, right" },
 	{ "Zoom", "Mouse wheel" },
 	{ "Hide help", "H" },
 }
@@ -110,7 +115,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		return
 	end
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
-		setRunning(true)
+		updateSpeed()
 	elseif input.KeyCode == Enum.KeyCode.H then
 		panel.Visible = not panel.Visible
 	end
@@ -118,6 +123,14 @@ end)
 
 UserInputService.InputEnded:Connect(function(input)
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
-		setRunning(false)
+		updateSpeed()
+	end
+end)
+
+-- If the window loses focus while Shift is down, the release may never arrive.
+UserInputService.WindowFocusReleased:Connect(function()
+	local h = humanoid()
+	if h then
+		h.WalkSpeed = WALK
 	end
 end)

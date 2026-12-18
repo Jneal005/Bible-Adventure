@@ -24,6 +24,8 @@
 | 2026-12-18 | Roblox pilot: invisible barriers above the boundary walls | Roblox's jump plus automatic step-up cleared the 3 m walls, so players fell out of the world |
 | 2026-12-18 | Roblox pilot: player and camera start facing the ledges, stairs and ramp | The default start faced away from the course; turning the spawn point alone left the camera behind |
 | 2026-12-18 | Roblox pilot: one outline (Highlight) per object, 20 in total, walls sharing one | A single outline only showed against the sky. Highlights are limited (31 budgeted), so bigger areas will need another method |
+| 2026-12-18 | Roblox pilot: keep Roblox's arrow keys (left and right turn the camera) | Standard for Roblox players; differs from the browser build, where all four move. WASD is the same in both |
+| 2026-12-18 | Roblox pilot: furthest zoom 14 m | Matches the browser build; the default let players see over the walls |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 
 ## Assumptions (to confirm)

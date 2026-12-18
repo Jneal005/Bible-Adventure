@@ -5,6 +5,7 @@
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local StarterPlayer = game:GetService("StarterPlayer")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Palette = require(Shared:WaitForChild("Palette"))
@@ -108,11 +109,13 @@ Lighting.FogColor = color("sky")
 Lighting.FogStart = 45 * S
 Lighting.FogEnd = 110 * S
 
--- Walk speed matches Phase 1 (3.2 m/s). Running is handled on the client.
-Players.CharacterAutoLoads = true
-Players.PlayerAdded:Connect(function(player)
-	player.CharacterAdded:Connect(function(character)
-		local humanoid = character:WaitForChild("Humanoid") :: Humanoid
-		humanoid.WalkSpeed = 3.2 * S
-	end)
-end)
+-- Walk speed matches Phase 1 (3.2 m/s). Set as the default for new characters so
+-- it never overrides the client, which handles running.
+StarterPlayer.CharacterWalkSpeed = 3.2 * S
+-- Same furthest zoom as the browser build (14 m). Also set on anyone who joined
+-- before this script ran, since the default is only copied at join.
+local MAX_ZOOM = 14 * S
+StarterPlayer.CameraMaxZoomDistance = MAX_ZOOM
+for _, player in Players:GetPlayers() do
+	player.CameraMaxZoomDistance = MAX_ZOOM
+end

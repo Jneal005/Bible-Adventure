@@ -20,14 +20,19 @@ Run by Claude in Roblox Studio on J's Windows 10 PC through the Studio MCP conne
 | Boundary corner: run and jump into one corner | Passed (checked after the wall fix) |
 | Start view faces the course, on first spawn and after respawn | **Failed first**, passed after the fix |
 | Outlines visible on objects against the ground | **Failed first**, passed after the fix (20 Highlights) |
+| Shift held through a respawn; one of two Shift keys released | **Failed first** (dropped to a walk), passed after the fix |
+| Zoom out stops at 14 m, like the browser build | **Failed first** (no useful limit), passed after the fix |
+| Arrow keys: up and down move, left and right turn the camera | Works; the help panel wrongly said all four move, now corrected |
+| Frame rate in Studio on J's PC, 4-second sample | 60 fps average, worst frame 25 ms |
 | Studio output during the playtests | No errors or warnings |
 
-After the outline change, ledges, stairs, ramp, walls and layout tests were run again. Walking directions, help panel, corner and respawn were not repeated.
+After the outline change, ledges, stairs, ramp, walls and layout tests were run again. After the later Shift and zoom fixes, running, respawn, zoom and layout tests were run again, but not the obstacles.
 
 ### Not performed (pending)
 - J's own playtest: does Roblox feel right?
-- Arrow keys, right-drag camera and mouse-wheel zoom (Roblox built-ins).
-- Frame rate, phones, gamepads, and more than one player.
+- Right-drag camera: the simulated mouse sends no movement, so this needs a person.
+- Switching to another window while holding Shift (written to stop the run, not tested).
+- Phones, gamepads, and more than one player.
 - Running the published game; nothing has been published.
 
 ## 2026-12-17, Phase 1 (branch `phase-1-foundation`)
