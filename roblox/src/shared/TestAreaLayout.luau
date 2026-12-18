@@ -9,6 +9,8 @@ export type Spec = {
 	size: { number }, -- width, height, depth in metres
 	position: { number }, -- centre x, y, z in metres
 	tiltX: number?, -- rotation about X in radians
+	axis: { number }?, -- for cylinders: the direction they run, up if left out
+	group: string?, -- outline group, when it is not worked out from the name
 	color: string, -- palette key
 	collide: boolean,
 	hidden: boolean?, -- solid but never drawn
@@ -28,12 +30,11 @@ Layout.STUDS_PER_METRE = 1 / 0.28
 -- Roblox draws at most 31 Highlights at once, so outlines are a budget.
 Layout.MAX_OUTLINES = 31
 
--- Parts in the same group share one outline, such as the walls, or a tree's
--- trunk and crown. Things that stand apart still each show their own edge.
+-- Parts in the same group share one outline, such as the walls, or the trees. Things that stand apart still each show their own edge.
 function Layout.outlineGroup(name: string): string
 	local tree = string.match(name, "^Trunk(%d+)$") or string.match(name, "^Crown(%d+)$")
 	if tree then
-		return "Tree" .. tree
+		return "Trees"
 	elseif string.find(name, "^Boundary") then
 		return "Walls"
 	elseif string.find(name, "^Villager") then

@@ -2,7 +2,7 @@
 -- Run from the repo root: luau roblox/tests/layout.test.luau
 local Palette = require("../src/shared/Palette")
 local Layout = require("../src/shared/TestAreaLayout")
-
+local StyleSample = require("../src/shared/StyleSample")
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
 	local ok, err = pcall(fn)
@@ -81,10 +81,29 @@ test("outline groups stay well under Roblox's Highlight limit", function()
 			count += 1
 		end
 	end
-	assert(count == 25, "expected 25 outlines, got " .. count)
+	count += #StyleSample.GROUPS
+	assert(count == 23, "expected 23 outlines, got " .. count)
 	assert(count <= Layout.MAX_OUTLINES - 5, "leave room for characters and props")
 	assert(Layout.outlineGroup("Trunk3") == Layout.outlineGroup("Crown3"))
 	assert(Layout.outlineGroup("Step1") ~= Layout.outlineGroup("Step2"))
+end)
+
+test("the style sample is inside the area, well formed, and in its own groups", function()
+	local names, half = {}, Layout.AREA_SIZE / 2
+	for _, s in StyleSample.build() do
+		assert(not names[s.name], "duplicate " .. s.name)
+		names[s.name] = true
+		assert(table.find(StyleSample.GROUPS, s.group), s.name)
+		Palette.rgb(s.color)
+		for i = 1, 3 do
+			assert(s.size[i] > 0 and s.position[i] == s.position[i], s.name)
+		end
+		assert(math.abs(s.position[1]) < half and math.abs(s.position[3]) < half, s.name)
+		if s.axis then
+			local a = s.axis
+			assert(math.abs(a[1] ^ 2 + a[2] ^ 2 + a[3] ^ 2 - 1) < 1e-6, s.name)
+		end
+	end
 end)
 
 test("each jar has one stone, the only one that is just its size", function()

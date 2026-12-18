@@ -41,6 +41,8 @@
 | 2026-12-18 | First puzzle: three jars on three stones (Gameplay addition). Lifting with full arms swaps jars | An everyday task with no claim about scripture; nobody can get stuck |
 | 2026-12-18 | J published the game as Private and turned on Studio access to API services | Needed for lasting saves; it stays Private until J decides otherwise |
 | 2026-12-18 | First equipment: a plain walking staff with no powers (Creative reconstruction) | An everyday thing; not a staff or rod from scripture |
+| 2026-12-18 | Style sample set in a Judah village about 700 BC; models made in code from simple parts | The Lachish carvings show clothing of that time; everything stays original and in git |
+| 2026-12-18 | The plain test trees share one outline | Leaves room for the sample within Roblox's limit |
 | 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 

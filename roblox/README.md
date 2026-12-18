@@ -17,6 +17,7 @@ pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 | `src/shared/SaveRules.luau` | ReplicatedStorage.Shared | Turns progress into a save and back, and checks it |
 | `src/server/SaveStore.luau` | ServerScriptService.Server | Where saves are kept: Roblox DataStores when published, memory when not |
 | `src/shared/JarPuzzle.luau`, `CarryRules.luau` | ReplicatedStorage.Shared | Words of the jar puzzle; rules for carrying things |
+| `src/shared/StyleSample.luau` | ReplicatedStorage.Shared | Phase 3 style sample: villager, house, olive tree |
 | `src/shared/EquipRules.luau` | ReplicatedStorage.Shared | Rules for holding an item |
 | `src/server/Equipment.server.luau` | ServerScriptService.Server | Shows the held item in the hand |
 | `src/server/Jars.server.luau` | ServerScriptService.Server | Lifting jars and setting them down |
@@ -44,5 +45,5 @@ Phase 1 code has no Roblox equivalent to write.
 Results from 2026-12-18 (details in `../TESTING_REPORT.md`):
 - Passed: Studio connection works and Claude can build, playtest and read errors. The first save of a new place still needs J's click (File > Save to File).
 - Passed: character walks, runs, jumps onto every ledge, climbs stairs and ramp, cannot leave the area.
-- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 25 Highlights, which will not scale to big areas.
+- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 23 Highlights, which will not scale to big areas.
 - Passed: J played it, likes how it feels so far, and chose Roblox for good.

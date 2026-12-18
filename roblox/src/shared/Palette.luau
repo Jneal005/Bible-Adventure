@@ -15,6 +15,21 @@ local Palette = {
 	indigo = "#3f5f9a",
 	skin = "#b07a52",
 	leather = "#6e4a2e",
+	-- Phase 3 style sample
+	plaster = "#e8cf9f", -- mud plaster
+	straw = "#c9a75c", -- branches and reeds under the roof mud
+	shade = "#4d3628", -- inside a doorway
+	stoneDark = "#bfae93",
+	bark = "#9c7b5a",
+	barkDark = "#7f6146",
+	leafLight = "#b3c77b",
+	leafDark = "#6f9149",
+	fruit = "#4c4a3c", -- ripe olives
+	hair = "#4a3226",
+	hairLight = "#5d4030",
+	lip = "#9a5a48",
+	white = "#fffaf0",
+	indigoLight = "#5577b5",
 }
 
 export type PaletteKey = string

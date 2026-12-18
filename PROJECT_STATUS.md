@@ -13,7 +13,7 @@ _Last updated: 2026-12-18_
 - Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system; progress lasts in the published private game. Slice 6: carrying jars and a first puzzle. Slice 7: equipment (a walking staff). Report: PHASE_2_REPORT.md.
 
 ## In progress
-Nothing. Phase 2 waits for J's go-ahead.
+- Phase 3 style sample is ready for J to approve (STYLE_SAMPLE.md). Nothing else in Phase 3 starts before that.
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).
@@ -22,15 +22,15 @@ Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results
-Roblox (2026-12-18): 50/50 logic tests passed in Studio; slice 1 to 7 playtests passed.
+Roblox (2026-12-18): 51/51 logic tests passed in Studio; slice 1 to 7 playtests passed.
 
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
 ## Outstanding decisions for J
-- Go ahead with Phase 3?
+- Is the style sample right?
 - May Claude update the private Roblox game after each finished feature?
 - KJV 1769 text and 66-book canon.
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 
 ## Recommended next step
-With J's go-ahead, Phase 3, starting with a small style sample.
+J approves the style sample or asks for changes.

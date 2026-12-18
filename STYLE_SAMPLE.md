@@ -1,0 +1,29 @@
+# Phase 3 style sample (waiting for J's approval)
+
+One villager, one house and one olive tree, in a corner of the Roblox test area. It shows the look only: no event from scripture, and no named person. Setting: a village in Judah, about 700 BC. All shapes are original and made in code (`roblox/src/shared/StyleSample.luau`).
+
+Sources were read through web search summaries on 2026-12-18, not checked page by page. Check them fully before this is used in an episode.
+
+## What rests on a source (Historical context)
+| Detail | Based on | Source |
+| --- | --- | --- |
+| Scarf wound round the head with a fringed end; short beard | The Lachish carvings (701 BC), which show people of Judah | [Biblical Archaeology Society, image details](https://library.biblicalarchaeology.org/images/bsbr050402600ljpg/), [Tyndale House](https://tyndale.cam.ac.uk/explore/articles/the-lachish-reliefs/) |
+| Red and blue bands on cloth | Wool from Timna dyed with madder red and a plant blue, some with red and blue bands (late 11th to 10th century BC) | [Tel Aviv University](https://english.tau.ac.il/node/2142), [PLOS ONE study](https://pmc.ncbi.nlm.nih.gov/articles/PMC5489155) |
+| Stone and mud brick walls | Iron Age houses in Israel | [Architecture of ancient Israel](https://en.wikipedia.org/wiki/Architecture_of_ancient_Israel), [Four-room house](https://en.wikipedia.org/wiki/Four-room_house) |
+| Flat roof: beams, branches, then mud or plaster | Same | Same |
+| Low wall around the roof | The "battlement" the law asks for on a new house | Deuteronomy 22:8 |
+
+## What is added (Creative reconstruction)
+- The man himself, his face, greeting and colours.
+- The short sleeves. One description of the carvings calls the men's shirts sleeveless.
+- The length of the tunic, the leather belt, the sandals' straps, and the blue mantle over one shoulder.
+- The house's size and front, the ladder, the window, the striped door hanging, the bench and the jar. Only the outside is made.
+- The olive tree's exact shape.
+
+## Not done yet
+- The villager stands still, and has no voice or walk.
+- The villager and the new tree can be walked through. The house is solid.
+- The player still wears their own Roblox avatar.
+
+## Tests
+51/51 logic tests passed. Beside the sample in Studio on J's PC: 60 frames per second, slowest frame 28 ms. 23 outlines of Roblox's 31. No errors.

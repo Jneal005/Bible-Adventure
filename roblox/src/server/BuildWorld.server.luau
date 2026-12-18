@@ -10,6 +10,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Palette = require(Shared:WaitForChild("Palette"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local StyleSample = require(Shared:WaitForChild("StyleSample"))
 
 local S = Layout.STUDS_PER_METRE
 
@@ -50,7 +51,11 @@ local function outlined(groupName: string): Model
 	return group
 end
 
-for _, spec in Layout.build() do
+local specs = Layout.build()
+for _, spec in StyleSample.build() do
+	table.insert(specs, spec)
+end
+for _, spec in specs do
 	local part = Instance.new("Part")
 	part.Name = spec.name
 	part.Anchored = true
@@ -62,10 +67,12 @@ for _, spec in Layout.build() do
 	local w, h, d = spec.size[1] * S, spec.size[2] * S, spec.size[3] * S
 	local pos = Vector3.new(spec.position[1] * S, spec.position[2] * S, spec.position[3] * S)
 	if spec.shape == "Cylinder" then
-		-- Roblox cylinders run along X; stand them up.
+		-- Roblox cylinders run along X; turn that to the way they should run.
 		part.Shape = Enum.PartType.Cylinder
 		part.Size = Vector3.new(h, w, d)
-		part.CFrame = CFrame.new(pos) * CFrame.Angles(0, 0, math.rad(90))
+		local axis = if spec.axis then Vector3.new(spec.axis[1], spec.axis[2], spec.axis[3]) else Vector3.yAxis
+		local side = if math.abs(axis.Y) > 0.9 then Vector3.zAxis else Vector3.yAxis
+		part.CFrame = CFrame.fromMatrix(pos, axis, side:Cross(axis).Unit)
 	elseif spec.shape == "Ball" then
 		-- A squashed sphere: Ball parts must be round, so use a sphere mesh instead.
 		part.Size = Vector3.new(w, h, d)
@@ -81,7 +88,7 @@ for _, spec in Layout.build() do
 		part.Transparency = 1
 		part.CastShadow = false
 	end
-	part.Parent = if spec.hidden then barriers else outlined(Layout.outlineGroup(spec.name))
+	part.Parent = if spec.hidden then barriers else outlined(spec.group or Layout.outlineGroup(spec.name))
 end
 
 area.Parent = workspace
