@@ -95,12 +95,16 @@ function Layout.build(): { Spec }
 	add({ name = "Well", shape = "Cylinder", size = { 2.2, 0.9, 2.2 }, position = { -6, 0.45, -10 }, color = "stone", collide = true })
 
 	-- A placeholder villager made of simple shapes, facing the spawn point (-Z).
-	-- Robe, belt, head, head cloth and eyes; a real model comes in Phase 3.
+	-- Robe, belt, sleeves, hands, head, head cloth and eyes; a real model comes in Phase 3.
 	local vx, vz = -4, 1
-	add({ name = "VillagerRobe", shape = "Cylinder", size = { 0.62, 1.05, 0.62 }, position = { vx, 0.525, vz }, color = "indigo", collide = true })
-	add({ name = "VillagerBelt", shape = "Cylinder", size = { 0.66, 0.08, 0.66 }, position = { vx, 0.6, vz }, color = "leather", collide = false })
+	add({ name = "VillagerRobe", shape = "Cylinder", size = { 0.46, 1.05, 0.46 }, position = { vx, 0.525, vz }, color = "indigo", collide = true })
+	add({ name = "VillagerBelt", shape = "Cylinder", size = { 0.5, 0.06, 0.5 }, position = { vx, 0.62, vz }, color = "leather", collide = false })
 	add({ name = "VillagerHead", shape = "Ball", size = { 0.42, 0.44, 0.42 }, position = { vx, 1.22, vz }, color = "skin", collide = false })
 	add({ name = "VillagerCloth", shape = "Ball", size = { 0.52, 0.5, 0.48 }, position = { vx, 1.28, vz + 0.07 }, color = "cloth", collide = false })
+	for i, dx in { -0.29, 0.29 } do
+		add({ name = "VillagerSleeve" .. i, shape = "Ball", size = { 0.2, 0.62, 0.24 }, position = { vx + dx, 0.74, vz }, color = "indigo", collide = false })
+		add({ name = "VillagerHand" .. i, shape = "Ball", size = { 0.12, 0.14, 0.12 }, position = { vx + dx, 0.42, vz }, color = "skin", collide = false })
+	end
 	for i, dx in { -0.08, 0.08 } do
 		add({ name = "VillagerEye" .. i, shape = "Ball", size = { 0.05, 0.07, 0.04 }, position = { vx + dx, 1.22, vz - 0.2 }, color = "outline", collide = false })
 	end

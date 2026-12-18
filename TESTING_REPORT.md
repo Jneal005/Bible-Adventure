@@ -29,8 +29,20 @@ Not performed: touch, mouse click and gamepad on the prompt; more than one playe
 | The player cannot walk through the villager; the well still works | Passed |
 | Studio output | No errors or warnings |
 
-### Look of slices 1 and 2: pending
-Studio was minimized during these tests, so the 3D view came out blank white in every screenshot, also in Edit mode with none of our code running. Panels could be checked; the villager, the floating prompts and their outlines have **not been seen yet**.
+### Look of slices 1 and 2
+Studio was minimized during the first tests, so the 3D view came out blank white (also in Edit mode with none of our code running). Checked again with the window open:
+- Help panel covered the villager on a small window: **fixed**. It now shrinks to fit and folds away after 15 seconds.
+- Villager looked like a barrel: **fixed** with a slimmer robe, sleeves and hands.
+- The floating "E" sign exists and works but is **not visible in any screenshot**. Under investigation.
+
+### Slice 3: goals on screen
+| Test | Result |
+| --- | --- |
+| Goal tests (every goal reachable, ticked once in any order, all done, bad data caught) | 4/4 passed |
+| Dialogue, interaction and layout tests | 6/6, 5/5 and 9/9 passed |
+| Goals show at the start; talking, the well and an olive tree tick them off; "all done" appears | Passed |
+| H folds and opens the help | Passed |
+| Studio output | No errors or warnings |
 
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
 

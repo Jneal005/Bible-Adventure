@@ -29,6 +29,19 @@ function Ui.style(target: GuiObject, padding: number)
 	pad.Parent = target
 end
 
+-- Shrinks a corner panel on small windows so it does not cover the world.
+function Ui.fit(target: GuiObject)
+	local scale = Instance.new("UIScale")
+	scale.Parent = target
+	local camera = workspace.CurrentCamera
+	local function update()
+		local view = camera.ViewportSize
+		scale.Scale = math.clamp(math.min(view.X / 900, view.Y / 600), 0.6, 1)
+	end
+	camera:GetPropertyChangedSignal("ViewportSize"):Connect(update)
+	update()
+end
+
 -- A bottom-centre panel that grows upward with its contents.
 function Ui.bottomPanel(parent: Instance): Frame
 	local panel = Instance.new("Frame")

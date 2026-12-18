@@ -12,8 +12,10 @@ pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 | `src/client/Controls.client.luau` | StarterPlayerScripts.Client | Shift to run, start view behind the player, help panel (H hides it) |
 | `src/shared/Interactions.luau`, `InteractionRules.luau` | ReplicatedStorage.Shared | Things to look at or use (words), and the rules |
 | `src/shared/Dialogues.luau`, `DialogueRules.luau` | ReplicatedStorage.Shared | Conversations (words), and the rules |
+| `src/shared/Goals.luau`, `GoalRules.luau` | ReplicatedStorage.Shared | Goals on screen (words), and the rules |
 | `src/server/Interact.server.luau`, `Talk.server.luau` | ServerScriptService.Server | Press-E prompts and talks; the server decides the result |
-| `src/client/Hud.client.luau`, `DialogueBox.client.luau`, `Ui.luau` | StarterPlayerScripts.Client | Prompts, messages and the dialogue panel |
+| `src/server/Session.luau`, `Remotes.luau` | ServerScriptService.Server | Each player's progress; the links between server and screens |
+| `src/client/Hud.client.luau`, `DialogueBox.client.luau`, `Goals.client.luau`, `Ui.luau` | StarterPlayerScripts.Client | Prompts, messages and the dialogue panel |
 | `default.project.json` | Rojo map | Used if we sync with Rojo instead of Script Sync |
 | `tests/layout.test.luau` | not synced | Plain Luau tests for the pure modules |
 
@@ -27,7 +29,7 @@ Phase 1 code has no Roblox equivalent to write.
    playtests in Studio, and reports back with screenshots.
 
 ## Tests
-- `luau roblox/tests/layout.test.luau`, and the same for `interaction` and `dialogue` (needs the free `luau` command-line tool).
+- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue` and `goals` (needs the free `luau` command-line tool).
 - In-game behaviour is checked by Claude playtesting in Studio through the MCP connection.
 
 ## Pilot pass checks

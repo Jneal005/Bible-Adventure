@@ -10,9 +10,9 @@ local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Dialogues = require(Shared:WaitForChild("Dialogues"))
 local Rules = require(Shared:WaitForChild("DialogueRules"))
 
-local remote = Instance.new("RemoteEvent") -- server: a view or nil to close; client: a choice number
-remote.Name = "Dialogue"
-remote.Parent = ReplicatedStorage:WaitForChild("Remotes")
+local Remotes = require(script.Parent:WaitForChild("Remotes"))
+local Session = require(script.Parent:WaitForChild("Session"))
+local remote = Remotes.event("Dialogue") -- server: a view or nil to close; client: a choice number
 
 local LEAVE_MARGIN = 1.5 -- metres past the prompt range before the talk ends
 type Talk = { dialogue: Dialogues.Dialogue, node: string, part: BasePart }
@@ -76,7 +76,7 @@ end)
 local area = workspace:WaitForChild("TestArea")
 for _, part in area:GetDescendants() do
 	if part:IsA("BasePart") then
-		for _, dialogue in Dialogues do
+		for id, dialogue in Dialogues do
 			if string.find(part.Name, dialogue.part) then
 				local prompt = Instance.new("ProximityPrompt")
 				prompt.ObjectText = dialogue.speaker
@@ -89,6 +89,7 @@ for _, part in area:GetDescendants() do
 					if not talks[player] then
 						talks[player] = { dialogue = dialogue, node = dialogue.start, part = part }
 						show(player)
+						Session.record(player, "talk:" .. id)
 					end
 				end)
 				prompt.Parent = part

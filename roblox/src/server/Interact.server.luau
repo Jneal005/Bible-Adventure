@@ -3,37 +3,29 @@
 -- The server decides what happens; the client only shows it.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
-local Players = game:GetService("Players")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Interactions = require(Shared:WaitForChild("Interactions"))
 local Rules = require(Shared:WaitForChild("InteractionRules"))
 
-local remotes = Instance.new("Folder")
-remotes.Name = "Remotes"
-local showMessage = Instance.new("RemoteEvent")
-showMessage.Name = "ShowMessage"
-showMessage.Parent = remotes
-remotes.Parent = ReplicatedStorage
+local Remotes = require(script.Parent:WaitForChild("Remotes"))
+local Session = require(script.Parent:WaitForChild("Session"))
+local showMessage = Remotes.event("ShowMessage")
 
-type Progress = { used: { [string]: number }, last: number? }
-local progress: { [Player]: Progress } = {}
-Players.PlayerRemoving:Connect(function(player)
-	progress[player] = nil
-end)
+local lastUse: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
 local function use(player: Player, interaction: Interactions.Interaction)
-	local mine: Progress = progress[player] or { used = {} }
-	progress[player] = mine
 	local now = os.clock()
-	if not Rules.ready(mine.last, now) then
+	if not Rules.ready(lastUse[player], now) then
 		return
 	end
-	mine.last = now
-	local times = mine.used[interaction.id] or 0
-	mine.used[interaction.id] = times + 1
+	lastUse[player] = now
+	local used = Session.get(player).used
+	local times = used[interaction.id] or 0
+	used[interaction.id] = times + 1
 	showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)
+	Session.record(player, "use:" .. interaction.id)
 end
 
 local function addPrompt(part: BasePart, interaction: Interactions.Interaction)

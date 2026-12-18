@@ -1,0 +1,18 @@
+--!strict
+-- The goals shown on screen, as plain data. Each step waits for one event,
+-- "kind:id", sent by the server when something happens in the world.
+
+export type Step = { id: string, text: string, event: string }
+export type Goals = { title: string, label: string, steps: { Step } }
+
+local Goals: Goals = {
+	title = "First steps",
+	label = "Gameplay addition",
+	steps = {
+		{ id = "talk", text = "Talk to the villager", event = "talk:villager" },
+		{ id = "water", text = "Draw water at the well", event = "use:well" },
+		{ id = "olive", text = "Look at an olive tree", event = "use:olive" },
+	},
+}
+
+return Goals

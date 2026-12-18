@@ -54,6 +54,9 @@ if player.Character then
 end
 
 -- Help panel
+local Ui = require(script.Parent:WaitForChild("Ui"))
+local HELP_SECONDS = 15 -- then it folds away by itself
+
 local gui = Instance.new("ScreenGui")
 gui.Name = "Help"
 gui.ResetOnSpawn = false
@@ -109,6 +112,32 @@ for _, row in rows do
 	label.Text = row[1] .. "   " .. row[2]
 	label.Parent = panel
 end
+Ui.fit(panel)
+
+-- What is left when the help is folded away.
+local hint = Instance.new("TextLabel")
+hint.Name = "Hint"
+hint.Position = panel.Position
+hint.AutomaticSize = Enum.AutomaticSize.XY
+hint.Font = Enum.Font.GothamMedium
+hint.TextSize = 15
+hint.TextColor3 = color("outline")
+hint.Text = "H   Help"
+hint.Visible = false
+Ui.style(hint, 6)
+Ui.fit(hint)
+hint.Parent = gui
+
+local function showHelp(on: boolean)
+	panel.Visible = on
+	hint.Visible = not on
+end
+local touched = false
+task.delay(HELP_SECONDS, function()
+	if not touched then
+		showHelp(false)
+	end
+end)
 gui.Parent = player:WaitForChild("PlayerGui")
 
 UserInputService.InputBegan:Connect(function(input, processed)
@@ -118,7 +147,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
 		updateSpeed()
 	elseif input.KeyCode == Enum.KeyCode.H then
-		panel.Visible = not panel.Visible
+		touched = true
+		showHelp(not panel.Visible)
 	end
 end)
 
