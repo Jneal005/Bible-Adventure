@@ -15,6 +15,8 @@ Status: built and tested by measurement. **Not yet seen on screen in Roblox, and
 | Which fruits grow: fig, date palm, pomegranate, olive, almond, carob, grapevine | Historical context (native to the lands of the Bible); that they grew here is Creative reconstruction | Period guide |
 | The garden's size, hills, lawns, flowers, and which way each river runs | Creative reconstruction. The map matches no modern place | none |
 | How the two trees look, and their fruit | Creative reconstruction. The text names no species and no fruit, so neither does the game, and neither looks like an apple | none |
+| Animals that live in peace and eat plants | Scripture | Gen 1:24-25, 1:30 |
+| Which animals: sheep, goats, wild oxen, gazelles, ibex, lions, a leopard, a fox, hares, tortoises, doves, storks | Historical context (animals of the Bible lands); that these were here is Creative reconstruction | Period guide |
 | Stepping stones, lookouts, verse stones, the standing stone that takes you there and back | Gameplay addition | none |
 
 ## Rules kept
@@ -24,7 +26,7 @@ Status: built and tested by measurement. **Not yet seen on screen in Roblox, and
 
 ## Size and cost
 - About 150 m across between the hills, 600 m from the test area, so only one of them loads at a time.
-- About 3,200 simple parts, real Roblox ground and water, 4 outlines.
+- About 4,000 simple parts, real Roblox ground and water, 5 outlines. Animals move on each player's own screen, from the server's clock, so everyone sees the same.
 
 ## Not done yet
-- Animals, the day's light, reeds in other kinds, willows and poplars, the channel puzzle, and the story scenes.
+- Sea creatures, the naming scene, animal sounds, the day's light, reeds in other kinds, willows and poplars, the channel puzzle, and the story scenes.

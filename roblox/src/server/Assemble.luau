@@ -48,6 +48,7 @@ return function(specs: { any }, area: Model, barriers: Model)
 		if spec.move then
 			part:SetAttribute("Move", spec.move)
 			part:SetAttribute("Person", spec.person)
+			part:SetAttribute("Animal", spec.animal)
 			part.CanQuery, part.CanTouch = false, false -- cheaper to move
 			if spec.pivot then
 				part:SetAttribute("Pivot", Vector3.new(spec.pivot[1], spec.pivot[2], spec.pivot[3]) * S)

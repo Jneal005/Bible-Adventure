@@ -4,6 +4,7 @@ local Eden = require("../src/shared/Eden")
 
 local EdenPlants = require("../src/shared/EdenPlants")
 local Interactions = require("../src/shared/Interactions")
+local Animals = require("../src/shared/Animals")
 local Palette = require("../src/shared/Palette")
 
 local passed, failed = 0, 0
@@ -177,6 +178,48 @@ end)
 test("the water is heard all along the rivers", function()
 	local places = Eden.sounds()
 	assert(#places >= 8 and #places <= 24, tostring(#places))
+end)
+
+test("every kind of animal is here", function()
+	local count = {}
+	for _, animal in Animals.HERD do
+		count[animal.kind] = (count[animal.kind] or 0) + 1
+	end
+	for kind in Animals.KINDS do
+		assert((count[kind] or 0) >= 1, "no " .. kind)
+	end
+	assert(count.sheep == 5 and count.lion == 2, "missing some of the herd")
+end)
+
+test("animals walk smoothly on dry ground, and never into each other", function()
+	local last = {}
+	for step = 0, 600 do
+		local t, at = step * 0.25, {}
+		for i, animal in Animals.HERD do
+			local kind, p = Animals.KINDS[animal.kind], Animals.pose(i, t)
+			at[i] = p
+			local q = last[i]
+			if q then
+				local moved = math.sqrt((p.x - q.x) ^ 2 + (p.z - q.z) ^ 2)
+				assert(moved <= kind.speed * 0.25 + 1e-6, animal.kind .. " jumped")
+				local turned = math.abs((p.yaw - q.yaw + math.pi) % (math.pi * 2) - math.pi)
+				assert(turned < 0.75, animal.kind .. " spun " .. turned)
+			end
+			if not animal.middle then
+				assert(Eden.shore(p.x, p.z) > 1, animal.kind .. " is in the water")
+				assert(math.abs(p.y - Eden.height(p.x, p.z)) < 0.08, animal.kind .. " is off the ground")
+			end
+		end
+		if step % 4 == 0 then
+			for i = 1, #at do
+				for j = i + 1, #at do
+					local gap = math.sqrt((at[i].x - at[j].x) ^ 2 + (at[i].z - at[j].z) ^ 2)
+					assert(Animals.HERD[i].middle or Animals.HERD[j].middle or gap > 0.3, "two animals meet")
+				end
+			end
+		end
+		last = at
+	end
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))

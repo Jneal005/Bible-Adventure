@@ -12,6 +12,7 @@
 - New: the sample villager breathes, blinks, looks at you and waves; leaves and dry grass move in the breeze; quiet birdsong.
 - Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
+- New: 36 animals in the garden, of 12 kinds. They wander, graze, and turn their heads to you. None hunts.
 - New: the Garden of Eden, first version: ground, one river parting into four, the two trees in the midst, seven kinds of fruit tree, and stones that open the verses. A standing stone in the test area leads there and back. Not yet seen on screen or published. See docs/EDEN.md.
 - New: players can write their own short note under any verse in the journal. Roblox's text filter checks it, and only they see it.
 - New: the Scripture engine. A scroll in the test area opens Genesis 1:1-5, and a journal (J) keeps every verse you meet, with its reference. People can quote a verse word for word. Neither the scroll nor the journal has been seen on screen yet.

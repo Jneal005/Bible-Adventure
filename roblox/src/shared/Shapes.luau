@@ -14,6 +14,7 @@ return function(): any
 	kit.move = nil :: string?
 	kit.pivot = nil :: Point?
 	kit.person = nil :: number?
+	kit.animal = nil :: number? -- which animal, from Animals.HERD (see Animals.client)
 
 	-- Begin a thing at x, z (world metres), standing on ground of height y. It
 	-- faces +Z, or -Z when turned.
@@ -33,6 +34,7 @@ return function(): any
 			move = kit.move,
 			pivot = kit.pivot,
 			person = kit.person,
+			animal = kit.animal,
 		}
 		for key, value in extra or {} do
 			(spec :: any)[key] = value

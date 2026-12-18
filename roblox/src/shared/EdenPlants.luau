@@ -6,10 +6,11 @@
 
 local Shapes = require("./Shapes")
 local Eden = require("./Eden")
+local Animals = require("./Animals")
 
 local Plants = {}
 
-Plants.GROUPS = { "EdenTrees", "EdenLife", "EdenKnowledge", "EdenStones" }
+Plants.GROUPS = { "EdenTrees", "EdenLife", "EdenKnowledge", "EdenStones", "EdenAnimals" }
 Plants.SOFT = "Grass" -- reeds and grass have no outline
 
 type Kit = any
@@ -266,11 +267,13 @@ function Plants.build(): { any }
 			kit.ball({ 0.85, 0.7, 0.8 }, { -0.45, 0.4, 0.2 }, "leaf")
 		else
 			local petal = ({ "white", "yellow", "redPale", "bluePale", "lifeFruit" })[i % 5 + 1]
-			for k = 0, 3 do
-				local a = k * 1.7 + i
-				local x, z, tall = math.cos(a) * 0.32, math.sin(a) * 0.32, 0.3 + 0.08 * kit.uneven(i + k)
-				kit.ball({ 0.22, tall, 0.22 }, { x, tall * 0.4, z }, "lawnDeep")
-				kit.ball({ 0.24, 0.12, 0.24 }, { x, tall * 0.95, z }, petal)
+			kit.ball({ 0.75, 0.16, 0.7 }, { 0, 0.06, 0 }, "lawnDeep")
+			for k = 0, 4 do -- nodding heads on thin stems
+				local a = k * 2.4 + i
+				local out = 0.1 + 0.05 * k
+				local x, z, tall = math.cos(a) * out, math.sin(a) * out, 0.34 + 0.08 * kit.uneven(i + k)
+				kit.rod({ x * 0.6, 0.05, z * 0.6 }, { x, tall, z }, 0.011, "lawnDeep", true)
+				kit.ball({ 0.13, 0.09, 0.13 }, { x, tall, z }, petal)
 			end
 		end
 	end
@@ -289,6 +292,7 @@ function Plants.build(): { any }
 		end
 		kit.move, kit.pivot = nil, nil
 	end
+	Animals.draw(kit)
 	return kit.specs
 end
 

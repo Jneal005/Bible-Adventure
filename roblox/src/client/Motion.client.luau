@@ -45,7 +45,7 @@ local order: { Clump } = {}
 
 local function track(part: Instance)
 	local kind = part:GetAttribute("Move")
-	if not kind or not part:IsA("BasePart") then
+	if not kind or not part:IsA("BasePart") or part:GetAttribute("Animal") then
 		return
 	end
 	local villager = villagers[part:GetAttribute("Person")]

@@ -71,6 +71,22 @@ local Palette = {
 	knowLeafLight = "#86c4ac",
 	knowFruit = "#e79a8c",
 	reed = "#8fa552",
+	ox = "#7a4a30",
+	oxDark = "#553322",
+	horn = "#d8c9a6",
+	hoof = "#3d2f27",
+	gazelle = "#cf9f66",
+	lion = "#dba651",
+	mane = "#9a5d2c",
+	leopard = "#e3b565",
+	fox = "#cc7740",
+	hare = "#b79a78",
+	shell = "#8c7442",
+	shellLight = "#b49a5c",
+	tortoise = "#a3a05e",
+	dove = "#c9c3c6",
+	doveDark = "#a39aa6",
+	beak = "#d9683f",
 }
 
 export type PaletteKey = string
