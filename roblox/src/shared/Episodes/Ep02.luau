@@ -72,7 +72,7 @@ local Episode = {
 				{
 					type = "objective",
 					label = "Gameplay addition",
-					text = "Explore the garden. Find fruit trees good for food and eat freely, then find the two trees in the midst of the garden. Pressing E at the tree of knowledge of good and evil only shows GEN 2:17 (once the command has been given) and never lets the player eat.",
+					text = "Explore the garden. Find fruit trees good for food and eat freely, then find the two trees in the midst of the garden (GEN 2:9). Pressing E at the tree of knowledge of good and evil only shows GEN 2:17 (once the command has been given) and never lets the player eat.",
 				},
 				{
 					type = "note",

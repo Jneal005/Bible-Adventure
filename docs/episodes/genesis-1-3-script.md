@@ -160,7 +160,7 @@ Covers Genesis 1:1-2:3. Status: DRAFT, needs J's approval (biblical content).
 
 ### Reflection
 
-Everything you watched came about because God spoke. You did not make any of it; you only saw it. Again and again God saw that it was good, and at the end it was very good (Genesis 1:31). People were made in God's own image (Genesis 1:27). Then God rested and blessed the seventh day (Genesis 2:3). Think about it: what did you see today that was good?
+Everything you watched came about because God spoke. You did not make any of it; you only saw it. Again and again God saw that it was good (Genesis 1:10, 12, 18, 21, 25), and at the end it was very good (Genesis 1:31). People were made in God's own image (Genesis 1:27). Then God rested and blessed the seventh day (Genesis 2:3). Think about it: what did you see today that was good?
 
 Verses it rests on: Genesis 1:1, Genesis 1:27, Genesis 1:31, Genesis 2:3.
 
@@ -205,7 +205,7 @@ Covers Genesis 2:4-2:25. Status: DRAFT, needs J's approval (biblical content).
 > And out of the ground made the LORD God to grow every tree that is pleasant to the sight, and good for food; the tree of life also in the midst of the garden, and the tree of knowledge of good and evil.
 > — *Genesis 2:9*
 
-- **Objective** (*Gameplay addition*): Explore the garden. Find fruit trees good for food and eat freely, then find the two trees in the midst of the garden. Pressing E at the tree of knowledge of good and evil only shows GEN 2:17 (once the command has been given) and never lets the player eat.
+- **Objective** (*Gameplay addition*): Explore the garden. Find fruit trees good for food and eat freely, then find the two trees in the midst of the garden (GEN 2:9). Pressing E at the tree of knowledge of good and evil only shows GEN 2:17 (once the command has been given) and never lets the player eat.
 
 - **Note** (*Gameplay addition*): The text does not name the fruit of either tree. Use original, unnamed fruit designs (not apples) so the game does not add to the text.
 

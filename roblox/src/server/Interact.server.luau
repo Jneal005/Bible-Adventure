@@ -8,10 +8,13 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Interactions = require(Shared:WaitForChild("Interactions"))
 local Rules = require(Shared:WaitForChild("InteractionRules"))
+local Scrolls = require(Shared:WaitForChild("Scrolls"))
+local Verses = require(Shared:WaitForChild("Verses"))
 
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 local Session = require(script.Parent:WaitForChild("Session"))
 local showMessage = Remotes.event("ShowMessage")
+local openScroll = Remotes.event("Scroll")
 
 local lastUse: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
@@ -24,7 +27,13 @@ local function use(player: Player, interaction: Interactions.Interaction)
 	local used = Session.get(player).used
 	local times = used[interaction.id] or 0
 	used[interaction.id] = times + 1
-	showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)
+	if interaction.reads then
+		local scroll = Scrolls[interaction.reads]
+		Session.met(player, Verses.passage(scroll.from, scroll.to))
+		openScroll:FireClient(player, interaction.reads)
+	else
+		showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)
+	end
 	if interaction.gives then
 		Session.give(player, interaction.gives)
 	end

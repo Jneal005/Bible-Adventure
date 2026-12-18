@@ -13,7 +13,8 @@ _Last updated: 2026-12-18_
 - Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system; progress lasts in the published private game. Slice 6: carrying jars and a first puzzle. Slice 7: equipment (a walking staff). Report: PHASE_2_REPORT.md.
 
 ## In progress
-- Phase 3: J approved the softer look ("go ahead"). The whole test area and the player's character now have it (STYLE_SAMPLE.md). A character maker is in.
+- Phase 3: J approved the softer look ("go ahead"). The whole test area and the player's character now have it (STYLE_SAMPLE.md). A character maker is in. Its visual checks, speed test and publishing wait for J at the PC.
+- Phase 4, started early: verse data (Genesis 1-3), lookup, references, scrolls, journal, linked verses, sourced notes, and checks that fail on uncited lines. Still to do: the player's own notes, and more books as episodes need them.
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).
@@ -22,7 +23,7 @@ Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results
-Roblox (2026-12-18): 64/64 logic tests passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
+Roblox (2026-12-18): 76/76 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
 
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 

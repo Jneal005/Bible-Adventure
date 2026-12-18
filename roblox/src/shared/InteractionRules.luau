@@ -21,7 +21,7 @@ function Rules.ready(lastUsed: number?, now: number): boolean
 end
 
 -- Returns a list of problems; empty means the data is good.
-function Rules.validate(interactions: { any }, partNames: { string }, items: { [string]: any }?): { string }
+function Rules.validate(interactions: { any }, partNames: { string }, items: { [string]: any }?, scrolls: { [string]: any }?): { string }
 	local problems, seen = {}, {}
 	for _, it in interactions do
 		if seen[it.id] then
@@ -43,6 +43,9 @@ function Rules.validate(interactions: { any }, partNames: { string }, items: { [
 		end
 		if it.gives and not (items and items[it.gives]) then
 			table.insert(problems, it.id .. ": gives unknown item " .. it.gives)
+		end
+		if it.reads and not (scrolls and scrolls[it.reads]) then
+			table.insert(problems, it.id .. ": reads unknown scroll " .. it.reads)
 		end
 		local found = false
 		for _, name in partNames do

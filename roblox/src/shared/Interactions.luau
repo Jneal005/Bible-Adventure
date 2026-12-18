@@ -12,6 +12,7 @@ export type Interaction = {
 	range: number, -- metres
 	lines: { Line }, -- shown in order; the last one repeats
 	gives: string?, -- item id the player receives
+	reads: string?, -- scroll id, opened to read
 }
 
 local Interactions: { Interaction } = {
@@ -36,6 +37,17 @@ local Interactions: { Interaction } = {
 		lines = {
 			{ text = "An olive tree. Its shade is a welcome rest from the sun.", label = "Creative reconstruction" },
 			{ text = "Small green olives hang among the leaves. They are not ripe yet.", label = "Creative reconstruction" },
+		},
+	},
+	{
+		id = "scroll",
+		part = "^ScrollStone$",
+		object = "Scroll",
+		action = "Read",
+		range = 2.5,
+		reads = "beginning",
+		lines = {
+			{ text = "A scroll lies open on the stone.", label = "Gameplay addition" },
 		},
 	},
 }

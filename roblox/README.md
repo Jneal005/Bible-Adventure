@@ -38,7 +38,7 @@ Phase 1 code has no Roblox equivalent to write.
    playtests in Studio, and reports back with screenshots.
 
 ## Tests
-- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue`, `goals`, `items`, `save`, `carry`, `motion` and `costume` (needs the free `luau` command-line tool).
+- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue`, `goals`, `items`, `save`, `carry`, `motion`, `costume`, `scripture` and `content` (needs the free `luau` command-line tool).
 - In-game behaviour is checked by Claude playtesting in Studio through the MCP connection.
 
 ## Pilot pass checks

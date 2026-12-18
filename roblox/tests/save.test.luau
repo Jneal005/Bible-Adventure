@@ -4,6 +4,7 @@ local Rules = require("../src/shared/SaveRules")
 local Goals = require("../src/shared/Goals")
 local Items = require("../src/shared/Items")
 local Looks = require("../src/shared/Looks")
+local Verses = require("../src/shared/Verses")
 local Layout = require("../src/shared/TestAreaLayout")
 
 local passed, failed = 0, 0
@@ -18,10 +19,10 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
-local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean }
+local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find }
 
 local function progress()
-	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform" }
+	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform", verses = {} }
 end
 
 local function fakeStore()
@@ -131,6 +132,17 @@ test("a chosen look is kept, and an older save without one still loads", functio
 	assert(back.look.figure == "woman" and back.look.skin == "tone7" and back.look.mantle == "yellow")
 	assert(Rules.decode({ version = 1 }, KNOWN).look == nil)
 	assert(Rules.decode({ version = 1, look = "x" }, KNOWN).look == nil)
+end)
+
+test("verses in the journal are kept, and made-up ones are not", function()
+	local store, data = fakeStore(), progress()
+	data.verses = { ["GEN 1:1"] = true, ["GEN 3:15"] = true }
+	Rules.save(store, "p", data)
+	local back = Rules.load(store, "p", KNOWN)
+	assert(back.verses["GEN 1:1"] and back.verses["GEN 3:15"])
+	local odd = Rules.decode({ version = 1, verses = { ["GEN 1:99"] = true, ["GEN 1:2"] = "yes", [5] = true } }, KNOWN)
+	assert(next(odd.verses) == nil)
+	assert(next(Rules.decode({ version = 1 }, KNOWN).verses) == nil, "an older save")
 end)
 
 test("a failed save is reported", function()

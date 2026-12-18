@@ -34,19 +34,20 @@ function Rules.choose(dialogue: any, nodeId: string, number: any, has: ((string)
 	return Rules.choices(dialogue, nodeId, has)[number]
 end
 
--- What the player sees. findVerse turns a ref into words.
-function Rules.view(dialogue: any, nodeId: string, has: ((string) -> boolean)?, findVerse: ((string) -> string?)?): any
+-- What the player sees. "verses" (the Verses module) turns a ref into words, and
+-- into the reference shown under them.
+function Rules.view(dialogue: any, nodeId: string, has: ((string) -> boolean)?, verses: any): any
 	local node = dialogue.nodes[nodeId]
 	local text = node.text
 	if node.ref then
-		text = findVerse and findVerse(node.ref)
+		text = verses and verses.find(node.ref)
 		assert(text, "no verse text for " .. node.ref)
 	end
 	local choices = {}
 	for i, choice in Rules.choices(dialogue, nodeId, has) do
 		choices[i] = choice.text
 	end
-	return { speaker = dialogue.speaker, text = text, ref = node.ref, choices = choices }
+	return { speaker = dialogue.speaker, text = text, citation = if node.ref then verses.cite(node.ref) else nil, choices = choices }
 end
 
 -- Returns a list of problems; empty means the data is good.

@@ -15,6 +15,7 @@ local Interactions = require(Shared:WaitForChild("Interactions"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Looks = require(Shared:WaitForChild("Looks"))
 local SaveRules = require(Shared:WaitForChild("SaveRules"))
+local Verses = require(Shared:WaitForChild("Verses"))
 local SaveStore = require(script.Parent:WaitForChild("SaveStore"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 
@@ -28,6 +29,7 @@ export type Data = {
 	equipped: { [string]: string }, -- item in use, by slot
 	checkpoint: string?, -- id of the last one reached
 	look: Looks.Look?, -- how they chose to look; nil until they choose
+	verses: { [string]: boolean }, -- references they have met, kept in the journal
 }
 
 local Session = {}
@@ -36,7 +38,7 @@ local canSave: { [Player]: boolean } = {}
 local loading: { [Player]: boolean } = {}
 local saving = 0 -- saves on their way
 
-local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean }
+local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find }
 for _, interaction in Interactions do
 	known.used[interaction.id] = true
 end
@@ -90,12 +92,26 @@ function Session.push(player: Player)
 	progressChanged:FireClient(player, {
 		goals = GoalRules.view(Goals, data.goals),
 		items = ItemRules.view(Items, data.items, data.equipped),
+		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
 	})
 end
 
 -- Something happened, such as "use:well". Ticks off any goal waiting for it.
 function Session.record(player: Player, event: string)
 	if GoalRules.record(Goals, Session.get(player).goals, event) then
+		Session.push(player)
+	end
+end
+
+-- The player has been shown these verses, so their journal keeps them.
+function Session.met(player: Player, refs: { string })
+	local verses, new = Session.get(player).verses, false
+	for _, ref in refs do
+		if Verses.find(ref) and not verses[ref] then
+			verses[ref], new = true, true
+		end
+	end
+	if new then
 		Session.push(player)
 	end
 end

@@ -90,7 +90,7 @@ test("outline groups stay well under Roblox's Highlight limit", function()
 			end
 		end
 	end
-	assert(count == 23, "expected 23 outlines, got " .. count)
+	assert(count == 24, "expected 24 outlines, got " .. count)
 	assert(count <= Layout.MAX_OUTLINES - 5, "leave room for characters and props")
 	assert(Layout.outlineGroup("Trunk3") == Layout.outlineGroup("Trunk4"))
 	assert(Layout.outlineGroup("Step1") ~= Layout.outlineGroup("Step2"))

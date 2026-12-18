@@ -43,7 +43,9 @@ function Layout.outlineGroup(name: string): string
 	elseif string.find(name, "^Villager") then
 		return "Villager"
 	end
-	if string.find(name, "^Ledge") then
+	if string.find(name, "^Scroll") then
+		return "Scroll"
+	elseif string.find(name, "^Ledge") then
 		return "Ledges"
 	elseif string.find(name, "^JarStone") then
 		return "JarStones"
@@ -61,6 +63,7 @@ end
 
 Layout.TREES = { { -18, -12 }, { -14, 18 }, { 18, -16 }, { 22, 14 }, { -24, 4 }, { 4, -20 } } -- x, z
 Layout.WELL = { -6, -10 } -- x, z
+Layout.SCROLL = { 3, -1.5 } -- x, z
 
 -- Places to come back to after a fall. "at" is where the player stands, in
 -- metres; the marker is a small pile of stones beside it.
@@ -150,6 +153,14 @@ function Layout.build(): { Spec }
 	for i, stone in Layout.JAR_STONES do
 		local h = Layout.JAR_STONE_HEIGHT
 		add({ name = "JarStone" .. i, shape = "Cylinder", size = { stone.width, h, stone.width }, position = { stone.at[1], h / 2, stone.at[2] }, color = "stone", collide = true })
+	end
+
+	-- An open scroll on a low stone: two rolled ends and the sheet between them.
+	local sx, sz = Layout.SCROLL[1], Layout.SCROLL[2]
+	add({ name = "ScrollStone", shape = "Block", size = { 1.1, 0.7, 0.6 }, position = { sx, 0.35, sz }, color = "stone", collide = true })
+	add({ name = "ScrollSheet", shape = "Block", size = { 0.6, 0.02, 0.36 }, position = { sx, 0.72, sz }, color = "cloth", collide = false })
+	for i, side in { -1, 1 } do
+		add({ name = "ScrollRoll" .. i, shape = "Cylinder", size = { 0.1, 0.42, 0.1 }, position = { sx + side * 0.33, 0.75, sz }, axis = { 0, 0, 1 }, color = "woolTan", collide = false })
 	end
 
 	-- The villager you talk to, facing the spawn point (-Z). Scenery draws him.

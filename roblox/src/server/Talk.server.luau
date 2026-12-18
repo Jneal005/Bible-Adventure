@@ -9,6 +9,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Dialogues = require(Shared:WaitForChild("Dialogues"))
 local Rules = require(Shared:WaitForChild("DialogueRules"))
+local Verses = require(Shared:WaitForChild("Verses"))
 
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 local Session = require(script.Parent:WaitForChild("Session"))
@@ -27,7 +28,11 @@ end
 
 local function show(player: Player)
 	local talk = talks[player]
-	remote:FireClient(player, Rules.view(talk.dialogue, talk.node, Session.has(player)))
+	remote:FireClient(player, Rules.view(talk.dialogue, talk.node, Session.has(player), Verses))
+	local ref = talk.dialogue.nodes[talk.node].ref
+	if ref then
+		Session.met(player, { ref })
+	end
 end
 
 local function nearEnough(player: Player, talk: Talk): boolean

@@ -155,7 +155,7 @@ end
 
 local function quiet(on: boolean)
 	ProximityPromptService.Enabled = not on
-	for _, name in { "Goals", "Help", "Hud" } do
+	for _, name in { "Goals", "Help", "Hud", "Journal" } do
 		local other = playerGui:FindFirstChild(name)
 		if other and other:IsA("ScreenGui") then
 			other.Enabled = not on
@@ -259,7 +259,9 @@ remote.OnClientEvent:Connect(function(view: any)
 		local character = player.Character or player.CharacterAdded:Wait()
 		character:WaitForChild("HumanoidRootPart")
 		task.wait(1) -- let the world fade in and the first camera settle
-		setOpen(true)
+		if role == nil then -- a story may have begun meanwhile
+			setOpen(true)
+		end
 	end
 	reopen.Visible = role == nil and not open
 	show()

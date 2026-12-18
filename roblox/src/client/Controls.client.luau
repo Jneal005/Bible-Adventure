@@ -107,6 +107,7 @@ local rows = {
 	{ "Use / talk", "E" },
 	{ "Hold / put away", "R" },
 	{ "Change your look", "C" },
+	{ "Journal", "J" },
 	{ "Hide help", "H" },
 }
 for _, row in rows do

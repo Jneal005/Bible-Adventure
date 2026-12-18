@@ -289,7 +289,7 @@ local Episode = {
 			"GEN 1:31",
 			"GEN 2:3",
 		},
-		text = "Everything you watched came about because God spoke. You did not make any of it; you only saw it. Again and again God saw that it was good, and at the end it was very good (Genesis 1:31). People were made in God's own image (Genesis 1:27). Then God rested and blessed the seventh day (Genesis 2:3). Think about it: what did you see today that was good?",
+		text = "Everything you watched came about because God spoke. You did not make any of it; you only saw it. Again and again God saw that it was good (Genesis 1:10, 12, 18, 21, 25), and at the end it was very good (Genesis 1:31). People were made in God's own image (Genesis 1:27). Then God rested and blessed the seventh day (Genesis 2:3). Think about it: what did you see today that was good?",
 	},
 	addedDetail = {
 		"Witness view, journal, day/night cycle, cloud openings, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.",

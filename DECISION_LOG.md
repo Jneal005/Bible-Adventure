@@ -50,6 +50,10 @@
 | 2026-12-18 | The player's Roblox avatar is hidden and replaced by one shared figure in clothing of the time, with no beard (later replaced by the character maker) | Keeps players inside the story's world; skin tone and look choices can come later |
 | 2026-12-18 | Simple solid shapes do the bumping; nicer shapes are drawn over them (`Scenery`) | Rules and puzzles stay the same when the art changes |
 | 2026-12-18 | J chose "Yes, add a character maker": skin tone, clothing colours, man or woman, all in period clothing; a story can cast you as a named person | Replaces the one shared figure |
+| 2026-12-18 | Phase 4 started while Phase 3's visual checks wait for J at the PC | J: "Please continue if you can where you can, don't ask for my approval." This departs from the one-phase-at-a-time rule; Phase 3 is not finished |
+| 2026-12-18 | Scripture is read only through `Verses.luau`; the data is PR 3's Genesis 1-3 KJV | One place to check, and one place to change the translation |
+| 2026-12-18 | Six or more words in a row from a verse count as quoting it, and need its reference | Catches scripture typed into ordinary text. Long names are excepted |
+| 2026-12-18 | Open, for J: the player's role, how God is shown, KJV 1769, and modest framing before Genesis 3:7 (PR 3) | The engine works whichever way J decides |
 | 2026-12-18 | Every player has Roblox's standard body under the clothing | The avatar is never seen, and a tall one has legs over 50% longer than the clothing fits. It also keeps everyone the same size, so ledges and doors suit all |
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |

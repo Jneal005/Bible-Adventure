@@ -13,10 +13,11 @@ export type Known = {
 	used: { [string]: boolean }, -- ids of things that can be used
 	checkpoints: { any },
 	look: ((any) -> any)?, -- checks a saved look, or gives nil
+	verse: ((any) -> any)?, -- gives something when this reference is real
 }
 
 function Rules.fresh(): any
-	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil }
+	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {} }
 end
 
 function Rules.encode(data: any): any
@@ -28,6 +29,7 @@ function Rules.encode(data: any): any
 		equipped = table.clone(data.equipped),
 		checkpoint = data.checkpoint,
 		look = if data.look then table.clone(data.look) else nil,
+		verses = table.clone(data.verses),
 	}
 end
 
@@ -76,6 +78,11 @@ function Rules.decode(raw: any, known: Known): (any, string?)
 	for _, checkpoint in known.checkpoints do
 		if checkpoint.id == raw.checkpoint then
 			data.checkpoint = checkpoint.id
+		end
+	end
+	for ref, found in asTable(raw.verses) do
+		if found == true and known.verse and known.verse(ref) then
+			data.verses[ref] = true
 		end
 	end
 	if known.look then

@@ -82,10 +82,15 @@ end)
 test("scripture text comes from the verse data, with its reference", function()
 	local d = talk({ a = { ref = "TEST 1:1", label = "Scripture", choices = { { text = "Go on" } } } })
 	assert(#Rules.validate(d) == 0)
-	local view = Rules.view(d, "a", nil, function(ref)
-		return if ref == "TEST 1:1" then "verse words" else nil
-	end)
-	assert(view.text == "verse words" and view.ref == "TEST 1:1")
+	local view = Rules.view(d, "a", nil, {
+		find = function(ref)
+			return if ref == "TEST 1:1" then "verse words" else nil
+		end,
+		cite = function()
+			return "Test 1:1"
+		end,
+	})
+	assert(view.text == "verse words" and view.citation == "Test 1:1")
 	assert(not pcall(Rules.view, d, "a"), "a missing verse must be an error, never blank")
 end)
 

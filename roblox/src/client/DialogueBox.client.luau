@@ -48,8 +48,8 @@ remote.OnClientEvent:Connect(function(view: any)
 	table.clear(buttons)
 	speaker.Text = view.speaker
 	words.Text = view.text
-	citation.Text = view.ref or ""
-	citation.Visible = view.ref ~= nil
+	citation.Text = view.citation or ""
+	citation.Visible = view.citation ~= nil
 	for i, text in view.choices do
 		local button = Instance.new("TextButton")
 		button.Name = "Choice" .. i
