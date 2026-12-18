@@ -17,7 +17,7 @@ _Last updated: 2026-12-18_
 - Phase 4, started early: verse data (Genesis 1-3), lookup, references, scrolls, journal, linked verses, sourced notes, and checks that fail on uncited lines. The player's own notes are in. More books are added as episodes need them.
 
 ## Garden of Eden (Phase 5, started early)
-Land, rivers, trees, verses, fruit and animals are built and pass their tests. Not yet seen on screen. See [docs/EDEN.md](docs/EDEN.md).
+Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and pass their tests. Not yet seen on screen. See [docs/EDEN.md](docs/EDEN.md).
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).
@@ -26,7 +26,7 @@ Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results
-Roblox (2026-12-18): 90/90 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
+Roblox (2026-12-18): 97/97 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
 
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 

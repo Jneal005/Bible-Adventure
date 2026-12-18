@@ -23,6 +23,8 @@ local Materials: { [string]: string } = {
 	yellow = "Fabric",
 	woolLight = "Fabric",
 	leather = "Leather",
+	soil = "Ground",
+	soilWet = "Ground",
 }
 
 return Materials

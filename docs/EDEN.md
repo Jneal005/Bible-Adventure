@@ -12,11 +12,13 @@ Status: built and tested by measurement. **Not yet seen on screen in Roblox, and
 | One river that waters the garden, then parts into four heads | Scripture | Gen 2:10 |
 | Pison, Gihon, Hiddekel, Euphrates | Scripture | Gen 2:11-14 |
 | Eating freely of the trees | Scripture | Gen 2:16 |
-| Which fruits grow: fig, date palm, pomegranate, olive, almond, carob, grapevine | Historical context (native to the lands of the Bible); that they grew here is Creative reconstruction | Period guide |
+| Which fruits grow: fig, date palm, pomegranate, olive, almond, carob, grapevine; willows and poplars by the water | Historical context (native to the lands of the Bible); that they grew here is Creative reconstruction | Period guide |
 | The garden's size, hills, lawns, flowers, and which way each river runs | Creative reconstruction. The map matches no modern place | none |
 | How the two trees look, and their fruit | Creative reconstruction. The text names no species and no fruit, so neither does the game, and neither looks like an apple | none |
 | Animals that live in peace and eat plants | Scripture | Gen 1:24-25, 1:30 |
 | Which animals: sheep, goats, wild oxen, gazelles, ibex, lions, a leopard, a fox, hares, tortoises, doves, storks | Historical context (animals of the Bible lands); that these were here is Creative reconstruction | Period guide |
+| Putting the man in the garden "to dress it and to keep it" | Scripture | Gen 2:15 |
+| The watering puzzle: rolling stones and digging so river water reaches three beds of young plants. It cannot be failed, and nothing withers | Gameplay addition | Episode 2 script, scene 5 |
 | Stepping stones, lookouts, verse stones, the standing stone that takes you there and back | Gameplay addition | none |
 
 ## Rules kept
@@ -29,4 +31,4 @@ Status: built and tested by measurement. **Not yet seen on screen in Roblox, and
 - About 4,000 simple parts, real Roblox ground and water, 5 outlines. Animals move on each player's own screen, from the server's clock, so everyone sees the same.
 
 ## Not done yet
-- Sea creatures, the naming scene, animal sounds, the day's light, reeds in other kinds, willows and poplars, the channel puzzle, and the story scenes.
+- Sea creatures, the naming scene, animal sounds, the day's light, and the story scenes.

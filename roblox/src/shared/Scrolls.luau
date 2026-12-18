@@ -10,6 +10,7 @@ local Scrolls: { [string]: Scroll } = {
 	garden = { title = "The garden", from = "GEN 2:8", to = "GEN 2:8" },
 	life = { title = "The trees in the midst", from = "GEN 2:9", to = "GEN 2:9" },
 	command = { title = "The one command", from = "GEN 2:16", to = "GEN 2:17" },
+	keep = { title = "To dress it and to keep it", from = "GEN 2:15", to = "GEN 2:15" },
 	parting = { title = "One river, four heads", from = "GEN 2:10", to = "GEN 2:10" },
 	pison = { title = "Pison", from = "GEN 2:11", to = "GEN 2:12" },
 	gihon = { title = "Gihon", from = "GEN 2:13", to = "GEN 2:13" },

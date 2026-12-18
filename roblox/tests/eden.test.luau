@@ -64,6 +64,14 @@ test("land is above the water, and dry land has no hidden pools", function()
 	end
 end)
 
+test("the banks are sand and the lawns are green", function()
+	for _, river in Eden.RIVERS do
+		local p = river.points[3]
+		assert(Eden.sandy(p[1], p[2]), river.name)
+	end
+	assert(not Eden.sandy(Eden.MIDST[1], Eden.MIDST[2]) and not Eden.sandy(Eden.SPAWN[1], Eden.SPAWN[2]))
+end)
+
 test("the two trees stand in the midst, apart, on level ground", function()
 	for _, tree in { Eden.LIFE, Eden.KNOWLEDGE } do
 		assert(math.abs(tree[1]) < 12 and math.abs(tree[2]) < 12)
@@ -86,7 +94,7 @@ test("every kind of fruit tree grows, on dry land, with room to walk", function(
 	for _, kind in Eden.FRUIT do
 		assert((count[kind] or 0) >= 2, kind)
 	end
-	assert(#plants >= 50 and #plants <= 70, tostring(#plants))
+	assert(#plants >= 50 and #plants <= 84, tostring(#plants))
 	assert(#Eden.undergrowth() >= 80)
 	assert(#Eden.reeds() >= 12, tostring(#Eden.reeds()))
 end)

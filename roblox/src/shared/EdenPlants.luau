@@ -7,6 +7,7 @@
 local Shapes = require("./Shapes")
 local Eden = require("./Eden")
 local Animals = require("./Animals")
+local WaterPuzzle = require("./WaterPuzzle")
 
 local Plants = {}
 
@@ -147,6 +148,73 @@ function draw.vine(kit, s, seed)
 	end
 end
 
+-- Willow: long hanging branches by the water.
+function draw.willow(kit, s, seed)
+	kit.rod({ 0, 0, 0 }, { 0.12, 1.9 * s, 0 }, 0.2 * s, "barkDark")
+	leaves(kit, { 0, 3 * s, 0 }, { 2.4 * s, 1.5 * s, 2.4 * s }, "leaf", "willowLeaf")
+	for k = 0, 8 do
+		local a = k * math.pi * 2 / 9 + seed
+		local out, long = (1.05 + 0.12 * kit.uneven(seed + k)) * s, (1.9 + 0.3 * kit.uneven(seed * 2 + k)) * s
+		kit.add("Ball", { 0.62 * s, long, 0.62 * s }, { math.cos(a) * out, 2.95 * s - long * 0.42, math.sin(a) * out }, if k % 2 == 0 then "willowLeaf" else "leaf")
+	end
+	table.clear(hung)
+end
+
+-- Poplar: tall and narrow, with pale leaves.
+function draw.poplar(kit, s, seed)
+	kit.rod({ 0, 0, 0 }, { 0, 2.2 * s, 0 }, 0.14 * s, "bark")
+	for k = 0, 3 do
+		local w = (1.35 - k * 0.22) * s
+		leaves(kit, { 0.12 * kit.uneven(seed + k), (2 + k * 1.05) * s, 0.12 * kit.uneven(seed + k + 9) }, { w, 1.7 * s, w }, "leafDark", "poplarLeaf")
+	end
+	table.clear(hung)
+end
+
+-- The beds to be watered: channels with low earth banks, the stones that shut
+-- them, and young plants. WaterPuzzle.server moves the parts it finds by name.
+local function waterPlot(kit: Kit, ox: number, oz: number)
+	local ground, w = WaterPuzzle.GROUND, WaterPuzzle.WIDTH
+	kit.start(Plants.SOFT, ox, oz, false, ground)
+	for _, channel in WaterPuzzle.CHANNELS do
+		for i = 1, #channel.path - 1 do
+			local a, b = channel.path[i], channel.path[i + 1]
+			local dx, dz = b[1] - a[1], b[2] - a[2]
+			local length = math.abs(dx) + math.abs(dz) -- every piece runs along x or z
+			local ux, uz = dx / length, dz / length
+			local mx, mz = (a[1] + b[1]) / 2, (a[2] + b[2]) / 2
+			local function strip(wide: number, tall: number): { number }
+				return if dx ~= 0 then { length + wide, tall, wide } else { wide, tall, length + wide }
+			end
+			kit.add("Block", strip(w, 0.4), { mx, -0.17, mz }, "soilWet")
+			kit.add("Block", strip(w * 0.86, 0.06), { mx, 0.045, mz }, "river", { name = "ChannelWater_" .. channel.id .. i })
+			for _, side in { -1, 1 } do
+				local px, pz = -uz * side * w * 0.62, ux * side * w * 0.62
+				local cut = w * 0.75
+				kit.rod({ a[1] + ux * cut + px, 0.03, a[2] + uz * cut + pz }, { b[1] - ux * cut + px, 0.03, b[2] - uz * cut + pz }, 0.13, "soil")
+			end
+		end
+	end
+	local petals = { "yellow", "white", "redPale" }
+	for n, bed in WaterPuzzle.BEDS do
+		local x, z = bed.at[1], bed.at[2]
+		kit.add("Block", { WaterPuzzle.BED[1], 0.3, WaterPuzzle.BED[2] }, { x, -0.05, z }, "soil", { name = "BedSoil_" .. bed.id })
+		for i = 0, 11 do
+			local px, pz = x + (i % 4 - 1.5) * 0.8 + 0.08 * kit.uneven(i + n), z + (i // 4 - 1) * 0.8 + 0.08 * kit.uneven(i + n * 5)
+			local tall = 0.6 + 0.1 * kit.uneven(i * 3 + n)
+			local name = "BedPlant_" .. bed.id
+			kit.add("Ball", { 0.5, tall, 0.5 }, { px, 0.1 + tall * 0.42, pz }, if i % 2 == 0 then "leaf" else "figLeaf", { name = name })
+			kit.add("Ball", { 0.2, 0.16, 0.2 }, { px + 0.08, 0.1 + tall * 0.9, pz + 0.05 }, petals[n], { name = name })
+		end
+	end
+	kit.start("EdenStones", ox, oz, false, ground)
+	for _, stone in WaterPuzzle.STONES do
+		local at = stone.shut or stone.on
+		kit.add("Ball", { 0.95, 0.7, 0.85 }, { at[1], 0.22, at[2] }, "stone", { name = "WaterStone_" .. stone.id, collide = true })
+	end
+	kit.add("Ball", { 1.1, 0.5, 1.0 }, { WaterPuzzle.PLUG[1], 0.1, WaterPuzzle.PLUG[2] }, "soil", { name = "EarthPlug", collide = true })
+	kit.add("Block", { 0.9, 1.0, 0.5 }, { WaterPuzzle.SIGN[1], 0.45, WaterPuzzle.SIGN[2] }, "stone", { name = "EdenKeep", collide = true })
+end
+
 -- The tree of life: tall and open, three stems grown into one, with spreading
 -- layers of light green and golden fruit.
 local function treeOfLife(kit: Kit)
@@ -205,7 +273,7 @@ function Plants.trunkName(kind: string, i: number): string
 	return "Eden" .. string.upper(string.sub(kind, 1, 1)) .. string.sub(kind, 2) .. i
 end
 
-local TRUNK = { fig = 0.8, palm = 0.5, pomegranate = 0.7, olive = 0.6, almond = 0.45, carob = 0.6, vine = 1.5 }
+local TRUNK = { fig = 0.8, palm = 0.5, pomegranate = 0.7, olive = 0.6, almond = 0.45, carob = 0.6, vine = 1.5, willow = 0.5, poplar = 0.4 }
 
 -- One of each thing in a row, only for looking at them.
 Plants.draw = draw
@@ -241,6 +309,8 @@ function Plants.build(): { any }
 		kit.start("EdenWall", ox + x, oz + z, false, 0)
 		kit.add("Block", if x ~= 0 then { 1, 40, Eden.HALF * 2 } else { Eden.HALF * 2, 40, 1 }, { 0, 15, 0 }, "stone", { name = "EdenWall" .. side, collide = true, hidden = true })
 	end
+
+	waterPlot(kit, ox, oz)
 
 	for i, at in Eden.stones() do
 		local bed = Eden.height(at[1], at[2])

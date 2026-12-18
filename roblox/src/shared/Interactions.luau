@@ -235,6 +235,17 @@ local Interactions: { Interaction } = {
 			{ text = "The words are set before you.", label = "Gameplay addition" },
 		},
 	},
+	{
+		id = "edenKeep",
+		part = "^EdenKeep$",
+		object = "The work of the garden",
+		action = "Read",
+		range = 3,
+		reads = "keep",
+		lines = {
+			{ text = "The words are set before you.", label = "Gameplay addition" },
+		},
+	},
 }
 
 return Interactions

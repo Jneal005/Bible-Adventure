@@ -42,7 +42,7 @@ local WANTED: { { kind: string, near: { number }, count: number } } = {
 	{ kind = "hare", near = { -30, 18 }, count = 3 },
 	{ kind = "tortoise", near = { 2, 2 }, count = 2 },
 	{ kind = "dove", near = { 2, -2 }, count = 5 },
-	{ kind = "stork", near = { -8, 18 }, count = 2 },
+	{ kind = "stork", near = { 8, 18 }, count = 2 },
 }
 
 type At = { number }
@@ -64,6 +64,9 @@ local function open(at: At, long: number): boolean
 		return false
 	end
 	local room = 0.9 + long / 2
+	if Eden.inPlot(at[1], at[2], long / 2) then
+		return false
+	end
 	for _, tree in { Eden.LIFE, Eden.KNOWLEDGE, Eden.SPAWN, Eden.GATE, Eden.RETURN } do
 		if apart(tree, at) < room + 0.8 then
 			return false

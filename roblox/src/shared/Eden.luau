@@ -11,6 +11,8 @@
 
 export type At = { number } -- x, z
 
+local WaterPuzzle = require("./WaterPuzzle")
+
 local Eden = {}
 
 Eden.ORIGIN = { 0, 600 } -- where the garden's middle is in the world; far off, so only one place loads
@@ -22,6 +24,7 @@ Eden.RETURN = { -37.5, 25.5 } -- the way back to the test area
 Eden.PARTING = { 34, 6 } -- where the one river becomes four
 Eden.BED = -1.5
 Eden.MIDST = { 0, -8 }
+Eden.PLOT = { -18.5, 17, -1.5, 31.5 } -- the beds to be watered: x and z, low to high
 Eden.LIFE = { -5.5, -9 }
 Eden.KNOWLEDGE = { 6, -9.5 }
 
@@ -98,6 +101,12 @@ function Eden.shore(x: number, z: number): (number, number)
 	return math.min(best, math.sqrt(px * px + pz * pz) - 5.5), which
 end
 
+-- True inside the beds' plot, or within "room" of it.
+function Eden.inPlot(x: number, z: number, room: number): boolean
+	local p = Eden.PLOT
+	return x > p[1] - room and x < p[3] + room and z > p[2] - room and z < p[4] + room
+end
+
 local function from(at: At, x: number, z: number): number
 	return math.sqrt((x - at[1]) ^ 2 + (z - at[2]) ^ 2)
 end
@@ -111,10 +120,19 @@ function Eden.height(x: number, z: number): number
 	for _, lookout in Eden.LOOKOUTS do
 		land += 1.7 * smooth((8 - from(lookout.at, x, z)) / 6.5)
 	end
+	-- The beds lie low and level, so water can be led to them.
+	local plot = Eden.PLOT
+	local out = math.max(plot[1] - x, x - plot[3], plot[2] - z, z - plot[4], 0)
+	land += (WaterPuzzle.GROUND - land) * smooth((3.5 - out) / 3.5)
 	-- Hills all round, open where the rivers pass.
 	local rim = smooth((math.max(math.abs(x), math.abs(z)) - 58) / 16)
 	land += rim * (8 + 1.5 * math.sin(x * 0.13 + z * 0.07)) * (0.15 + 0.85 * smooth((shore - 4) / 12))
 	return Eden.BED + (land - Eden.BED) * smooth((shore + 1.2) / 4.2)
+end
+
+-- Bare sand along the water; everywhere else is green, the low plot too.
+function Eden.sandy(x: number, z: number): boolean
+	return Eden.height(x, z) < 0.35 and not (Eden.inPlot(x, z, 3.5) and Eden.shore(x, z) > 2.6)
 end
 
 -- Plants -------------------------------------------------------------------
@@ -133,6 +151,9 @@ end
 
 local function clear(x: number, z: number, room: number, plants: { Plant }): boolean
 	if Eden.shore(x, z) < room or from(Eden.MIDST, x, z) < 14 or from(Eden.SPAWN, x, z) < 6 then
+		return false
+	end
+	if Eden.inPlot(x, z, 3) then
 		return false
 	end
 	for _, lookout in Eden.LOOKOUTS do
@@ -172,9 +193,21 @@ function Eden.plants(): { Plant }
 			end
 		end
 	end
+	-- Willows and poplars along the banks.
+	for i, curve in curves do
+		for k = 5, #curve.points - 5, 4 do
+			local p, q = curve.points[k], curve.points[k + 1]
+			local dx, dz = q[1] - p[1], q[2] - p[2]
+			local out = (curve.half + 3.8) * (if (k // 4 + i) % 2 == 0 then 1 else -1) / math.sqrt(dx * dx + dz * dz)
+			local x, z = p[1] - dz * out, p[2] + dx * out
+			if math.max(math.abs(x), math.abs(z)) < 60 and clear(x, z, 3, plants) then
+				table.insert(plants, { kind = if (k // 4 + i) % 3 == 0 then "poplar" else "willow", at = { x, z }, seed = i * 40 + k, size = 1 + 0.25 * chance(i * 40 + k) })
+			end
+		end
+	end
 	-- Then groves, thick near the midst and thinner toward the hills.
 	for i = 1, 600 do
-		if #plants >= 70 then
+		if #plants >= 80 then
 			break
 		end
 		local angle, out = chance(i * 3) * math.pi * 2, 16 + 46 * chance(i * 3 + 1) ^ 1.3
@@ -200,6 +233,7 @@ function Eden.undergrowth(): { Spot }
 		local x, z = Eden.MIDST[1] + math.cos(angle) * out, Eden.MIDST[2] + math.sin(angle) * out
 		local bush = i % 4 == 0 and out > 15
 		local open = Eden.shore(x, z) > 2.4 and from(Eden.SPAWN, x, z) > 3 and from(Eden.LIFE, x, z) > 2.5 and from(Eden.KNOWLEDGE, x, z) > 2.5
+		open = open and not Eden.inPlot(x, z, 0.5)
 		for _, lookout in Eden.LOOKOUTS do
 			open = open and from(lookout.at, x, z) > 2.5
 		end
