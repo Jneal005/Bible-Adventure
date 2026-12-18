@@ -50,6 +50,9 @@ remote.OnServerEvent:Connect(function(player, choice)
 	if not picked or (picked.takes and not Session.take(player, picked.takes)) then
 		return
 	end
+	if picked.gives then
+		Session.give(player, picked.gives)
+	end
 	if picked.event then
 		Session.record(player, picked.event)
 	end

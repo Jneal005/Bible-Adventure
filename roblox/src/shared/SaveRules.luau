@@ -15,7 +15,7 @@ export type Known = {
 }
 
 function Rules.fresh(): any
-	return { goals = {}, used = {}, items = {}, checkpoint = nil }
+	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil }
 end
 
 function Rules.encode(data: any): any
@@ -24,6 +24,7 @@ function Rules.encode(data: any): any
 		goals = table.clone(data.goals),
 		used = table.clone(data.used),
 		items = table.clone(data.items),
+		equipped = table.clone(data.equipped),
 		checkpoint = data.checkpoint,
 	}
 end
@@ -63,6 +64,12 @@ function Rules.decode(raw: any, known: Known): (any, string?)
 	end
 	for id, item in known.items do
 		data.items[id] = count(items[id], item.max)
+	end
+	-- Only what is really carried, and fits its slot, can be in use.
+	for slot, id in asTable(raw.equipped) do
+		if type(id) == "string" and known.items[id] and known.items[id].slot == slot and data.items[id] then
+			data.equipped[slot] = id
+		end
 	end
 	for _, checkpoint in known.checkpoints do
 		if checkpoint.id == raw.checkpoint then

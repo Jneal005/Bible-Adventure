@@ -17,6 +17,8 @@ pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 | `src/shared/SaveRules.luau` | ReplicatedStorage.Shared | Turns progress into a save and back, and checks it |
 | `src/server/SaveStore.luau` | ServerScriptService.Server | Where saves are kept: Roblox DataStores when published, memory when not |
 | `src/shared/JarPuzzle.luau`, `CarryRules.luau` | ReplicatedStorage.Shared | Words of the jar puzzle; rules for carrying things |
+| `src/shared/EquipRules.luau` | ReplicatedStorage.Shared | Rules for holding an item |
+| `src/server/Equipment.server.luau` | ServerScriptService.Server | Shows the held item in the hand |
 | `src/server/Jars.server.luau` | ServerScriptService.Server | Lifting jars and setting them down |
 | `src/server/Checkpoints.server.luau` | ServerScriptService.Server | Remembers the last checkpoint and brings players back there |
 | `src/server/Interact.server.luau`, `Talk.server.luau` | ServerScriptService.Server | Press-E prompts and talks; the server decides the result |

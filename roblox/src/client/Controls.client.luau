@@ -12,6 +12,7 @@ local Layout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Te
 local S = Layout.STUDS_PER_METRE
 local WALK, RUN = 3.2 * S, 6.5 * S
 local player = Players.LocalPlayer
+local equip = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Equip") :: RemoteEvent
 
 local function humanoid(): Humanoid?
 	local c = player.Character
@@ -104,6 +105,7 @@ local rows = {
 	{ "Camera", "Right-drag / left, right" },
 	{ "Zoom", "Mouse wheel" },
 	{ "Use / talk", "E" },
+	{ "Hold / put away", "R" },
 	{ "Hide help", "H" },
 }
 for _, row in rows do
@@ -151,6 +153,8 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
 		updateSpeed()
+	elseif input.KeyCode == Enum.KeyCode.R then
+		equip:FireServer()
 	elseif input.KeyCode == Enum.KeyCode.H then
 		touched = true
 		showHelp(not panel.Visible)

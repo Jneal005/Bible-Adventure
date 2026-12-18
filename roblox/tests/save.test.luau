@@ -20,7 +20,7 @@ end
 local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS }
 
 local function progress()
-	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1 }, checkpoint = "platform" }
+	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform" }
 end
 
 local function fakeStore()
@@ -41,6 +41,7 @@ test("progress comes back the same after saving and loading", function()
 	assert(Rules.save(store, "p", progress()))
 	local data, canSave = Rules.load(store, "p", KNOWN)
 	assert(canSave and data.goals.talk and data.goals.water and not data.goals.olive)
+	assert(data.equipped.hand == "staff")
 	assert(data.used.well == 3 and data.items.water == 1 and data.checkpoint == "platform")
 end)
 
@@ -108,6 +109,17 @@ test("a try that fails is repeated, and gives up in the end", function()
 		error("offline", 0)
 	end, pause)
 	assert(not ok and problem == "offline" and tries == 3 and pauses == 2)
+end)
+
+test("only a carried item that fits its slot can be in use", function()
+	local function hand(items, equipped)
+		return Rules.decode({ version = 1, items = items, equipped = equipped }, KNOWN).equipped.hand
+	end
+	assert(hand({ staff = 1 }, { hand = "staff" }) == "staff")
+	assert(hand({}, { hand = "staff" }) == nil, "not carried")
+	assert(hand({ water = 1 }, { hand = "water" }) == nil, "wrong kind")
+	assert(hand({ staff = 1 }, { hand = 5 }) == nil and hand({ staff = 1 }, "x") == nil)
+	assert(hand({ staff = 1 }, nil) == nil, "a save from before equipment")
 end)
 
 test("a failed save is reported", function()

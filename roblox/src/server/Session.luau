@@ -24,6 +24,7 @@ export type Data = {
 	goals: { [string]: boolean }, -- finished step ids
 	used: { [string]: number }, -- times each thing was used
 	items: { [string]: number }, -- how many of each item is carried
+	equipped: { [string]: string }, -- item in use, by slot
 	checkpoint: string?, -- id of the last one reached
 }
 
@@ -86,7 +87,7 @@ function Session.push(player: Player)
 	local data = Session.get(player)
 	progressChanged:FireClient(player, {
 		goals = GoalRules.view(Goals, data.goals),
-		items = ItemRules.view(Items, data.items),
+		items = ItemRules.view(Items, data.items, data.equipped),
 	})
 end
 

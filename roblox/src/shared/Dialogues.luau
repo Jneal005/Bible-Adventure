@@ -8,6 +8,7 @@ export type Choice = {
 	text: string,
 	next: string?, -- no next: the talk ends
 	takes: string?, -- item id handed over; the choice only shows if the player has it
+	gives: string?, -- item id received; the choice hides once the player has it
 	event: string?, -- tells the goals that this happened
 }
 export type Node = { text: string?, ref: string?, label: string, choices: { Choice } }
@@ -43,8 +44,17 @@ local Dialogues: { [string]: Dialogue } = {
 				text = "You are kind to a stranger. I have been thirsty since morning.",
 				label = "Creative reconstruction",
 				choices = {
+					{ text = "Have you a staff I could use on the road?", next = "staff", gives = "staff" },
 					{ text = "What is this place?", next = "place" },
 					{ text = "Peace to you." },
+				},
+			},
+			staff = {
+				text = "Take this one. It has steadied me over many a stony hill. Press R to hold it or put it away.",
+				label = "Gameplay addition",
+				choices = {
+					{ text = "What is this place?", next = "place" },
+					{ text = "Thank you. Peace to you." },
 				},
 			},
 			place = {

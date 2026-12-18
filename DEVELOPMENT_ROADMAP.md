@@ -8,7 +8,7 @@ Approved by J on 2026-12-17, in J's original phase order. Each phase ends with a
 | --- | --- | --- | --- | --- |
 | 0 Planning | GDD, story roadmap, accuracy policy, plan | J approves | 1 | Done |
 | 1 Game foundation | Repo, Babylon.js + TS, lighting, third-person controller, camera, collisions, keyboard, test area, builds, tests, playtest link | J walks around the test area; tests pass | 2-3 | Done: browser build, then rebuilt on Roblox, which J played and likes so far |
-| 2 Core gameplay systems | Interaction, NPCs, dialogue, objectives, inventory, equipment, checkpoints, save/load, environment interaction, puzzles | Each system tested and demoed; save survives reload (on Roblox this needs a published place) | 4-6 | In progress on Roblox |
+| 2 Core gameplay systems | Interaction, NPCs, dialogue, objectives, inventory, equipment, checkpoints, save/load, environment interaction, puzzles | Each system tested and demoed; save survives reload (on Roblox this needs a published place) | 4-6 | Built and tested on Roblox; waiting for J's go-ahead |
 | 3 Visual foundation | Toon shading, original characters, animation, environment models, lighting, effects, UI, camera transitions, audio, asset register | J approves style sample; performance target met | 3-6 | Not started |
 | 4 Scripture engine | Verified KJV data, lookup, citations, validation, Scrolls, Journal, cross-references, notes, content labels | Dataset cross-checked; build fails on uncited lines | 2-3 | Not started |
 | 5 Garden of Eden | Terrain, rivers, trees, animals, sound, interactive objects, Scrolls | J approves; no combat | 3-5 | Not started |

@@ -49,6 +49,16 @@ test("choices branch, and a choice with no next ends the talk", function()
 	assert(goodbye and goodbye.next == nil)
 end)
 
+test("a gift is offered only to someone without it", function()
+	local v = Dialogues.villager
+	local function has(item)
+		return item == "staff"
+	end
+	assert(Rules.choose(v, "thanks", 1).gives == "staff")
+	assert(Rules.choose(v, "thanks", 1, has).gives == nil)
+	assert(#Rules.choices(v, "thanks") == 3 and #Rules.choices(v, "thanks", has) == 2)
+end)
+
 test("giving water only shows, and only works, when you carry it", function()
 	local v = Dialogues.villager
 	local function has(item)

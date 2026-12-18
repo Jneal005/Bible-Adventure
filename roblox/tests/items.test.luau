@@ -2,6 +2,7 @@
 -- Run from the repo root: luau roblox/tests/items.test.luau
 local Items = require("../src/shared/Items")
 local Rules = require("../src/shared/ItemRules")
+local Equip = require("../src/shared/EquipRules")
 local Checkpoints = require("../src/shared/CheckpointRules")
 local Layout = require("../src/shared/TestAreaLayout")
 
@@ -42,6 +43,23 @@ test("real items have a name, a limit and a label", function()
 	for id, item in Items do
 		assert(item.name ~= "" and item.max >= 1 and item.label ~= "", id)
 	end
+end)
+
+test("holding goes through what fits, then nothing", function()
+	local items = { w = { order = 1 }, s = { order = 2, slot = "hand" }, l = { order = 3, slot = "hand" } }
+	local carried, equipped = { w = 1 }, {}
+	assert(Equip.cycle(items, carried, equipped, "hand") == nil, "water is not held")
+	carried.s, carried.l = 1, 1
+	assert(Equip.cycle(items, carried, equipped, "hand") == "s")
+	assert(Equip.cycle(items, carried, equipped, "hand") == "l")
+	assert(Equip.cycle(items, carried, equipped, "hand") == nil and equipped.hand == nil)
+	equipped.hand = "gone"
+	assert(Equip.cycle(items, carried, equipped, "hand") == "s")
+end)
+
+test("the list says what is in use", function()
+	local view = Rules.view(Items, { staff = 1, water = 1 }, { hand = "staff" })
+	assert(view[1].inUse == false and view[2].inUse == true)
 end)
 
 test("a checkpoint is reached by standing on it, not under it", function()

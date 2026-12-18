@@ -25,11 +25,17 @@ function Rules.remove(carried: { [string]: number }, id: string): boolean
 end
 
 -- What to show, always in the same order.
-function Rules.view(items: { [string]: any }, carried: { [string]: number }): { any }
+function Rules.view(items: { [string]: any }, carried: { [string]: number }, equipped: { [string]: string }?): { any }
 	local list = {}
 	for id, count in carried do
 		if items[id] then
-			table.insert(list, { name = items[id].name, count = count, order = items[id].order })
+			table.insert(list, {
+				name = items[id].name,
+				count = count,
+				order = items[id].order,
+				slot = items[id].slot,
+				inUse = equipped ~= nil and items[id].slot ~= nil and equipped[items[id].slot] == id,
+			})
 		end
 	end
 	table.sort(list, function(a, b)

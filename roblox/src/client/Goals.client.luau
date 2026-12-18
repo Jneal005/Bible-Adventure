@@ -65,6 +65,7 @@ progress.OnClientEvent:Connect(function(view: any)
 	local names = {}
 	for i, item in view.items do
 		names[i] = item.name .. (if item.count > 1 then " x" .. item.count else "")
+			.. (if item.inUse then " (in hand)" elseif item.slot then " (R to hold)" else "")
 	end
 	carried.Text = "Carrying: " .. table.concat(names, ", ")
 	carried.Visible = #names > 0

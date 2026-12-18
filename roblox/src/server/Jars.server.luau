@@ -131,6 +131,7 @@ end
 local function putBack(player: Player)
 	local id = Rules.putBack(state, player)
 	carriers[player] = nil
+	player:SetAttribute("ArmsFull", nil)
 	if id then
 		setDown(id)
 		refreshPrompts()
@@ -152,6 +153,7 @@ for id, jar in jars do
 		end
 		pickUp(id, root)
 		carriers[player] = player.Character :: Model
+		player:SetAttribute("ArmsFull", true)
 		helpers[player] = true
 		refreshPrompts()
 		say(player, "Clay jar", "lift")
@@ -166,6 +168,7 @@ for spot, prompt in stonePrompts do
 			return
 		end
 		carriers[player] = nil
+		player:SetAttribute("ArmsFull", nil)
 		setDown(id)
 		refreshPrompts()
 		if Rules.solved(state, wanted) then

@@ -11,11 +11,14 @@ Rules.LABELS = {
 	["Gameplay addition"] = true,
 }
 
--- The choices this player can see now. Handing something over needs the item.
+-- The choices this player can see now. Handing something over needs the item,
+-- and nobody is offered a thing they already have.
 function Rules.choices(dialogue: any, nodeId: string, has: ((string) -> boolean)?): { any }
 	local open = {}
 	for _, choice in dialogue.nodes[nodeId].choices do
-		if not choice.takes or (has and has(choice.takes)) then
+		local canGive = not choice.takes or (has ~= nil and has(choice.takes))
+		local canGet = not choice.gives or not (has and has(choice.gives))
+		if canGive and canGet then
 			table.insert(open, choice)
 		end
 	end
@@ -72,7 +75,10 @@ function Rules.validate(dialogue: any, items: { [string]: any }?): { string }
 		end
 		local always = false
 		for _, choice in node.choices do
-			always = always or not choice.takes
+			always = always or not (choice.takes or choice.gives)
+			if choice.gives and not (items and items[choice.gives]) then
+				problem(id, "gives unknown item " .. choice.gives)
+			end
 			if choice.takes and not (items and items[choice.takes]) then
 				problem(id, "takes unknown item " .. choice.takes)
 			end

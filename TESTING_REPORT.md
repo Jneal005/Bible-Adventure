@@ -96,6 +96,17 @@ Not tested: playing from the Roblox app, the 60-second autosave, and leaving whi
 
 Not tested: two players sharing the jars, and leaving the game while carrying one.
 
+### Slice 7: equipment, and a last check of Phase 2
+| Test | Result |
+| --- | --- |
+| All logic tests | 50/50 passed |
+| The villager offers the staff once, and not to someone who has it | Passed |
+| R holds it and puts it away; does nothing without a staff | Passed |
+| Lifting a jar puts the staff away; setting the jar down brings it back | Passed |
+| Still in hand after dying, and after a full stop and restart | Passed |
+| Checked again: stairs, ramp, low ledge, north wall with jumps, walking and running speed | Passed |
+| Studio output | No errors or warnings |
+
 One test run froze while starting, during a network problem on the PC, and Studio had to be restarted. It has not happened again.
 
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
