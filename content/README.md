@@ -12,6 +12,7 @@ translation can be swapped later and the Roblox build can load them.
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
 | `../docs/episodes/genesis-1-3-script.md` | Generated: readable script with the KJV words filled in, for review |
 | `../docs/research/genesis-period-guide.md` | Period-accuracy guide for Genesis, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md` | What the Roblox build needs for episodes 1-3: places, plants, creatures, UI, sound |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -30,6 +31,15 @@ commas, so it was not used. All three carry the 1769 standard text.
 Licensing note: the KJV is public domain in most of the world. In the United Kingdom the Crown holds rights under
 letters patent, administered by Cambridge University Press; short quotations are commonly allowed, but a full-text
 release there may need permission. Worth checking before publishing in the UK.
+
+## Working defaults (adopted 2026-12-18 under J's go-ahead to proceed; still for J's review)
+These four were guesses in the first draft. On 2026-12-18 J asked Claude to carry on without waiting for
+approval, so they are now the working defaults the build can use. They stay marked `guess: true` in the
+episode files until J reviews them.
+1. Player's role: unseen witness in Genesis 1 (no body, no power), then Adam in first-person view from Genesis 2:7, third person after the aprons (Genesis 3:7).
+2. How God is shown: never drawn; his words as KJV text, his presence as light and wind.
+3. KJV edition: 1769 standard text.
+4. Adam and Eve before Genesis 3:7: first-person view and careful framing; no clothing shown.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |
