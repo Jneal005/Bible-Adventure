@@ -187,4 +187,10 @@ end
 -- shorter; their joints are at the top, so clothing is placed from there.
 Costume.LIMB_HEIGHT = { UpperArm = 1.17, LowerArm = 1.05, Hand = 0.3, UpperLeg = 1.22, LowerLeg = 1.19 }
 
+-- How far the legs swing, against Roblox's usual step. A long tunic allows only
+-- a shorter one; a full step would push the leg out through the cloth.
+function Costume.stride(look: Looks.Look): number
+	return if look.figure == "woman" then 0.4 else 1
+end
+
 return Costume

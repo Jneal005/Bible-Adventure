@@ -60,6 +60,18 @@ test("outlines soften with distance but never vanish", function()
 	assert(Rules.outlineFade(500) < 0.85)
 end)
 
+test("dust rises when running or landing, never at a walk, and never too much", function()
+	assert(Rules.stepDust(0) == 0 and Rules.stepDust(3.2) == 0)
+	assert(Rules.landDust(0) == 0 and Rules.landDust(2) == 0)
+	local lastStep, lastLand = 0, 0
+	for speed = 0, 60, 0.1 do
+		local step, land = Rules.stepDust(speed), Rules.landDust(speed)
+		assert(step >= lastStep and land >= lastLand and step <= 4 and land <= 14)
+		lastStep, lastLand = step, land
+	end
+	assert(Rules.stepDust(6.44) >= 2 and Rules.landDust(8) >= 5)
+end)
+
 print(string.format("%d passed, %d failed", passed, failed))
 if failed > 0 then
 	error("tests failed")

@@ -51,4 +51,15 @@ function Rules.outlineFade(distance: number): number
 	return 0.1 + 0.7 * Rules.ease((distance - 10) / 45)
 end
 
+-- Dust under the feet. How many puffs a footfall raises on sand at this speed
+-- (metres a second): none at a walk, a few at a run.
+function Rules.stepDust(speed: number): number
+	return if speed < 4.5 then 0 else math.clamp(math.floor((speed - 4.5) * 2) + 2, 2, 4)
+end
+
+-- And a landing, from how fast the fall ended.
+function Rules.landDust(fall: number): number
+	return if fall < 3 then 0 else math.clamp(math.floor(fall * 1.5), 5, 14)
+end
+
 return Rules

@@ -78,6 +78,7 @@ end
 local function dress(character: Model, look: Looks.Look)
 	local first = patterns[character] == nil
 	patterns[character] = patternFor(look)
+	character:SetAttribute("Stride", Costume.stride(look)) -- used by the Stride script
 	local old = character:FindFirstChild("Costume")
 	if old then
 		old:Destroy()

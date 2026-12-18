@@ -12,6 +12,7 @@
 - New: the sample villager breathes, blinks, looks at you and waves; leaves and dry grass move in the breeze; quiet birdsong.
 - Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
+- Better: in the long tunic you take shorter steps, so the leg stays inside the cloth. New: soft dust when you run or land on sand. Neither has been seen on screen yet.
 - New: a character maker. Choose man or woman, beard, skin tone and the colours of your tunic, mantle and woven bands. It opens the first time you play, and again with C. Your choice is saved.
 - Better: the whole test area has the new look: shaped olive trees, a stone-ringed well, a detailed villager who waves, textured stone and brick, more grass.
 - Better: cleaner leaves and fuller grass; movement and shadows cost less.
