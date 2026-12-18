@@ -55,6 +55,23 @@ test("all solids sit inside the boundary", function()
 	end
 end)
 
+test("a hidden barrier continues above every boundary wall", function()
+	local byName = {}
+	for _, s in Layout.build() do
+		byName[s.name] = s
+	end
+	for i = 1, 4 do
+		local wall, barrier = byName["Boundary" .. i], byName["Barrier" .. i]
+		assert(barrier and barrier.hidden and barrier.collide and not wall.hidden)
+		for _, axis in { 1, 3 } do
+			assert(barrier.size[axis] == wall.size[axis] and barrier.position[axis] == wall.position[axis])
+		end
+		local wallTop = wall.position[2] + wall.size[2] / 2
+		assert(math.abs(barrier.position[2] - barrier.size[2] / 2 - wallTop) < 1e-6, "gap above wall")
+		assert(barrier.size[2] >= 6, "barrier too low")
+	end
+end)
+
 test("spawn point is inside the area", function()
 	local half = Layout.AREA_SIZE / 2
 	assert(math.abs(Layout.SPAWN[1]) < half and math.abs(Layout.SPAWN[3]) < half)

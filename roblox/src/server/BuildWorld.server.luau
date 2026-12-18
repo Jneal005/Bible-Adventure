@@ -25,6 +25,9 @@ end
 
 local area = Instance.new("Model")
 area.Name = "TestArea"
+-- Invisible walls live outside the outlined model so they are never drawn.
+local barriers = Instance.new("Model")
+barriers.Name = "Barriers"
 
 for _, spec in Layout.build() do
 	local part = Instance.new("Part")
@@ -53,7 +56,11 @@ for _, spec in Layout.build() do
 		part.Size = Vector3.new(w, h, d)
 		part.CFrame = CFrame.new(pos) * CFrame.Angles(spec.tiltX or 0, 0, 0)
 	end
-	part.Parent = area
+	if spec.hidden then
+		part.Transparency = 1
+		part.CastShadow = false
+	end
+	part.Parent = if spec.hidden then barriers else area
 end
 
 -- Thin warm-brown outline around the area's shapes (cartoon edge).
@@ -65,6 +72,7 @@ outline.DepthMode = Enum.HighlightDepthMode.Occluded
 outline.Parent = area
 
 area.Parent = workspace
+barriers.Parent = workspace
 
 local spawn = workspace:FindFirstChildOfClass("SpawnLocation") or Instance.new("SpawnLocation")
 spawn.Anchored = true
@@ -75,7 +83,8 @@ local decal = spawn:FindFirstChildOfClass("Decal")
 if decal then
 	decal:Destroy()
 end
-spawn.Position = Vector3.new(Layout.SPAWN[1] * S, 0.1, Layout.SPAWN[3] * S)
+-- Turned half round so the player starts facing the ledges, stairs and ramp (+Z).
+spawn.CFrame = CFrame.new(Layout.SPAWN[1] * S, 0.1, Layout.SPAWN[3] * S) * CFrame.Angles(0, math.pi, 0)
 spawn.Parent = workspace
 
 -- Clean daylight with soft shadows and gentle haze, like the browser build.

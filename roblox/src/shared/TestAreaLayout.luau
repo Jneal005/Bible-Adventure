@@ -11,11 +11,16 @@ export type Spec = {
 	tiltX: number?, -- rotation about X in radians
 	color: string, -- palette key
 	collide: boolean,
+	hidden: boolean?, -- solid but never drawn
 }
 
 local Layout = {}
 
 Layout.AREA_SIZE = 80
+Layout.WALL_HEIGHT = 3
+-- Roblox characters jump 2 m and then step up, which clears a 3 m wall,
+-- so an invisible barrier carries on above each wall.
+Layout.BARRIER_HEIGHT = 12
 Layout.SPAWN = { 0, 2, -6 }
 -- Roblox measures in studs. Roblox's own guidance: 1 stud = 0.28 m.
 Layout.STUDS_PER_METRE = 1 / 0.28
@@ -32,7 +37,16 @@ function Layout.build(): { Spec }
 
 	local walls = { { 0, half, size, 1 }, { 0, -half, size, 1 }, { half, 0, 1, size }, { -half, 0, 1, size } }
 	for i, w in walls do
-		add({ name = "Boundary" .. i, shape = "Block", size = { w[3], 3, w[4] }, position = { w[1], 1.5, w[2] }, color = "brick", collide = true })
+		add({ name = "Boundary" .. i, shape = "Block", size = { w[3], Layout.WALL_HEIGHT, w[4] }, position = { w[1], Layout.WALL_HEIGHT / 2, w[2] }, color = "brick", collide = true })
+		add({
+			name = "Barrier" .. i,
+			shape = "Block",
+			size = { w[3], Layout.BARRIER_HEIGHT, w[4] },
+			position = { w[1], Layout.WALL_HEIGHT + Layout.BARRIER_HEIGHT / 2, w[2] },
+			color = "brick",
+			collide = true,
+			hidden = true,
+		})
 	end
 
 	add({ name = "Platform", shape = "Block", size = { 6, 2, 6 }, position = { 10, 1, 8 }, color = "stone", collide = true })
