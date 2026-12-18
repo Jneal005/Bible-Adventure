@@ -67,6 +67,7 @@ remote.OnClientEvent:Connect(function(view: any)
 		button.Parent = panel
 		buttons[i] = button
 	end
+	words:SetAttribute("FullTextTransparency", 0) -- what the fade returns to
 	words.TextTransparency = 1 -- each new line of speech fades in
 	Ui.fade(panel, true)
 end)
