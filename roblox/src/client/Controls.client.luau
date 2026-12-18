@@ -30,6 +30,24 @@ local function color(key: string): Color3
 	return Color3.fromRGB(r, g, b)
 end
 
+-- Start each life with the camera behind the character. Roblox's camera does not
+-- turn to match the spawn point by itself.
+local function cameraBehind(character: Model)
+	local root = character:WaitForChild("HumanoidRootPart") :: BasePart
+	local h = character:WaitForChild("Humanoid") :: Humanoid
+	local camera = workspace.CurrentCamera
+	while character.Parent and camera.CameraSubject ~= h do
+		task.wait()
+	end
+	task.wait() -- let the server's spawn position arrive
+	local target = root.Position + Vector3.new(0, 1.5, 0)
+	camera.CFrame = CFrame.lookAt(target - root.CFrame.LookVector * 12 + Vector3.new(0, 4, 0), target)
+end
+player.CharacterAdded:Connect(cameraBehind)
+if player.Character then
+	task.spawn(cameraBehind, player.Character)
+end
+
 -- Help panel
 local gui = Instance.new("ScreenGui")
 gui.Name = "Help"
