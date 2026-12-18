@@ -89,6 +89,27 @@ test("unknown and impossible values are left out", function()
 	assert(next(odd.goals) == nil and next(odd.items) == nil)
 end)
 
+test("a try that fails is repeated, and gives up in the end", function()
+	local tries, pauses = 0, 0
+	local function pause()
+		pauses += 1
+	end
+	local result = Rules.retry(3, function()
+		tries += 1
+		if tries < 3 then
+			error("busy")
+		end
+		return "done"
+	end, pause)
+	assert(result == "done" and tries == 3 and pauses == 2)
+	tries, pauses = 0, 0
+	local ok, problem = pcall(Rules.retry, 3, function()
+		tries += 1
+		error("offline", 0)
+	end, pause)
+	assert(not ok and problem == "offline" and tries == 3 and pauses == 2)
+end)
+
 test("a failed save is reported", function()
 	local ok, problem = Rules.save({ save = function()
 		error("full")

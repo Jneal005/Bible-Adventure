@@ -52,7 +52,7 @@ while true do
 			local data = Session.get(player)
 			if here and data.checkpoint ~= here.id then
 				data.checkpoint = here.id
-				Session.save(player)
+				task.spawn(Session.save, player) -- do not hold up the others
 				showMessage:FireClient(player, here.name, "If you fall, you will come back to this place.")
 			end
 		end

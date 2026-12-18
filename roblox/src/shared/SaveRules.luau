@@ -72,6 +72,23 @@ function Rules.decode(raw: any, known: Known): (any, string?)
 	return data, nil
 end
 
+-- Runs an action that may fail, up to a number of times, pausing in between.
+-- Raises the last error when every try fails.
+function Rules.retry(times: number, action: () -> any, pause: () -> ()): any
+	local problem: any
+	for try = 1, times do
+		local ok, result = pcall(action)
+		if ok then
+			return result
+		end
+		problem = result
+		if try < times then
+			pause()
+		end
+	end
+	error(problem, 0)
+end
+
 -- Loads a player's progress. canSave is false when loading went wrong, so the
 -- game never writes an empty save over good progress.
 function Rules.load(store: any, key: string, known: Known): (any, boolean, string?)

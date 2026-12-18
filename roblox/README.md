@@ -15,7 +15,7 @@ pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 | `src/shared/Goals.luau`, `GoalRules.luau` | ReplicatedStorage.Shared | Goals on screen (words), and the rules |
 | `src/shared/Items.luau`, `ItemRules.luau`, `CheckpointRules.luau` | ReplicatedStorage.Shared | Things to carry; rules for items and checkpoints |
 | `src/shared/SaveRules.luau` | ReplicatedStorage.Shared | Turns progress into a save and back, and checks it |
-| `src/server/SaveStore.luau` | ServerScriptService.Server | Where saves are kept; memory only for now, so not lasting |
+| `src/server/SaveStore.luau` | ServerScriptService.Server | Where saves are kept: Roblox DataStores when published, memory when not |
 | `src/server/Checkpoints.server.luau` | ServerScriptService.Server | Remembers the last checkpoint and brings players back there |
 | `src/server/Interact.server.luau`, `Talk.server.luau` | ServerScriptService.Server | Press-E prompts and talks; the server decides the result |
 | `src/server/Session.luau`, `Remotes.luau` | ServerScriptService.Server | Each player's progress; the links between server and screens |

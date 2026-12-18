@@ -31,6 +31,7 @@ local Session = {}
 local sessions: { [Player]: Data } = {}
 local canSave: { [Player]: boolean } = {}
 local loading: { [Player]: boolean } = {}
+local saving = 0 -- saves on their way
 
 local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS }
 for _, interaction in Interactions do
@@ -54,7 +55,9 @@ function Session.get(player: Player): Data
 			warn("Progress for " .. player.Name .. " will not be saved: " .. problem)
 		end
 		data = loaded
-		sessions[player], canSave[player] = loaded, safe
+		if player.Parent then -- they may have left while it loaded
+			sessions[player], canSave[player] = loaded, safe
+		end
 		loading[player] = nil
 	end
 	return data
@@ -63,7 +66,9 @@ end
 function Session.save(player: Player)
 	local data = sessions[player]
 	if data and canSave[player] then
+		saving += 1
 		local _, problem = SaveRules.save(SaveStore, key(player), data)
+		saving -= 1
 		if problem then
 			warn("Progress for " .. player.Name .. ": " .. problem)
 		end
@@ -122,7 +127,10 @@ end
 Players.PlayerRemoving:Connect(Session.close)
 game:BindToClose(function()
 	for _, player in Players:GetPlayers() do
-		Session.save(player)
+		task.spawn(Session.save, player)
+	end
+	while saving > 0 do -- Roblox allows 30 seconds
+		task.wait()
 	end
 end)
 task.spawn(function()

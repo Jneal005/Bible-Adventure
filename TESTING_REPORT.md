@@ -67,7 +67,9 @@ Studio was minimized during the first tests, so the 3D view came out blank white
 | After coming back: the water can still be given, and a fall returns to the saved checkpoint | Passed |
 | Studio output | No errors or warnings |
 
-Not tested: a real player leaving and rejoining, the 60-second autosave, and saving when the server closes. Saves are only kept in memory, so they are gone when a test stops.
+**Lasting saves (Roblox DataStores):** written, but **not tested against Roblox yet**, because that needs the published game. The retry rule is tested (save tests now 8/8), and the in-game test above was repeated with the new code in the unpublished place: passed.
+
+Not tested: a real player leaving and rejoining, the 60-second autosave, and saving when the server closes. In an unpublished place saves are only kept in memory, so they are gone when a test stops.
 
 One test run froze while starting, during a network problem on the PC, and Studio had to be restarted. It has not happened again.
 
