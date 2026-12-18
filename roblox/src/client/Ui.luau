@@ -34,7 +34,7 @@ end
 -- it again takes over from wherever the last fade had got to.
 local FADES = { BackgroundTransparency = "GuiObject", TextTransparency = "TextLabel", Transparency = "UIStroke" }
 local function fades(thing: Instance, property: string): boolean
-	return thing:IsA(FADES[property]) or (property == "TextTransparency" and thing:IsA("TextButton"))
+	return thing:IsA(FADES[property]) or (property == "TextTransparency" and (thing:IsA("TextButton") or thing:IsA("TextBox")))
 end
 function Ui.fade(target: GuiObject, show: boolean, seconds: number?, after: (() -> ())?)
 	local turn = (target:GetAttribute("FadeTurn") or 0) + 1

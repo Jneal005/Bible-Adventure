@@ -5,6 +5,7 @@ local Goals = require("../src/shared/Goals")
 local Items = require("../src/shared/Items")
 local Looks = require("../src/shared/Looks")
 local Verses = require("../src/shared/Verses")
+local NoteRules = require("../src/shared/NoteRules")
 local Layout = require("../src/shared/TestAreaLayout")
 
 local passed, failed = 0, 0
@@ -22,7 +23,7 @@ end
 local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find }
 
 local function progress()
-	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform", verses = {} }
+	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform", verses = {}, notes = {} }
 end
 
 local function fakeStore()
@@ -143,6 +144,19 @@ test("verses in the journal are kept, and made-up ones are not", function()
 	local odd = Rules.decode({ version = 1, verses = { ["GEN 1:99"] = true, ["GEN 1:2"] = "yes", [5] = true } }, KNOWN)
 	assert(next(odd.verses) == nil)
 	assert(next(Rules.decode({ version = 1 }, KNOWN).verses) == nil, "an older save")
+end)
+
+test("own notes are tidied, kept with their verse, and never break a save", function()
+	assert(NoteRules.clean("  Light\nfirst!  ") == "Light first!")
+	assert(NoteRules.clean("   ") == "" and NoteRules.clean(5) == nil and NoteRules.clean("\255") == nil)
+	assert(utf8.len(NoteRules.clean(string.rep("é", 300)) :: string) == NoteRules.MAX)
+	assert(NoteRules.clean(string.rep("a", 5000)) == nil)
+	local store, data = fakeStore(), progress()
+	data.verses, data.notes = { ["GEN 1:3"] = true }, { ["GEN 1:3"] = "Light first!" }
+	Rules.save(store, "p", data)
+	assert(Rules.load(store, "p", KNOWN).notes["GEN 1:3"] == "Light first!")
+	local odd = Rules.decode({ version = 1, verses = { ["GEN 1:3"] = true }, notes = { ["GEN 1:3"] = 7, ["GEN 1:4"] = "not met" } }, KNOWN)
+	assert(next(odd.notes) == nil)
 end)
 
 test("a failed save is reported", function()

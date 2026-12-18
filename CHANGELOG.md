@@ -12,6 +12,7 @@
 - New: the sample villager breathes, blinks, looks at you and waves; leaves and dry grass move in the breeze; quiet birdsong.
 - Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
+- New: players can write their own short note under any verse in the journal. Roblox's text filter checks it, and only they see it.
 - New: the Scripture engine. A scroll in the test area opens Genesis 1:1-5, and a journal (J) keeps every verse you meet, with its reference. People can quote a verse word for word. Neither the scroll nor the journal has been seen on screen yet.
 - Fixed: the clothing now fits every player, whatever their Roblox avatar's shape. A story that casts a brand-new player no longer saves a look they did not choose.
 - Better: in the long tunic you take shorter steps, so the leg stays inside the cloth. New: soft dust when you run or land on sand. Neither has been seen on screen yet.

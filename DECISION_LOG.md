@@ -53,7 +53,8 @@
 | 2026-12-18 | Phase 4 started while Phase 3's visual checks wait for J at the PC | J: "Please continue if you can where you can, don't ask for my approval." This departs from the one-phase-at-a-time rule; Phase 3 is not finished |
 | 2026-12-18 | Scripture is read only through `Verses.luau`; the data is PR 3's Genesis 1-3 KJV | One place to check, and one place to change the translation |
 | 2026-12-18 | Six or more words in a row from a verse count as quoting it, and need its reference | Catches scripture typed into ordinary text. Long names are excepted |
-| 2026-12-18 | Open, for J: the player's role, how God is shown, KJV 1769, and modest framing before Genesis 3:7 (PR 3) | The engine works whichever way J decides |
+| 2026-12-18 | **Provisional, J to confirm:** the player watches creation unseen, then plays as Adam; God is never drawn (his words as text, with light and wind); KJV 1769; first-person, modest framing before Genesis 3:7 | The draft script's choices (PR 3), used so work can go on. J gave me the day-to-day decisions: "please do what you can without my approval" |
+| 2026-12-18 | Phase 5 (Garden of Eden) started while the visual checks wait | Same message from J. Nothing here is published until it has been seen on screen |
 | 2026-12-18 | Every player has Roblox's standard body under the clothing | The avatar is never seen, and a tall one has legs over 50% longer than the clothing fits. It also keeps everyone the same size, so ledges and doors suit all |
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |

@@ -3,6 +3,8 @@
 -- Saves are checked when loaded: old, damaged or unknown parts are left out
 -- rather than breaking the game.
 
+local NoteRules = require("./NoteRules")
+
 local Rules = {}
 
 Rules.VERSION = 1
@@ -17,7 +19,7 @@ export type Known = {
 }
 
 function Rules.fresh(): any
-	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {} }
+	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {} }
 end
 
 function Rules.encode(data: any): any
@@ -30,6 +32,7 @@ function Rules.encode(data: any): any
 		checkpoint = data.checkpoint,
 		look = if data.look then table.clone(data.look) else nil,
 		verses = table.clone(data.verses),
+		notes = table.clone(data.notes),
 	}
 end
 
@@ -83,6 +86,12 @@ function Rules.decode(raw: any, known: Known): (any, string?)
 	for ref, found in asTable(raw.verses) do
 		if found == true and known.verse and known.verse(ref) then
 			data.verses[ref] = true
+		end
+	end
+	for ref, text in asTable(raw.notes) do
+		local note = NoteRules.clean(text)
+		if data.verses[ref] and note and note ~= "" then
+			data.notes[ref] = note
 		end
 	end
 	if known.look then

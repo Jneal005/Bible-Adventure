@@ -30,6 +30,7 @@ export type Data = {
 	checkpoint: string?, -- id of the last one reached
 	look: Looks.Look?, -- how they chose to look; nil until they choose
 	verses: { [string]: boolean }, -- references they have met, kept in the journal
+	notes: { [string]: string }, -- their own words about a verse
 }
 
 local Session = {}
@@ -93,6 +94,7 @@ function Session.push(player: Player)
 		goals = GoalRules.view(Goals, data.goals),
 		items = ItemRules.view(Items, data.items, data.equipped),
 		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
+		notes = data.notes,
 	})
 end
 
@@ -114,6 +116,12 @@ function Session.met(player: Player, refs: { string })
 	if new then
 		Session.push(player)
 	end
+end
+
+-- "text" has been tidied and filtered. Empty removes the note.
+function Session.note(player: Player, ref: string, text: string)
+	Session.get(player).notes[ref] = if text ~= "" then text else nil
+	Session.push(player)
 end
 
 function Session.give(player: Player, item: string): boolean

@@ -10,6 +10,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Verses = require(Shared:WaitForChild("Verses"))
 local Scrolls = require(Shared:WaitForChild("Scrolls"))
 local Notes = require(Shared:WaitForChild("VerseNotes"))
+local NoteRules = require(Shared:WaitForChild("NoteRules"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -76,6 +77,7 @@ list.Parent = page
 page.Parent = panel
 
 local met: { string } = {} -- references, in Bible order
+local own: { [string]: string } = {} -- the player's own notes
 local showing: string? = nil -- "journal", a scroll's id, or nil when shut
 
 local lineCount = 0
@@ -85,6 +87,41 @@ local function write(text: string, size: number, bold: boolean, color: string, n
 	label.Name = name
 	label.Size = UDim2.new(1, -14, 0, 0) -- clear of the scroll bar
 	label.Text = text
+end
+
+-- A line to write on. What is typed is kept when you click away or press Enter.
+local noteRemote = remotes:WaitForChild("Note") :: RemoteEvent
+local function writeNote(ref: string)
+	lineCount += 1
+	local box = Instance.new("TextBox")
+	box.Name = "OwnNote"
+	box.LayoutOrder = lineCount
+	box.Size = UDim2.new(1, -14, 0, 0)
+	box.AutomaticSize = Enum.AutomaticSize.Y
+	box.BackgroundColor3 = Ui.color("white")
+	box.BackgroundTransparency = 0.5
+	box.BorderSizePixel = 0
+	box.ClearTextOnFocus = false
+	box.Font = Enum.Font.GothamMedium
+	box.TextSize = 15
+	box.TextWrapped = true
+	box.TextXAlignment = Enum.TextXAlignment.Left
+	box.TextColor3 = Ui.color("indigo")
+	box.PlaceholderColor3 = Ui.color("leather")
+	box.PlaceholderText = "Write your own note here"
+	box.Text = own[ref] or ""
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop, pad.PaddingBottom = UDim.new(0, 5), UDim.new(0, 5)
+	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 8), UDim.new(0, 8)
+	pad.Parent = box
+	box.FocusLost:Connect(function()
+		local text = NoteRules.clean(box.Text) or ""
+		box.Text = text
+		if text ~= (own[ref] or "") then
+			noteRemote:FireServer(ref, text)
+		end
+	end)
+	box.Parent = page
 end
 
 local function writeVerses(refs: { string }, extras: boolean)
@@ -108,13 +145,14 @@ local function writeVerses(refs: { string }, extras: boolean)
 			for _, note in Notes.about(ref) do
 				write(note.label .. ": " .. note.text .. " (" .. note.source .. ")", 14, false, "leather", "Note")
 			end
+			writeNote(ref)
 		end
 	end
 end
 
 local function fill()
 	for _, old in page:GetChildren() do
-		if old:IsA("TextLabel") then
+		if old:IsA("TextLabel") or old:IsA("TextBox") then
 			old:Destroy()
 		end
 	end
@@ -133,7 +171,6 @@ local function fill()
 	if scroll or #met > 0 then
 		write(Verses.translation, 14, true, "leather", "Translation")
 	end
-	page.CanvasPosition = Vector2.zero
 end
 
 -- The character maker and talks come first.
@@ -151,6 +188,7 @@ local function show(what: string?)
 	showing = what
 	if what then
 		fill()
+		page.CanvasPosition = Vector2.zero
 	end
 	Ui.fade(panel, what ~= nil)
 end
@@ -169,8 +207,9 @@ end)
 gui.Parent = playerGui
 local progress = remotes:WaitForChild("Progress") :: RemoteEvent
 progress.OnClientEvent:Connect(function(view: any)
-	met = view.verses
-	if showing == "journal" then
+	met, own = view.verses, view.notes
+	-- Never pull the page away from someone who is writing.
+	if showing == "journal" and not UserInputService:GetFocusedTextBox() then
 		fill()
 	end
 end)
