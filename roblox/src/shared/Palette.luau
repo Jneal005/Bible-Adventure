@@ -33,6 +33,20 @@ local Palette = {
 	white = "#fffaf0",
 	wool = "#8a6a4c", -- undyed wool from a dark sheep
 	woolLight = "#a3825f",
+	-- Players' own choices (Looks)
+	skin1 = "#f0cfae",
+	skin2 = "#e0b48c",
+	skin3 = "#c99669",
+	skin4 = "#b07a52",
+	skin5 = "#96633f",
+	skin6 = "#7a4c2e",
+	skin7 = "#5c3822",
+	skin8 = "#43291b",
+	woolTan = "#cdb084",
+	woolDark = "#574438",
+	redPale = "#cf8a72",
+	bluePale = "#8ba6c9",
+	yellow = "#d8ab4e",
 	indigoLight = "#5577b5",
 }
 

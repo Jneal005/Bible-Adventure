@@ -16,6 +16,11 @@ local Materials: { [string]: string } = {
 	indigo = "Fabric",
 	indigoLight = "Fabric",
 	wool = "Fabric",
+	woolTan = "Fabric",
+	woolDark = "Fabric",
+	redPale = "Fabric",
+	bluePale = "Fabric",
+	yellow = "Fabric",
 	woolLight = "Fabric",
 	leather = "Leather",
 }

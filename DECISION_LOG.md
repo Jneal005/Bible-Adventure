@@ -47,8 +47,11 @@
 | 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
 | 2026-12-18 | J asked for smoother animation, fading, textures and a nicer artistic feel. Tried on the sample only, with Roblox's own surfaces and one free sound | J sees the direction before it is used everywhere |
 | 2026-12-18 | J: "go ahead" with four steps: cleaner leaves and grass, more speed, clothing for the player, then the look on the whole test area | Approves the style sample's look |
-| 2026-12-18 | The player's Roblox avatar is hidden and replaced by one shared figure in clothing of the time, with no beard | Keeps players inside the story's world; skin tone and look choices can come later |
+| 2026-12-18 | The player's Roblox avatar is hidden and replaced by one shared figure in clothing of the time, with no beard (later replaced by the character maker) | Keeps players inside the story's world; skin tone and look choices can come later |
 | 2026-12-18 | Simple solid shapes do the bumping; nicer shapes are drawn over them (`Scenery`) | Rules and puzzles stay the same when the art changes |
+| 2026-12-18 | J chose "Yes, add a character maker": skin tone, clothing colours, man or woman, all in period clothing; a story can cast you as a named person | Replaces the one shared figure |
+| 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
+| 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 
 ## Assumptions (to confirm)

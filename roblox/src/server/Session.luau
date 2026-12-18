@@ -13,6 +13,7 @@ local Items = require(Shared:WaitForChild("Items"))
 local ItemRules = require(Shared:WaitForChild("ItemRules"))
 local Interactions = require(Shared:WaitForChild("Interactions"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local Looks = require(Shared:WaitForChild("Looks"))
 local SaveRules = require(Shared:WaitForChild("SaveRules"))
 local SaveStore = require(script.Parent:WaitForChild("SaveStore"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
@@ -26,6 +27,7 @@ export type Data = {
 	items: { [string]: number }, -- how many of each item is carried
 	equipped: { [string]: string }, -- item in use, by slot
 	checkpoint: string?, -- id of the last one reached
+	look: Looks.Look?, -- how they chose to look; nil until they choose
 }
 
 local Session = {}
@@ -34,7 +36,7 @@ local canSave: { [Player]: boolean } = {}
 local loading: { [Player]: boolean } = {}
 local saving = 0 -- saves on their way
 
-local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS }
+local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean }
 for _, interaction in Interactions do
 	known.used[interaction.id] = true
 end

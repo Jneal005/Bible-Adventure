@@ -1,6 +1,7 @@
 -- Plain Luau tests for the player's clothing (no Roblox needed).
 -- Run from the repo root: luau roblox/tests/costume.test.luau
 local Costume = require("../src/shared/Costume")
+local Looks = require("../src/shared/Looks")
 local Palette = require("../src/shared/Palette")
 
 local passed, failed = 0, 0
@@ -22,29 +23,71 @@ for _, side in { "Left", "Right" } do
 	end
 end
 
+-- Every figure, then every colour on each.
+local function each(check: (any, any) -> ())
+	for _, figure in { "man", "woman" } do
+		for _, beard in { "short", "none" } do
+			for _, row in Looks.ROWS do
+				for _, option in row.options do
+					local look: any = Looks.clean({ figure = figure, beard = beard })
+					if row.id ~= "figure" and row.id ~= "beard" then
+						look[row.id] = option.id
+					end
+					check(look, Costume.build(look))
+				end
+			end
+		end
+	end
+end
+
 test("every limb is covered, and only real limbs are used", function()
-	local seen = {}
-	for _, piece in Costume.build() do
-		assert(table.find(LIMBS, piece.limb), piece.limb)
-		seen[piece.limb] = true
-	end
-	for _, limb in LIMBS do
-		assert(seen[limb], "nothing on " .. limb)
-	end
+	each(function(_, pieces)
+		local seen = {}
+		for _, piece in pieces do
+			assert(table.find(LIMBS, piece.limb), piece.limb)
+			seen[piece.limb] = true
+		end
+		for _, limb in LIMBS do
+			assert(seen[limb], "nothing on " .. limb)
+		end
+	end)
 end)
 
 test("pieces have real colours and sizes, and stay near their limb", function()
-	for _, piece in Costume.build() do
-		Palette.rgb(piece.color)
-		for i = 1, 3 do
-			assert(piece.size[i] > 0 and piece.size[i] < 1, piece.limb)
-			assert(math.abs(piece.at[i]) < 0.5, piece.limb)
+	each(function(_, pieces)
+		for _, piece in pieces do
+			Palette.rgb(piece.color)
+			for i = 1, 3 do
+				assert(piece.size[i] > 0 and piece.size[i] <= 1, piece.limb)
+				assert(math.abs(piece.at[i]) < 0.75, piece.limb)
+			end
 		end
-	end
+	end)
 end)
 
 test("light enough for several players", function()
-	assert(#Costume.build() < 180, tostring(#Costume.build()))
+	each(function(_, pieces)
+		assert(#pieces < 190, tostring(#pieces))
+	end)
+end)
+
+test("chosen colours are really worn", function()
+	each(function(look, pieces)
+		for _, row in { "skin", "tunic", "mantle", "band" } do
+			local found = false
+			for _, piece in pieces do
+				found = found or piece.color == Looks.color(look, row)
+			end
+			assert(found, row)
+		end
+	end)
+end)
+
+test("bad choices become the usual ones", function()
+	assert(Looks.clean(nil) == nil and Looks.clean("man") == nil)
+	local look: any = Looks.clean({ figure = "king", skin = 5, tunic = "undyed", mantle = { 1 }, extra = "x" })
+	assert(look.figure == Looks.DEFAULT.figure and look.skin == Looks.DEFAULT.skin and look.mantle == Looks.DEFAULT.mantle)
+	assert(look.extra == nil)
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))

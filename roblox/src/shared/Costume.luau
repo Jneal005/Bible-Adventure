@@ -5,16 +5,21 @@
 -- and is placed from that limb's middle: +X to the character's left, +Y up,
 -- +Z forward. Sources and labels: STYLE_SAMPLE.md.
 
+local Looks = require("./Looks")
+
 local Costume = {}
 
--- Heights of the limbs' middles when standing, so shapes can be written as they
--- look on a standing person.
+-- Heights of the limbs' middles, so shapes can be written as they look on a
+-- person. Roblox's body stands with its legs tucked up, so in the game the
+-- waist and hems are about 0.27 m nearer the ground than written here.
 local HEIGHT = { Head = 1.562, UpperTorso = 1.17, LowerTorso = 0.89 }
 
 type Point = { number }
 export type Piece = { limb: string, shape: string, size: Point, at: Point, axis: Point?, color: string }
 
-function Costume.build(): { Piece }
+function Costume.build(look: Looks.Look): { Piece }
+	local woman = look.figure == "woman"
+	local skin, tunic, mantle, band = Looks.color(look, "skin"), Looks.color(look, "tunic"), Looks.color(look, "mantle"), Looks.color(look, "band")
 	local pieces: { Piece } = {}
 	local limb = "Head"
 
@@ -47,55 +52,101 @@ function Costume.build(): { Piece }
 		end
 	end
 
-	-- Head: a friendly face with a wound scarf and no beard, so it suits anyone.
+	-- Head: a friendly face.
 	limb = "Head"
-	ball({ 0.34, 0.37, 0.33 }, { 0, 1.58, 0 }, "skin")
+	ball({ 0.34, 0.37, 0.33 }, { 0, 1.58, 0 }, skin)
 	for _, side in { -1, 1 } do
-		ball({ 0.05, 0.09, 0.06 }, { side * 0.17, 1.57, 0 }, "skin")
+		ball({ 0.05, 0.09, 0.06 }, { side * 0.17, 1.57, 0 }, skin)
 		ball({ 0.05, 0.13, 0.12 }, { side * 0.152, 1.62, 0.02 }, "hair")
 		ball({ 0.076, 0.092, 0.03 }, { side * 0.066, 1.59, 0.15 }, "white")
 		ball({ 0.046, 0.064, 0.026 }, { side * 0.062, 1.587, 0.162 }, "hair")
 		ball({ 0.016, 0.018, 0.012 }, { side * 0.062 + 0.01, 1.602, 0.175 }, "white")
 		chain({ { side * 0.036, 1.664, 0.153 }, { side * 0.075, 1.67, 0.146 }, { side * 0.11, 1.655, 0.132 } }, 0.008, "hair")
 	end
-	ball({ 0.05, 0.07, 0.06 }, { 0, 1.545, 0.165 }, "skin")
-	chain({ { -0.045, 1.487, 0.145 }, { 0, 1.474, 0.152 }, { 0.045, 1.487, 0.145 } }, 0.008, "lip")
-	ball({ 0.385, 0.25, 0.38 }, { 0, 1.712, -0.02 }, "cloth")
-	ball({ 0.31, 0.34, 0.14 }, { 0, 1.51, -0.13 }, "cloth")
-	for i = 0, 11 do
-		local a, b = i * math.pi / 6, (i + 1) * math.pi / 6
-		local from = { math.cos(a) * 0.176, 1.7, math.sin(a) * 0.174 - 0.01 }
-		local color = if i % 3 == 0 then "cloth" else "indigo"
-		rod(from, { math.cos(b) * 0.176, 1.7, math.sin(b) * 0.174 - 0.01 }, 0.028, color)
-		ball({ 0.056, 0.056, 0.056 }, from, color)
+	ball({ 0.05, 0.07, 0.06 }, { 0, 1.545, 0.165 }, skin)
+	local beard = not woman and look.beard == "short"
+	local mouth = if beard then 0.02 else 0 -- in front of the beard
+	chain({ { -0.04, 1.487, 0.147 + mouth }, { 0, 1.474, 0.152 + mouth }, { 0.04, 1.487, 0.147 + mouth } }, 0.008, "lip")
+	if woman then
+		-- A long shawl over the head, with a little hair showing.
+		ball({ 0.31, 0.15, 0.22 }, { 0, 1.71, 0.065 }, "hair")
+		ball({ 0.41, 0.43, 0.37 }, { 0, 1.62, -0.055 }, mantle)
+		for _, side in { -1, 1 } do
+			ball({ 0.1, 0.36, 0.2 }, { side * 0.165, 1.47, -0.01 }, mantle)
+		end
+		ball({ 0.36, 0.42, 0.16 }, { 0, 1.45, -0.15 }, mantle)
+		-- Its woven edge, so a dark shawl is not taken for hair.
+		local edge = {}
+		for k = 0, 8 do
+			local a = math.pi * k / 8
+			edge[k + 1] = { math.cos(a) * 0.19, 1.6 + math.sin(a) * 0.205, 0.045 }
+		end
+		table.insert(edge, 1, { 0.2, 1.44, 0.07 })
+		table.insert(edge, { -0.2, 1.44, 0.07 })
+		chain(edge, 0.016, band)
+	else
+		if look.beard == "short" then
+			ball({ 0.28, 0.17, 0.24 }, { 0, 1.45, 0.045 }, "hair")
+			ball({ 0.15, 0.1, 0.06 }, { 0, 1.425, 0.145 }, "hairLight")
+			for _, side in { -1, 1 } do
+				ball({ 0.05, 0.17, 0.12 }, { side * 0.15, 1.52, 0.03 }, "hair")
+				rod({ side * 0.008, 1.508, 0.172 }, { side * 0.066, 1.493, 0.155 }, 0.012, "hair")
+			end
+		end
+		-- A wound scarf.
+		ball({ 0.385, 0.25, 0.38 }, { 0, 1.712, -0.02 }, "cloth")
+		ball({ 0.31, 0.34, 0.14 }, { 0, 1.51, -0.13 }, "cloth")
+		for i = 0, 11 do
+			local a, b = i * math.pi / 6, (i + 1) * math.pi / 6
+			local from = { math.cos(a) * 0.176, 1.7, math.sin(a) * 0.174 - 0.01 }
+			local color = if i % 3 == 0 then "cloth" else band
+			rod(from, { math.cos(b) * 0.176, 1.7, math.sin(b) * 0.174 - 0.01 }, 0.028, color)
+			ball({ 0.056, 0.056, 0.056 }, from, color)
+		end
 	end
 
 	-- Chest: the tunic's top and a mantle over the left shoulder, down the back.
 	limb = "UpperTorso"
-	rod({ 0, 1.33, 0 }, { 0, 1.47, 0 }, 0.06, "skin")
-	turned(0.94, 0.188, 1.22, 0.198, 4, "cloth")
-	turned(1.22, 0.198, 1.3, 0.18, 4, "cloth")
-	turned(1.3, 0.18, 1.39, 0.085, 10, "cloth")
-	ball({ 0.52, 0.19, 0.29 }, { 0, 1.285, 0 }, "cloth")
-	for i = 0, 2 do
-		local path = { { 0.23, 1.31, 0.09 }, { 0.13, 1.25, 0.18 }, { 0.0, 1.16, 0.212 }, { -0.11, 1.07, 0.185 }, { -0.19, 0.99, 0.09 }, { -0.2, 0.96, -0.04 } }
-		for _, at in path do
-			at[1] -= i * 0.03
-			at[2] += i * 0.045
-			at[3] -= i * 0.012
+	rod({ 0, 1.33, 0 }, { 0, 1.47, 0 }, 0.06, skin)
+	turned(0.94, 0.188, 1.22, 0.198, 4, tunic)
+	turned(1.22, 0.198, 1.3, 0.18, 4, tunic)
+	turned(1.3, 0.18, 1.39, 0.085, 10, tunic)
+	ball({ 0.52, 0.19, 0.29 }, { 0, 1.285, 0 }, tunic)
+	if woman then
+		-- The shawl falls over both shoulders and down the back.
+		for _, side in { -1, 1 } do
+			ball({ 0.24, 0.19, 0.33 }, { side * 0.17, 1.315, -0.02 }, mantle)
+			chain({ { side * 0.17, 1.33, 0.1 }, { side * 0.15, 1.2, 0.165 }, { side * 0.165, 1.02, 0.165 } }, 0.045, mantle)
 		end
-		chain(path, 0.036, "red")
+		ball({ 0.5, 0.72, 0.2 }, { 0, 1.1, -0.13 }, mantle)
+	else
+		for i = 0, 2 do
+			local path = { { 0.23, 1.31, 0.09 }, { 0.13, 1.25, 0.18 }, { 0.0, 1.16, 0.212 }, { -0.11, 1.07, 0.185 }, { -0.19, 0.99, 0.09 }, { -0.2, 0.96, -0.04 } }
+			for _, at in path do
+				at[1] -= i * 0.03
+				at[2] += i * 0.045
+				at[3] -= i * 0.012
+			end
+			chain(path, 0.036, mantle)
+		end
+		ball({ 0.25, 0.17, 0.32 }, { 0.19, 1.325, -0.02 }, mantle)
+		ball({ 0.46, 0.62, 0.15 }, { 0.01, 1.09, -0.155 }, mantle)
 	end
-	ball({ 0.25, 0.17, 0.32 }, { 0.19, 1.325, -0.02 }, "red")
-	ball({ 0.46, 0.62, 0.15 }, { 0.01, 1.09, -0.155 }, "red")
 
-	-- Skirt of the tunic, to the knee, with a leather belt and a woven band.
+	-- Skirt of the tunic: to the knee for a man, near the ankle for a woman.
 	limb = "LowerTorso"
-	turned(0.5, 0.275, 0.96, 0.19, 11, "cloth")
-	turned(0.54, 0.275, 0.575, 0.27, 2, "indigo")
-	turned(0.95, 0.2, 1.01, 0.2, 2, "leather")
-	for i = -1, 1 do
-		rod({ 0.05 + i * 0.016, 0.96, 0.2 }, { 0.055 + i * 0.026, 0.73, 0.242 }, 0.011, "leather")
+	if woman then
+		turned(0.4, 0.3, 0.96, 0.19, 12, tunic)
+		turned(0.43, 0.302, 0.475, 0.295, 2, band)
+		turned(0.95, 0.2, 0.995, 0.2, 2, band)
+		ball({ 0.5, 0.8, 0.2 }, { 0, 0.82, -0.2 }, mantle)
+	else
+		turned(0.58, 0.27, 0.96, 0.19, 9, tunic)
+		turned(0.61, 0.271, 0.645, 0.266, 2, band)
+		turned(0.95, 0.2, 1.01, 0.2, 2, "leather")
+		for i = -1, 1 do
+			rod({ 0.05 + i * 0.016, 0.96, 0.2 }, { 0.055 + i * 0.026, 0.73, 0.242 }, 0.011, "leather")
+		end
 	end
 
 	for _, name in { "Left", "Right" } do
@@ -103,26 +154,29 @@ function Costume.build(): { Piece }
 		-- Sleeves and arms sit a little inside the avatar's wide limbs.
 		local x = -out * 0.155
 		limb = name .. "UpperArm"
-		ball({ 0.18, 0.18, 0.19 }, { x, 0.085, 0 }, "cloth")
-		rod({ x, 0.08, 0 }, { x, -0.04, 0 }, 0.082, "cloth")
-		rod({ x, 0.06, 0 }, { x, -0.16, 0 }, 0.05, "skin")
+		ball({ 0.18, 0.18, 0.19 }, { x, 0.085, 0 }, tunic)
+		rod({ x, 0.08, 0 }, { x, if woman then -0.13 else -0.04, 0 }, 0.082, tunic)
+		rod({ x, 0.06, 0 }, { x, -0.16, 0 }, 0.05, skin)
 		limb = name .. "LowerArm"
-		ball({ 0.1, 0.1, 0.1 }, { x, 0.12, 0 }, "skin")
-		rod({ x, 0.13, 0 }, { x, -0.15, 0 }, 0.045, "skin")
+		ball({ 0.1, 0.1, 0.1 }, { x, 0.12, 0 }, skin)
+		rod({ x, 0.13, 0 }, { x, -0.15, 0 }, 0.045, skin)
 		limb = name .. "Hand"
-		ball({ 0.095, 0.13, 0.11 }, { x, -0.01, 0 }, "skin")
-		ball({ 0.035, 0.07, 0.04 }, { x - out * 0.03, 0.005, 0.045 }, "skin")
+		ball({ 0.095, 0.13, 0.11 }, { x, -0.01, 0 }, skin)
+		ball({ 0.035, 0.07, 0.04 }, { x - out * 0.03, 0.005, 0.045 }, skin)
 		-- Legs and sandals.
 		x = -out * 0.03
 		limb = name .. "UpperLeg"
-		rod({ x, 0.12, 0 }, { x, -0.1, 0 }, 0.085, "cloth")
-		rod({ x, 0, 0 }, { x, -0.17, 0 }, 0.06, "skin")
+		rod({ x, 0.12, 0 }, { x, if woman then -0.17 else -0.1, 0 }, if woman then 0.07 else 0.085, tunic)
+		rod({ x, 0, 0 }, { x, -0.17, 0 }, 0.06, skin)
 		limb = name .. "LowerLeg"
-		ball({ 0.12, 0.12, 0.12 }, { x, 0.165, 0 }, "skin")
-		rod({ x, 0.165, 0 }, { x, -0.2, 0 }, 0.055, "skin")
+		ball({ 0.12, 0.12, 0.12 }, { x, 0.165, 0 }, skin)
+		rod({ x, 0.165, 0 }, { x, -0.2, 0 }, 0.055, skin)
 		rod({ x, -0.12, 0 }, { x, -0.09, 0 }, 0.063, "leather")
+		if woman then -- cloth that is kicked out by a long step
+			rod({ x, 0.17, 0 }, { x, -0.03, 0 }, 0.07, tunic)
+		end
 		limb = name .. "Foot"
-		ball({ 0.125, 0.1, 0.25 }, { x, 0.01, 0.045 }, "skin")
+		ball({ 0.125, 0.1, 0.25 }, { x, 0.01, 0.045 }, skin)
 		add("Block", { 0.135, 0.025, 0.27 }, { x, -0.03, 0.045 }, "leather")
 		ball({ 0.135, 0.05, 0.05 }, { x, 0.045, 0.075 }, "leather")
 	end

@@ -3,6 +3,7 @@
 local Rules = require("../src/shared/SaveRules")
 local Goals = require("../src/shared/Goals")
 local Items = require("../src/shared/Items")
+local Looks = require("../src/shared/Looks")
 local Layout = require("../src/shared/TestAreaLayout")
 
 local passed, failed = 0, 0
@@ -17,7 +18,7 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
-local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS }
+local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean }
 
 local function progress()
 	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform" }
@@ -120,6 +121,16 @@ test("only a carried item that fits its slot can be in use", function()
 	assert(hand({ water = 1 }, { hand = "water" }) == nil, "wrong kind")
 	assert(hand({ staff = 1 }, { hand = 5 }) == nil and hand({ staff = 1 }, "x") == nil)
 	assert(hand({ staff = 1 }, nil) == nil, "a save from before equipment")
+end)
+
+test("a chosen look is kept, and an older save without one still loads", function()
+	local store, data = fakeStore(), progress()
+	data.look = Looks.clean({ figure = "woman", skin = "tone7", mantle = "yellow" })
+	Rules.save(store, "p", data)
+	local back = Rules.load(store, "p", KNOWN)
+	assert(back.look.figure == "woman" and back.look.skin == "tone7" and back.look.mantle == "yellow")
+	assert(Rules.decode({ version = 1 }, KNOWN).look == nil)
+	assert(Rules.decode({ version = 1, look = "x" }, KNOWN).look == nil)
 end)
 
 test("a failed save is reported", function()
