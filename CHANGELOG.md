@@ -4,7 +4,8 @@
 - New: press E to draw water at the well or look at the olive trees, with short messages.
 - New: a placeholder villager you can talk to, with answers to choose from.
 - New: a short list of goals on screen that ticks off as you play.
-- Better: the help panel fits small windows and folds away by itself; the villager looks more like a person.
+- New: carry a skin of water to the villager; checkpoints by the well and on the high platform bring you back after a fall.
+- Better: the "E" sign sits above people and things; the help panel fits small windows and folds away by itself; the villager looks more like a person.
 
 ## 0.1.1 (2026-12-18), Phase 1: cleaner look (J's feedback)
 - One shared palette of flat colours; no shine; softer, even daylight; lighter shadows; linear haze.

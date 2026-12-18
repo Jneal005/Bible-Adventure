@@ -39,8 +39,19 @@ function Layout.outlineGroup(name: string): string
 	elseif string.find(name, "^Villager") then
 		return "Villager"
 	end
+	local cairn = string.match(name, "^Cairn(%d+)")
+	if cairn then
+		return "Cairn" .. cairn
+	end
 	return name
 end
+
+-- Places to come back to after a fall. "at" is where the player stands, in
+-- metres; the marker is a small pile of stones beside it.
+Layout.CHECKPOINTS = {
+	{ id = "well", name = "By the well", at = { -9, 0, -10 }, marker = { -10.3, 0, -10 }, radius = 2.2 },
+	{ id = "platform", name = "On the high platform", at = { 10, 2, 8 }, marker = { 12.2, 2, 10.2 }, radius = 2.2 },
+}
 
 function Layout.build(): { Spec }
 	local specs: { Spec } = {}
@@ -93,6 +104,13 @@ function Layout.build(): { Spec }
 	end
 
 	add({ name = "Well", shape = "Cylinder", size = { 2.2, 0.9, 2.2 }, position = { -6, 0.45, -10 }, color = "stone", collide = true })
+
+	for i, c in Layout.CHECKPOINTS do
+		local x, y, z = c.marker[1], c.marker[2], c.marker[3]
+		add({ name = "Cairn" .. i .. "Low", shape = "Ball", size = { 0.8, 0.4, 0.7 }, position = { x, y + 0.18, z }, color = "stone", collide = true })
+		add({ name = "Cairn" .. i .. "Mid", shape = "Ball", size = { 0.56, 0.34, 0.5 }, position = { x + 0.03, y + 0.5, z }, color = "brick", collide = false })
+		add({ name = "Cairn" .. i .. "Top", shape = "Ball", size = { 0.36, 0.28, 0.34 }, position = { x - 0.02, y + 0.77, z }, color = "stone", collide = false })
+	end
 
 	-- A placeholder villager made of simple shapes, facing the spawn point (-Z).
 	-- Robe, belt, sleeves, hands, head, head cloth and eyes; a real model comes in Phase 3.

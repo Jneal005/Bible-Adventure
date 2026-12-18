@@ -24,6 +24,13 @@ local function knownEvents()
 	end
 	for id, dialogue in Dialogues do
 		known["talk:" .. id] = true
+		for _, node in dialogue.nodes do
+			for _, choice in node.choices do
+				if choice.event then
+					known[choice.event] = true
+				end
+			end
+		end
 	end
 	return known
 end

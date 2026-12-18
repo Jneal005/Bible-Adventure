@@ -25,6 +25,9 @@ local function use(player: Player, interaction: Interactions.Interaction)
 	local times = used[interaction.id] or 0
 	used[interaction.id] = times + 1
 	showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)
+	if interaction.gives then
+		Session.give(player, interaction.gives)
+	end
 	Session.record(player, "use:" .. interaction.id)
 end
 

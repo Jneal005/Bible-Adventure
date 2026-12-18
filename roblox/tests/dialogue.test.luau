@@ -3,6 +3,7 @@
 local Dialogues = require("../src/shared/Dialogues")
 local Rules = require("../src/shared/DialogueRules")
 local Layout = require("../src/shared/TestAreaLayout")
+local Items = require("../src/shared/Items")
 
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
@@ -30,7 +31,7 @@ end
 
 test("every real dialogue is valid and has a person in the area", function()
 	for id, dialogue in Dialogues do
-		local problems = Rules.validate(dialogue)
+		local problems = Rules.validate(dialogue, Items)
 		assert(#problems == 0, id .. ": " .. table.concat(problems, "; "))
 		local found = false
 		for _, s in Layout.build() do
@@ -42,25 +43,36 @@ end)
 
 test("choices branch, and a choice with no next ends the talk", function()
 	local v = Dialogues.villager
-	assert(Rules.choose(v, "greeting", 1) == "water")
-	assert(Rules.choose(v, "greeting", 2) == "place")
-	local nextNode, valid = Rules.choose(v, "greeting", 3)
-	assert(nextNode == nil and valid)
+	assert(Rules.choose(v, "greeting", 1).next == "water")
+	assert(Rules.choose(v, "greeting", 2).next == "place")
+	local goodbye = Rules.choose(v, "greeting", 3)
+	assert(goodbye and goodbye.next == nil)
+end)
+
+test("giving water only shows, and only works, when you carry it", function()
+	local v = Dialogues.villager
+	local function has(item)
+		return item == "water"
+	end
+	assert(#Rules.view(v, "greeting").choices == 3)
+	assert(#Rules.view(v, "greeting", has).choices == 4)
+	assert(Rules.choose(v, "greeting", 1, has).takes == "water")
+	assert(Rules.choose(v, "greeting", 1).takes == nil)
+	assert(Rules.choose(v, "greeting", 4) == nil)
 end)
 
 test("choices that do not exist are refused", function()
 	for _, bad in { 0, 9, 1.5, -1, "1", {}, true, 0 / 0 } do
-		local nextNode, valid = Rules.choose(Dialogues.villager, "greeting", bad)
-		assert(nextNode == "greeting" and not valid, tostring(bad))
+		assert(Rules.choose(Dialogues.villager, "greeting", bad) == nil, tostring(bad))
 	end
-	local _, valid = Rules.choose(Dialogues.villager, "greeting", nil)
-	assert(not valid)
+	assert(Rules.choose(Dialogues.villager, "greeting", nil) == nil)
+	assert(Rules.choose(Dialogues.villager, "nowhere", 1) == nil)
 end)
 
 test("scripture text comes from the verse data, with its reference", function()
 	local d = talk({ a = { ref = "TEST 1:1", label = "Scripture", choices = { { text = "Go on" } } } })
 	assert(#Rules.validate(d) == 0)
-	local view = Rules.view(d, "a", function(ref)
+	local view = Rules.view(d, "a", nil, function(ref)
 		return if ref == "TEST 1:1" then "verse words" else nil
 	end)
 	assert(view.text == "verse words" and view.ref == "TEST 1:1")
@@ -76,6 +88,8 @@ test("bad data is reported", function()
 	assert(#Rules.validate({ speaker = "T", start = "zzz", nodes = {} }) == 1, "start")
 	assert(#Rules.validate(talk({ a = node({ label = "Made up" }) })) == 1, "label")
 	assert(#Rules.validate(talk({ a = node({ text = "" }) })) == 1, "text")
+	assert(#Rules.validate(talk({ a = node({ choices = { { text = "Bye" }, { text = "x", takes = "gold" } } }) }), Items) == 1, "unknown item")
+	assert(#Rules.validate(talk({ a = node({ choices = { { text = "x", takes = "water" } } }) }), Items) == 1, "stuck")
 	assert(#Rules.validate(talk({ a = node(), b = node() })) == 1, "unreachable")
 	assert(#Rules.validate(talk({ a = node({ choices = { { text = "Again", next = "a" } } }) })) == 1, "never ends")
 	assert(#Rules.validate(talk({ a = node({ choices = { { text = "x", next = "gone" }, { text = "Bye" } } }) })) == 1, "missing next")

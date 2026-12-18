@@ -1,5 +1,5 @@
 --!strict
--- The list of goals in the top right corner, with a box that fills when done.
+-- Goals and carried items in the top right corner. A goal's box fills when done.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -25,6 +25,9 @@ list.SortOrder = Enum.SortOrder.LayoutOrder
 list.Parent = panel
 panel.Parent = gui
 local title = Ui.text(panel, 0, 16, true, "red")
+
+local carried = Ui.text(panel, 100, 15, true, "indigo")
+carried.Name = "Carried"
 
 local rows: { Frame } = {}
 local progress = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Progress") :: RemoteEvent
@@ -59,5 +62,11 @@ progress.OnClientEvent:Connect(function(view: any)
 		row.Parent = panel
 		rows[i] = row
 	end
+	local names = {}
+	for i, item in view.items do
+		names[i] = item.name .. (if item.count > 1 then " x" .. item.count else "")
+	end
+	carried.Text = "Carrying: " .. table.concat(names, ", ")
+	carried.Visible = #names > 0
 	panel.Visible = true
 end)

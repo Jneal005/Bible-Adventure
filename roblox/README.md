@@ -13,6 +13,8 @@ pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 | `src/shared/Interactions.luau`, `InteractionRules.luau` | ReplicatedStorage.Shared | Things to look at or use (words), and the rules |
 | `src/shared/Dialogues.luau`, `DialogueRules.luau` | ReplicatedStorage.Shared | Conversations (words), and the rules |
 | `src/shared/Goals.luau`, `GoalRules.luau` | ReplicatedStorage.Shared | Goals on screen (words), and the rules |
+| `src/shared/Items.luau`, `ItemRules.luau`, `CheckpointRules.luau` | ReplicatedStorage.Shared | Things to carry; rules for items and checkpoints |
+| `src/server/Checkpoints.server.luau` | ServerScriptService.Server | Remembers the last checkpoint and brings players back there |
 | `src/server/Interact.server.luau`, `Talk.server.luau` | ServerScriptService.Server | Press-E prompts and talks; the server decides the result |
 | `src/server/Session.luau`, `Remotes.luau` | ServerScriptService.Server | Each player's progress; the links between server and screens |
 | `src/client/Hud.client.luau`, `DialogueBox.client.luau`, `Goals.client.luau`, `Ui.luau` | StarterPlayerScripts.Client | Prompts, messages and the dialogue panel |
@@ -29,12 +31,12 @@ Phase 1 code has no Roblox equivalent to write.
    playtests in Studio, and reports back with screenshots.
 
 ## Tests
-- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue` and `goals` (needs the free `luau` command-line tool).
+- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue`, `goals` and `items` (needs the free `luau` command-line tool).
 - In-game behaviour is checked by Claude playtesting in Studio through the MCP connection.
 
 ## Pilot pass checks
 Results from 2026-12-18 (details in `../TESTING_REPORT.md`):
 - Passed: Studio connection works and Claude can build, playtest and read errors. The first save of a new place still needs J's click (File > Save to File).
 - Passed: character walks, runs, jumps onto every ledge, climbs stairs and ramp, cannot leave the area.
-- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 21 Highlights, which will not scale to big areas.
+- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 23 Highlights, which will not scale to big areas.
 - Passed: J played it, likes how it feels so far, and chose Roblox for good.

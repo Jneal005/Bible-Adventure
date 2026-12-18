@@ -81,10 +81,30 @@ test("outline groups stay well under Roblox's Highlight limit", function()
 			count += 1
 		end
 	end
-	assert(count == 21, "expected 21 outlines, got " .. count)
+	assert(count == 23, "expected 23 outlines, got " .. count)
 	assert(count <= Layout.MAX_OUTLINES - 5, "leave room for characters and props")
 	assert(Layout.outlineGroup("Trunk3") == Layout.outlineGroup("Crown3"))
 	assert(Layout.outlineGroup("Step1") ~= Layout.outlineGroup("Step2"))
+end)
+
+test("checkpoints are in the area, stand on something, and do not overlap", function()
+	local half, seen = Layout.AREA_SIZE / 2, {}
+	for _, c in Layout.CHECKPOINTS do
+		assert(not seen[c.id], "duplicate " .. c.id)
+		seen[c.id] = true
+		local x, y, z = c.at[1], c.at[2], c.at[3]
+		assert(math.abs(x) < half and math.abs(z) < half)
+		local supported = false
+		for _, s in Layout.build() do
+			local over = s.shape == "Block" and not s.tiltX and math.abs(s.position[1] - x) < s.size[1] / 2 and math.abs(s.position[3] - z) < s.size[3] / 2
+			supported = supported or (over and math.abs(s.position[2] + s.size[2] / 2 - y) < 1e-6)
+		end
+		assert(supported, c.id .. " floats")
+		for _, o in Layout.CHECKPOINTS do
+			local dx, dz = o.at[1] - x, o.at[3] - z
+			assert(o == c or math.sqrt(dx * dx + dz * dz) > o.radius + c.radius)
+		end
+	end
 end)
 
 test("spawn point is inside the area", function()

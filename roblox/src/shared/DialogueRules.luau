@@ -11,19 +11,28 @@ Rules.LABELS = {
 	["Gameplay addition"] = true,
 }
 
--- The node a choice leads to, or nil when the talk ends.
--- The second value is false when the choice is not a real one. Choices arrive
--- from the player's computer, so anything at all may be passed in.
-function Rules.choose(dialogue: any, nodeId: string, choice: any): (string?, boolean)
-	local node = dialogue.nodes[nodeId]
-	if not node or type(choice) ~= "number" or not node.choices[choice] then
-		return nodeId, false
+-- The choices this player can see now. Handing something over needs the item.
+function Rules.choices(dialogue: any, nodeId: string, has: ((string) -> boolean)?): { any }
+	local open = {}
+	for _, choice in dialogue.nodes[nodeId].choices do
+		if not choice.takes or (has and has(choice.takes)) then
+			table.insert(open, choice)
+		end
 	end
-	return node.choices[choice].next, true
+	return open
+end
+
+-- The choice the player picked, or nil when it is not a real one. Numbers arrive
+-- from the player's computer, so anything at all may be passed in.
+function Rules.choose(dialogue: any, nodeId: string, number: any, has: ((string) -> boolean)?): any
+	if not dialogue.nodes[nodeId] or type(number) ~= "number" then
+		return nil
+	end
+	return Rules.choices(dialogue, nodeId, has)[number]
 end
 
 -- What the player sees. findVerse turns a ref into words.
-function Rules.view(dialogue: any, nodeId: string, findVerse: ((string) -> string?)?): any
+function Rules.view(dialogue: any, nodeId: string, has: ((string) -> boolean)?, findVerse: ((string) -> string?)?): any
 	local node = dialogue.nodes[nodeId]
 	local text = node.text
 	if node.ref then
@@ -31,14 +40,14 @@ function Rules.view(dialogue: any, nodeId: string, findVerse: ((string) -> strin
 		assert(text, "no verse text for " .. node.ref)
 	end
 	local choices = {}
-	for i, choice in node.choices do
+	for i, choice in Rules.choices(dialogue, nodeId, has) do
 		choices[i] = choice.text
 	end
 	return { speaker = dialogue.speaker, text = text, ref = node.ref, choices = choices }
 end
 
 -- Returns a list of problems; empty means the data is good.
-function Rules.validate(dialogue: any): { string }
+function Rules.validate(dialogue: any, items: { [string]: any }?): { string }
 	local problems = {}
 	local function problem(id: string, what: string)
 		table.insert(problems, id .. ": " .. what)
@@ -61,10 +70,18 @@ function Rules.validate(dialogue: any): { string }
 		if #node.choices == 0 or #node.choices > Rules.MAX_CHOICES then
 			problem(id, "needs 1 to " .. Rules.MAX_CHOICES .. " choices")
 		end
+		local always = false
 		for _, choice in node.choices do
+			always = always or not choice.takes
+			if choice.takes and not (items and items[choice.takes]) then
+				problem(id, "takes unknown item " .. choice.takes)
+			end
 			if choice.next and not dialogue.nodes[choice.next] then
 				problem(id, "leads to missing node " .. choice.next)
 			end
+		end
+		if #node.choices > 0 and not always then
+			problem(id, "every choice needs an item, so a player could be stuck")
 		end
 	end
 	-- Walk from the start: every node must be reachable, and some choice must end the talk.

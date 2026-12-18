@@ -3,6 +3,7 @@
 local Interactions = require("../src/shared/Interactions")
 local Rules = require("../src/shared/InteractionRules")
 local Layout = require("../src/shared/TestAreaLayout")
+local Items = require("../src/shared/Items")
 
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
@@ -33,7 +34,7 @@ local function sample(changes)
 end
 
 test("the real interactions are valid and match parts in the area", function()
-	local problems = Rules.validate(Interactions, partNames())
+	local problems = Rules.validate(Interactions, partNames(), Items)
 	assert(#problems == 0, table.concat(problems, "; "))
 end)
 
@@ -54,6 +55,7 @@ test("bad data is reported", function()
 	local names = partNames()
 	assert(#Rules.validate({ sample(), sample() }, names) == 1, "duplicate id")
 	assert(#Rules.validate({ sample({ part = "^Nothing$" }) }, names) == 1, "missing part")
+	assert(#Rules.validate({ sample({ gives = "gold" }) }, names, Items) == 1, "unknown item")
 	assert(#Rules.validate({ sample({ range = 0 }) }, names) == 1, "range")
 	assert(#Rules.validate({ sample({ lines = {} }) }, names) == 1, "no lines")
 	assert(#Rules.validate({ sample({ lines = { { text = "x", label = "Made up" } } }) }, names) == 1, "label")

@@ -11,6 +11,7 @@ local Goals: Goals = {
 	steps = {
 		{ id = "talk", text = "Talk to the villager", event = "talk:villager" },
 		{ id = "water", text = "Draw water at the well", event = "use:well" },
+		{ id = "give", text = "Bring water to the villager", event = "gave:water" },
 		{ id = "olive", text = "Look at an olive tree", event = "use:olive" },
 	},
 }

@@ -11,6 +11,7 @@ export type Interaction = {
 	action: string, -- what pressing E does
 	range: number, -- metres
 	lines: { Line }, -- shown in order; the last one repeats
+	gives: string?, -- item id the player receives
 }
 
 local Interactions: { Interaction } = {
@@ -20,6 +21,7 @@ local Interactions: { Interaction } = {
 		object = "Well",
 		action = "Draw water",
 		range = 3,
+		gives = "water",
 		lines = {
 			{ text = "You let the skin down on its rope and draw it up full. The water is cold and clear.", label = "Creative reconstruction" },
 			{ text = "The rope has worn smooth grooves in the rim. Many hands have drawn water here.", label = "Creative reconstruction" },

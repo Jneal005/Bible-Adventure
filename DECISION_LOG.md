@@ -33,6 +33,8 @@
 | 2026-12-18 | Dialogue: words in `Dialogues`, rules in `DialogueRules`; scripture lines hold only a reference, never typed text | KJV text can plug in from verse data in Phase 4, and other translations later |
 | 2026-12-18 | The server keeps each player's place in a talk and checks every choice | Players cannot skip ahead or break a talk by sending false choices |
 | 2026-12-18 | One server module (`Session`) holds each player's progress; goals wait for named events such as `use:well` | Items, checkpoints and saving can share one record, and new goals need only data |
+| 2026-12-18 | "E" signs are drawn on the screen and follow the thing, instead of Roblox BillboardGuis | BillboardGui placement was off and did not show in test screenshots |
+| 2026-12-18 | Checkpoints are marked by a small pile of stones (Gameplay addition) | Simple and fits the setting; no meaning from scripture is claimed |
 | 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 

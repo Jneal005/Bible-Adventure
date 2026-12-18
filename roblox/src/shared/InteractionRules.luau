@@ -21,7 +21,7 @@ function Rules.ready(lastUsed: number?, now: number): boolean
 end
 
 -- Returns a list of problems; empty means the data is good.
-function Rules.validate(interactions: { any }, partNames: { string }): { string }
+function Rules.validate(interactions: { any }, partNames: { string }, items: { [string]: any }?): { string }
 	local problems, seen = {}, {}
 	for _, it in interactions do
 		if seen[it.id] then
@@ -40,6 +40,9 @@ function Rules.validate(interactions: { any }, partNames: { string }): { string 
 			elseif line.label == "Scripture" then
 				table.insert(problems, it.id .. ": scripture must come from the verse data, not be typed here")
 			end
+		end
+		if it.gives and not (items and items[it.gives]) then
+			table.insert(problems, it.id .. ": gives unknown item " .. it.gives)
 		end
 		local found = false
 		for _, name in partNames do

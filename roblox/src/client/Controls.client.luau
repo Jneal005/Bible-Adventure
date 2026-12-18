@@ -44,9 +44,14 @@ local function onSpawn(character: Model)
 	while character.Parent and camera.CameraSubject ~= h do
 		task.wait()
 	end
-	task.wait() -- let the server's spawn position arrive
-	local target = root.Position + Vector3.new(0, 1.5, 0)
-	camera.CFrame = CFrame.lookAt(target - root.CFrame.LookVector * 12 + Vector3.new(0, 4, 0), target)
+	local function behind()
+		task.wait() -- let the server's position arrive
+		local target = root.Position + Vector3.new(0, 1.5, 0)
+		camera.CFrame = CFrame.lookAt(target - root.CFrame.LookVector * 12 + Vector3.new(0, 4, 0), target)
+	end
+	-- The server sets this after moving the character to a checkpoint.
+	character:GetAttributeChangedSignal("Placed"):Connect(behind)
+	behind()
 end
 player.CharacterAdded:Connect(onSpawn)
 if player.Character then

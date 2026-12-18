@@ -33,7 +33,7 @@ Not performed: touch, mouse click and gamepad on the prompt; more than one playe
 Studio was minimized during the first tests, so the 3D view came out blank white (also in Edit mode with none of our code running). Checked again with the window open:
 - Help panel covered the villager on a small window: **fixed**. It now shrinks to fit and folds away after 15 seconds.
 - Villager looked like a barrel: **fixed** with a slimmer robe, sleeves and hands.
-- The floating "E" sign exists and works but is **not visible in any screenshot**. Under investigation.
+- The floating "E" sign was missing from screenshots. Seen on the real screen: it was there (the screenshot tool does not capture that kind of sign) but sat too low, over the player. **Fixed**: it is now drawn above the person or thing, and shows in screenshots.
 
 ### Slice 3: goals on screen
 | Test | Result |
@@ -43,6 +43,22 @@ Studio was minimized during the first tests, so the 3D view came out blank white
 | Goals show at the start; talking, the well and an olive tree tick them off; "all done" appears | Passed |
 | H folds and opens the help | Passed |
 | Studio output | No errors or warnings |
+
+### Slice 4: items and checkpoints
+| Test | Result |
+| --- | --- |
+| Item and checkpoint tests | 5/5 passed |
+| Dialogue, goal, interaction and layout tests | 7/7, 4/4, 5/5 and 10/10 passed |
+| "E" sign sits above the villager and the well; works by key and by mouse click | Passed |
+| Drawing water gives one skin of water, also when drawn twice | Passed |
+| The "I have brought you water" answer only shows when carrying it; giving it removes it and ticks the goal | Passed |
+| Repeated false choices sent to the server change nothing | Passed |
+| Coming back: at the start with no checkpoint, then by the well, then on the platform, also after falling out of the world | Passed |
+| The camera faces the right way each time | Passed |
+| Outlines in the game | 23, within the budget of 31 |
+| Studio output | No errors or warnings |
+
+One test run froze while starting, during a network problem on the PC, and Studio had to be restarted. It has not happened again.
 
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
 

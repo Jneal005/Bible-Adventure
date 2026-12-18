@@ -27,7 +27,7 @@ end
 
 local function show(player: Player)
 	local talk = talks[player]
-	remote:FireClient(player, Rules.view(talk.dialogue, talk.node))
+	remote:FireClient(player, Rules.view(talk.dialogue, talk.node, Session.has(player)))
 end
 
 local function nearEnough(player: Player, talk: Talk): boolean
@@ -46,11 +46,15 @@ remote.OnServerEvent:Connect(function(player, choice)
 	if not talk or not nearEnough(player, talk) then
 		return
 	end
-	local nextNode, valid = Rules.choose(talk.dialogue, talk.node, choice)
-	if not valid then
+	local picked = Rules.choose(talk.dialogue, talk.node, choice, Session.has(player))
+	if not picked or (picked.takes and not Session.take(player, picked.takes)) then
 		return
-	elseif nextNode then
-		talk.node = nextNode
+	end
+	if picked.event then
+		Session.record(player, picked.event)
+	end
+	if picked.next then
+		talk.node = picked.next
 		show(player)
 	else
 		stop(player)
