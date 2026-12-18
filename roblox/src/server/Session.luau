@@ -98,6 +98,21 @@ function Session.push(player: Player)
 	})
 end
 
+-- Roblox gives a message sent early to the first script that listens, and to no
+-- other, so each panel asks again once it is ready. Asks close together share
+-- one answer.
+local asked: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+progressChanged.OnServerEvent:Connect(function(player)
+	if not asked[player] then
+		asked[player] = true
+		task.wait(0.3)
+		asked[player] = nil
+		if player.Parent then
+			Session.push(player)
+		end
+	end
+end)
+
 -- Something happened, such as "use:well". Ticks off any goal waiting for it.
 function Session.record(player: Player, event: string)
 	if GoalRules.record(Goals, Session.get(player).goals, event) then

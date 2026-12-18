@@ -185,7 +185,7 @@ local function waterPlot(kit: Kit, ox: number, oz: number)
 			local function strip(wide: number, tall: number): { number }
 				return if dx ~= 0 then { length + wide, tall, wide } else { wide, tall, length + wide }
 			end
-			kit.add("Block", strip(w, 0.4), { mx, -0.17, mz }, "soilWet")
+			kit.add("Block", strip(w, 1), { mx, -0.47, mz }, "soilWet")
 			kit.add("Block", strip(w * 0.86, 0.06), { mx, 0.045, mz }, "river", { name = "ChannelWater_" .. channel.id .. i })
 			for _, side in { -1, 1 } do
 				local px, pz = -uz * side * w * 0.62, ux * side * w * 0.62
@@ -349,8 +349,9 @@ function Plants.build(): { any }
 	end
 
 	for i, at in Eden.reeds() do
-		start(Plants.SOFT, at, 0.1)
-		kit.move, kit.pivot = "grass", { ox + at[1], Eden.height(at[1], at[2]), oz + at[2] }
+		local foot = math.max(Eden.height(at[1], at[2]), -0.4) -- tall enough to stand clear of the water
+		kit.start(Plants.SOFT, ox + at[1], oz + at[2], false, foot - 0.1)
+		kit.move, kit.pivot = "grass", { ox + at[1], foot, oz + at[2] }
 		for k = 1, 5 do
 			local a = k * 2.4 + i
 			local x, z = math.cos(a) * 0.22, math.sin(a) * 0.22

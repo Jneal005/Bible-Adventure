@@ -18,7 +18,7 @@ Puzzle.SIGN = { -14, 19 }
 
 -- The water's way: in at the mouth, then two forks.
 Puzzle.CHANNELS = {
-	{ id = "in", path = { { -10, 17 }, { -10, 21 } } },
+	{ id = "in", path = { { -10, 17.5 }, { -10, 21 } } },
 	{ id = "toFirst", path = { { -10, 21 }, { -15, 21 }, { -15, 24.2 } } },
 	{ id = "on", path = { { -10, 21 }, { -10, 25 } } },
 	{ id = "toSecond", path = { { -10, 25 }, { -10, 27.6 } } },

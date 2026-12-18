@@ -1,18 +1,38 @@
 {
-  "name": "BibleTheGame",
-  "tree": {
-    "$className": "DataModel",
-    "ReplicatedStorage": {
-      "Shared": { "$path": "src/shared" }
-    },
-    "ServerScriptService": {
-      "Server": { "$path": "src/server" }
-    },
-    "StarterPlayer": {
-      "$properties": { "LoadCharacterAppearance": false },
-      "StarterPlayerScripts": {
-        "Client": { "$path": "src/client" }
-      }
-    }
-  }
+	"name": "BibleTheGame",
+	"tree": {
+		"$className": "DataModel",
+		"ReplicatedStorage": {
+			"Shared": {
+				"$path": "src/shared"
+			}
+		},
+		"ServerScriptService": {
+			"Server": {
+				"$path": "src/server"
+			}
+		},
+		"StarterPlayer": {
+			"$properties": {
+				"LoadCharacterAppearance": false
+			},
+			"StarterPlayerScripts": {
+				"Client": {
+					"$path": "src/client"
+				}
+			}
+		},
+		"MaterialService": {
+			"$className": "MaterialService",
+			"$properties": {
+				"LeafyGrassName": "Lawn"
+			},
+			"Lawn": {
+				"$className": "MaterialVariant",
+				"$properties": {
+					"BaseMaterial": "LeafyGrass"
+				}
+			}
+		}
+	}
 }

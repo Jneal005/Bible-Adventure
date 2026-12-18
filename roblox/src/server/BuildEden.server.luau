@@ -21,8 +21,11 @@ local terrain = workspace.Terrain
 local function color(key: string): Color3
 	return Color3.fromRGB(Palette.rgb(key))
 end
-terrain:SetMaterialColor(Enum.Material.Grass, color("lawn"))
-terrain:SetMaterialColor(Enum.Material.LeafyGrass, color("lawnDeep"))
+-- Not "Grass": Roblox grows tall blades on that, which hide the flowers and small
+-- animals and cost a lot of speed.
+terrain:SetMaterialColor(Enum.Material.LeafyGrass, color("lawn"))
+-- "Lawn" (in default.project.json) is this surface with no pictures on it: an
+-- even, painted green, without the brown fallen leaves Roblox draws.
 terrain:SetMaterialColor(Enum.Material.Sand, color("riverBed"))
 terrain.WaterColor = color("river")
 terrain.WaterTransparency = 0.55
@@ -49,7 +52,7 @@ for first = -reach, reach - 1, STRIP do
 			local x = ((first + i - 1 + 0.5) * CELL + shiftX) / S
 			local z = ((k - 0.5 - reach) * CELL + shiftZ) / S
 			local height = Eden.height(x, z)
-			local kind = if height < 0.35 and Eden.sandy(x, z) then Enum.Material.Sand elseif height > 4 then Enum.Material.LeafyGrass else Enum.Material.Grass
+			local kind = if height < 0.35 and Eden.sandy(x, z) then Enum.Material.Sand else Enum.Material.LeafyGrass
 			for j = 1, HIGH - LOW do
 				local floor = (LOW + j - 1) * CELL
 				local full = math.clamp((height * S - RISE - floor) / CELL, 0, 1)

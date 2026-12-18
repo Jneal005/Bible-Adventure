@@ -59,6 +59,8 @@
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
+| 2026-12-18 | The garden's grass is an even painted green, not Roblox's tall blades | The blades hid the flowers and small animals |
+| 2026-12-18 | While you read or talk in first person, the view holds still and the mouse is freed | First person locks the mouse, so buttons could not be clicked |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

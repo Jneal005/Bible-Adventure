@@ -49,7 +49,7 @@ local Palette = {
 	yellow = "#d8ab4e",
 	indigoLight = "#5577b5",
 	-- The Garden of Eden
-	lawn = "#9cc45c",
+	lawn = "#86b24c",
 	lawnDeep = "#7fae4e", -- under the trees and on the hills
 	river = "#5fb3c9",
 	riverBed = "#cdb787",

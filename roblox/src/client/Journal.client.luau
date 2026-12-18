@@ -213,6 +213,7 @@ progress.OnClientEvent:Connect(function(view: any)
 		fill()
 	end
 end)
+progress:FireServer() -- ask, in case the first message went to another script
 local scrolls = remotes:WaitForChild("Scroll") :: RemoteEvent
 scrolls.OnClientEvent:Connect(function(id: string)
 	if Scrolls[id] then

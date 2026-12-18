@@ -1,7 +1,7 @@
 # The Garden of Eden, first version (Phase 5)
 
 Built from `roblox/src/shared/Eden.luau` (land, rivers, where things stand) and `EdenPlants.luau` (how things look).
-Status: built and tested by measurement. **Not yet seen on screen in Roblox, and not published.**
+Status: built and tested by measurement. Seen on screen in Roblox on 2026-12-18: the trip there, the two trees, the verses, figs, rivers, animals and the watering puzzle.
 
 ## What is in it, and where it comes from
 

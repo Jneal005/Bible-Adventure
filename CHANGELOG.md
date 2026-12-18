@@ -12,13 +12,14 @@
 - New: the sample villager breathes, blinks, looks at you and waves; leaves and dry grass move in the breeze; quiet birdsong.
 - Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
+- Fixed after looking on screen: tall Roblox grass no longer hides the flowers; you wait, held still, until the garden has loaded; you arrive facing the garden; the goals panel always appears; the watering stones are easier to reach; reeds stand clear of the water.
 - New: a watering puzzle in the garden (Genesis 2:15): lead the river to three beds of young plants. Willows and poplars grow along the banks.
 - New: 36 animals in the garden, of 12 kinds. They wander, graze, and turn their heads to you. None hunts.
-- New: the Garden of Eden, first version: ground, one river parting into four, the two trees in the midst, seven kinds of fruit tree, and stones that open the verses. A standing stone in the test area leads there and back. Not yet seen on screen or published. See docs/EDEN.md.
+- New: the Garden of Eden, first version: ground, one river parting into four, the two trees in the midst, seven kinds of fruit tree, and stones that open the verses. A standing stone in the test area leads there and back. See docs/EDEN.md.
 - New: players can write their own short note under any verse in the journal. Roblox's text filter checks it, and only they see it.
-- New: the Scripture engine. A scroll in the test area opens Genesis 1:1-5, and a journal (J) keeps every verse you meet, with its reference. People can quote a verse word for word. Neither the scroll nor the journal has been seen on screen yet.
+- New: the Scripture engine. A scroll in the test area opens Genesis 1:1-5, and a journal (J) keeps every verse you meet, with its reference. People can quote a verse word for word.
 - Fixed: the clothing now fits every player, whatever their Roblox avatar's shape. A story that casts a brand-new player no longer saves a look they did not choose.
-- Better: in the long tunic you take shorter steps, so the leg stays inside the cloth. New: soft dust when you run or land on sand. Neither has been seen on screen yet.
+- Better: in the long tunic you take shorter steps, so the leg stays inside the cloth. New: soft dust when you run or land on sand.
 - New: a character maker. Choose man or woman, beard, skin tone and the colours of your tunic, mantle and woven bands. It opens the first time you play, and again with C. Your choice is saved.
 - Better: the whole test area has the new look: shaped olive trees, a stone-ringed well, a detailed villager who waves, textured stone and brick, more grass.
 - Better: cleaner leaves and fuller grass; movement and shadows cost less.

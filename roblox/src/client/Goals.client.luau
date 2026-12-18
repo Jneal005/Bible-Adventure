@@ -88,3 +88,4 @@ progress.OnClientEvent:Connect(function(view: any)
 		panel.Visible = true
 	end
 end)
+progress:FireServer() -- ask, in case the first message went to another script

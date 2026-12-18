@@ -13,11 +13,11 @@ _Last updated: 2026-12-18_
 - Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system; progress lasts in the published private game. Slice 6: carrying jars and a first puzzle. Slice 7: equipment (a walking staff). Report: PHASE_2_REPORT.md.
 
 ## In progress
-- Phase 3: J approved the softer look ("go ahead"). The whole test area and the player's character now have it (STYLE_SAMPLE.md). A character maker is in. Its visual checks, speed test and publishing wait for J at the PC.
+- Phase 3: J approved the softer look ("go ahead"). The whole test area and the player's character now have it (STYLE_SAMPLE.md). A character maker is in. It was checked on screen on 2026-12-18.
 - Phase 4, started early: verse data (Genesis 1-3), lookup, references, scrolls, journal, linked verses, sourced notes, and checks that fail on uncited lines. The player's own notes are in. More books are added as episodes need them.
 
 ## Garden of Eden (Phase 5, started early)
-Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and pass their tests. Not yet seen on screen. See [docs/EDEN.md](docs/EDEN.md).
+Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and pass their tests. Seen and played on screen on 2026-12-18; J still has to approve it before Phase 6. See [docs/EDEN.md](docs/EDEN.md).
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).

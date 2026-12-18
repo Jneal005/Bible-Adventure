@@ -36,8 +36,21 @@ end
 fadeIn(1.6)
 -- Covered while travelling, until the new place is ready.
 local travel = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Travel") :: RemoteEvent
-travel.OnClientEvent:Connect(function(covered)
-	if covered then
+travel.OnClientEvent:Connect(function(covered, at, facing)
+	if covered and at then
+		-- Tell the server once there is ground here to stand on.
+		local look = RaycastParams.new()
+		look.IgnoreWater = true
+		look.FilterDescendantsInstances = { player.Character }
+		local began = os.clock()
+		while not workspace:Raycast(at, Vector3.new(0, -12, 0), look) and os.clock() - began < 30 do
+			task.wait(0.1)
+		end
+		-- Arrive looking the way you face, not the way you looked before.
+		local camera = workspace.CurrentCamera
+		camera.CFrame = CFrame.lookAt(at, Vector3.new(facing.X, at.Y, facing.Z))
+		travel:FireServer()
+	elseif covered then
 		TweenService:Create(sheet, TweenInfo.new(0.35), { BackgroundTransparency = 0 }):Play()
 	else
 		fadeIn(1.2)

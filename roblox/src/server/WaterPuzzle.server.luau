@@ -134,7 +134,7 @@ local function addPrompt(id: string, name: string, object: string, action: strin
 	prompt.ObjectText = object
 	prompt.ActionText = action
 	prompt.KeyboardKeyCode = Enum.KeyCode.E
-	prompt.MaxActivationDistance = 2 * S
+	prompt.MaxActivationDistance = 2.6 * S
 	prompt.RequiresLineOfSight = false
 	prompt.Style = Enum.ProximityPromptStyle.Custom
 	prompt.Triggered:Connect(function(player)

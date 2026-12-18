@@ -1,0 +1,40 @@
+--!strict
+-- Seeing through your own eyes locks the mouse to the middle of the screen.
+-- While you read or talk this holds the view still, which frees the mouse, so
+-- the window's buttons can be clicked. The character maker has its own camera.
+
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+
+local player = Players.LocalPlayer
+local playerGui = player:WaitForChild("PlayerGui")
+local WINDOWS = { "Journal", "Dialogue" }
+
+local function windowOpen(): boolean
+	for _, name in WINDOWS do
+		local gui = playerGui:FindFirstChild(name)
+		local window = gui and gui:FindFirstChildOfClass("Frame")
+		if window and window.Visible then
+			return true
+		end
+	end
+	return false
+end
+
+local held: CFrame? = nil -- the view, measured from the body, while a window is open
+RunService:BindToRenderStep("FreePointer", Enum.RenderPriority.Camera.Value + 1, function()
+	local camera = workspace.CurrentCamera
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart") :: BasePart?
+	if root and player.CameraMode == Enum.CameraMode.LockFirstPerson and windowOpen() then
+		if not held and camera.CameraType == Enum.CameraType.Custom then
+			held = camera.CFrame - root.Position
+			camera.CameraType = Enum.CameraType.Scriptable
+		end
+		if held then
+			camera.CFrame = held + root.Position
+		end
+	elseif held then
+		held = nil
+		camera.CameraType = Enum.CameraType.Custom
+	end
+end)
