@@ -58,6 +58,17 @@ Studio was minimized during the first tests, so the 3D view came out blank white
 | Outlines in the game | 23, within the budget of 31 |
 | Studio output | No errors or warnings |
 
+### Slice 5: saving (test version)
+| Test | Result |
+| --- | --- |
+| Save tests: same progress back, new player, failed load, damaged or newer save, impossible values, failed save | 7/7 passed |
+| All other logic tests | 31/31 passed |
+| In the game: the session is closed and loaded again (as when leaving and coming back); goals, uses, water and checkpoint are the same, on the server and on screen | Passed |
+| After coming back: the water can still be given, and a fall returns to the saved checkpoint | Passed |
+| Studio output | No errors or warnings |
+
+Not tested: a real player leaving and rejoining, the 60-second autosave, and saving when the server closes. Saves are only kept in memory, so they are gone when a test stops.
+
 One test run froze while starting, during a network problem on the PC, and Studio had to be restarted. It has not happened again.
 
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)

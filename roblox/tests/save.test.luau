@@ -1,0 +1,102 @@
+-- Plain Luau tests for saving (no Roblox needed).
+-- Run from the repo root: luau roblox/tests/save.test.luau
+local Rules = require("../src/shared/SaveRules")
+local Goals = require("../src/shared/Goals")
+local Items = require("../src/shared/Items")
+local Layout = require("../src/shared/TestAreaLayout")
+
+local passed, failed = 0, 0
+local function test(name: string, fn: () -> ())
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+		print("PASS " .. name)
+	else
+		failed += 1
+		print("FAIL " .. name .. ": " .. tostring(err))
+	end
+end
+
+local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS }
+
+local function progress()
+	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1 }, checkpoint = "platform" }
+end
+
+local function fakeStore()
+	local kept = {}
+	return {
+		kept = kept,
+		load = function(key)
+			return kept[key]
+		end,
+		save = function(key, value)
+			kept[key] = value
+		end,
+	}
+end
+
+test("progress comes back the same after saving and loading", function()
+	local store = fakeStore()
+	assert(Rules.save(store, "p", progress()))
+	local data, canSave = Rules.load(store, "p", KNOWN)
+	assert(canSave and data.goals.talk and data.goals.water and not data.goals.olive)
+	assert(data.used.well == 3 and data.items.water == 1 and data.checkpoint == "platform")
+end)
+
+test("a saved copy does not change with later play", function()
+	local store, data = fakeStore(), progress()
+	Rules.save(store, "p", data)
+	data.goals.olive = true
+	assert(store.kept.p.goals.olive == nil)
+end)
+
+test("a new player starts fresh and can save", function()
+	local data, canSave, problem = Rules.load(fakeStore(), "p", KNOWN)
+	assert(next(data.goals) == nil and data.checkpoint == nil and canSave and not problem)
+end)
+
+test("when loading fails, nothing may be saved over the old progress", function()
+	local broken = { load = function()
+		error("offline")
+	end, save = function() end }
+	local data, canSave, problem = Rules.load(broken, "p", KNOWN)
+	assert(data and not canSave and problem)
+end)
+
+test("damaged or newer saves are left alone", function()
+	for _, raw in { "text", 5, {}, { version = "1" }, { version = Rules.VERSION + 1 } } do
+		local store = fakeStore()
+		store.kept.p = raw
+		local data, canSave = Rules.load(store, "p", KNOWN)
+		assert(data and not canSave)
+	end
+end)
+
+test("unknown and impossible values are left out", function()
+	local data = Rules.decode({
+		version = 1,
+		goals = { talk = "yes", gone = true, water = true },
+		used = { well = -4, olive = 2.7, gone = 1 },
+		items = { water = 99, gold = 5 },
+		checkpoint = "nowhere",
+	}, KNOWN)
+	assert(not data.goals.talk and not data.goals.gone and data.goals.water)
+	assert(data.used.well == nil and data.used.olive == 2 and data.used.gone == nil)
+	assert(data.items.water == Items.water.max and data.items.gold == nil)
+	assert(data.checkpoint == nil)
+	local odd = Rules.decode({ version = 1, goals = 7, items = { water = 0 / 0 } }, KNOWN)
+	assert(next(odd.goals) == nil and next(odd.items) == nil)
+end)
+
+test("a failed save is reported", function()
+	local ok, problem = Rules.save({ save = function()
+		error("full")
+	end }, "p", progress())
+	assert(not ok and problem)
+end)
+
+print(string.format("%d passed, %d failed", passed, failed))
+if failed > 0 then
+	error("tests failed")
+end

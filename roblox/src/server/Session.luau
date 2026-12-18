@@ -1,6 +1,7 @@
 --!strict
 -- Each player's progress while they play. Other server scripts read and change
--- it here, and the player's screen is told whenever it changes.
+-- it here, and the player's screen is told whenever it changes. Progress is
+-- loaded when a player arrives, and saved now and then and when they leave.
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -10,9 +11,14 @@ local Goals = require(Shared:WaitForChild("Goals"))
 local GoalRules = require(Shared:WaitForChild("GoalRules"))
 local Items = require(Shared:WaitForChild("Items"))
 local ItemRules = require(Shared:WaitForChild("ItemRules"))
+local Interactions = require(Shared:WaitForChild("Interactions"))
+local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local SaveRules = require(Shared:WaitForChild("SaveRules"))
+local SaveStore = require(script.Parent:WaitForChild("SaveStore"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 
 local progressChanged = Remotes.event("Progress")
+local AUTOSAVE_SECONDS = 60
 
 export type Data = {
 	goals: { [string]: boolean }, -- finished step ids
@@ -23,14 +29,51 @@ export type Data = {
 
 local Session = {}
 local sessions: { [Player]: Data } = {}
+local canSave: { [Player]: boolean } = {}
+local loading: { [Player]: boolean } = {}
 
+local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS }
+for _, interaction in Interactions do
+	known.used[interaction.id] = true
+end
+
+local function key(player: Player): string
+	return "player_" .. player.UserId
+end
+
+-- The player's progress. The first call loads it, and others wait for that.
 function Session.get(player: Player): Data
+	while loading[player] do
+		task.wait()
+	end
 	local data = sessions[player]
 	if not data then
-		data = { goals = {}, used = {}, items = {}, checkpoint = nil }
-		sessions[player] = data
+		loading[player] = true
+		local loaded, safe, problem = SaveRules.load(SaveStore, key(player), known)
+		if problem then
+			warn("Progress for " .. player.Name .. " will not be saved: " .. problem)
+		end
+		data = loaded
+		sessions[player], canSave[player] = loaded, safe
+		loading[player] = nil
 	end
 	return data
+end
+
+function Session.save(player: Player)
+	local data = sessions[player]
+	if data and canSave[player] then
+		local _, problem = SaveRules.save(SaveStore, key(player), data)
+		if problem then
+			warn("Progress for " .. player.Name .. ": " .. problem)
+		end
+	end
+end
+
+-- Saves and lets go of a player who is leaving.
+function Session.close(player: Player)
+	Session.save(player)
+	sessions[player], canSave[player] = nil, nil
 end
 
 -- Tell the player's screen what to show.
@@ -76,8 +119,19 @@ Players.PlayerAdded:Connect(Session.push)
 for _, player in Players:GetPlayers() do
 	Session.push(player)
 end
-Players.PlayerRemoving:Connect(function(player)
-	sessions[player] = nil
+Players.PlayerRemoving:Connect(Session.close)
+game:BindToClose(function()
+	for _, player in Players:GetPlayers() do
+		Session.save(player)
+	end
+end)
+task.spawn(function()
+	while true do
+		task.wait(AUTOSAVE_SECONDS)
+		for _, player in Players:GetPlayers() do
+			Session.save(player)
+		end
+	end
 end)
 
 return Session

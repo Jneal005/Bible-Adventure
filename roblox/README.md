@@ -14,6 +14,8 @@ pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 | `src/shared/Dialogues.luau`, `DialogueRules.luau` | ReplicatedStorage.Shared | Conversations (words), and the rules |
 | `src/shared/Goals.luau`, `GoalRules.luau` | ReplicatedStorage.Shared | Goals on screen (words), and the rules |
 | `src/shared/Items.luau`, `ItemRules.luau`, `CheckpointRules.luau` | ReplicatedStorage.Shared | Things to carry; rules for items and checkpoints |
+| `src/shared/SaveRules.luau` | ReplicatedStorage.Shared | Turns progress into a save and back, and checks it |
+| `src/server/SaveStore.luau` | ServerScriptService.Server | Where saves are kept; memory only for now, so not lasting |
 | `src/server/Checkpoints.server.luau` | ServerScriptService.Server | Remembers the last checkpoint and brings players back there |
 | `src/server/Interact.server.luau`, `Talk.server.luau` | ServerScriptService.Server | Press-E prompts and talks; the server decides the result |
 | `src/server/Session.luau`, `Remotes.luau` | ServerScriptService.Server | Each player's progress; the links between server and screens |
@@ -31,7 +33,7 @@ Phase 1 code has no Roblox equivalent to write.
    playtests in Studio, and reports back with screenshots.
 
 ## Tests
-- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue`, `goals` and `items` (needs the free `luau` command-line tool).
+- `luau roblox/tests/layout.test.luau`, and the same for `interaction`, `dialogue`, `goals`, `items` and `save` (needs the free `luau` command-line tool).
 - In-game behaviour is checked by Claude playtesting in Studio through the MCP connection.
 
 ## Pilot pass checks
