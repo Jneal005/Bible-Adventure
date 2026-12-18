@@ -1,0 +1,68 @@
+--!strict
+-- Small helpers so every panel shares one look: cloth, brown edge, flat colour.
+
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local Palette = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Palette"))
+
+local Ui = {}
+
+function Ui.color(key: string): Color3
+	local r, g, b = Palette.rgb(key)
+	return Color3.fromRGB(r, g, b)
+end
+
+-- Rounded, outlined look for any frame or button.
+function Ui.style(target: GuiObject, padding: number)
+	target.BackgroundColor3 = Ui.color("cloth")
+	target.BackgroundTransparency = 0.05
+	local corner = Instance.new("UICorner")
+	corner.CornerRadius = UDim.new(0, 10)
+	corner.Parent = target
+	local stroke = Instance.new("UIStroke")
+	stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
+	stroke.Color = Ui.color("outline")
+	stroke.Thickness = 2
+	stroke.Parent = target
+	local pad = Instance.new("UIPadding")
+	pad.PaddingTop, pad.PaddingBottom = UDim.new(0, padding), UDim.new(0, padding)
+	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, padding + 4), UDim.new(0, padding + 4)
+	pad.Parent = target
+end
+
+-- A bottom-centre panel that grows upward with its contents.
+function Ui.bottomPanel(parent: Instance): Frame
+	local panel = Instance.new("Frame")
+	panel.AnchorPoint = Vector2.new(0.5, 1)
+	panel.Position = UDim2.new(0.5, 0, 1, -28)
+	panel.Size = UDim2.new(0.9, 0, 0, 0)
+	panel.AutomaticSize = Enum.AutomaticSize.Y
+	panel.Visible = false
+	local limit = Instance.new("UISizeConstraint")
+	limit.MaxSize = Vector2.new(560, math.huge)
+	limit.Parent = panel
+	Ui.style(panel, 12)
+	local list = Instance.new("UIListLayout")
+	list.Padding = UDim.new(0, 6)
+	list.SortOrder = Enum.SortOrder.LayoutOrder
+	list.Parent = panel
+	panel.Parent = parent
+	return panel
+end
+
+function Ui.text(parent: Instance, order: number, size: number, bold: boolean, key: string): TextLabel
+	local label = Instance.new("TextLabel")
+	label.BackgroundTransparency = 1
+	label.Size = UDim2.new(1, 0, 0, 0)
+	label.AutomaticSize = Enum.AutomaticSize.Y
+	label.Font = if bold then Enum.Font.GothamBold else Enum.Font.GothamMedium
+	label.TextSize = size
+	label.TextWrapped = true
+	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.TextColor3 = Ui.color(key)
+	label.LayoutOrder = order
+	label.Text = ""
+	label.Parent = parent
+	return label
+end
+
+return Ui

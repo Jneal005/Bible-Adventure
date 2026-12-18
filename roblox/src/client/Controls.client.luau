@@ -95,6 +95,7 @@ local rows = {
 	{ "Jump", "Space" },
 	{ "Camera", "Right-drag / left, right" },
 	{ "Zoom", "Mouse wheel" },
+	{ "Use / talk", "E" },
 	{ "Hide help", "H" },
 }
 for _, row in rows do

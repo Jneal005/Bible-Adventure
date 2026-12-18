@@ -1,5 +1,22 @@
 # Testing report
 
+## 2026-12-18, Phase 2 on Roblox
+
+Run by Claude in Studio on J's PC with simulated key presses.
+
+### Slice 1: look at and use things
+| Test | Result |
+| --- | --- |
+| Interaction tests (data valid, line order, cooldown, bad data caught, no typed scripture) | 5/5 passed |
+| Layout tests | 9/9 passed |
+| Prompt appears near the well and an olive tree, not at spawn, and goes when you walk away | Passed |
+| E shows the first line, then the second, which then repeats | Passed |
+| Message hides by itself after 5 seconds | Passed |
+| Prompt and progress still work after a respawn | Passed |
+| Studio output | No errors or warnings |
+
+Not performed: touch, mouse click and gamepad on the prompt; more than one player.
+
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
 
 Run by Claude in Roblox Studio on J's Windows 10 PC through the Studio MCP connection, with simulated key presses and the character's position recorded every frame. Sizes in studs (1 stud = 0.28 m).

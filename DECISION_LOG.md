@@ -10,6 +10,7 @@
 | 2026-12-17 | 3D game, played in the browser |
 | 2026-12-17 | Phase 0 plan approved, keeping J's original phase order; Babylon.js + TypeScript |
 | 2026-12-17 | Repository: Jneal005/Bible-Adventure (public) |
+| 2026-12-18 | J played the Roblox pilot and saved the place: "I like how the game feels so far". Work continues on Roblox; the browser build stays in the repo, unchanged |
 
 ## Claude's technical decisions
 | Date | Decision | Reason |
@@ -26,6 +27,9 @@
 | 2026-12-18 | Roblox pilot: one outline (Highlight) per object, 20 in total, walls sharing one | A single outline only showed against the sky. Highlights are limited (31 budgeted), so bigger areas will need another method |
 | 2026-12-18 | Roblox pilot: keep Roblox's arrow keys (left and right turn the camera) | Standard for Roblox players; differs from the browser build, where all four move. WASD is the same in both |
 | 2026-12-18 | Roblox pilot: furthest zoom 14 m | Matches the browser build; the default let players see over the walls |
+| 2026-12-18 | Phase 2 starts on Roblox, in small slices | Follows J's reaction to the pilot; J has not been asked in so many words to make Roblox the final platform, so that stays to be confirmed |
+| 2026-12-18 | Interactions: Roblox ProximityPrompts drawn in our own style; words in a data module, rules in a pure module; the server decides the result | Works with keyboard, touch and gamepad; words can change without touching logic |
+| 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 
 ## Assumptions (to confirm)
