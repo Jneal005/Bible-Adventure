@@ -1,6 +1,6 @@
 # CLAUDE.md: permanent rules for every Claude session
 
-Game: **Bible: The Game** (project: By Instruction Brings Life Eternally), a 3D browser action-adventure that walks the player through the Bible, Genesis to Revelation (KJV). Goal, in J's words: people have fun while learning about the LORD. Owner and final decision-maker: J (founder, creative director, product owner, playtester). Claude is the primary developer, engineer, architect, designer, QA and project manager.
+Game: **Bible: The Game** (project: By Instruction Brings Life Eternally), a 3D action-adventure on Roblox that walks the player through the Bible, Genesis to Revelation (KJV). Goal, in J's words: people have fun while learning about the LORD. Owner and final decision-maker: J (founder, creative director, product owner, playtester). Claude is the primary developer, engineer, architect, designer, QA and project manager.
 
 ## Start of every session
 1. Read `PROJECT_STATUS.md`, then `DECISION_LOG.md`, then the files the task touches.
@@ -19,8 +19,10 @@ Game: **Bible: The Game** (project: By Instruction Brings Life Eternally), a 3D 
 - Scripture text lives in data files, separate from game logic, so translations can be swapped.
 
 ## Engineering rules
-- Stack: Babylon.js 9 + TypeScript + Vite; Vitest (unit) and Playwright (browser). See TECHNICAL_ARCHITECTURE.md.
-- Keep logic that can be pure (maths, rules, data) out of Babylon classes so it can be unit tested.
+- Platform: Roblox, in Luau, under `roblox/` (J, 2026-12-18). See TECHNICAL_ARCHITECTURE.md.
+- The browser version (`src/`, `tests/`, Babylon.js + TypeScript) is an untouched backup. Do not change or remove it without J's approval.
+- Keep logic that can be pure (maths, rules, data) in modules that do not use Roblox services, so it can be unit tested.
+- The server decides game results and checks everything a player's computer sends; client scripts only show things and read input.
 - Do not rewrite or remove working systems without need and approval. Small, reviewable commits on a branch, one pull request per phase.
 - Never fabricate or overstate test results. TESTING_REPORT.md separates tests run from tests pending.
 - No unapproved dependencies, no credentials in the repo.
@@ -28,7 +30,12 @@ Game: **Bible: The Game** (project: By Instruction Brings Life Eternally), a 3D 
 - Combat and action mechanics never appear in episodes where scripture records no conflict (none in Genesis 1-3).
 - Violence: realistic weight, never blood or gore. Audience: all ages.
 
-## Commands
+## Roblox workflow
+- The repo is the source of truth: edit `roblox/src`, copy it into the open place in Studio through the Studio MCP connection, then playtest there and read the output.
+- Tests: `roblox/tests/*.test.luau`, with the `luau` tool or run inside Studio.
+- Never publish the place, buy anything, or add plugins or paid assets without J's approval.
+
+## Commands (browser backup only)
 - `npm run dev`: local dev server. `npm run build`: type check + production build to `dist/`.
 - `npm test`: unit tests. `npm run test:e2e`: browser tests (needs `npm run build` first; set `CHROME_PATH` to use an installed Chrome).
 - `npm run check`: everything.

@@ -3,7 +3,7 @@
 _Last updated: 2026-12-18_
 
 ## Current phase
-**Phase 2: Core gameplay systems, on Roblox** (`roblox/`). J played the Roblox pilot of Phase 1 and likes how it feels so far. The browser build is kept unchanged.
+**Phase 2: Core gameplay systems, on Roblox** (`roblox/`). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
 
 ## Completed
 - Phase 0: design, story outline (67 episodes), approval package; J approved.
@@ -28,7 +28,6 @@ Roblox (2026-12-18): 20/20 logic tests passed in Studio; slice 1 and 2 playtests
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
 ## Outstanding decisions for J
-- Make Roblox the final platform for the game?
 - Push the local commits to GitHub?
 - KJV 1769 text and 66-book canon.
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).

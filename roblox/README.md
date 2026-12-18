@@ -1,8 +1,7 @@
-# Bible: The Game, Roblox pilot (Phase 1 on Roblox)
+# Bible: The Game on Roblox
 
-J chose on 2026-12-18 to try Roblox with a small pilot before switching: rebuild only
-Phase 1 (a character walking, running and jumping around the test area) in Roblox.
-The browser build stays in the repo until the pilot is judged.
+This is the game. J chose Roblox as its final platform on 2026-12-18, after playing a small
+pilot of Phase 1. The browser build stays in the repo as an untouched backup.
 
 ## What is here
 | Path | Goes into Studio as | What it does |
@@ -36,4 +35,4 @@ Results from 2026-12-18 (details in `../TESTING_REPORT.md`):
 - Passed: Studio connection works and Claude can build, playtest and read errors. The first save of a new place still needs J's click (File > Save to File).
 - Passed: character walks, runs, jumps onto every ledge, climbs stairs and ramp, cannot leave the area.
 - Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 21 Highlights, which will not scale to big areas.
-- Pending: J playtests and says whether Roblox feels right.
+- Passed: J played it, likes how it feels so far, and chose Roblox for good.

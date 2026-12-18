@@ -11,6 +11,7 @@
 | 2026-12-17 | Phase 0 plan approved, keeping J's original phase order; Babylon.js + TypeScript |
 | 2026-12-17 | Repository: Jneal005/Bible-Adventure (public) |
 | 2026-12-18 | J played the Roblox pilot and saved the place: "I like how the game feels so far". Work continues on Roblox; the browser build stays in the repo, unchanged |
+| 2026-12-18 | **Platform: Roblox for good.** All future work happens on Roblox; the browser version stays in the repo, untouched, as a backup. Replaces "3D game, played in the browser" |
 
 ## Claude's technical decisions
 | Date | Decision | Reason |
@@ -27,7 +28,7 @@
 | 2026-12-18 | Roblox pilot: one outline (Highlight) per object, 20 in total, walls sharing one | A single outline only showed against the sky. Highlights are limited (31 budgeted), so bigger areas will need another method |
 | 2026-12-18 | Roblox pilot: keep Roblox's arrow keys (left and right turn the camera) | Standard for Roblox players; differs from the browser build, where all four move. WASD is the same in both |
 | 2026-12-18 | Roblox pilot: furthest zoom 14 m | Matches the browser build; the default let players see over the walls |
-| 2026-12-18 | Phase 2 starts on Roblox, in small slices | Follows J's reaction to the pilot; J has not been asked in so many words to make Roblox the final platform, so that stays to be confirmed |
+| 2026-12-18 | Phase 2 starts on Roblox, in small slices | Follows J's reaction to the pilot; J confirmed Roblox as the final platform later the same day |
 | 2026-12-18 | Interactions: Roblox ProximityPrompts drawn in our own style; words in a data module, rules in a pure module; the server decides the result | Works with keyboard, touch and gamepad; words can change without touching logic |
 | 2026-12-18 | Dialogue: words in `Dialogues`, rules in `DialogueRules`; scripture lines hold only a reference, never typed text | KJV text can plug in from verse data in Phase 4, and other translations later |
 | 2026-12-18 | The server keeps each player's place in a talk and checks every choice | Players cannot skip ahead or break a talk by sending false choices |
@@ -36,8 +37,8 @@
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.
-- J plays on a desktop or laptop browser with keyboard and mouse.
-- Performance target 30+ fps on J's computer.
+- J plays on a Windows PC with keyboard and mouse. Roblox players may also use phones, tablets and gamepads.
+- Performance target 30+ fps on J's computer; phones to be decided.
 
 ## Proposals awaiting approval
 - Player role in Genesis 1-3: observer during creation days, then Adam from Genesis 2:7.
