@@ -1,4 +1,5 @@
-import { Color3, Mesh, MeshBuilder, Scene, ShadowGenerator, StandardMaterial, Vector3 } from "@babylonjs/core";
+import { Color3, Mesh, MeshBuilder, Scene, ShadowGenerator, Vector3 } from "@babylonjs/core";
+import { flatMaterial, PALETTE } from "./palette";
 
 /**
  * Phase 1 test area (Gameplay addition, not a biblical location).
@@ -10,22 +11,27 @@ export const SPAWN_POINT = new Vector3(0, 2, -6);
 
 export function buildTestArea(scene: Scene, shadows: ShadowGenerator): Mesh[] {
   const solids: Mesh[] = [];
-  const mat = (name: string, hex: string) => {
-    const m = new StandardMaterial(name, scene);
-    m.diffuseColor = Color3.FromHexString(hex);
-    m.specularColor = Color3.Black();
-    return m;
+  const sand = flatMaterial(scene, "ground", 0.12);
+  const stone = flatMaterial(scene, "stone");
+  const mudBrick = flatMaterial(scene, "brick");
+  const wood = flatMaterial(scene, "wood");
+  const leaf = flatMaterial(scene, "leaf");
+  const ink = Color3.FromHexString(PALETTE.outline);
+
+  /** Bold, thin outline: the clean cartoon edge from ART_DIRECTION.md. */
+  const outline = (m: Mesh, width = 0.04) => {
+    m.renderOutline = true;
+    m.outlineColor = ink;
+    m.outlineWidth = width;
   };
-  const sand = mat("sand", "#e3c68f");
-  const stone = mat("stone", "#c9b79c");
-  const mudBrick = mat("mudbrick", "#b5835a");
-  const wood = mat("wood", "#7a5232");
-  const leaf = mat("olive-leaf", "#7d9a4f");
 
   const solid = (m: Mesh, castShadow = true) => {
     m.checkCollisions = true;
     m.receiveShadows = true;
-    if (castShadow) shadows.addShadowCaster(m);
+    if (castShadow) {
+      shadows.addShadowCaster(m);
+      outline(m);
+    }
     solids.push(m);
     return m;
   };
@@ -79,20 +85,22 @@ export function buildTestArea(scene: Scene, shadows: ShadowGenerator): Mesh[] {
   // Placeholder olive trees.
   const treeSpots: Array<[number, number]> = [[-18, -12], [-14, 18], [18, -16], [22, 14], [-24, 4], [4, -20]];
   treeSpots.forEach(([x, z], i) => {
-    const trunk = MeshBuilder.CreateCylinder(`trunk-${i}`, { height: 2.4, diameterTop: 0.35, diameterBottom: 0.55, tessellation: 10 }, scene);
+    const trunk = MeshBuilder.CreateCylinder(`trunk-${i}`, { height: 2.4, diameterTop: 0.35, diameterBottom: 0.55, tessellation: 24 }, scene);
     trunk.position.set(x, 1.2, z);
     trunk.material = wood;
     solid(trunk);
-    const crown = MeshBuilder.CreateSphere(`crown-${i}`, { diameter: 3.2, segments: 10 }, scene);
+    const crown = MeshBuilder.CreateSphere(`crown-${i}`, { diameter: 3.2, segments: 24 }, scene);
     crown.position.set(x, 3.3, z);
-    crown.scaling.y = 0.7;
+    crown.scaling.y = 0.75;
     crown.material = leaf;
     crown.isPickable = false;
+    crown.receiveShadows = true;
     shadows.addShadowCaster(crown);
+    outline(crown, 0.035);
   });
 
   // Placeholder well.
-  const well = MeshBuilder.CreateCylinder("well", { height: 0.9, diameter: 2.2, tessellation: 20 }, scene);
+  const well = MeshBuilder.CreateCylinder("well", { height: 0.9, diameter: 2.2, tessellation: 40 }, scene);
   well.position.set(-6, 0.45, -10);
   well.material = stone;
   solid(well);

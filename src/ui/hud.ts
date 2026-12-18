@@ -1,22 +1,31 @@
-/** Small HTML overlay: control help and a frame-rate readout. */
+/** Small HTML overlay: control help, and a frame-rate readout in debug mode (#debug). */
 export class Hud {
   private readonly help: HTMLDivElement;
   private readonly fps: HTMLDivElement;
 
-  constructor(root: HTMLElement) {
+  constructor(root: HTMLElement, showFps: boolean) {
     this.help = document.createElement("div");
     this.help.className = "hud-help";
-    this.help.innerHTML = `
-      <strong>Controls</strong>
-      <span>Move: W A S D or arrow keys</span>
-      <span>Run: hold Shift</span>
-      <span>Jump: Space</span>
-      <span>Turn camera: Q / E, or drag the mouse</span>
-      <span>Zoom: mouse wheel</span>
-      <span>Show or hide this help: H</span>`;
+    const rows: Array<[string, string]> = [
+      ["Move", "W A S D / arrows"],
+      ["Run", "Shift"],
+      ["Jump", "Space"],
+      ["Camera", "Q / E or drag"],
+      ["Zoom", "Mouse wheel"],
+      ["Hide help", "H"],
+    ];
+    for (const [action, keys] of rows) {
+      const row = document.createElement("div");
+      const a = document.createElement("span");
+      a.textContent = action;
+      const k = document.createElement("kbd");
+      k.textContent = keys;
+      row.append(a, k);
+      this.help.append(row);
+    }
     this.fps = document.createElement("div");
     this.fps.className = "hud-fps";
-    this.fps.setAttribute("aria-live", "off");
+    this.fps.hidden = !showFps;
     root.append(this.help, this.fps);
   }
 
@@ -25,6 +34,6 @@ export class Hud {
   }
 
   setFps(value: number): void {
-    this.fps.textContent = `${Math.round(value)} fps`;
+    if (!this.fps.hidden) this.fps.textContent = `${Math.round(value)} fps`;
   }
 }

@@ -16,4 +16,4 @@ Cel-shaded ("toon") materials with 2-3 light bands, outline pass, flat colour fi
 - Violence: realistic weight, never blood or gore.
 
 ## Current state
-Phase 1 uses simple placeholder shapes in period colours. Replaced in Phase 3.
+Phase 1 uses simple placeholder shapes in one flat palette (`src/world/palette.ts`) with thin warm-brown outlines and soft daylight, a first step toward the toon look. Replaced with real models and a toon shader in Phase 3.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.1.1 (2026-12-18), Phase 1: cleaner look (J's feedback)
+- One shared palette of flat colours; no shine; softer, even daylight; lighter shadows; linear haze.
+- Thin warm-brown outlines on shapes and the character; smoother round shapes.
+- Sharper rendering on high-resolution screens.
+- Simpler controls panel; fps readout only with `#debug` in the address.
+
 ## 0.1.0 (2026-12-17), Phase 1: Game foundation
 - New: 3D test area with ground, walls, ramp and platform, stairs, ledges, olive trees and a well (placeholders).
 - New: third-person character that walks, runs, jumps and turns to face where it moves.

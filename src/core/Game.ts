@@ -30,6 +30,8 @@ export class Game {
 
   constructor(canvas: HTMLCanvasElement, hudRoot: HTMLElement) {
     this.engine = new Engine(canvas, true, { preserveDrawingBuffer: false, stencil: true }, true);
+    // Render at the screen's real pixel density (capped) for crisp edges.
+    this.engine.setHardwareScalingLevel(1 / Math.min(window.devicePixelRatio || 1, 2));
     this.scene = new Scene(this.engine);
     this.scene.collisionsEnabled = true;
     this.scene.gravity.set(0, 0, 0); // gravity is applied by the player controller
@@ -40,7 +42,7 @@ export class Game {
     this.player = new PlayerController(this.scene, this.input, SPAWN_POINT);
     for (const m of this.player.body.getChildMeshes()) shadows.addShadowCaster(m);
     this.camera = new ThirdPersonCamera(this.scene, canvas, this.input);
-    this.hud = new Hud(hudRoot);
+    this.hud = new Hud(hudRoot, location.hash === "#debug");
 
     this.scene.onBeforeRenderObservable.add(() => this.tick());
     window.addEventListener("resize", () => this.engine.resize());

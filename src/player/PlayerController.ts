@@ -1,4 +1,5 @@
-import { Color3, Mesh, MeshBuilder, Ray, Scene, StandardMaterial, TransformNode, Vector3 } from "@babylonjs/core";
+import { Color3, Mesh, MeshBuilder, Ray, Scene, TransformNode, Vector3 } from "@babylonjs/core";
+import { flatMaterial, PALETTE } from "../world/palette";
 import type { InputState } from "../input/InputState";
 import { isActionActive, movementAxes } from "../input/keyBindings";
 import {
@@ -96,36 +97,35 @@ export class PlayerController {
     return !!hit?.hit;
   }
 
-  /** Placeholder figure: tunic, head, head covering. Colours from natural dyes. */
+  /** Placeholder figure: tunic, sash, head, head covering, sandals. Natural-dye colours, outlined. */
   private buildPlaceholderBody(): TransformNode {
     const root = new TransformNode("player-body", this.scene);
-    const mat = (name: string, hex: string) => {
-      const m = new StandardMaterial(name, this.scene);
-      m.diffuseColor = Color3.FromHexString(hex);
-      m.specularColor = Color3.Black();
-      return m;
-    };
-    const tunic = MeshBuilder.CreateCylinder("player-tunic", { height: 1.15, diameterTop: 0.5, diameterBottom: 0.75, tessellation: 16 }, this.scene);
+    const ink = Color3.FromHexString(PALETTE.outline);
+    const tunic = MeshBuilder.CreateCylinder("player-tunic", { height: 1.15, diameterTop: 0.46, diameterBottom: 0.72, tessellation: 32 }, this.scene);
     tunic.position.y = -0.3;
-    tunic.material = mat("tunic-mat", "#e8dcc0"); // undyed wool
-    const sash = MeshBuilder.CreateTorus("player-sash", { diameter: 0.55, thickness: 0.08, tessellation: 20 }, this.scene);
-    sash.position.y = -0.05;
-    sash.material = mat("sash-mat", "#a63d2f"); // madder red
-    const head = MeshBuilder.CreateSphere("player-head", { diameter: 0.5, segments: 12 }, this.scene);
+    tunic.material = flatMaterial(this.scene, "cloth");
+    const sash = MeshBuilder.CreateCylinder("player-sash", { height: 0.14, diameter: 0.62, tessellation: 32 }, this.scene);
+    sash.position.y = -0.04;
+    sash.material = flatMaterial(this.scene, "red");
+    const head = MeshBuilder.CreateSphere("player-head", { diameter: 0.5, segments: 24 }, this.scene);
     head.position.y = 0.55;
-    head.material = mat("skin-mat", "#a8714a");
-    const cover = MeshBuilder.CreateSphere("player-cover", { diameter: 0.56, segments: 12, slice: 0.55 }, this.scene);
+    head.material = flatMaterial(this.scene, "skin");
+    const cover = MeshBuilder.CreateSphere("player-cover", { diameter: 0.56, segments: 24, slice: 0.55 }, this.scene);
     cover.position.y = 0.58;
-    cover.material = mat("cover-mat", "#3b5a8c"); // indigo
-    const nose = MeshBuilder.CreateBox("player-facing", { size: 0.1 }, this.scene);
-    nose.position.set(0, 0.55, 0.25);
+    cover.material = flatMaterial(this.scene, "indigo");
+    const nose = MeshBuilder.CreateSphere("player-facing", { diameter: 0.1, segments: 12 }, this.scene);
+    nose.position.set(0, 0.53, 0.25);
     nose.material = head.material;
-    const feet = MeshBuilder.CreateBox("player-feet", { width: 0.45, height: 0.12, depth: 0.35 }, this.scene);
-    feet.position.set(0, -0.84, 0.05);
-    feet.material = mat("sandal-mat", "#6b4a2b");
+    const feet = MeshBuilder.CreateBox("player-feet", { width: 0.42, height: 0.1, depth: 0.32 }, this.scene);
+    feet.position.set(0, -0.85, 0.05);
+    feet.material = flatMaterial(this.scene, "leather");
     for (const m of [tunic, sash, head, cover, nose, feet]) {
       m.parent = root;
       m.isPickable = false;
+      if (m === sash || m === nose) continue; // small details read cleaner without an outline
+      m.renderOutline = true;
+      m.outlineColor = ink;
+      m.outlineWidth = 0.02;
     }
     return root;
   }
