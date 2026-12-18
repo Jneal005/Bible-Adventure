@@ -1,0 +1,66 @@
+-- Plain Luau tests for the pure modules (no Roblox needed).
+-- Run from the repo root: luau roblox/tests/layout.test.luau
+local Palette = require("../src/shared/Palette")
+local Layout = require("../src/shared/TestAreaLayout")
+
+local passed, failed = 0, 0
+local function test(name: string, fn: () -> ())
+	local ok, err = pcall(fn)
+	if ok then
+		passed += 1
+		print("PASS " .. name)
+	else
+		failed += 1
+		print("FAIL " .. name .. ": " .. tostring(err))
+	end
+end
+
+test("palette sand converts to RGB", function()
+	local r, g, b = Palette.rgb("ground")
+	assert(r == 0xef and g == 0xd9 and b == 0xa7)
+end)
+
+test("unknown palette key errors", function()
+	assert(not pcall(Palette.rgb, "neon"))
+end)
+
+test("every layout colour is in the palette", function()
+	for _, s in Layout.build() do
+		Palette.rgb(s.color)
+	end
+end)
+
+test("layout has ground, 4 walls, 6 steps, 3 ledges, 6 trees, well", function()
+	local count = {}
+	for _, s in Layout.build() do
+		local kind = string.gsub(s.name, "%d+$", "")
+		count[kind] = (count[kind] or 0) + 1
+	end
+	assert(count.Ground == 1 and count.Boundary == 4 and count.Step == 6)
+	assert(count.Ledge == 3 and count.Trunk == 6 and count.Crown == 6 and count.Well == 1)
+end)
+
+test("ledges stay jumpable (max 1.4 m)", function()
+	for _, s in Layout.build() do
+		if string.find(s.name, "^Ledge") then
+			assert(s.size[2] <= 1.4)
+		end
+	end
+end)
+
+test("all solids sit inside the boundary", function()
+	local half = Layout.AREA_SIZE / 2
+	for _, s in Layout.build() do
+		assert(math.abs(s.position[1]) <= half and math.abs(s.position[3]) <= half, s.name)
+	end
+end)
+
+test("spawn point is inside the area", function()
+	local half = Layout.AREA_SIZE / 2
+	assert(math.abs(Layout.SPAWN[1]) < half and math.abs(Layout.SPAWN[3]) < half)
+end)
+
+print(string.format("%d passed, %d failed", passed, failed))
+if failed > 0 then
+	error("tests failed")
+end

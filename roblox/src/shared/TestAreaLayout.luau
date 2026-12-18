@@ -1,0 +1,69 @@
+--!strict
+-- Phase 1 test area (Gameplay addition, not a biblical location).
+-- Pure data: a list of block and cylinder specs in metres, matching
+-- src/world/testArea.ts. The server script turns these into Parts.
+
+export type Spec = {
+	name: string,
+	shape: "Block" | "Cylinder" | "Ball",
+	size: { number }, -- width, height, depth in metres
+	position: { number }, -- centre x, y, z in metres
+	tiltX: number?, -- rotation about X in radians
+	color: string, -- palette key
+	collide: boolean,
+}
+
+local Layout = {}
+
+Layout.AREA_SIZE = 80
+Layout.SPAWN = { 0, 2, -6 }
+-- Roblox measures in studs. Roblox's own guidance: 1 stud = 0.28 m.
+Layout.STUDS_PER_METRE = 1 / 0.28
+
+function Layout.build(): { Spec }
+	local specs: { Spec } = {}
+	local function add(s: Spec)
+		table.insert(specs, s)
+	end
+
+	local size = Layout.AREA_SIZE
+	local half = size / 2
+	add({ name = "Ground", shape = "Block", size = { size, 1, size }, position = { 0, -0.5, 0 }, color = "ground", collide = true })
+
+	local walls = { { 0, half, size, 1 }, { 0, -half, size, 1 }, { half, 0, 1, size }, { -half, 0, 1, size } }
+	for i, w in walls do
+		add({ name = "Boundary" .. i, shape = "Block", size = { w[3], 3, w[4] }, position = { w[1], 1.5, w[2] }, color = "brick", collide = true })
+	end
+
+	add({ name = "Platform", shape = "Block", size = { 6, 2, 6 }, position = { 10, 1, 8 }, color = "stone", collide = true })
+	add({
+		name = "Ramp",
+		shape = "Block",
+		size = { 3, 0.3, 7 },
+		position = { 10, 0.9, 1.9 },
+		tiltX = -math.atan2(2, 6.6),
+		color = "stone",
+		collide = true,
+	})
+
+	for i = 0, 5 do
+		local h = 0.3 * (i + 1)
+		add({ name = "Step" .. i, shape = "Block", size = { 3, h, 1 }, position = { -10, h / 2, 2 + i }, color = "stone", collide = true })
+	end
+
+	for i, h in { 0.6, 1.0, 1.4 } do
+		add({ name = "Ledge" .. i, shape = "Block", size = { 2.5, h, 2.5 }, position = { -4 + (i - 1) * 4, h / 2, 14 }, color = "brick", collide = true })
+	end
+
+	local trees = { { -18, -12 }, { -14, 18 }, { 18, -16 }, { 22, 14 }, { -24, 4 }, { 4, -20 } }
+	for i, t in trees do
+		add({ name = "Trunk" .. i, shape = "Cylinder", size = { 0.5, 2.4, 0.5 }, position = { t[1], 1.2, t[2] }, color = "wood", collide = true })
+		add({ name = "Crown" .. i, shape = "Ball", size = { 3.2, 2.4, 3.2 }, position = { t[1], 3.3, t[2] }, color = "leaf", collide = false })
+	end
+
+	add({ name = "Well", shape = "Cylinder", size = { 2.2, 0.9, 2.2 }, position = { -6, 0.45, -10 }, color = "stone", collide = true })
+
+	return specs
+end
+
+return Layout
