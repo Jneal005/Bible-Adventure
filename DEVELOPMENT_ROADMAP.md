@@ -1,0 +1,17 @@
+# Development roadmap
+
+Approved by J on 2026-12-17, in J's original phase order. Each phase ends with a playable build, the end-of-phase report, and J's go-ahead. Sessions are estimates. Full package: [Phase 0 approval package](https://claude.ai/artifact/KCQ3ivg5FdZg7YMzHwayqe).
+
+| Phase | Delivers | Gate | Est. sessions | Status |
+| --- | --- | --- | --- | --- |
+| 0 Planning | GDD, story roadmap, accuracy policy, plan | J approves | 1 | Done |
+| 1 Game foundation | Repo, Babylon.js + TS, lighting, third-person controller, camera, collisions, keyboard, test area, builds, tests, playtest link | J walks around the test area; tests pass | 2-3 | Built, awaiting J's playtest |
+| 2 Core gameplay systems | Interaction, NPCs, dialogue, objectives, inventory, equipment, checkpoints, save/load, environment interaction, puzzles | Each system tested and demoed; save survives reload | 4-6 | Not started |
+| 3 Visual foundation | Toon shading, original characters, animation, environment models, lighting, effects, UI, camera transitions, audio, asset register | J approves style sample; performance target met | 3-6 | Not started |
+| 4 Scripture engine | Verified KJV data, lookup, citations, validation, Scrolls, Journal, cross-references, notes, content labels | Dataset cross-checked; build fails on uncited lines | 2-3 | Not started |
+| 5 Garden of Eden | Terrain, rivers, trees, animals, sound, interactive objects, Scrolls | J approves; no combat | 3-5 | Not started |
+| 6 Genesis 1-3 episode | Creation through leaving Eden, reflection, tutorial, checkpoints | Plays start to finish; J approves content | 4-6 | Not started |
+| 7 Action-adventure framework | Separate sandbox: combat, block, dodge, stamina, enemies, wildlife, stealth, hazards, companions, difficulty | J approves; none in Genesis 1-3 | 4-6 | Not started |
+| 8 Testing and optimisation | Full test pass, accessibility, content and licence review | No critical bugs | 2-3 | Not started |
+| 9 First playable release | Menu, settings, accessibility, feedback, known issues | J approves deployment | 1-2 | Not started |
+| 10 Expansion | Further episodes and features | Per episode | - | Not started |
