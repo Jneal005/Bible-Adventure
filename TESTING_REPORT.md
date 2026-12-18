@@ -67,9 +67,19 @@ Studio was minimized during the first tests, so the 3D view came out blank white
 | After coming back: the water can still be given, and a fall returns to the saved checkpoint | Passed |
 | Studio output | No errors or warnings |
 
-**Lasting saves (Roblox DataStores):** written, but **not tested against Roblox yet**, because that needs the published game. The retry rule is tested (save tests now 8/8), and the in-game test above was repeated with the new code in the unpublished place: passed.
+**Lasting saves (Roblox DataStores), in the published private game:**
 
-Not tested: a real player leaving and rejoining, the 60-second autosave, and saving when the server closes. In an unpublished place saves are only kept in memory, so they are gone when a test stops.
+| Test | Result |
+| --- | --- |
+| Play, stop the game fully, start it again: goals and checkpoint come back, and the player starts at the checkpoint | Passed |
+| Progress made after the last checkpoint is kept too (saved as the game closed) | Passed |
+| What Roblox stored matches what was done | Passed |
+| With data access refused: the game still plays, tries three times, and warns that nothing will be saved | Passed |
+| Studio output | No errors or warnings with access on |
+
+These runs were in Studio, which uses its own test saves. Removing that test save was refused by Roblox ("Access forbidden"), so Studio runs continue from it.
+
+Not tested: playing from the Roblox app, the 60-second autosave, and leaving while others stay. In an unpublished place saves are only kept in memory, so they are gone when a test stops.
 
 ### Slice 6: carrying jars, and the first puzzle
 | Test | Result |

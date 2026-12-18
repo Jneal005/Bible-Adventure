@@ -10,11 +10,10 @@ _Last updated: 2026-12-18_
 - Phase 1: Babylon.js + TypeScript + Vite project; daylight with shadows and fog; third-person character (walk, run, jump, turn to face movement); orbit camera (mouse drag, wheel zoom, Q/E keys, collides with walls); collisions on ground, walls, ramp, stairs, ledges, trees, well; fall-reset; controls help (H); fps readout; dev and production builds; unit and browser tests; GitHub Actions CI; project documents.
 
 - Roblox pilot of Phase 1: movement, obstacles, camera, outlines, help panel.
-- Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system, test version (memory only, not lasting). Slice 6: carrying jars and a first puzzle.
+- Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system; progress lasts in the published private game. Slice 6: carrying jars and a first puzzle.
 
 ## In progress
-- Lasting saves: code written, untested. J was sent steps to publish privately and turn on Studio access to API services.
-- Phase 2 next slices: equipment, environment interaction and puzzles.
+- Phase 2 last slice: equipment.
 
 ## Remaining (next phases)
 The rest of Phase 2, then Phases 3-10 (DEVELOPMENT_ROADMAP.md).
@@ -32,4 +31,4 @@ Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 brow
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 
 ## Recommended next step
-Test lasting saves once the game is published. Then the rest of Phase 2.
+Phase 2 slice 7: equipment. Then the end-of-phase report and J's go-ahead for Phase 3.
