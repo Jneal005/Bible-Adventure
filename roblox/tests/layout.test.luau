@@ -72,6 +72,21 @@ test("a hidden barrier continues above every boundary wall", function()
 	end
 end)
 
+test("outline groups stay well under Roblox's Highlight limit", function()
+	local groups, count = {}, 0
+	for _, s in Layout.build() do
+		local group = Layout.outlineGroup(s.name)
+		if not s.hidden and not groups[group] then
+			groups[group] = true
+			count += 1
+		end
+	end
+	assert(count == 20, "expected 20 outlines, got " .. count)
+	assert(count <= Layout.MAX_OUTLINES - 5, "leave room for characters and props")
+	assert(Layout.outlineGroup("Trunk3") == Layout.outlineGroup("Crown3"))
+	assert(Layout.outlineGroup("Step1") ~= Layout.outlineGroup("Step2"))
+end)
+
 test("spawn point is inside the area", function()
 	local half = Layout.AREA_SIZE / 2
 	assert(math.abs(Layout.SPAWN[1]) < half and math.abs(Layout.SPAWN[3]) < half)

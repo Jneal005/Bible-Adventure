@@ -21,6 +21,9 @@
 | 2026-12-17 | Production build uses relative paths (`base: "./"`) | Build works from any host or folder |
 | 2026-12-17 | Playtest builds offered as a private Claude page | Free, private to J; WebGL there still to be confirmed by J |
 | 2026-12-18 | Roblox pilot: rebuild Phase 1 only in Roblox (`roblox/`), keep browser build | J chose "Pilot on Roblox first" after the Roblox check; Studio MCP runs on J's computer |
+| 2026-12-18 | Roblox pilot: invisible barriers above the boundary walls | Roblox's jump plus automatic step-up cleared the 3 m walls, so players fell out of the world |
+| 2026-12-18 | Roblox pilot: player and camera start facing the ledges, stairs and ramp | The default start faced away from the course; turning the spawn point alone left the camera behind |
+| 2026-12-18 | Roblox pilot: one outline (Highlight) per object, 20 in total, walls sharing one | A single outline only showed against the sky. Highlights are limited (31 budgeted), so bigger areas will need another method |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 
 ## Assumptions (to confirm)

@@ -29,6 +29,26 @@ area.Name = "TestArea"
 local barriers = Instance.new("Model")
 barriers.Name = "Barriers"
 
+-- Thin warm-brown cartoon outline, one Highlight per group. A Highlight only
+-- outlines the silhouette of what it covers, so one for the whole area would
+-- leave objects with no edge against the ground.
+local groups: { [string]: Model } = {}
+local function outlined(groupName: string): Model
+	local group = groups[groupName]
+	if not group then
+		group = Instance.new("Model")
+		group.Name = groupName
+		local outline = Instance.new("Highlight")
+		outline.FillTransparency = 1
+		outline.OutlineColor = color("outline")
+		outline.DepthMode = Enum.HighlightDepthMode.Occluded
+		outline.Parent = group
+		group.Parent = area
+		groups[groupName] = group
+	end
+	return group
+end
+
 for _, spec in Layout.build() do
 	local part = Instance.new("Part")
 	part.Name = spec.name
@@ -60,16 +80,8 @@ for _, spec in Layout.build() do
 		part.Transparency = 1
 		part.CastShadow = false
 	end
-	part.Parent = if spec.hidden then barriers else area
+	part.Parent = if spec.hidden then barriers else outlined(Layout.outlineGroup(spec.name))
 end
-
--- Thin warm-brown outline around the area's shapes (cartoon edge).
--- PILOT GUESS: one Highlight outlines silhouettes only; per-edge lines may need meshes later.
-local outline = Instance.new("Highlight")
-outline.FillTransparency = 1
-outline.OutlineColor = color("outline")
-outline.DepthMode = Enum.HighlightDepthMode.Occluded
-outline.Parent = area
 
 area.Parent = workspace
 barriers.Parent = workspace

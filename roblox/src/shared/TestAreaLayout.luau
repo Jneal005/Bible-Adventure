@@ -25,6 +25,21 @@ Layout.SPAWN = { 0, 2, -6 }
 -- Roblox measures in studs. Roblox's own guidance: 1 stud = 0.28 m.
 Layout.STUDS_PER_METRE = 1 / 0.28
 
+-- Roblox draws at most 31 Highlights at once, so outlines are a budget.
+Layout.MAX_OUTLINES = 31
+
+-- Parts in the same group share one outline: the walls together, and each
+-- tree's trunk with its crown. Everything else gets its own.
+function Layout.outlineGroup(name: string): string
+	local tree = string.match(name, "^Trunk(%d+)$") or string.match(name, "^Crown(%d+)$")
+	if tree then
+		return "Tree" .. tree
+	elseif string.find(name, "^Boundary") then
+		return "Walls"
+	end
+	return name
+end
+
 function Layout.build(): { Spec }
 	local specs: { Spec } = {}
 	local function add(s: Spec)

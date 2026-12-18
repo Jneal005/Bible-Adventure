@@ -8,9 +8,9 @@ The browser build stays in the repo until the pilot is judged.
 | Path | Goes into Studio as | What it does |
 | --- | --- | --- |
 | `src/shared/Palette.luau` | ReplicatedStorage.Shared | Same flat colour palette as the browser build |
-| `src/shared/TestAreaLayout.luau` | ReplicatedStorage.Shared | Test area as plain data (metres), testable without Roblox |
-| `src/server/BuildWorld.server.luau` | ServerScriptService.Server | Builds the area, daylight, fog, spawn and walk speed at game start |
-| `src/client/Controls.client.luau` | StarterPlayerScripts.Client | Shift to run, help panel (H hides it) |
+| `src/shared/TestAreaLayout.luau` | ReplicatedStorage.Shared | Test area as plain data (metres) and outline groups, testable without Roblox |
+| `src/server/BuildWorld.server.luau` | ServerScriptService.Server | Builds the area, outlines, invisible barriers, daylight, fog, spawn and walk speed at game start |
+| `src/client/Controls.client.luau` | StarterPlayerScripts.Client | Shift to run, start view behind the player, help panel (H hides it) |
 | `default.project.json` | Rojo map | Used if we sync with Rojo instead of Script Sync |
 | `tests/layout.test.luau` | not synced | Plain Luau tests for the pure modules |
 
@@ -28,7 +28,8 @@ Phase 1 code has no Roblox equivalent to write.
 - In-game behaviour is checked by Claude playtesting in Studio through the MCP connection.
 
 ## Pilot pass checks
-- Studio connection works and Claude can build, playtest and read errors without J clicking.
-- Character walks, runs, jumps onto every ledge, climbs stairs and ramp, cannot leave the area.
-- Look matches the flat palette J approved. Outlines are a guess (one Highlight) and may need another method.
-- J playtests and says whether Roblox feels right.
+Results from 2026-12-18 (details in `../TESTING_REPORT.md`):
+- Passed: Studio connection works and Claude can build, playtest and read errors. The first save of a new place still needs J's click (File > Save to File).
+- Passed: character walks, runs, jumps onto every ledge, climbs stairs and ramp, cannot leave the area.
+- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 20 Highlights, which will not scale to big areas.
+- Pending: J playtests and says whether Roblox feels right.

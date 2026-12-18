@@ -1,5 +1,35 @@
 # Testing report
 
+## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
+
+Run by Claude in Roblox Studio on J's Windows 10 PC through the Studio MCP connection, with simulated key presses and the character's position recorded every frame. Sizes in studs (1 stud = 0.28 m).
+
+### Performed
+| Test | Result |
+| --- | --- |
+| Studio connection: build, play, read output, take screenshots | Passed |
+| Scripts in Studio match the repo files | Passed |
+| Layout tests, run inside Studio (`luau` is not installed on this PC) | 9/9 passed |
+| Walk with W (11.4 studs/s), and A, S, D directions | Passed |
+| Hold Shift to run (23.2 studs/s), back to walking on release | Passed |
+| Jump on the spot and land | Passed |
+| Jump onto each of the 3 ledges | Passed |
+| Climb the stairs; walk up the ramp onto the platform | Passed |
+| Help panel shows; H hides and shows it | Passed |
+| Boundary walls: run and jump at all 4 sides | **Failed first** (escaped over 3 of 4), passed after the fix |
+| Boundary corner: run and jump into one corner | Passed (checked after the wall fix) |
+| Start view faces the course, on first spawn and after respawn | **Failed first**, passed after the fix |
+| Outlines visible on objects against the ground | **Failed first**, passed after the fix (20 Highlights) |
+| Studio output during the playtests | No errors or warnings |
+
+After the outline change, ledges, stairs, ramp, walls and layout tests were run again. Walking directions, help panel, corner and respawn were not repeated.
+
+### Not performed (pending)
+- J's own playtest: does Roblox feel right?
+- Arrow keys, right-drag camera and mouse-wheel zoom (Roblox built-ins).
+- Frame rate, phones, gamepads, and more than one player.
+- Running the published game; nothing has been published.
+
 ## 2026-12-17, Phase 1 (branch `phase-1-foundation`)
 
 ### Performed
