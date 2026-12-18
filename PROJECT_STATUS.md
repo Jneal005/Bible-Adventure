@@ -28,7 +28,6 @@ Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 brow
 
 ## Outstanding decisions for J
 - Is the style sample right?
-- May Claude update the private Roblox game after each finished feature?
 - KJV 1769 text and 66-book canon.
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 

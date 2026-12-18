@@ -33,7 +33,7 @@ Game: **Bible: The Game** (project: By Instruction Brings Life Eternally), a 3D 
 ## Roblox workflow
 - The repo is the source of truth: edit `roblox/src`, copy it into the open place in Studio through the Studio MCP connection, then playtest there and read the output.
 - Tests: `roblox/tests/*.test.luau`, with the `luau` tool or run inside Studio.
-- Never publish the place, buy anything, or add plugins or paid assets without J's approval.
+- J approved (2026-12-18) updating the existing private game "Bible: The Game" after each finished feature: File > Publish in Studio, never "Publish As". It stays Private. Changing who can play, making another game, buying anything, or adding plugins or paid assets needs J's approval.
 
 ## Commands (browser backup only)
 - `npm run dev`: local dev server. `npm run build`: type check + production build to `dist/`.

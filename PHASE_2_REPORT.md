@@ -36,7 +36,7 @@ Open the game in Roblox Studio and press Play. W A S D to move, Shift to run, Sp
 
 ## Decisions for J
 1. Go ahead with Phase 3?
-2. May Claude update the private Roblox game after each finished feature? It stays Private.
+2. Answered yes by J: Claude updates the private Roblox game after each finished feature. It stays Private.
 
 ## Recommended next phase
 Phase 3, visual foundation, starting with one small style sample for J to approve: one person in clothing of the time, one house and one olive tree, before anything else is made.
