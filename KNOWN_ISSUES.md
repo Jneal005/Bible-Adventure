@@ -5,7 +5,7 @@
 | Bundle is 7.3 MB (1.6 MB gzipped) because the whole Babylon.js library is imported | Slower first load | Switch to tree-shaken deep imports in Phase 8 (or sooner if load time hurts) |
 | 3D inside the private Claude playtest page is unconfirmed | Link may show an error instead of the game | J to try it; fallback is a free static host |
 | Placeholder art (simple shapes) | Not the final look | Phase 3 |
-| The player's clothing is fitted to a standard Roblox body | Avatars with unusual bodies may show small gaps | Test with other avatars before inviting players |
+| Goals and the jar puzzle have not been replayed in full since the softer look | Their logic tests pass; the signs need Studio's window to be showing | Replay when the screen is available |
 | Shorter steps in the long tunic, and the dust, were tested by measurement only, not seen on screen | Feet may seem to slide; the dust may need softening | Look at both when Studio's window can be shown |
 | The softer look costs about 5 ms a frame on J's PC when the PC is fully busy (37 to 31 fps). Not yet measured on a quiet PC | May miss 60 fps | Measure again when the PC is quiet, before using the look everywhere |
 | No gamepad or touch controls | Keyboard and mouse only | Postponed |

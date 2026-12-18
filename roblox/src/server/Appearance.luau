@@ -1,7 +1,8 @@
 --!strict
 -- How each player's character looks: their own choice, or the person a story
 -- has cast them as. The Roblox avatar underneath still walks, runs and jumps,
--- but is not seen.
+-- but is not seen. Everyone has Roblox's standard one (StarterPlayer's
+-- LoadCharacterAppearance is off), so the clothing fits every player alike.
 --
 -- For episodes: Appearance.cast(player, "Name", look) makes the player look like
 -- that person until Appearance.cast(player, nil). It is never saved, and the
@@ -52,11 +53,9 @@ local function clothe(character: Model, limb: BasePart)
 		return
 	end
 	limb.Transparency = 1
-	local usual = Costume.LIMB_HEIGHT[string.gsub(string.gsub(limb.Name, "^Left", ""), "^Right", "")]
-	local lift = CFrame.new(0, if usual then (limb.Size.Y - usual) / 2 else 0, 0)
 	for _, piece in pieces do
 		local part = piece:Clone()
-		part.CFrame = limb.CFrame * lift * TURN * piece.CFrame
+		part.CFrame = limb.CFrame * TURN * piece.CFrame
 		local weld = Instance.new("WeldConstraint")
 		weld.Part0, weld.Part1 = limb, part
 		weld.Parent = part

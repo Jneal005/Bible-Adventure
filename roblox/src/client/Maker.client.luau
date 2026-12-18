@@ -205,7 +205,6 @@ local function setOpen(on: boolean)
 		reopen.Visible = false
 		show()
 	else
-		remote:FireServer(look) -- so "Done" counts as a choice, even unchanged
 		camera.CameraType = Enum.CameraType.Custom
 		local root = rootPart()
 		if root then -- back behind the character
@@ -237,6 +236,7 @@ local function talking(): boolean
 end
 local function ask()
 	if open then
+		remote:FireServer(look) -- "Done" counts as a choice, even unchanged
 		setOpen(false)
 	elseif role == nil and not talking() and rootPart() then
 		setOpen(true)
