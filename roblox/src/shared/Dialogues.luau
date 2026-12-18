@@ -1,0 +1,48 @@
+--!strict
+-- Conversations as plain data. DialogueRules runs them, so words can change
+-- without touching logic. Every spoken line carries a content label.
+-- Scripture is never typed here: such a line has a ref (for example "GEN 1:1")
+-- and no text, and the words come from the verse data (Phase 4).
+
+export type Choice = { text: string, next: string? } -- no next: the talk ends
+export type Node = { text: string?, ref: string?, label: string, choices: { Choice } }
+export type Dialogue = { speaker: string, part: string, range: number, start: string, nodes: { [string]: Node } }
+
+local Dialogues: { [string]: Dialogue } = {
+	-- An unnamed placeholder person, not anyone from scripture.
+	villager = {
+		speaker = "Villager",
+		part = "^VillagerRobe$",
+		range = 3,
+		start = "greeting",
+		nodes = {
+			greeting = {
+				text = "Peace to you, traveller. You look as though you have walked far.",
+				label = "Creative reconstruction",
+				choices = {
+					{ text = "Where can I find water?", next = "water" },
+					{ text = "What is this place?", next = "place" },
+					{ text = "I must be on my way." },
+				},
+			},
+			water = {
+				text = "There is a well, back past the place where you came in. Let the skin down on its rope, and drink all you need.",
+				label = "Creative reconstruction",
+				choices = {
+					{ text = "What is this place?", next = "place" },
+					{ text = "Thank you. Peace to you." },
+				},
+			},
+			place = {
+				text = "A quiet yard, good for practising your steps. Try the stairs and the ramp, and the ledges if your legs are strong.",
+				label = "Gameplay addition",
+				choices = {
+					{ text = "Where can I find water?", next = "water" },
+					{ text = "Thank you. Peace to you." },
+				},
+			},
+		},
+	},
+}
+
+return Dialogues

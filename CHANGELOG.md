@@ -2,6 +2,7 @@
 
 ## Roblox 0.2.0 (in progress), Phase 2: Core gameplay systems
 - New: press E to draw water at the well or look at the olive trees, with short messages.
+- New: a placeholder villager you can talk to, with answers to choose from.
 
 ## 0.1.1 (2026-12-18), Phase 1: cleaner look (J's feedback)
 - One shared palette of flat colours; no shine; softer, even daylight; lighter shadows; linear haze.

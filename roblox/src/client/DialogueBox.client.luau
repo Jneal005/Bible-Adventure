@@ -1,0 +1,74 @@
+--!strict
+-- Shows a conversation. Answer by clicking, tapping or pressing 1 to 4.
+
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local UserInputService = game:GetService("UserInputService")
+
+local Ui = require(script.Parent:WaitForChild("Ui"))
+local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Dialogue") :: RemoteEvent
+
+local gui = Instance.new("ScreenGui")
+gui.Name = "Dialogue"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 2 -- above short messages
+gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+
+local panel = Ui.bottomPanel(gui)
+local speaker = Ui.text(panel, 1, 16, true, "red")
+local words = Ui.text(panel, 2, 19, false, "outline")
+local citation = Ui.text(panel, 3, 14, true, "indigo")
+
+local buttons: { TextButton } = {}
+local KEYS = {
+	[Enum.KeyCode.One] = 1,
+	[Enum.KeyCode.Two] = 2,
+	[Enum.KeyCode.Three] = 3,
+	[Enum.KeyCode.Four] = 4,
+}
+
+local function choose(i: number)
+	if panel.Visible and buttons[i] then
+		remote:FireServer(i)
+	end
+end
+
+remote.OnClientEvent:Connect(function(view: any)
+	for _, button in buttons do
+		button:Destroy()
+	end
+	table.clear(buttons)
+	panel.Visible = view ~= nil
+	ProximityPromptService.Enabled = view == nil -- no prompts while talking
+	if not view then
+		return
+	end
+	speaker.Text = view.speaker
+	words.Text = view.text
+	citation.Text = view.ref or ""
+	citation.Visible = view.ref ~= nil
+	for i, text in view.choices do
+		local button = Instance.new("TextButton")
+		button.Name = "Choice" .. i
+		button.LayoutOrder = 10 + i
+		button.Size = UDim2.new(1, 0, 0, 36)
+		button.Font = Enum.Font.GothamMedium
+		button.TextSize = 16
+		button.TextXAlignment = Enum.TextXAlignment.Left
+		button.TextColor3 = Ui.color("outline")
+		button.Text = i .. "   " .. text
+		Ui.style(button, 6)
+		button.Activated:Connect(function()
+			choose(i)
+		end)
+		button.Parent = panel
+		buttons[i] = button
+	end
+end)
+
+UserInputService.InputBegan:Connect(function(input, processed)
+	if not processed and KEYS[input.KeyCode] then
+		choose(KEYS[input.KeyCode])
+	end
+end)

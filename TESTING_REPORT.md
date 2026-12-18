@@ -17,6 +17,21 @@ Run by Claude in Studio on J's PC with simulated key presses.
 
 Not performed: touch, mouse click and gamepad on the prompt; more than one player.
 
+### Slice 2: talk to a villager
+| Test | Result |
+| --- | --- |
+| Dialogue tests (branching, refused choices, scripture only by reference, bad data caught) | 6/6 passed |
+| Interaction tests, layout tests | 5/5 and 9/9 passed |
+| E starts the talk; number keys and a mouse click answer; a goodbye ends it | Passed |
+| Prompts hide during a talk and come back after | Passed |
+| Invalid choices sent straight to the server are ignored | Passed |
+| Walking away or respawning ends the talk | Passed |
+| The player cannot walk through the villager; the well still works | Passed |
+| Studio output | No errors or warnings |
+
+### Look of slices 1 and 2: pending
+Studio was minimized during these tests, so the 3D view came out blank white in every screenshot, also in Edit mode with none of our code running. Panels could be checked; the villager, the floating prompts and their outlines have **not been seen yet**.
+
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
 
 Run by Claude in Roblox Studio on J's Windows 10 PC through the Studio MCP connection, with simulated key presses and the character's position recorded every frame. Sizes in studs (1 stud = 0.28 m).

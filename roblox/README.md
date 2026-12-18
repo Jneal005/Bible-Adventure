@@ -11,6 +11,10 @@ The browser build stays in the repo until the pilot is judged.
 | `src/shared/TestAreaLayout.luau` | ReplicatedStorage.Shared | Test area as plain data (metres) and outline groups, testable without Roblox |
 | `src/server/BuildWorld.server.luau` | ServerScriptService.Server | Builds the area, outlines, invisible barriers, daylight, fog, spawn and walk speed at game start |
 | `src/client/Controls.client.luau` | StarterPlayerScripts.Client | Shift to run, start view behind the player, help panel (H hides it) |
+| `src/shared/Interactions.luau`, `InteractionRules.luau` | ReplicatedStorage.Shared | Things to look at or use (words), and the rules |
+| `src/shared/Dialogues.luau`, `DialogueRules.luau` | ReplicatedStorage.Shared | Conversations (words), and the rules |
+| `src/server/Interact.server.luau`, `Talk.server.luau` | ServerScriptService.Server | Press-E prompts and talks; the server decides the result |
+| `src/client/Hud.client.luau`, `DialogueBox.client.luau`, `Ui.luau` | StarterPlayerScripts.Client | Prompts, messages and the dialogue panel |
 | `default.project.json` | Rojo map | Used if we sync with Rojo instead of Script Sync |
 | `tests/layout.test.luau` | not synced | Plain Luau tests for the pure modules |
 
@@ -24,12 +28,12 @@ Phase 1 code has no Roblox equivalent to write.
    playtests in Studio, and reports back with screenshots.
 
 ## Tests
-- `luau roblox/tests/layout.test.luau` (needs the free `luau` command-line tool).
+- `luau roblox/tests/layout.test.luau`, and the same for `interaction` and `dialogue` (needs the free `luau` command-line tool).
 - In-game behaviour is checked by Claude playtesting in Studio through the MCP connection.
 
 ## Pilot pass checks
 Results from 2026-12-18 (details in `../TESTING_REPORT.md`):
 - Passed: Studio connection works and Claude can build, playtest and read errors. The first save of a new place still needs J's click (File > Save to File).
 - Passed: character walks, runs, jumps onto every ledge, climbs stairs and ramp, cannot leave the area.
-- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 20 Highlights, which will not scale to big areas.
+- Ready for J to judge: look uses the flat palette J approved, now with an outline on every object. Outlines use 21 Highlights, which will not scale to big areas.
 - Pending: J playtests and says whether Roblox feels right.
