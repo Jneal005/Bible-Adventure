@@ -3,7 +3,7 @@
 _Last updated: 2026-12-18_
 
 ## Current phase
-**Phase 2: Core gameplay systems, on Roblox** (`roblox/`). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
+**Phase 3: Visual foundation, on Roblox** (`roblox/`). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
 
 ## Completed
 - Phase 0: design, story outline (67 episodes), approval package; J approved.
@@ -13,7 +13,7 @@ _Last updated: 2026-12-18_
 - Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system; progress lasts in the published private game. Slice 6: carrying jars and a first puzzle. Slice 7: equipment (a walking staff). Report: PHASE_2_REPORT.md.
 
 ## In progress
-- Phase 3 style sample has had a softer, richer pass after J's feedback and is ready for J to judge (STYLE_SAMPLE.md). Nothing else in Phase 3 starts before that.
+- Phase 3: J approved the softer look ("go ahead"). The whole test area and the player's character now have it (STYLE_SAMPLE.md).
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).
@@ -22,14 +22,14 @@ Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results
-Roblox (2026-12-18): 56/56 logic tests passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
+Roblox (2026-12-18): 60/60 logic tests passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
 
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
 ## Outstanding decisions for J
-- Is the softer look of the style sample the right direction for everything?
+- Should players choose their character's look (skin tone, colours, man or woman)?
 - KJV 1769 text and 66-book canon.
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 
 ## Recommended next step
-J approves the style sample or asks for changes.
+J plays the private game and says what to change. Then the rest of Phase 3 (DEVELOPMENT_ROADMAP.md).

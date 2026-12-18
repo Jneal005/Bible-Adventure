@@ -24,15 +24,15 @@ local Palette = {
 	barkDark = "#7f6146",
 	leafLight = "#b3c77b",
 	leafDark = "#6f9149",
-	olive = "#c3dc8c", -- leaves of the sample tree; the surface darkens them
-	oliveLight = "#cfe29b",
-	oliveShade = "#9dbd6c",
-	grass = "#b9c27a",
+	grass = "#a9b865", -- half-dry grass
+	grassLight = "#c6cc82",
 	fruit = "#4c4a3c", -- ripe olives
 	hair = "#4a3226",
 	hairLight = "#5d4030",
 	lip = "#9a5a48",
 	white = "#fffaf0",
+	wool = "#8a6a4c", -- undyed wool from a dark sheep
+	woolLight = "#a3825f",
 	indigoLight = "#5577b5",
 }
 

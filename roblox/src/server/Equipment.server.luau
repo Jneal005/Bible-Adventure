@@ -43,7 +43,7 @@ local function show(player: Player, character: Model)
 	rod.Material = Enum.Material.SmoothPlastic
 	rod.CanCollide, rod.CanQuery, rod.CanTouch = false, false, false
 	rod.Massless = true
-	rod.CFrame = hand.CFrame * CFrame.new(0, look.above * S, -0.3) * CFrame.Angles(0, 0, math.rad(90))
+	rod.CFrame = hand.CFrame * CFrame.new(-0.55, look.above * S, -0.15) * CFrame.Angles(0, 0, math.rad(90))
 	local weld = Instance.new("WeldConstraint")
 	weld.Part0, weld.Part1 = hand, rod
 	weld.Parent = rod

@@ -64,7 +64,10 @@ area.DescendantAdded:Connect(keep)
 task.spawn(function()
 	while true do
 		local eye = workspace.CurrentCamera.CFrame.Position
-		for _, outline in outlines do
+		for i, outline in outlines do
+			if i % 4 == 0 then -- a few each frame, so no frame does it all
+				task.wait()
+			end
 			local model = outline.Parent
 			if model and model:IsA("Model") and model.Name ~= "Walls" and model.Name ~= "Ground" then
 				local box, size = model:GetBoundingBox()

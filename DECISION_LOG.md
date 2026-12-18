@@ -46,6 +46,9 @@
 | 2026-12-18 | J: "Yes, update my private Roblox game now and after each finished feature." | First update published the same day, with the staff and the style sample |
 | 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
 | 2026-12-18 | J asked for smoother animation, fading, textures and a nicer artistic feel. Tried on the sample only, with Roblox's own surfaces and one free sound | J sees the direction before it is used everywhere |
+| 2026-12-18 | J: "go ahead" with four steps: cleaner leaves and grass, more speed, clothing for the player, then the look on the whole test area | Approves the style sample's look |
+| 2026-12-18 | The player's Roblox avatar is hidden and replaced by one shared figure in clothing of the time, with no beard | Keeps players inside the story's world; skin tone and look choices can come later |
+| 2026-12-18 | Simple solid shapes do the bumping; nicer shapes are drawn over them (`Scenery`) | Rules and puzzles stay the same when the art changes |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 
 ## Assumptions (to confirm)

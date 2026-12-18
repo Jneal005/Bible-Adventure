@@ -16,6 +16,8 @@ export type Spec = {
 	color: string, -- palette key
 	collide: boolean,
 	hidden: boolean?, -- solid but never drawn
+	ghost: boolean?, -- solid, but Scenery draws something nicer over it
+	person: number?, -- whose body it is, from StyleSample.PEOPLE
 }
 
 local Layout = {}
@@ -34,8 +36,7 @@ Layout.MAX_OUTLINES = 31
 
 -- Parts in the same group share one outline, such as the walls, or the trees. Things that stand apart still each show their own edge.
 function Layout.outlineGroup(name: string): string
-	local tree = string.match(name, "^Trunk(%d+)$") or string.match(name, "^Crown(%d+)$")
-	if tree then
+	if string.find(name, "^Trunk") then
 		return "Trees"
 	elseif string.find(name, "^Boundary") then
 		return "Walls"
@@ -57,6 +58,9 @@ function Layout.outlineGroup(name: string): string
 	end
 	return name
 end
+
+Layout.TREES = { { -18, -12 }, { -14, 18 }, { 18, -16 }, { 22, 14 }, { -24, 4 }, { 4, -20 } } -- x, z
+Layout.WELL = { -6, -10 } -- x, z
 
 -- Places to come back to after a fall. "at" is where the player stands, in
 -- metres; the marker is a small pile of stones beside it.
@@ -123,13 +127,11 @@ function Layout.build(): { Spec }
 		add({ name = "Ledge" .. i, shape = "Block", size = { 2.5, h, 2.5 }, position = { -4 + (i - 1) * 4, h / 2, 14 }, color = "brick", collide = true })
 	end
 
-	local trees = { { -18, -12 }, { -14, 18 }, { 18, -16 }, { 22, 14 }, { -24, 4 }, { 4, -20 } }
-	for i, t in trees do
-		add({ name = "Trunk" .. i, shape = "Cylinder", size = { 0.5, 2.4, 0.5 }, position = { t[1], 1.2, t[2] }, color = "wood", collide = true })
-		add({ name = "Crown" .. i, shape = "Ball", size = { 3.2, 2.4, 3.2 }, position = { t[1], 3.3, t[2] }, color = "leaf", collide = false })
+	for i, t in Layout.TREES do
+		add({ name = "Trunk" .. i, shape = "Cylinder", size = { 0.5, 2.4, 0.5 }, position = { t[1], 1.2, t[2] }, color = "wood", collide = true, ghost = true })
 	end
 
-	add({ name = "Well", shape = "Cylinder", size = { 2.2, 0.9, 2.2 }, position = { -6, 0.45, -10 }, color = "stone", collide = true })
+	add({ name = "Well", shape = "Cylinder", size = { 2.2, 0.9, 2.2 }, position = { Layout.WELL[1], 0.45, Layout.WELL[2] }, color = "stone", collide = true })
 
 	for i, c in Layout.CHECKPOINTS do
 		local x, y, z = c.marker[1], c.marker[2], c.marker[3]
@@ -150,20 +152,8 @@ function Layout.build(): { Spec }
 		add({ name = "JarStone" .. i, shape = "Cylinder", size = { stone.width, h, stone.width }, position = { stone.at[1], h / 2, stone.at[2] }, color = "stone", collide = true })
 	end
 
-	-- A placeholder villager made of simple shapes, facing the spawn point (-Z).
-	-- Robe, belt, sleeves, hands, head, head cloth and eyes; a real model comes in Phase 3.
-	local vx, vz = -4, 1
-	add({ name = "VillagerRobe", shape = "Cylinder", size = { 0.46, 1.05, 0.46 }, position = { vx, 0.525, vz }, color = "indigo", collide = true })
-	add({ name = "VillagerBelt", shape = "Cylinder", size = { 0.5, 0.06, 0.5 }, position = { vx, 0.62, vz }, color = "leather", collide = false })
-	add({ name = "VillagerHead", shape = "Ball", size = { 0.42, 0.44, 0.42 }, position = { vx, 1.22, vz }, color = "skin", collide = false })
-	add({ name = "VillagerCloth", shape = "Ball", size = { 0.52, 0.5, 0.48 }, position = { vx, 1.28, vz + 0.07 }, color = "cloth", collide = false })
-	for i, dx in { -0.29, 0.29 } do
-		add({ name = "VillagerSleeve" .. i, shape = "Ball", size = { 0.2, 0.62, 0.24 }, position = { vx + dx, 0.74, vz }, color = "indigo", collide = false })
-		add({ name = "VillagerHand" .. i, shape = "Ball", size = { 0.12, 0.14, 0.12 }, position = { vx + dx, 0.42, vz }, color = "skin", collide = false })
-	end
-	for i, dx in { -0.08, 0.08 } do
-		add({ name = "VillagerEye" .. i, shape = "Ball", size = { 0.05, 0.07, 0.04 }, position = { vx + dx, 1.22, vz - 0.2 }, color = "outline", collide = false })
-	end
+	-- The villager you talk to, facing the spawn point (-Z). Scenery draws him.
+	add({ name = "VillagerRobe", shape = "Cylinder", size = { 0.5, 1.5, 0.5 }, position = { -4, 0.75, 1 }, color = "cloth", collide = true, ghost = true })
 
 	return specs
 end

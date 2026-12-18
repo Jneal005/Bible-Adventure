@@ -1,6 +1,5 @@
 --!strict
--- Which of Roblox's own built-in surfaces each palette colour uses in the style
--- sample. Anything not listed stays smooth, such as skin and eyes.
+-- Which of Roblox's own built-in surfaces each palette colour uses. Anything not listed stays smooth, such as skin and eyes.
 
 local Materials: { [string]: string } = {
 	ground = "Sand",
@@ -12,13 +11,12 @@ local Materials: { [string]: string } = {
 	bark = "Wood",
 	barkDark = "Wood",
 	straw = "Grass",
-	olive = "Grass",
-	oliveLight = "Grass",
-	oliveShade = "Grass",
 	cloth = "Fabric",
 	red = "Fabric",
 	indigo = "Fabric",
 	indigoLight = "Fabric",
+	wool = "Fabric",
+	woolLight = "Fabric",
 	leather = "Leather",
 }
 

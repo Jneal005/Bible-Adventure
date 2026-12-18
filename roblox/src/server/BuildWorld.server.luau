@@ -11,7 +11,8 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Palette = require(Shared:WaitForChild("Palette"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local StyleSample = require(Shared:WaitForChild("StyleSample"))
-local Materials = require(Shared:WaitForChild("Materials"))
+local Scenery = require(Shared:WaitForChild("Scenery"))
+local makePart = require(script.Parent:WaitForChild("MakePart"))
 
 local S = Layout.STUDS_PER_METRE
 
@@ -56,54 +57,32 @@ local function outlined(groupName: string): Model
 end
 
 local specs = Layout.build()
-for _, spec in StyleSample.build() do
-	table.insert(specs, spec)
+for _, more in { StyleSample.build(), Scenery.build() } do
+	table.move(more, 1, #more, #specs + 1, specs)
 end
 for _, spec in specs do
-	local part = Instance.new("Part")
+	local part = makePart(spec.shape, spec.size, spec.position, spec.color, spec.axis, true)
 	part.Name = spec.name
 	part.Anchored = true
 	part.CanCollide = spec.collide
-	part.Material = Enum.Material.SmoothPlastic -- flat, no texture
-	part.Color = color(spec.color)
-	-- The style sample and the ground have painted-looking surfaces; the rest
-	-- follows once J approves the look.
-	if (spec.group or spec.name == "Ground") and Materials[spec.color] then
-		part.Material = (Enum.Material :: any)[Materials[spec.color]]
+	if spec.tiltX then
+		part.CFrame *= CFrame.Angles(spec.tiltX, 0, 0)
 	end
 	if spec.move then
 		part:SetAttribute("Move", spec.move)
+		part:SetAttribute("Person", spec.person)
 		part.CanQuery, part.CanTouch = false, false -- cheaper to move
 		if spec.pivot then
 			part:SetAttribute("Pivot", Vector3.new(spec.pivot[1], spec.pivot[2], spec.pivot[3]) * S)
 		end
 	end
-	if spec.group == StyleSample.SOFT then
+	-- Shadows are redrawn whenever something casting one moves, and tiny shadows
+	-- cannot be seen, so leaves, grass and small details cast none.
+	local widest = math.max(spec.size[1], spec.size[2], spec.size[3])
+	if spec.move == "leaves" or spec.move == "grass" or widest < 0.2 then
 		part.CastShadow = false
 	end
-	part.TopSurface = Enum.SurfaceType.Smooth
-	part.BottomSurface = Enum.SurfaceType.Smooth
-	local w, h, d = spec.size[1] * S, spec.size[2] * S, spec.size[3] * S
-	local pos = Vector3.new(spec.position[1] * S, spec.position[2] * S, spec.position[3] * S)
-	if spec.shape == "Cylinder" then
-		-- Roblox cylinders run along X; turn that to the way they should run.
-		part.Shape = Enum.PartType.Cylinder
-		part.Size = Vector3.new(h, w, d)
-		local axis = if spec.axis then Vector3.new(spec.axis[1], spec.axis[2], spec.axis[3]) else Vector3.yAxis
-		local side = if math.abs(axis.Y) > 0.9 then Vector3.zAxis else Vector3.yAxis
-		part.CFrame = CFrame.fromMatrix(pos, axis, side:Cross(axis).Unit)
-	elseif spec.shape == "Ball" then
-		-- A squashed sphere: Ball parts must be round, so use a sphere mesh instead.
-		part.Size = Vector3.new(w, h, d)
-		local mesh = Instance.new("SpecialMesh")
-		mesh.MeshType = Enum.MeshType.Sphere
-		mesh.Parent = part
-		part.CFrame = CFrame.new(pos)
-	else
-		part.Size = Vector3.new(w, h, d)
-		part.CFrame = CFrame.new(pos) * CFrame.Angles(spec.tiltX or 0, 0, 0)
-	end
-	if spec.hidden then
+	if spec.hidden or spec.ghost then
 		part.Transparency = 1
 		part.CastShadow = false
 	end
@@ -143,10 +122,10 @@ end
 effect("Atmosphere", Lighting, {
 	Density = 0.3,
 	Offset = 0.1,
-	Color = Color3.fromRGB(236, 222, 196),
-	Decay = Color3.fromRGB(196, 160, 120),
+	Color = Color3.fromRGB(246, 236, 216),
+	Decay = Color3.fromRGB(238, 216, 184),
 	Glare = 0.15,
-	Haze = 1.3,
+	Haze = 0.9,
 })
 effect("ColorCorrectionEffect", Lighting, { Brightness = 0.02, Contrast = 0.06, Saturation = 0.1, TintColor = Color3.fromRGB(255, 248, 235) })
 effect("BloomEffect", Lighting, { Intensity = 0.25, Size = 20, Threshold = 1.6 })
