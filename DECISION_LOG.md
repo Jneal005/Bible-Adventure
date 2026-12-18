@@ -38,6 +38,7 @@
 | 2026-12-18 | Saving goes through `SaveStore` (load and save); for now it only uses memory | Lasting saves need a published place, which needs J's approval |
 | 2026-12-18 | If a save cannot be read, the player starts fresh and nothing is saved for that visit | Never overwrite good progress with an empty save |
 | 2026-12-18 | A published game saves to DataStores; Studio tests there use a separate store | Test runs never touch real progress |
+| 2026-12-18 | First puzzle: three jars on three stones (Gameplay addition). Lifting with full arms swaps jars | An everyday task with no claim about scripture; nobody can get stuck |
 | 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 

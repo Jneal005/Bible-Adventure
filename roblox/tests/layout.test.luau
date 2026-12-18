@@ -81,10 +81,24 @@ test("outline groups stay well under Roblox's Highlight limit", function()
 			count += 1
 		end
 	end
-	assert(count == 23, "expected 23 outlines, got " .. count)
+	assert(count == 25, "expected 25 outlines, got " .. count)
 	assert(count <= Layout.MAX_OUTLINES - 5, "leave room for characters and props")
 	assert(Layout.outlineGroup("Trunk3") == Layout.outlineGroup("Crown3"))
 	assert(Layout.outlineGroup("Step1") ~= Layout.outlineGroup("Step2"))
+end)
+
+test("each jar has one stone, the only one that is just its size", function()
+	assert(#Layout.JARS == #Layout.JAR_STONES)
+	for _, jar in Layout.JARS do
+		local best, gap = nil, math.huge
+		for _, stone in Layout.JAR_STONES do
+			local extra = stone.width - jar.width
+			if extra > 0 and extra < gap then
+				best, gap = stone, extra
+			end
+		end
+		assert(best and best.fits == jar.id, jar.id)
+	end
 end)
 
 test("checkpoints are in the area, stand on something, and do not overlap", function()

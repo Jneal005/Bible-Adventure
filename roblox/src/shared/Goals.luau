@@ -13,6 +13,7 @@ local Goals: Goals = {
 		{ id = "water", text = "Draw water at the well", event = "use:well" },
 		{ id = "give", text = "Bring water to the villager", event = "gave:water" },
 		{ id = "olive", text = "Look at an olive tree", event = "use:olive" },
+		{ id = "jars", text = "Set each jar on the stone that fits", event = "puzzle:jars" },
 	},
 }
 

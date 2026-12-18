@@ -1,6 +1,7 @@
 -- Plain Luau tests for goals (no Roblox needed).
 -- Run from the repo root: luau roblox/tests/goals.test.luau
 local Goals = require("../src/shared/Goals")
+local JarPuzzle = require("../src/shared/JarPuzzle")
 local Rules = require("../src/shared/GoalRules")
 local Interactions = require("../src/shared/Interactions")
 local Dialogues = require("../src/shared/Dialogues")
@@ -32,6 +33,7 @@ local function knownEvents()
 			end
 		end
 	end
+	known["puzzle:" .. JarPuzzle.id] = true
 	return known
 end
 

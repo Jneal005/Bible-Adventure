@@ -71,6 +71,21 @@ Studio was minimized during the first tests, so the 3D view came out blank white
 
 Not tested: a real player leaving and rejoining, the 60-second autosave, and saving when the server closes. In an unpublished place saves are only kept in memory, so they are gone when a test stops.
 
+### Slice 6: carrying jars, and the first puzzle
+| Test | Result |
+| --- | --- |
+| Carrying and puzzle tests | 6/6 passed |
+| All other logic tests | 40/40 passed |
+| Lift a jar; it moves with the player | Passed |
+| Wrong stone and right stone each give their own message | Passed |
+| Lifting with full arms swaps the two jars | Passed |
+| Falling out of the world, or dying, while carrying puts the jar back | Passed |
+| All three right: message shown and goal ticked | Passed |
+| Outlines in the game | 25, within the budget of 31 |
+| Studio output | No errors or warnings |
+
+Not tested: two players sharing the jars, and leaving the game while carrying one.
+
 One test run froze while starting, during a network problem on the PC, and Studio had to be restarted. It has not happened again.
 
 ## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)

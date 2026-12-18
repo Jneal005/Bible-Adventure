@@ -5,7 +5,8 @@
 - New: a placeholder villager you can talk to, with answers to choose from.
 - New: a short list of goals on screen that ticks off as you play.
 - New: carry a skin of water to the villager; checkpoints by the well and on the high platform bring you back after a fall.
-- New: the save system, in a test version that forgets when the server stops.
+- New: lift and carry clay jars, and a first puzzle: set each jar on the stone that fits.
+- New: the save system. It lasts only once the game is published, and that part is not tested yet.
 - Better: the "E" sign sits above people and things; the help panel fits small windows and folds away by itself; the villager looks more like a person.
 
 ## 0.1.1 (2026-12-18), Phase 1: cleaner look (J's feedback)

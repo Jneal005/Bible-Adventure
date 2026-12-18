@@ -28,8 +28,8 @@ Layout.STUDS_PER_METRE = 1 / 0.28
 -- Roblox draws at most 31 Highlights at once, so outlines are a budget.
 Layout.MAX_OUTLINES = 31
 
--- Parts in the same group share one outline: the walls together, and each
--- tree's trunk with its crown. Everything else gets its own.
+-- Parts in the same group share one outline, such as the walls, or a tree's
+-- trunk and crown. Things that stand apart still each show their own edge.
 function Layout.outlineGroup(name: string): string
 	local tree = string.match(name, "^Trunk(%d+)$") or string.match(name, "^Crown(%d+)$")
 	if tree then
@@ -38,6 +38,15 @@ function Layout.outlineGroup(name: string): string
 		return "Walls"
 	elseif string.find(name, "^Villager") then
 		return "Villager"
+	end
+	if string.find(name, "^Ledge") then
+		return "Ledges"
+	elseif string.find(name, "^JarStone") then
+		return "JarStones"
+	end
+	local jar = string.match(name, "^Jar(%d+)")
+	if jar then
+		return "Jar" .. jar
 	end
 	local cairn = string.match(name, "^Cairn(%d+)")
 	if cairn then
@@ -51,6 +60,20 @@ end
 Layout.CHECKPOINTS = {
 	{ id = "well", name = "By the well", at = { -9, 0, -10 }, marker = { -10.3, 0, -10 }, radius = 2.2 },
 	{ id = "platform", name = "On the high platform", at = { 10, 2, 8 }, marker = { 12.2, 2, 10.2 }, radius = 2.2 },
+}
+
+-- The jar puzzle. Each jar starts at its home and belongs on the stone that is
+-- a little wider than it is. Sizes and places are in metres.
+Layout.JAR_STONE_HEIGHT = 0.12
+Layout.JARS = {
+	{ id = "middle", width = 0.56, height = 0.72, home = { 4.5, 0, -10 } },
+	{ id = "large", width = 0.8, height = 1.02, home = { 7, 0, -9.4 } },
+	{ id = "small", width = 0.36, height = 0.46, home = { 9.5, 0, -10 } },
+}
+Layout.JAR_STONES = {
+	{ fits = "large", width = 1.1, at = { 4.5, -14 } },
+	{ fits = "small", width = 0.5, at = { 7, -14.4 } },
+	{ fits = "middle", width = 0.8, at = { 9.5, -14 } },
 }
 
 function Layout.build(): { Spec }
@@ -110,6 +133,18 @@ function Layout.build(): { Spec }
 		add({ name = "Cairn" .. i .. "Low", shape = "Ball", size = { 0.8, 0.4, 0.7 }, position = { x, y + 0.18, z }, color = "stone", collide = true })
 		add({ name = "Cairn" .. i .. "Mid", shape = "Ball", size = { 0.56, 0.34, 0.5 }, position = { x + 0.03, y + 0.5, z }, color = "brick", collide = false })
 		add({ name = "Cairn" .. i .. "Top", shape = "Ball", size = { 0.36, 0.28, 0.34 }, position = { x - 0.02, y + 0.77, z }, color = "stone", collide = false })
+	end
+
+	for i, jar in Layout.JARS do
+		local x, y, z = jar.home[1], jar.home[2], jar.home[3]
+		local w, h = jar.width, jar.height
+		add({ name = "Jar" .. i .. "Body", shape = "Ball", size = { w, h * 0.86, w }, position = { x, y + h * 0.42, z }, color = "brick", collide = true })
+		add({ name = "Jar" .. i .. "Neck", shape = "Cylinder", size = { w * 0.42, h * 0.22, w * 0.42 }, position = { x, y + h * 0.85, z }, color = "brick", collide = false })
+		add({ name = "Jar" .. i .. "Rim", shape = "Cylinder", size = { w * 0.58, h * 0.07, w * 0.58 }, position = { x, y + h * 0.965, z }, color = "leather", collide = false })
+	end
+	for i, stone in Layout.JAR_STONES do
+		local h = Layout.JAR_STONE_HEIGHT
+		add({ name = "JarStone" .. i, shape = "Cylinder", size = { stone.width, h, stone.width }, position = { stone.at[1], h / 2, stone.at[2] }, color = "stone", collide = true })
 	end
 
 	-- A placeholder villager made of simple shapes, facing the spawn point (-Z).
