@@ -3,6 +3,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
@@ -30,6 +31,9 @@ local carried = Ui.text(panel, 100, 15, true, "indigo")
 carried.Name = "Carried"
 
 local rows: { Frame } = {}
+local known: { [number]: boolean } = {} -- which steps were done last time
+local SOFT = TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+local BOUNCE = TweenInfo.new(0.5, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
 local progress = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Progress") :: RemoteEvent
 progress.OnClientEvent:Connect(function(view: any)
 	for _, row in rows do
@@ -59,6 +63,17 @@ progress.OnClientEvent:Connect(function(view: any)
 		label.Size = UDim2.new(1, -24, 0, 0)
 		label.TextTransparency = if step.done then 0.4 else 0
 		label.Text = step.text
+		if step.done and known[i] == false then -- just finished: fill the box gently
+			box.BackgroundColor3 = Ui.color("cloth")
+			label.TextTransparency = 0
+			local grow = Instance.new("UIScale")
+			grow.Scale = 1.7
+			grow.Parent = box
+			TweenService:Create(grow, BOUNCE, { Scale = 1 }):Play()
+			TweenService:Create(box, SOFT, { BackgroundColor3 = Ui.color("leaf") }):Play()
+			TweenService:Create(label, SOFT, { TextTransparency = 0.4 }):Play()
+		end
+		known[i] = step.done
 		row.Parent = panel
 		rows[i] = row
 	end
@@ -69,5 +84,7 @@ progress.OnClientEvent:Connect(function(view: any)
 	end
 	carried.Text = "Carrying: " .. table.concat(names, ", ")
 	carried.Visible = #names > 0
-	panel.Visible = true
+	if not panel.Visible then
+		panel.Visible = true
+	end
 end)

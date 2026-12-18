@@ -5,6 +5,7 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -27,10 +28,10 @@ showMessage.OnClientEvent:Connect(function(title: string, text: string)
 	shown += 1
 	local mine = shown
 	heading.Text, body.Text = title, text
-	message.Visible = true
+	Ui.fade(message, true)
 	task.delay(MESSAGE_SECONDS, function()
 		if shown == mine then
-			message.Visible = false
+			Ui.fade(message, false, 0.5)
 		end
 	end)
 end)
@@ -58,6 +59,7 @@ ProximityPromptService.PromptShown:Connect(function(prompt, inputType)
 	local button = Instance.new("TextButton")
 	button.Name = "Prompt"
 	button.AnchorPoint = Vector2.new(0.5, 1)
+	button.Visible = false -- until it fades in
 	button.Size = UDim2.fromOffset(0, 36)
 	button.AutomaticSize = Enum.AutomaticSize.X
 	button.Font = Enum.Font.GothamBold
@@ -80,18 +82,31 @@ ProximityPromptService.PromptShown:Connect(function(prompt, inputType)
 		end
 	end)
 
+	-- The holder follows the thing; the button inside fades and rises a little.
+	local holder = Instance.new("Frame")
+	holder.Name = "PromptHolder"
+	holder.BackgroundTransparency = 1
+	holder.Size = UDim2.fromOffset(0, 0)
+	button.Position = UDim2.fromOffset(0, 10)
+	button.Parent = holder
+
 	local target = topOf(prompt.Parent :: BasePart)
 	local function place()
 		local camera = workspace.CurrentCamera
 		local point = camera:WorldToScreenPoint(target)
-		button.Visible = point.Z > 0
+		holder.Visible = point.Z > 0
 		-- Keep it on the screen even when the thing's top is above the view.
-		button.Position = UDim2.fromOffset(point.X, math.max(point.Y, 50))
+		holder.Position = UDim2.fromOffset(point.X, math.max(point.Y, 50))
 	end
 	place()
-	button.Parent = gui
+	holder.Parent = gui
+	Ui.fade(button, true, 0.2)
+	TweenService:Create(button, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(0, 0) }):Play()
 	local moving = RunService.RenderStepped:Connect(place)
 	prompt.PromptHidden:Wait()
-	moving:Disconnect()
-	button:Destroy()
+	button.Name = "Leaving"
+	Ui.fade(button, false, 0.15, function()
+		moving:Disconnect()
+		holder:Destroy()
+	end)
 end)

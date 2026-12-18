@@ -135,9 +135,11 @@ Ui.style(hint, 6)
 Ui.fit(hint)
 hint.Parent = gui
 
+local helpOpen = true
 local function showHelp(on: boolean)
-	panel.Visible = on
-	hint.Visible = not on
+	helpOpen = on
+	Ui.fade(panel, on)
+	Ui.fade(hint, not on)
 end
 local touched = false
 task.delay(HELP_SECONDS, function()
@@ -157,7 +159,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		equip:FireServer()
 	elseif input.KeyCode == Enum.KeyCode.H then
 		touched = true
-		showHelp(not panel.Visible)
+		showHelp(not helpOpen)
 	end
 end)
 

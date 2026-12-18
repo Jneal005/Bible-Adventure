@@ -21,6 +21,7 @@ local words = Ui.text(panel, 2, 19, false, "outline")
 local citation = Ui.text(panel, 3, 14, true, "indigo")
 
 local buttons: { TextButton } = {}
+local open = false
 local KEYS = {
 	[Enum.KeyCode.One] = 1,
 	[Enum.KeyCode.Two] = 2,
@@ -29,21 +30,22 @@ local KEYS = {
 }
 
 local function choose(i: number)
-	if panel.Visible and buttons[i] then
+	if open and buttons[i] then
 		remote:FireServer(i)
 	end
 end
 
 remote.OnClientEvent:Connect(function(view: any)
+	open = view ~= nil
+	ProximityPromptService.Enabled = not open -- no prompts while talking
+	if not view then
+		Ui.fade(panel, false)
+		return
+	end
 	for _, button in buttons do
 		button:Destroy()
 	end
 	table.clear(buttons)
-	panel.Visible = view ~= nil
-	ProximityPromptService.Enabled = view == nil -- no prompts while talking
-	if not view then
-		return
-	end
 	speaker.Text = view.speaker
 	words.Text = view.text
 	citation.Text = view.ref or ""
@@ -65,6 +67,8 @@ remote.OnClientEvent:Connect(function(view: any)
 		button.Parent = panel
 		buttons[i] = button
 	end
+	words.TextTransparency = 1 -- each new line of speech fades in
+	Ui.fade(panel, true)
 end)
 
 UserInputService.InputBegan:Connect(function(input, processed)

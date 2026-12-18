@@ -19,11 +19,15 @@ Sources were read through web search summaries on 2026-12-18, not checked page b
 - The length of the tunic, the leather belt, the sandals' straps, and the blue mantle over one shoulder.
 - The house's size and front, the ladder, the window, the striped door hanging, the bench and the jar. Only the outside is made.
 - The olive tree's exact shape.
+- The tufts of dry grass, the small stones, and the villager's movements.
+- The birdsong. The recording does not say which birds or country it is from.
 
 ## Not done yet
-- The villager stands still, and has no voice or walk.
+- The villager has no voice or walk.
 - The villager and the new tree can be walked through. The house is solid.
 - The player still wears their own Roblox avatar.
 
 ## Tests
-51/51 logic tests passed. Beside the sample in Studio on J's PC: 60 frames per second, slowest frame 28 ms. 23 outlines of Roblox's 31. No errors.
+Softer look (2026-12-18): 56/56 logic tests passed. The wave, the sound, and the fading signs, talk, message and help were checked in play. J's PC was fully busy with other programs: 31 frames per second with the new look and 37 with the old one, measured in turn. Still to measure on a quiet PC.
+
+First version: 51/51 logic tests passed. Beside the sample in Studio on J's PC: 60 frames per second, slowest frame 28 ms. 23 outlines of Roblox's 31. No errors.

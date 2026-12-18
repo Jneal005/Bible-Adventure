@@ -8,6 +8,14 @@ local StyleSample = {}
 
 StyleSample.ORIGIN = { 28, -29 } -- x, z of the house's middle; the front faces +Z
 StyleSample.GROUPS = { "SampleHouse", "SamplePerson", "SampleTree" }
+StyleSample.SOFT = "SampleGrass" -- grass has no outline, so it stays light
+local PERSON = { 2.1, 4.1 } -- from the origin
+local function onPerson(x: number, y: number, z: number): { number }
+	return { StyleSample.ORIGIN[1] + PERSON[1] + x, y, StyleSample.ORIGIN[2] + PERSON[2] + z }
+end
+-- Where the villager turns his head and bends his waving arm (world metres).
+StyleSample.NECK = onPerson(0, 1.42, 0)
+StyleSample.ELBOW = onPerson(0.37, 1.11, 0.06)
 
 type Point = { number }
 
@@ -15,6 +23,8 @@ function StyleSample.build(): { any }
 	local specs: { any } = {}
 	local count = 0
 	local group, gx, gz = "", 0, 0
+	local move: string? = nil -- how the parts being added move (see Motion.client)
+	local pivot: Point? = nil
 
 	local function start(name: string, x: number, z: number)
 		group, gx, gz = name, StyleSample.ORIGIN[1] + x, StyleSample.ORIGIN[2] + z
@@ -29,6 +39,8 @@ function StyleSample.build(): { any }
 			position = { gx + at[1], at[2], gz + at[3] },
 			color = color,
 			collide = false,
+			move = move,
+			pivot = pivot,
 		}
 		for key, value in extra or {} do
 			(spec :: any)[key] = value
@@ -163,17 +175,19 @@ function StyleSample.build(): { any }
 		rod({ 0.02, 1.0, 0 }, mid, 0.13, "bark")
 		rod(mid, limb, 0.085, "bark")
 	end
+	move = "leaves"
 	-- Leaves in soft clumps: shaded below, silver-green above.
 	local clumps = {
 		{ -1.0, 2.2, 0.2, 1.5 }, { 1.0, 2.25, -0.05, 1.5 }, { 0, 2.3, 0.75, 1.4 }, { 0, 2.35, -0.8, 1.45 },
 		{ -0.55, 2.8, -0.1, 1.5 }, { 0.6, 2.85, 0.15, 1.45 }, { 0.05, 3.15, 0, 1.25 },
 	}
 	for i, c in clumps do
-		ball({ c[4], c[4] * 0.62, c[4] }, { c[1], c[2] - 0.1, c[3] }, "leafDark")
-		ball({ c[4] * 0.98, c[4] * 0.6, c[4] * 0.98 }, { c[1], c[2], c[3] }, "leaf")
+		pivot = { gx + c[1], c[2], gz + c[3] }
+		ball({ c[4], c[4] * 0.62, c[4] }, { c[1], c[2] - 0.1, c[3] }, "oliveShade")
+		ball({ c[4] * 0.98, c[4] * 0.6, c[4] * 0.98 }, { c[1], c[2], c[3] }, "olive")
 		for k = 0, 3 do
 			local angle = i * 2.1 + k * 1.6
-			ball({ 0.5, 0.26, 0.5 }, { c[1] + math.cos(angle) * c[4] * 0.26, c[2] + c[4] * 0.235, c[3] + math.sin(angle) * c[4] * 0.26 }, "leafLight")
+			ball({ 0.5, 0.26, 0.5 }, { c[1] + math.cos(angle) * c[4] * 0.26, c[2] + c[4] * 0.235, c[3] + math.sin(angle) * c[4] * 0.26 }, "oliveLight")
 		end
 		for k = 0, 4 do
 			local angle = i * 1.3 + k * 1.257
@@ -181,8 +195,10 @@ function StyleSample.build(): { any }
 		end
 	end
 
+	move, pivot = nil, nil
+
 	-- The villager ------------------------------------------------------------------
-	start("SamplePerson", 2.1, 4.1)
+	start("SamplePerson", PERSON[1], PERSON[2])
 	for _, side in { -1, 1 } do
 		local x = side * 0.1
 		rod({ x, 0.12, 0 }, { x, 0.5, 0 }, 0.055, "skin")
@@ -200,6 +216,7 @@ function StyleSample.build(): { any }
 	for i = -1, 1 do
 		rod({ 0.05 + i * 0.016, 0.97, 0.195 }, { 0.055 + i * 0.026, 0.72, 0.225 }, 0.011, "leather")
 	end
+	move = "chest"
 	ball({ 0.5, 0.19, 0.29 }, { 0, 1.285, 0 }, "cloth")
 	-- Mantle: over one shoulder, across the chest, and down the back.
 	for i = 0, 2 do
@@ -216,26 +233,31 @@ function StyleSample.build(): { any }
 	rod({ -0.32, 1.06, 0.01 }, { -0.28, 0.85, 0.11 }, 0.043, "skin")
 	ball({ 0.095, 0.12, 0.1 }, { -0.275, 0.8, 0.13 }, "skin")
 	rod({ 0.25, 1.28, 0 }, { 0.37, 1.11, 0.06 }, 0.05, "skin")
+	move = "forearm"
 	rod({ 0.37, 1.11, 0.06 }, { 0.43, 1.36, 0.16 }, 0.043, "skin")
 	ball({ 0.1, 0.11, 0.06 }, { 0.44, 1.43, 0.18 }, "skin")
 	for i = -1, 2 do
 		rod({ 0.43 + i * 0.022, 1.46, 0.18 }, { 0.43 + i * 0.03, 1.53, 0.185 }, 0.0125, "skin")
 	end
 	rod({ 0.4, 1.42, 0.19 }, { 0.372, 1.465, 0.2 }, 0.0125, "skin")
+	move = "chest"
 	for _, side in { -1, 1 } do
 		ball({ 0.16, 0.17, 0.17 }, { side * 0.255, 1.255, 0.005 }, "cloth")
 	end
 	-- Head: a little large, with a short beard.
 	rod({ 0, 1.34, 0 }, { 0, 1.46, 0 }, 0.06, "skin", true)
+	move = "head"
 	ball({ 0.34, 0.37, 0.33 }, { 0, 1.58, 0 }, "skin")
 	ball({ 0.28, 0.17, 0.24 }, { 0, 1.45, 0.045 }, "hair")
 	ball({ 0.15, 0.1, 0.06 }, { 0, 1.425, 0.145 }, "hairLight")
 	for _, side in { -1, 1 } do
 		ball({ 0.05, 0.09, 0.06 }, { side * 0.17, 1.57, 0 }, "skin")
 		ball({ 0.05, 0.17, 0.12 }, { side * 0.15, 1.52, 0.03 }, "hair")
+		move = "eye"
 		ball({ 0.076, 0.092, 0.03 }, { side * 0.066, 1.59, 0.15 }, "white")
 		ball({ 0.046, 0.064, 0.026 }, { side * 0.062, 1.587, 0.162 }, "hair")
 		ball({ 0.016, 0.018, 0.012 }, { side * 0.062 + 0.01, 1.602, 0.175 }, "white")
+		move = "head"
 		rod({ side * 0.036, 1.664, 0.153 }, { side * 0.075, 1.67, 0.146 }, 0.009, "hair")
 		rod({ side * 0.075, 1.67, 0.146 }, { side * 0.11, 1.655, 0.132 }, 0.009, "hair")
 		rod({ side * 0.008, 1.508, 0.172 }, { side * 0.066, 1.493, 0.155 }, 0.012, "hair")
@@ -253,6 +275,31 @@ function StyleSample.build(): { any }
 	ball({ 0.055, 0.26, 0.11 }, { 0.185, 1.555, -0.05 }, "cloth")
 	for i = -1, 1 do
 		rod({ 0.19, 1.45, -0.05 + i * 0.03 }, { 0.195, 1.385, -0.05 + i * 0.036 }, 0.009, "red")
+	end
+
+	-- Dry grass in tufts, thicker by the walls and the tree -------------------------
+	start(StyleSample.SOFT, 0, 0)
+	move = "grass"
+	local tufts = {
+		{ -3.2, 2.4 }, { -2.9, 1.2 }, { 2.9, 2.7 }, { 3.2, 1.5 }, { 3.0, -0.4 }, { -5.8, 2.9 }, { -4.2, 3.3 }, { -5.3, 1.5 }, { -4.0, 1.7 },
+		{ -6.6, 4.6 }, { -2.4, 5.6 }, { 4.4, 4.0 }, { 5.6, 6.2 }, { -7.6, 2.2 }, { 1.0, 7.4 }, { -4.6, 7.2 }, { 3.6, 8.4 }, { -8.4, 5.8 }, { 6.6, 3.0 }, { -1.6, 9.2 },
+	}
+	for i, tuft in tufts do
+		pivot = { gx + tuft[1], 0, gz + tuft[2] }
+		local n = 8 + i % 4
+		for k = 1, n do
+			local angle = k * 2.4 + i
+			local lean = 0.08 + 0.1 * math.abs(uneven(i * 10 + k))
+			local tall = 0.2 + 0.2 * math.abs(uneven(i * 20 + k))
+			local foot = { tuft[1] + math.cos(angle) * 0.05, 0, tuft[2] + math.sin(angle) * 0.05 }
+			rod(foot, { foot[1] + math.cos(angle) * lean, tall, foot[3] + math.sin(angle) * lean }, 0.0065, if k % 3 == 0 then "straw" else "grass", true)
+		end
+	end
+	-- A few small stones.
+	move, pivot = nil, nil
+	for i = 1, 14 do
+		local w = 0.09 + 0.06 * math.abs(uneven(i + 60))
+		ball({ w * 1.4, w * 0.7, w }, { uneven(i) * 7, w * 0.2, 5.5 + uneven(i + 30) * 3 }, if i % 2 == 0 then "stone" else "stoneDark")
 	end
 
 	return specs

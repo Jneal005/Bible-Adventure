@@ -93,7 +93,7 @@ test("the style sample is inside the area, well formed, and in its own groups", 
 	for _, s in StyleSample.build() do
 		assert(not names[s.name], "duplicate " .. s.name)
 		names[s.name] = true
-		assert(table.find(StyleSample.GROUPS, s.group), s.name)
+		assert(table.find(StyleSample.GROUPS, s.group) or s.group == StyleSample.SOFT, s.name)
 		Palette.rgb(s.color)
 		for i = 1, 3 do
 			assert(s.size[i] > 0 and s.position[i] == s.position[i], s.name)

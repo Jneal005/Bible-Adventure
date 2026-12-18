@@ -10,6 +10,8 @@ export type Spec = {
 	position: { number }, -- centre x, y, z in metres
 	tiltX: number?, -- rotation about X in radians
 	axis: { number }?, -- for cylinders: the direction they run, up if left out
+	move: string?, -- how it moves, for Motion.client
+	pivot: { number }?, -- the point it moves around
 	group: string?, -- outline group, when it is not worked out from the name
 	color: string, -- palette key
 	collide: boolean,

@@ -45,6 +45,7 @@
 | 2026-12-18 | The plain test trees share one outline | Leaves room for the sample within Roblox's limit |
 | 2026-12-18 | J: "Yes, update my private Roblox game now and after each finished feature." | First update published the same day, with the staff and the style sample |
 | 2026-12-18 | Place file and playtest screenshots are not committed | The place is built from `roblox/src`; both stay on J's PC |
+| 2026-12-18 | J asked for smoother animation, fading, textures and a nicer artistic feel. Tried on the sample only, with Roblox's own surfaces and one free sound | J sees the direction before it is used everywhere |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
 
 ## Assumptions (to confirm)

@@ -2,6 +2,7 @@
 -- Small helpers so every panel shares one look: cloth, brown edge, flat colour.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local Palette = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Palette"))
 
 local Ui = {}
@@ -27,6 +28,52 @@ function Ui.style(target: GuiObject, padding: number)
 	pad.PaddingTop, pad.PaddingBottom = UDim.new(0, padding), UDim.new(0, padding)
 	pad.PaddingLeft, pad.PaddingRight = UDim.new(0, padding + 4), UDim.new(0, padding + 4)
 	pad.Parent = target
+end
+
+-- Fades a panel and everything in it in or out, instead of it popping. Calling
+-- it again takes over from wherever the last fade had got to.
+local FADES = { BackgroundTransparency = "GuiObject", TextTransparency = "TextLabel", Transparency = "UIStroke" }
+local function fades(thing: Instance, property: string): boolean
+	return thing:IsA(FADES[property]) or (property == "TextTransparency" and thing:IsA("TextButton"))
+end
+function Ui.fade(target: GuiObject, show: boolean, seconds: number?, after: (() -> ())?)
+	local turn = (target:GetAttribute("FadeTurn") or 0) + 1
+	target:SetAttribute("FadeTurn", turn)
+	local info = TweenInfo.new(seconds or 0.22, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+	local hidden = not target.Visible
+	local things = target:GetDescendants()
+	table.insert(things, target)
+	for _, thing in things do
+		for property in FADES do
+			if fades(thing, property) then
+				local key = "Full" .. property
+				local full = thing:GetAttribute(key)
+				if full == nil then
+					full = (thing :: any)[property]
+					thing:SetAttribute(key, full)
+					if show then -- new in this panel
+						(thing :: any)[property] = 1
+					end
+				elseif show and hidden then
+					(thing :: any)[property] = 1
+				end
+				TweenService:Create(thing, info, { [property] = if show then full else 1 } :: any):Play()
+			end
+		end
+	end
+	if show then
+		target.Visible = true
+	end
+	task.delay(info.Time, function()
+		if target:GetAttribute("FadeTurn") == turn then
+			if not show then
+				target.Visible = false
+			end
+			if after then
+				after()
+			end
+		end
+	end)
 end
 
 -- Shrinks a corner panel on small windows so it does not cover the world.

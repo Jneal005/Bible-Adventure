@@ -11,6 +11,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Palette = require(Shared:WaitForChild("Palette"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local StyleSample = require(Shared:WaitForChild("StyleSample"))
+local Materials = require(Shared:WaitForChild("Materials"))
 
 local S = Layout.STUDS_PER_METRE
 
@@ -40,13 +41,16 @@ local function outlined(groupName: string): Model
 	if not group then
 		group = Instance.new("Model")
 		group.Name = groupName
+		group.Parent = area
+		groups[groupName] = group
+		if groupName == StyleSample.SOFT then
+			return group
+		end
 		local outline = Instance.new("Highlight")
 		outline.FillTransparency = 1
 		outline.OutlineColor = color("outline")
 		outline.DepthMode = Enum.HighlightDepthMode.Occluded
 		outline.Parent = group
-		group.Parent = area
-		groups[groupName] = group
 	end
 	return group
 end
@@ -62,6 +66,21 @@ for _, spec in specs do
 	part.CanCollide = spec.collide
 	part.Material = Enum.Material.SmoothPlastic -- flat, no texture
 	part.Color = color(spec.color)
+	-- The style sample and the ground have painted-looking surfaces; the rest
+	-- follows once J approves the look.
+	if (spec.group or spec.name == "Ground") and Materials[spec.color] then
+		part.Material = (Enum.Material :: any)[Materials[spec.color]]
+	end
+	if spec.move then
+		part:SetAttribute("Move", spec.move)
+		part.CanQuery, part.CanTouch = false, false -- cheaper to move
+		if spec.pivot then
+			part:SetAttribute("Pivot", Vector3.new(spec.pivot[1], spec.pivot[2], spec.pivot[3]) * S)
+		end
+	end
+	if spec.group == StyleSample.SOFT then
+		part.CastShadow = false
+	end
 	part.TopSurface = Enum.SurfaceType.Smooth
 	part.BottomSurface = Enum.SurfaceType.Smooth
 	local w, h, d = spec.size[1] * S, spec.size[2] * S, spec.size[3] * S
@@ -107,14 +126,32 @@ end
 spawn.CFrame = CFrame.new(Layout.SPAWN[1] * S, 0.1, Layout.SPAWN[3] * S) * CFrame.Angles(0, math.pi, 0)
 spawn.Parent = workspace
 
--- Clean daylight with soft shadows and gentle haze, like the browser build.
-Lighting.ClockTime = 13
-Lighting.Brightness = 2
+-- Warm afternoon light, long soft shadows, and haze that fades far things.
+Lighting.ClockTime = 14.6
+Lighting.GeographicLatitude = 31.5 -- the land of Israel
+Lighting.Brightness = 2.4
+Lighting.ShadowSoftness = 0.6
 Lighting.GlobalShadows = true
 Lighting.OutdoorAmbient = Color3.fromRGB(200, 184, 158)
-Lighting.FogColor = color("sky")
-Lighting.FogStart = 45 * S
-Lighting.FogEnd = 110 * S
+local function effect(className: string, parent: Instance, values: { [string]: any })
+	local made = parent:FindFirstChildOfClass(className) or Instance.new(className :: any)
+	for key, value in values do
+		(made :: any)[key] = value
+	end
+	made.Parent = parent
+end
+effect("Atmosphere", Lighting, {
+	Density = 0.3,
+	Offset = 0.1,
+	Color = Color3.fromRGB(236, 222, 196),
+	Decay = Color3.fromRGB(196, 160, 120),
+	Glare = 0.15,
+	Haze = 1.3,
+})
+effect("ColorCorrectionEffect", Lighting, { Brightness = 0.02, Contrast = 0.06, Saturation = 0.1, TintColor = Color3.fromRGB(255, 248, 235) })
+effect("BloomEffect", Lighting, { Intensity = 0.25, Size = 20, Threshold = 1.6 })
+effect("SunRaysEffect", Lighting, { Intensity = 0.05, Spread = 0.6 })
+effect("Clouds", workspace.Terrain, { Cover = 0.45, Density = 0.35, Color = Color3.fromRGB(255, 250, 240) })
 
 -- Walk speed matches Phase 1 (3.2 m/s). Set as the default for new characters so
 -- it never overrides the client, which handles running.

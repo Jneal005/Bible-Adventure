@@ -9,6 +9,8 @@
 - New: a walking staff from the villager; R holds it or puts it away.
 - New: lift and carry clay jars, and a first puzzle: set each jar on the stone that fits.
 - New: progress is saved and comes back the next time you play.
+- New: the sample villager breathes, blinks, looks at you and waves; leaves and dry grass move in the breeze; quiet birdsong.
+- Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - Better: the "E" sign sits above people and things; the help panel fits small windows and folds away by itself; the villager looks more like a person.
 
 ## 0.1.1 (2026-12-18), Phase 1: cleaner look (J's feedback)
