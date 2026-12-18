@@ -1,4 +1,6 @@
-# By Instruction Brings Life Eternally
+# Bible: The Game
+
+A project of *By Instruction Brings Life Eternally*. Goal: people have fun while learning about the LORD.
 
 A 3D browser adventure that lets the player live through the story of the Bible, Genesis to Revelation, using the King James Version text.
 

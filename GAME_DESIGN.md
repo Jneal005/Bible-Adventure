@@ -1,5 +1,7 @@
 # Game design (summary)
 
+Title: **Bible: The Game** (J, 2026-12-18). Goal: people have fun while learning about the LORD.
+
 Full approved design, with reasoning and examples: [Game design document](https://claude.ai/artifact/XUxC5ptGChtqXJdHYLgCcH). This file is the working summary; keep both in step.
 
 ## Pillars (priority order)

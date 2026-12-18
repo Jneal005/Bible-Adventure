@@ -56,6 +56,16 @@ local list = Instance.new("UIListLayout")
 list.Padding = UDim.new(0, 4)
 list.Parent = panel
 
+local title = Instance.new("TextLabel")
+title.BackgroundTransparency = 1
+title.Size = UDim2.new(1, 0, 0, 24)
+title.Font = Enum.Font.GothamBold
+title.TextSize = 18
+title.TextXAlignment = Enum.TextXAlignment.Left
+title.TextColor3 = color("red")
+title.Text = "Bible: The Game"
+title.Parent = panel
+
 local rows = {
 	{ "Move", "W A S D / arrows" },
 	{ "Run", "Hold Shift" },

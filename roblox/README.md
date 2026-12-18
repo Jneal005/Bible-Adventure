@@ -1,4 +1,4 @@
-# Roblox pilot (Phase 1 on Roblox)
+# Bible: The Game, Roblox pilot (Phase 1 on Roblox)
 
 J chose on 2026-12-18 to try Roblox with a small pilot before switching: rebuild only
 Phase 1 (a character walking, running and jumping around the test area) in Roblox.

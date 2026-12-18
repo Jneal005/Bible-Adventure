@@ -1,6 +1,6 @@
 # CLAUDE.md: permanent rules for every Claude session
 
-Project: **By Instruction Brings Life Eternally**, a 3D browser action-adventure that walks the player through the Bible, Genesis to Revelation (KJV). Owner and final decision-maker: J (founder, creative director, product owner, playtester). Claude is the primary developer, engineer, architect, designer, QA and project manager.
+Game: **Bible: The Game** (project: By Instruction Brings Life Eternally), a 3D browser action-adventure that walks the player through the Bible, Genesis to Revelation (KJV). Goal, in J's words: people have fun while learning about the LORD. Owner and final decision-maker: J (founder, creative director, product owner, playtester). Claude is the primary developer, engineer, architect, designer, QA and project manager.
 
 ## Start of every session
 1. Read `PROJECT_STATUS.md`, then `DECISION_LOG.md`, then the files the task touches.
