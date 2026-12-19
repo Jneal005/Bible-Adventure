@@ -12,6 +12,9 @@ Lands.ALL = {
 	homestead = require("./Homestead") :: any,
 	nod = require("./Nod") :: any,
 	shinar = require("./Shinar") :: any,
+	valley = require("./Valley") :: any,
+	hold = require("./Hold") :: any,
+	ararat = require("./Ararat") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.

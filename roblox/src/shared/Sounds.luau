@@ -47,6 +47,7 @@ Sounds.AROUND = {
 	inside = { rain = 0.34, under = 0.06 },
 	afloat = { waves = 0.16, under = 0.14 },
 	after = { dry = 0.2, waves = 0.05 },
+	far = { crowd = 0.07, dry = 0.14 }, -- the towns of GEN 6:11, with no words
 	city = { crowd = 0.22, dry = 0.08 },
 	hush = { dry = 0.1 },
 	none = {},

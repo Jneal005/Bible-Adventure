@@ -35,8 +35,8 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 - Episode 1 (Genesis 1:1-2:3), Let there be light: built. Claude played all seven days in Studio on 2026-12-19 with real keys. The three openings in the clouds and following the flock were passed by script. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
 - Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
 
-## Genesis 4-11 (Phase 8, started)
-- Episodes 4 (Two brothers) and 6 (The tower): built, tested and played in Studio. Episode 5 (Noah): written and checked against the KJV; being built.
+## Genesis 4-11 (Phase 8)
+- Episodes 4 (Two brothers), 5 (The ark) and 6 (The tower): built, tested and played in Studio. They follow on from Genesis 1-3 at the story stone, and each scene is a save point. Waiting for J to review; not published.
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).

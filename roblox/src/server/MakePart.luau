@@ -26,6 +26,11 @@ return function(shape: string, size: { number }, at: { number }, color: string, 
 		part.Size = Vector3.new(h, w, d)
 		local side = if math.abs(along.Y) > 0.9 then Vector3.zAxis else Vector3.yAxis
 		part.CFrame = CFrame.fromMatrix(pos, along, side:Cross(along).Unit)
+	elseif shape == "Corner" then
+		-- One quarter of a pyramid; the axis points from its middle to the top.
+		part.Shape = Enum.PartType.CornerWedge
+		part.Size = Vector3.new(w, h, d)
+		part.CFrame = CFrame.new(pos) * CFrame.Angles(0, math.atan2(along.X, along.Z) - math.atan2(1, -1), 0)
 	else
 		part.Size = Vector3.new(w, h, d)
 		part.CFrame = if axis then CFrame.fromMatrix(pos, along:Cross(Vector3.zAxis).Unit, along) else CFrame.new(pos)

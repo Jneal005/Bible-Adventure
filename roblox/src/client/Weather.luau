@@ -7,9 +7,12 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local S = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TestAreaLayout")).STUDS_PER_METRE
 
+local Lands = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Lands"))
+
 local Weather = {}
 
-local RATES = { rain = 260, heavy = 620 } :: { [string]: number }
+local RATES = { rain = 260, heavy = 620, window = 420 } :: { [string]: number }
+local FIXED = { window = { land = "hold", at = { 0, 26, 17 } } } :: { [string]: any } -- it falls only there
 
 local cloud = Instance.new("Part")
 cloud.Name = "Rain"
@@ -29,13 +32,15 @@ drops.Rate = 0
 drops.Parent = cloud
 
 local following: RBXScriptConnection? = nil
+local fixed: Vector3? = nil
 function Weather.set(name: string?)
 	local rate = if name then RATES[name] else 0
 	drops.Rate = rate
+	fixed = if name and FIXED[name] then Vector3.new(Lands.point(FIXED[name].land, FIXED[name].at)) * S else nil
 	if rate > 0 and not following then
 		cloud.Parent = workspace
 		following = RunService.PreRender:Connect(function()
-			cloud.Position = workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 8 * S, 0)
+			cloud.Position = fixed or workspace.CurrentCamera.CFrame.Position + Vector3.new(0, 8 * S, 0)
 		end)
 	elseif rate == 0 and following then
 		following:Disconnect()

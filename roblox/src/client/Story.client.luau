@@ -182,6 +182,7 @@ end)
 
 local show: { [string]: (any) -> () } = {}
 local plain = false -- in this scene God's words are not heard by the player
+local verses = 0 -- how many have been read out
 local scenes = 0 -- goes up with every new scene, and when the story is left
 
 -- A verse in two parts: what comes before the player's own words, and those.
@@ -220,9 +221,16 @@ function show.verse(view)
 		end)
 	end
 	local citation = Verses.cite(view.ref) .. ", " .. Verses.translation
+	verses += 1
+	local this = verses
 	local function go()
 		shut()
 		remote:FireServer("next", view.n)
+		task.delay(1.5, function()
+			if verses == this then -- something other than a verse comes next
+				shine(false)
+			end
+		end)
 	end
 	if view.own then -- the player's own words, as the one thing to say
 		local before, said = parted(text, view.own.from)

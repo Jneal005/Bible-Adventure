@@ -168,7 +168,7 @@ function Act.scene(view: any)
 	Sets.only(view.show or {})
 	Troupe.confused = view.confused == true
 	Troupe.still = false
-	Troupe.set(view.cast)
+	Troupe.set(view.cast, view.dark)
 	Weather.set(view.weather)
 	close(view.close == true)
 	lurk(view.lurk)

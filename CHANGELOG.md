@@ -2,6 +2,9 @@
 
 ## Genesis 4-11 (in progress, not published)
 - New: episode 4, "Two brothers" (Genesis 4:1-16). You keep the flock as Abel, find a stray lamb and bring an offering. Then you are Cain: the warning, the question, the dry ground, and the walk east to the land of Nod. The killing is never shown or played.
+- New: episode 5, "The ark" (Genesis 6:5-9:17). You are Japheth. You help build the ark at its full size, pitch it within and without, fill the stores and lead the animals in. The door shuts by itself. You live through the flood from inside, keep the daily round on three decks, see the raven and the dove sent out, lead the animals onto the mountain, and stand under the bow.
+- New: when a part ends, you are set before the story stone and told which part comes next.
+- Fixed: scenes that opened on a verse stayed dark; people kept their old places after time had passed; the light for God's words stayed on into the next task.
 - New: episode 6, "The tower" (Genesis 11:1-9). You make and burn bricks in the plain of Shinar, carry slime and bricks up a growing tower by ramp, ladder and great blocks, and then nobody understands you. You find your family by their cloth, their goats and their blue door, and leave the city together.
 - New: people who walk, flocks that follow you, carrying and hand work, rain, and scenery that changes as the story goes on.
 

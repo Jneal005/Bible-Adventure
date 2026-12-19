@@ -234,6 +234,20 @@ test("every scene asks only for things that exist", function()
 	end)
 end)
 
+test("no scene stays in the dark", function()
+	for id, scenes in Stage.SCENES do
+		for name, scene in scenes do
+			local lifts = not scene.dark or scene.rise or scene.hold
+			for _, steps in scene.beats do
+				for _, step in steps do
+					lifts = lifts or step.cue == "wake"
+				end
+			end
+			assert(lifts, id .. " " .. name .. " never grows light")
+		end
+	end
+end)
+
 test("the player's own words are cut from the verse in the right place", function()
 	local count = 0
 	for id, scenes in Stage.SCENES do

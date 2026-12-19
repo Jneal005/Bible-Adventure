@@ -221,12 +221,16 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
 	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, plain = scene.plain })
 	player:SetAttribute("Tool", scene.tool or "none")
-	if scene.place and (first or (scene.place ~= live.place and not scene.stay)) then
+	local away = scene.place ~= live.place or scene.rise -- a new morning finds the player back at their place
+	if scene.place and (first or (away and not scene.stay)) then
 		hold(player, false)
 		pause(player, live, 0.6) -- let the screen go dark first
 		if going(player, live) then
 			Travel.go(player, scene.place)
 		end
+	end
+	if scene.rise then
+		pause(player, live, 0.8) -- dark first, whether or not anyone was moved
 	end
 	live.place = scene.place
 	if going(player, live) then
@@ -235,6 +239,9 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	live.hold = scene.hold == true
 	if going(player, live) then
 		hold(player, live.hold)
+		if scene.rise then
+			remote:FireClient(player, { kind = "cue", cue = "wake", seconds = 2 })
+		end
 	end
 end
 
@@ -260,8 +267,8 @@ local function play(player: Player, live: Live)
 			data.story = nil
 			finish(player, live)
 			Session.save(player)
-			Travel.go(player, "home")
-			showMessage:FireClient(player, live.run.episode.title, "You have come to the end of this part. Your verses are kept in your journal.")
+			Travel.go(player, "stone") -- one key from the next part
+			showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
 			return
 		end
 		if step.scene ~= sceneId then

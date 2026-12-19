@@ -201,3 +201,22 @@ Played by Claude in Studio on J's PC, in a play session that was thrown away aft
 | Finishing the reflection returns the player to the test area with their own clothes and things | Passed |
 
 The first climb to the top level failed: the ledges were too easy to slip under. They are now solid blocks. That climb, the new standing place for GEN 11:5-7, and the families setting out in GEN 11:8 were changed after this playthrough and have not been seen yet. Between work spots I moved by script. Not done: listening to the sounds, two players, touch, gamepad.
+
+## 2026-12-19, Episode 5: The ark (Genesis 6:5-9:17)
+
+Played by Claude in Studio on J's PC, in play sessions that were thrown away afterwards. J's place and the published game were not changed.
+
+| Test | Result |
+| --- | --- |
+| All 17 logic test files | All passed |
+| All nine scenes, from GEN 6:5 to the reflection, verses in order | Passed |
+| Measuring, beams, pegs, pitch, door, stores (real keys; some walks moved by script) | Passed |
+| All ten kinds led in, seven or two of each; the ark filling | Passed, about 29 frames a second with all the animals |
+| The door shuts itself; the daily round on all three decks; ramps walked | Passed |
+| Raven, dove, olive leaf in her mouth, dove gone | Passed after fixes |
+| Covering removed, animals led out, altar, bow in the cloud, sitting with the family | Passed after fixes |
+| Ending leads to episode 6 by one key; leaving and coming back keeps the place | Passed |
+
+Found and fixed while playing: five scenes stayed dark; the player was left on another deck between scenes; the family stayed behind in the ark; the raven took the dove's place; stepped mountains; lamps far too orange; work places set on stall walls; birds flying with folded wings.
+
+Changed after it was last seen: the dove being sent out a second time (GEN 8:10) and the new places of the pitch jar, leak, water and sheep. Not done: listening to the sounds, two players, touch, gamepad, phones.

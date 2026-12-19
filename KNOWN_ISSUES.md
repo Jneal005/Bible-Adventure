@@ -19,3 +19,5 @@
 | The river sounds load but have not been listened to | Volume may need changing | Listen |
 | Practice ground: difficulty and accessibility choices are not saved between visits | Chosen again each time | Add to the save once J likes them |
 | Practice ground: players move their own characters, as Roblox does, so the server does not yet check for impossible speed | A cheater could outrun animals; health, strength and blows stay with the server | Before it is used in an episode |
+| Genesis 4-11: sounds not listened to; never played by two people, or with touch or a gamepad | May need changes | J to review; test with a second player |
+| Episode 5 runs at about 29 frames a second in the valley with all the animals, on J's busy PC | Below 60 fps there | Measure on a quiet PC |

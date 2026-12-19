@@ -26,6 +26,7 @@ export type Step = { [string]: any }
 export type Scene = {
 	place: string?, -- where the scene begins (Travel)
 	dark: boolean?, -- begins on a black screen
+	rise: boolean?, -- and it grows light before the first verse; otherwise a "wake" does it
 	hold: boolean?, -- the player stands still and can only look
 	stay: boolean?, -- goes on from where the player is; "place" is only for coming back later
 	wear: string?, -- a Costume outfit; nothing means "unseen", through Adam's own eyes
@@ -491,6 +492,7 @@ Stage.SCENES = {
 		},
 	},
 	ep04_two_brothers = require("./Stages/Ep04") :: any,
+	ep05_the_ark = require("./Stages/Ep05") :: any,
 	ep06_the_tower = require("./Stages/Ep06") :: any,
 } :: { [string]: { [string]: Scene } }
 

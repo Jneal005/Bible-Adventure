@@ -24,8 +24,8 @@ local function finish(model: Instance)
 				part.Material, part.CastShadow = Enum.Material.SmoothPlastic, false
 				if part:GetAttribute("Light") == nil and not (part.Parent :: Instance):FindFirstChild("Glow") then
 					local light = Instance.new("PointLight")
-					light.Color = Color3.fromRGB(Palette.rgb("flameLight"))
-					light.Range, light.Brightness, light.Shadows = glow * S, 0.9, false
+					light.Color = if part.Name == "Lamp" then Color3.fromRGB(255, 244, 228) else Color3.fromRGB(Palette.rgb("flameLight"))
+					light.Range, light.Brightness, light.Shadows = glow * S, if part.Name == "Lamp" then 0.5 else 0.9, false
 					light.Parent = part
 					local mark = Instance.new("BoolValue") -- one light for each group of flames
 					mark.Name = "Glow"

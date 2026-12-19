@@ -86,6 +86,28 @@ return function(): any
 		return (v - math.floor(v)) * 2 - 1
 	end
 
+	-- A far mountain at x, y, z: a ridge of rough peaks turned every way, with
+	-- snow on the higher ones.
+	function kit.mountain(x: number, y: number, z: number, wide: number, tall: number, seed: number)
+		local function cone(cx: number, cz: number, base: number, w: number, h: number, angle: number, light: string, dark: string)
+			for k = 0, 3 do
+				local a = angle + (k + 0.5) * math.pi / 2
+				local dx, dz = math.sin(a), math.cos(a)
+				local far = w / 4 * math.sqrt(2)
+				add("Corner", { w / 2, h, w / 2 }, { cx + dx * far, base + h / 2, cz + dz * far }, if k % 2 == 0 then light else dark, { axis = { -dx * flip, 0, -dz * flip } })
+			end
+		end
+		for i, part in { { 0, 0, 1, 1 }, { 0.34, 0.07, 0.72, 0.8 }, { -0.36, -0.05, 0.6, 0.78 }, { 0.62, -0.06, 0.4, 0.6 } } do
+			local side = if uneven(seed) > 0 then 1 else -1
+			local angle = uneven(seed * 7 + i) * math.pi
+			local cx, cz = x + part[1] * wide * side, z + part[2] * wide
+			local h, w = tall * part[3] * (1 + 0.1 * uneven(seed + i)), wide * part[4]
+			cone(cx, cz, y, w, h, angle, "rock", "rockDark")
+			if part[3] > 0.5 then
+				cone(cx, cz, y + h * 0.66, w * 0.37, h * 0.37, angle + 0.5, "snow", "snowShade")
+			end
+		end
+	end
 	-- A tuft of half-dry grass at x, z (world metres): soft leaf-shaped blades,
 	-- tall in the middle, lower and leaning outside.
 	function kit.tuft(x: number, z: number, seed: number)

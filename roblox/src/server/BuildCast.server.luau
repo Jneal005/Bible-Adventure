@@ -57,9 +57,11 @@ for name, draw in {
 		draw(kit)
 	end)
 end
-make("flying", function(kit)
-	Animals.drawOne(kit, "flying", 0, 0, 0, 1)
-end)
+for _, kind in { "flying", "raven", "dovewing", "doveleaf" } do
+	make(kind, function(kit)
+		Animals.drawOne(kit, kind, 0, 0, 0, 1)
+	end)
+end
 for who in Folk.WHO do
 	make(who, function(kit)
 		kit.start(who, 0, 0)

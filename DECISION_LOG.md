@@ -93,6 +93,14 @@
 | 2026-12-19 | Episode 6: strange speech is drawn as plain shapes, not letters of any real language | No real people or language is made the "confused" one |
 | 2026-12-19 | Episode 6: the tower is a stepped brick tower with three levels, and it is not shown falling | The text gives no shape, and says only that they left off to build |
 | 2026-12-19 | Episode 6: the ladder pulled away, the cloth, the goats and the blue door are added, and labelled as added | Gameplay for GEN 11:7-8 that changes nothing in the text |
+| 2026-12-19 | Episode 5: the player is Japheth, who says nothing | Scripture gives Japheth no words here |
+| 2026-12-19 | Episode 5: the ark is a plain long box of 300 x 50 x 30 cubits (a cubit taken as 45 cm), three stories, one door in the side, a window under the roof. Inside, only the middle 60 m can be walked | GEN 6:14-16. The text gives no bow or keel shape |
+| 2026-12-19 | Episode 5: "by sevens" is shown as seven of each | GEN 7:2-3 is read as seven or as seven pairs; we show the plain number and say nothing more. For J to review |
+| 2026-12-19 | Episode 5: clean beasts shown are sheep, goats and oxen; doves and storks come by sevens because GEN 7:3 says fowls by sevens | The text does not list the kinds |
+| 2026-12-19 | Episode 5: the flood is seen only through the window, with rain, sea and sound; nobody is shown in the water | Weight without anything graphic |
+| 2026-12-19 | Episode 5: the door closes by itself, with no hand or figure shown | "And the LORD shut him in" (GEN 7:16) |
+| 2026-12-19 | Episode 5: the daily round, the leak, the stores' places and the family's wives standing by are added, and labelled as added. The mountain is not named | The text says only "the mountains of Ararat" |
+| 2026-12-19 | Episode 5: no length is given for the building of the ark | The text does not plainly say |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

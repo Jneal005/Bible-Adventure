@@ -26,6 +26,9 @@ Animals.KINDS = {
 	tortoise = { speed = 0.07, room = 1.4, graze = 0.3, long = 0.35, stride = 0.1 },
 	dove = { speed = 0.3, room = 1.1, graze = 0.9, long = 0.3, stride = 0.1 },
 	stork = { speed = 0.5, room = 2.6, graze = 0.9, long = 0.9, stride = 0.4 },
+	raven = { speed = 6, room = 26, graze = 0, long = 0.5, stride = 1 }, -- these three only in GEN 8
+	dovewing = { speed = 6, room = 26, graze = 0, long = 0.4, stride = 1 },
+	doveleaf = { speed = 6, room = 26, graze = 0, long = 0.4, stride = 1 },
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -460,6 +463,34 @@ function draw.flying(kit, part)
 		kit.ball({ 0.85, 0.06, 0.42 }, { side * 0.48, 0.05, 0.04 }, "white")
 		kit.ball({ 0.8, 0.05, 0.3 }, { side * 0.95, 0.05, -0.06 }, "hoof")
 	end
+end
+
+-- A small bird on the wing. Its middle is at height 0.
+local function small(kit: Kit, part: any, size: number, body: string, wing: string, beak: string)
+	part("body")
+	kit.ball({ 0.16 * size, 0.15 * size, 0.36 * size }, { 0, 0, 0 }, body)
+	kit.ball({ 0.11 * size, 0.11 * size, 0.12 * size }, { 0, 0.05 * size, 0.2 * size }, body)
+	kit.ball({ 0.03 * size, 0.03 * size, 0.1 * size }, { 0, 0.04 * size, 0.28 * size }, beak)
+	kit.ball({ 0.15 * size, 0.03 * size, 0.24 * size }, { 0, 0, -0.24 * size }, wing)
+	for _, side in { -1, 1 } do
+		part(if side < 0 then "wingL" else "wingR", { side * 0.05 * size, 0.03 * size, 0 })
+		kit.ball({ 0.44 * size, 0.04 * size, 0.22 * size }, { side * 0.26 * size, 0.03 * size, 0.02 * size }, wing)
+		kit.ball({ 0.3 * size, 0.03 * size, 0.15 * size }, { side * 0.48 * size, 0.03 * size, -0.04 * size }, body)
+	end
+end
+function draw.raven(kit, part)
+	small(kit, part, 1.5, "hoof", "horn", "hoof")
+end
+function draw.dovewing(kit, part)
+	small(kit, part, 1.1, "white", "dove", "beak")
+end
+function draw.doveleaf(kit, part) -- "in her mouth was an olive leaf pluckt off" (GEN 8:11)
+	part("body")
+	kit.rod({ -0.14, 0.03, 0.36 }, { 0.14, 0.05, 0.36 }, 0.01, "bark", true)
+	for k = 0, 4 do
+		kit.ball({ 0.05, 0.12, 0.03 }, { -0.12 + k * 0.06, 0.04 + (if k % 2 == 0 then 0.06 else -0.06), 0.37 }, if k % 2 == 0 then "leaf" else "leafLight")
+	end
+	small(kit, part, 1.1, "white", "dove", "beak")
 end
 
 -- Draws one animal at a place; "index" ties its parts together.

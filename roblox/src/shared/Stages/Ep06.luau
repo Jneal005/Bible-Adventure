@@ -201,6 +201,7 @@ return {
 		wear = "own",
 		land = LAND,
 		dark = true,
+		rise = true,
 		around = "city",
 		done = { "yard", "kiln", "tar" },
 		show = { "shinar_city" },
@@ -229,6 +230,7 @@ return {
 	s4_came_down = {
 		place = "towerledge",
 		dark = true,
+		rise = true,
 		as = ME,
 		wear = "own",
 		land = LAND,

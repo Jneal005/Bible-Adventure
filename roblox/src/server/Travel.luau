@@ -42,6 +42,7 @@ Travel.PLACES = {
 		facing = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2] - 60) * S,
 		ownEyes = false,
 	},
+	stone = { at = Vector3.new(Layout.STORY_STONE[1], 0, Layout.STORY_STONE[2] - 1.5) * S, facing = Vector3.new(0, 0, 20) * S, ownEyes = false }, -- before the story stone
 	home = { at = Vector3.new(Layout.EDEN_WAY[1], 0, Layout.EDEN_WAY[2] - 1.6) * S, facing = Vector3.new(0, 0, 20) * S, ownEyes = false },
 } :: { [string]: Place }
 -- The newer lands list their own.

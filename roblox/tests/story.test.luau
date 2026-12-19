@@ -189,6 +189,14 @@ test("the story goes on where it was left, then to the next part", function()
 		all[one.id] = true
 	end
 	assert(Rules.next(nil, all).id == ready[1].id, "play it again")
+	local done = {} -- Genesis 1 to 11, one after another
+	for i, one in ready do
+		assert(Rules.next(nil, done).id == one.id)
+		done[one.id] = true
+		local words = Rules.farewell(done)
+		assert(if ready[i + 1] then string.find(words, ready[i + 1].title, 1, true) ~= nil else string.find(words, "so far") ~= nil)
+	end
+	assert(#ready == 6)
 	assert(Rules.next({ episode = "ep02_the_garden", scene = "gone" }, {}).id == ready[1].id)
 end)
 

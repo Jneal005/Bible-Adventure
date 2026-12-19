@@ -222,7 +222,7 @@ local function draw(mover: Mover, now: number)
 		stride = mover.phase,
 		swing = mover.swing * (if kind then 1 else 0.85),
 		graze = mover.head * (if kind then kind.graze else 0),
-		flap = if mover.fly then 0.15 + 0.65 * math.sin(now * 13 + mover.seed) else 0,
+		flap = if mover.fly and mover.swing > 0.05 then 0.15 + 0.65 * math.sin(now * 13 + mover.seed) else 0,
 		breathAt = now + mover.seed,
 	}, parts, frames)
 end
@@ -291,6 +291,11 @@ function Troupe.bring(one: any)
 	local id = idOf(one)
 	local land = one.land or "eden"
 	local mover = movers[id]
+	if mover and mover.land ~= land then -- the story has moved to another place
+		mover.model:Destroy()
+		movers[id] = nil
+		mover = nil :: any
+	end
 	if not mover then
 		count += 1
 		local model = source:WaitForChild(one.who):Clone() :: Model
@@ -400,8 +405,9 @@ function Troupe.face(at: At)
 	end
 end
 
--- Who is here for a scene: those named stay or come, and the rest go.
-function Troupe.set(list: { any })
+-- Who is here for a scene: those named stay or come, and the rest go. After a
+-- dark screen time has passed, so all begin at their own places.
+function Troupe.set(list: { any }, afresh: boolean?)
 	local wanted = {}
 	for _, one in list do
 		if Troupe.walks(one) then
@@ -409,7 +415,7 @@ function Troupe.set(list: { any })
 		end
 	end
 	for id, mover in movers do
-		if not wanted[id] then
+		if afresh or not wanted[id] then
 			mover.model:Destroy()
 			movers[id] = nil
 		end

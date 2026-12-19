@@ -185,6 +185,16 @@ function Rules.next(story: { episode: string, scene: string }?, finished: { [str
 	return ready[1], nil
 end
 
+-- What is said when a part ends.
+function Rules.farewell(finished: { [string]: boolean }): string
+	for _, episode in Rules.playable() do
+		if not finished[episode.id] then
+			return 'You have come to the end of this part. The story stone will take you on to "' .. episode.title .. '".'
+		end
+	end
+	return "You have come to the end of the story so far. Your verses are kept in your journal."
+end
+
 -- Returns a list of problems; empty means the staging fits its episode.
 function Rules.validate(episode: any, places: { [string]: any }, events: { [string]: boolean }): { string }
 	local problems = {}
