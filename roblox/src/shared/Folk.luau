@@ -21,6 +21,8 @@ export type Person = {
 	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
+	wig: boolean?, -- an Egyptian cut of black hair, with no scarf or shawl
+	collar: { string }?, -- rows of beads round the neck
 	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
 }
 
@@ -122,6 +124,45 @@ Folk.WHO = {
 	Driver = { tunic = "wool", skin = "skin6", beard = "hair", scarf = "yellow", holds = "stick", bands = { "red", "cloth" } },
 	Driver2 = { tunic = "woolLight", mantle = "woolTan", skin = "skin5", scarf = "cloth", holds = "stick", bands = { "cloth", "red" } },
 	CampBoy = { tunic = "woolLight", skin = "skin4", scale = 0.66, holds = "stick", bands = { "red", "cloth" } },
+	-- Genesis 37 to 40. The player is Joseph, seen only in others' dreams of him.
+	JacobOld = { tunic = "cloth", mantle = "indigo", skin = "skin3", hair = "white", beard = "white", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth", limp = true },
+	Reuben = { tunic = "woolTan", mantle = "red", skin = "skin4", beard = "hair", holds = "staff", bands = { "red", "indigo" }, scarf = "red" },
+	Judah = { tunic = "cloth", mantle = "yellow", skin = "skin4", beard = "hair", holds = "staff", bands = { "yellow", "red" }, scarf = "indigo" },
+	Brother1 = { tunic = "red", skin = "skin4", beard = "hair", bands = { "red", "cloth" }, scarf = "woolLight" },
+	Brother2 = { tunic = "woolTan", mantle = "indigo", skin = "skin5", beard = "hair", bands = { "cloth", "red" }, scarf = "cloth" },
+	Brother3 = { tunic = "wool", mantle = "yellow", skin = "skin4", beard = "hairLight", holds = "staff", bands = { "indigo", "yellow" }, scarf = "red" },
+	Brother4 = { tunic = "cloth", mantle = "woolDark", skin = "skin5", beard = "hair", bands = { "red", "cloth" }, scarf = "indigo" },
+	Brother5 = { tunic = "bluePale", mantle = "woolTan", skin = "skin3", bands = { "cloth", "red" } },
+	Brother6 = { tunic = "woolLight", mantle = "red", skin = "skin6", beard = "hair", holds = "staff", bands = { "indigo", "yellow" }, scarf = "yellow" },
+	Brother7 = { tunic = "yellow", mantle = "wool", skin = "skin4", bands = { "red", "cloth" }, scarf = "cloth" },
+	Brother8 = { tunic = "redPale", mantle = "indigo", skin = "skin5", beard = "hairLight", bands = { "cloth", "red" } },
+	BrotherCoat = { tunic = "wool", mantle = "yellow", skin = "skin4", beard = "hairLight", holds = "coat", bands = { "cloth", "red" }, scarf = "red" },
+	Benjamin = { tunic = "bluePale", skin = "skin3", scale = 0.55, bands = { "red" } },
+	CertainMan = { tunic = "woolLight", mantle = "bluePale", skin = "skin5", hair = "dove", beard = "dove", holds = "stick", bands = { "cloth", "indigo" }, scarf = "woolTan" },
+	Ishmeelite1 = { tunic = "indigo", mantle = "woolTan", skin = "skin5", beard = "hair", holds = "stick", bands = { "yellow", "cloth", "yellow" }, scarf = "cloth" },
+	Ishmeelite2 = { tunic = "yellow", mantle = "woolDark", skin = "skin6", beard = "hair", holds = "stick", bands = { "red", "indigo" }, scarf = "red" },
+	Midianite1 = { tunic = "redPale", mantle = "indigo", skin = "skin5", beard = "hair", bands = { "cloth", "yellow" }, scarf = "yellow" },
+	Midianite2 = { tunic = "woolLight", mantle = "red", skin = "skin4", beard = "hairLight", holds = "staff", bands = { "indigo", "cloth" }, scarf = "indigo" },
+	-- Egypt: white linen, and wigs for people of rank.
+	Potiphar = { tunic = "linen", skin = "skin5", wig = true, collar = { "turquoise", "gold", "indigo" }, holds = "stick", bands = { "gold" } },
+	PotipharsWife = { tunic = "linen", skin = "skin4", wig = true, woman = true, collar = { "red", "turquoise", "gold" } },
+	EgServant1 = { tunic = "linen", skin = "skin5", wig = true },
+	EgServant2 = { tunic = "linenShade", skin = "skin6", wig = true, holds = "basket" },
+	EgServant3 = { tunic = "linen", skin = "skin4", wig = true, holds = "pitcher" },
+	EgMaid1 = { tunic = "linen", skin = "skin5", wig = true, woman = true, collar = { "turquoise" } },
+	EgMaid2 = { tunic = "linenShade", skin = "skin6", wig = true, woman = true, holds = "basket" },
+	EgGuard = { tunic = "linenShade", skin = "skin6", wig = true, holds = "staff", collar = { "leather" } },
+	EgGuard2 = { tunic = "linen", skin = "skin5", wig = true, holds = "staff", collar = { "leather" } },
+	EgReaper1 = { tunic = "linenShade", skin = "skin6", wig = true, holds = "stick" },
+	EgReaper2 = { tunic = "linen", skin = "skin5", wig = true, holds = "basket" },
+	PrisonKeeper = { tunic = "linen", skin = "skin6", wig = true, beard = "wig", holds = "stick", collar = { "indigo", "leather" } },
+	Butler = { tunic = "linen", skin = "skin5", wig = true, collar = { "gold", "red", "gold" }, bands = { "red" } },
+	Baker = { tunic = "linen", skin = "skin4", wig = true, collar = { "gold", "indigo" }, bands = { "yellow" } },
+	Prisoner1 = { tunic = "woolLight", skin = "skin5", beard = "hair" },
+	Prisoner2 = { tunic = "woolTan", skin = "skin6" },
+	Prisoner4 = { tunic = "woolDark", skin = "skin5", beard = "hairLight" },
+	Prisoner5 = { tunic = "linenShade", skin = "skin6", wig = true },
+	Prisoner3 = { tunic = "wool", skin = "skin4", hair = "dove", beard = "dove" },
 } :: { [string]: Person }
 
 function Folk.draw(kit: any, who: string)
@@ -152,6 +193,9 @@ function Folk.draw(kit: any, who: string)
 		turned({ { low, r }, { low + 0.05, r } }, color, 0.06)
 	end
 	ball({ 0.5, 0.19, 0.29 }, { 0, 1.285, 0 }, it.tunic)
+	for k, color in it.collar or {} do
+		turned({ { 1.32 + k * 0.022, 0.2 - k * 0.028 }, { 1.348 + k * 0.022, 0.185 - k * 0.028 } }, color, 0.05)
+	end
 	if it.skins then
 		for k = 0, 9 do
 			local a = math.pi * 2 * k / 10
@@ -208,7 +252,12 @@ function Folk.draw(kit: any, who: string)
 		rod({ -0.16, 1.3, 0.12 }, { -0.16, 1.0, -0.4 }, 0.02, "straw", true)
 		rod({ 0.16, 1.3, 0.12 }, { 0.16, 1.0, -0.4 }, 0.02, "straw", true)
 	end
-	if it.holds == "basket" then
+	if it.holds == "coat" then -- "his coat of many colours" (GEN 37:23), carried over the arms
+		part("body")
+		for k = 0, 5 do
+			kit.add("Block", { 0.12, 0.62, 0.1 }, { -0.3 + k * 0.12, 0.82, 0.36 }, ({ "red", "yellow", "indigo", "cloth", "redPale", "turquoise" })[k + 1])
+		end
+	elseif it.holds == "basket" then
 		part("body")
 		kit.add("Cylinder", { 0.42, 0.17, 0.42 }, { 0, 0.93, 0.36 }, "straw")
 		for k = 0, 5 do
@@ -226,7 +275,14 @@ function Folk.draw(kit: any, who: string)
 		rod({ side * 0.036, 1.662, 0.152 * big }, { side * 0.108, 1.655, 0.134 * big }, 0.009, hair, true)
 	end
 	ball({ 0.05, 0.07, 0.06 }, { 0, 1.545, 0.163 * big }, skin)
-	if it.woman then
+	if it.wig then
+		ball({ 0.385 * big, 0.25 * big, 0.375 * big }, { 0, 1.715, -0.03 }, "wig")
+		ball({ 0.35, 0.36, 0.2 }, { 0, 1.55, -0.1 }, "wig")
+		for _, side in { -1, 1 } do
+			ball({ 0.1, if it.woman then 0.42 else 0.28, 0.2 }, { side * 0.175, if it.woman then 1.5 else 1.56, -0.02 }, "wig")
+		end
+		rod({ -0.12, 1.69, 0.145 }, { 0.12, 1.69, 0.145 }, 0.03, "wig")
+	elseif it.woman then
 		local shawl = it.mantle or hair
 		ball({ 0.31, 0.15, 0.22 }, { 0, 1.71, 0.065 }, hair)
 		ball({ 0.41, 0.43, 0.37 }, { 0, 1.62, -0.055 }, shawl)

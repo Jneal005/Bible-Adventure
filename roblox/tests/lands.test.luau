@@ -15,6 +15,7 @@ local Sounds = require("../src/shared/Sounds")
 local Costume = require("../src/shared/Costume")
 local Verses = require("../src/shared/Verses")
 local KJV = require("../src/shared/Scripture/KJV")
+local Naming = require("../src/shared/Naming")
 
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
@@ -222,6 +223,13 @@ test("every scene asks only for things that exist", function()
 	end
 	local function someone(one: any, where: string)
 		assert(Folk.WHO[one.who] or Animals.KINDS[one.who], where .. ": " .. tostring(one.who))
+		if not Folk.WHO[one.who] then
+			local made = one.who == "flying" or table.find(Animals.STORY, one.who) ~= nil
+			for _, creature in Naming.CREATURES do
+				made = made or creature.kind == one.who
+			end
+			assert(made, where .. ": nobody makes a " .. one.who .. " (Animals.STORY)")
+		end
 		assert(one.at and Lands.ALL[one.land], where)
 		for _, line in one.says or {} do
 			local problem = Content.line(line)

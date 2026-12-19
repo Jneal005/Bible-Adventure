@@ -46,6 +46,11 @@ Animals.KINDS = {
 	goatspeck = { speed = 0.6, room = 2.4, graze = 0.95, long = 1.1, stride = 0.5 },
 	wolf = { speed = 0.8, room = 3, graze = 0.4, long = 1.4, stride = 0.7 }, -- "that which was torn of beasts" (GEN 31:39); it only runs away
 	angel = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true }, -- GEN 28:12, in a dream; not an animal, but moved the same way
+	-- The dreams of GEN 37; not animals, but they bow and are moved the same way.
+	sheaf = { speed = 1, room = 1, graze = 0, long = 1, stride = 2 },
+	dreamsun = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true },
+	dreammoon = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true },
+	dreamstar = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true },
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -249,7 +254,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -471,6 +476,42 @@ function draw.angel(kit, part)
 	for k = first, #kit.specs do
 		kit.specs[k].name = "Glory"
 	end
+end
+
+-- A sheaf of barley, bound in the middle (GEN 37:7).
+function draw.sheaf(kit, part)
+	part("body")
+	for k = 0, 11 do
+		local a = k * math.pi / 6
+		local x, z = math.cos(a), math.sin(a)
+		kit.rod({ x * 0.3, 0, z * 0.3 }, { x * 0.1, 0.62, z * 0.1 }, 0.06, if k % 2 == 0 then "straw" else "barley", true)
+		kit.rod({ x * 0.1, 0.6, z * 0.1 }, { x * 0.36, 1.35, z * 0.36 }, 0.05, if k % 2 == 0 then "barley" else "straw", true)
+		kit.ball({ 0.13, 0.3, 0.13 }, { x * 0.4, 1.45, z * 0.4 }, "barley")
+	end
+	kit.ball({ 0.6, 0.6, 0.6 }, { 0, 1.2, 0 }, "barley")
+	kit.add("Cylinder", { 0.34, 0.12, 0.34 }, { 0, 0.62, 0 }, "bark")
+end
+-- GEN 37:9, "the sun and the moon and the eleven stars". Each stands well above
+-- the point it bows about, so that its whole light comes down.
+local function shine(kit: any, part: any, size: number, high: number, rays: number)
+	part("body")
+	kit.add("Ball", { size, size, size }, { 0, high, 0 }, "glory", { name = "Glory" })
+	for k = 1, rays do
+		local a = k * math.pi * 2 / rays
+		kit.add("Ball", { size * 0.12, size * 0.62, size * 0.12 }, { math.sin(a) * size * 0.75, high + math.cos(a) * size * 0.75, 0 }, "flameLight", { axis = { math.sin(a), math.cos(a), 0 }, name = "Glory" })
+	end
+end
+function draw.dreamsun(kit, part)
+	shine(kit, part, 5, 7, 12)
+	kit.add("Ball", { 5.3, 5.3, 4 }, { 0, 7, 0 }, "gold", { name = "Glory" })
+end
+function draw.dreammoon(kit, part)
+	part("body")
+	kit.add("Ball", { 3.6, 3.6, 3.2 }, { 0, 6, 0 }, "snow", { name = "Glory" })
+	kit.add("Ball", { 3.1, 3.1, 0.6 }, { 0.5, 6.1, 1.4 }, "snowShade", { name = "Glory" })
+end
+function draw.dreamstar(kit, part)
+	shine(kit, part, 0.9, 4, 5)
 end
 
 function draw.ox(kit, part)

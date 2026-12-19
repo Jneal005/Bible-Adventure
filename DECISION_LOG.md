@@ -141,3 +141,13 @@
 | 2026-12-19 | Episode 12: lambing, shearing and the night watch stand for Jacob's seven years; they are marked as added | GEN 31:38-40 describes this work |
 | 2026-12-19 | Episode 12: nothing is drawn of the wedding night; the feast fades to morning. The kisses of GEN 29:11 and 33:4 are read, not acted | Modest framing |
 | 2026-12-19 | Episode 12: the stones are gathered when GEN 31:46 says so, so the last passage of scene 4 is read in two parts | The order follows the text |
+| 2026-12-19 | Episode 13: the player is Joseph himself, and speaks only the verses | The story stays with him from Hebron to the prison |
+| 2026-12-19 | Episode 13: inside the pit the player sees through Joseph's own eyes | It makes the pit feel deep without anything harsh being shown |
+| 2026-12-19 | Episode 13: GEN 37:24-28 and the selling are seen from the pit and the road; Reuben is away at the sale | GEN 37:29 says he returned to the pit afterwards |
+| 2026-12-19 | Episode 13: both merchants' names in GEN 37:25-28 and 36 are kept as written, and added people of both names walk in the caravan | The text uses both names; the game does not explain it |
+| 2026-12-19 | Episode 13: the dipping of the coat (GEN 37:31) is read and only seen far off | No blood is shown |
+| 2026-12-19 | Episode 13: all the dreams use one quiet plain under a dark sky | Added scenery; the dreams' contents follow the verses |
+| 2026-12-19 | Episode 13: "Flee" is the only choice in GEN 39:12; the garment is left on the floor. Potiphar's wife keeps her distance and is modestly dressed | Follows the text, for all ages |
+| 2026-12-19 | Episode 13: a warm light on the ground marks where the LORD made the work prosper (GEN 39:3, 5) | Marked as added; God is not drawn |
+| 2026-12-19 | Episode 13: the prison stands within the estate | GEN 40:3 puts the ward in the house of the captain of the guard |
+| 2026-12-19 | Episode 13: the baker's end (GEN 40:22) is read only | All ages |

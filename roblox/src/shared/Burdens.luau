@@ -69,6 +69,17 @@ Burdens.draw = {
 			kit.ball({ 0.38, 0.07, 0.38 }, { 0.03 * k, 0.05 + k * 0.05, 0 }, "barley")
 		end
 	end,
+	grapes = function(kit)
+		for k = 0, 6 do
+			kit.ball({ 0.14, 0.14, 0.14 }, { ({ 0, -0.1, 0.1, 0, -0.06, 0.06, 0 })[k + 1], 0.1 - k // 3 * 0.1, 0.04 * (k % 2) }, "grapeFruit")
+		end
+		kit.ball({ 0.26, 0.05, 0.2 }, { 0, 0.2, 0 }, "vineLeaf")
+	end,
+	sheaf = function(kit)
+		for k = -2, 2 do
+			kit.rod({ -0.5, 0.05 * k, 0.03 * (k % 2) }, { 0.5, 0.07 * k, 0.03 * (k % 2) }, 0.05, if k % 2 == 0 then "barley" else "straw", true)
+		end
+	end,
 	milk = function(kit)
 		jar(kit, "brick", "white")
 	end,

@@ -74,6 +74,15 @@ Land.SPOTS = {
 	{ id = "drawwater", group = "drink", at = { 11, 35.4 }, object = "Well", action = "Draw water", hold = 1, gives = "water", reach = 3 },
 	{ id = "pour1", group = "drink", at = { 14.6, 33.6 }, object = "Trough", action = "Pour it in", takes = "water" },
 	{ id = "pour2", group = "drink", at = { 15.6, 36.6 }, object = "Second trough", action = "Pour it in", takes = "water", after = "pour1", says = { text = "The sheep push their noses in, all along the stone.", label = ADDED } },
+	-- Joseph among his brethren at Hebron (GEN 37:2-4), and looking for them at
+	-- Shechem (GEN 37:14-15).
+	{ id = "hebronbread", group = "hebronmeal", at = { -46, 53 }, object = "Bread", action = "Take the basket", gives = "bread", reach = 3 },
+	{ id = "hebronbro1", group = "hebronmeal", at = { -37, 60 }, object = "Your brothers", action = "Offer them bread", takes = "bread", reach = 3.4, says = { text = "They take it. Nobody says your name, and nobody makes room.", label = ADDED }, sends = { cue = "go", id = "bro", group = true, path = { { -33, 66 } }, pace = 1.2, apart = 1 } },
+	{ id = "hebronbro2", group = "hebronmeal", at = { -44, 62 }, object = "Two more brothers", action = "Offer them bread", takes = "bread", after = "hebronbro1", reach = 3.4, says = { text = "They look at the coat, and not at you. Then they turn their backs.", label = ADDED }, sends = { cue = "face", at = { -60, 80 } } },
+	{ id = "hebronflock", group = "hebronsheep", at = { -26, 56 }, object = "The flock", action = "Call them", reach = 4.4, sound = "bleat", sends = { cue = "follow", id = "sheepj", group = true } },
+	{ id = "shechemash", group = "shechem", at = { -44, -38 }, object = "A hearth", action = "Feel the ashes", hold = 0.6, reach = 3, says = { text = "Cold. Two days old, or three.", label = ADDED } },
+	{ id = "shechemtrack", group = "shechem", at = { -24, -54 }, object = "Trampled grass", action = "Look at the tracks", hold = 0.6, reach = 3.2, after = "shechemash", says = { text = "Sheep went this way. And that way, and back again.", label = ADDED } },
+	{ id = "shechemcall", group = "shechem", at = { -12, -38 }, object = "Open country", action = "Call out", hold = 0.6, reach = 3.4, after = "shechemtrack", says = { text = "Only the hills answer.", label = ADDED } },
 } :: { any }
 for n = 1, 3 do
 	table.insert(Land.SPOTS, { id = "heap" .. n, group = "stones", at = { Land.RISE[1] + 3.2 + n * 0.5, Land.RISE[2] + 2.6 - n * 0.4 }, object = "Where Abram builds", action = "Set it down", takes = "stone", reach = 3.4, after = if n > 1 then "heap" .. n - 1 else nil, sound = "tap" })
@@ -116,6 +125,9 @@ Land.SETS = {
 	lots = { at = { 24, -6 }, draw = tents({ { 22, -10, 2 }, { 27, 2, 8 } }, { 24, -6 }) },
 	lotsplain = { at = { 80, 22 }, draw = tents({ { 79, 18, 2 }, { 82, 28, 8 } }, { 80, 22 }) }, -- pitched below (GEN 13:12)
 	mamre = { at = Land.MAMRE, draw = tents({ { -50, 50, 3 }, { -42, 44, 4 }, { -52, 60, 5 } }, Land.MAMRE) },
+	shechemhearth = { at = { -44, -38 }, draw = function(kit: any)
+		Camp.hearth(kit, false)
+	end },
 	mamrefire = { at = { -40, 56 }, draw = function(kit: any)
 		Camp.hearth(kit, true)
 	end },

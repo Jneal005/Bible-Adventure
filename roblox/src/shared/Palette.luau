@@ -147,6 +147,13 @@ local Palette = {
 	brickDark = "#a8835b",
 	roofTan = "#cfb07f",
 	doorBlue = "#3f7fa6",
+	-- Egypt, Genesis 37 onward
+	linen = "#f7f1e1",
+	linenShade = "#e2d8c0",
+	lime = "#f3ead3", -- whitewashed mud brick
+	limeShade = "#ddd0b2",
+	wig = "#2f2624",
+	turquoise = "#4aa79b",
 	bow1 = "#e0574b",
 	bow2 = "#ef9a45",
 	bow3 = "#f4d75a",

@@ -332,3 +332,18 @@ Played from beginning to end in Studio on J's PC with real keys, in parts. Some 
 | All 18 logic test files; 903 verses against the KJV text | Passed |
 
 **Not tested:** the corrected goals for leading each band, the turn of the view as the asses cross, and the longer reach of the far fire (all changed after playing); sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 13 (Genesis 37, 39, 40)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: bread, flock, the two dreams | Passed after the sheaves, sun, moon and stars were made to appear (a missing entry; a new test now guards it) |
+| Scene 2: the tracks, the certain man | Passed |
+| Scene 3: Dothan, the pit, the rope, the caravan | Passed after the pit wall was rebuilt and the brothers moved to where they can be seen |
+| Scene 4: water, storehouses, the house and field, the flight, the accusation | Passed after the light was softened and moved into view |
+| Scene 5: the ward, the keys, both dreams, the third day, the last days, reflection | Passed after the vine was hidden from the baker's dream |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** sounds by ear; phone, gamepad; two players.

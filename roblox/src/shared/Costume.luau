@@ -20,7 +20,16 @@ export type Piece = { limb: string, shape: string, size: Point, at: Point, axis:
 -- What a story puts on the player instead of the villager's clothes. "unseen"
 -- draws nobody: before GEN 3:7 the player looks through Adam's own eyes. "own"
 -- is the clothing the player chose, for the families of GEN 6 onward.
-Costume.OUTFITS = { unseen = true, apron = true, coat = true, own = true }
+Costume.OUTFITS = { unseen = true, apron = true, coat = true, own = true, plain = true, colours = true, linen = true, garment = true }
+-- Clothing a story gives in the villager's own cut, whatever the player chose.
+-- GEN 37:3 says only "a coat of many colours"; Egypt's servants wear linen.
+-- "stripes" run round the cloth; "bare" leaves off the scarf.
+local DRESSED = {
+	plain = { tunic = "cloth", band = "indigo", bare = true },
+	colours = { tunic = "red", band = "yellow", bare = true, stripes = { "red", "yellow", "indigo", "cloth", "redPale", "turquoise" } },
+	linen = { tunic = "linen", band = "linenShade", bare = true },
+	garment = { tunic = "linen", band = "linenShade", mantle = "bluePale", bare = true }, -- GEN 39:12, until he leaves it
+} :: { [string]: { tunic: string, band: string, mantle: string?, bare: boolean?, stripes: { string }? } }
 
 function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 	if outfit == "unseen" then
@@ -28,6 +37,13 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 	end
 	local woman = look.figure == "woman"
 	local skin, tunic, mantle, band = Looks.color(look, "skin"), Looks.color(look, "tunic"), Looks.color(look, "mantle"), Looks.color(look, "band")
+	local given = if outfit then DRESSED[outfit] else nil
+	local wrapped, bare = true, outfit ~= nil
+	if given then
+		woman, outfit = false, nil
+		tunic, band, mantle, wrapped = given.tunic, given.band, given.mantle or mantle, given.mantle ~= nil
+	end
+	local stripes = if given then given.stripes else nil
 	local pieces: { Piece } = {}
 	local limb = "Head"
 
@@ -56,7 +72,8 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 		local h = (y1 - y0) / count
 		for k = 1, count do
 			local r = r0 + (r1 - r0) * (k - 0.5) / count
-			add("Cylinder", { r * 2, h, r * 2 }, { 0, y0 + h * (k - 0.5), 0 }, color)
+			local shown = if stripes and color == tunic then stripes[math.floor((y0 + h * (k - 0.5)) * 17) % #stripes + 1] else color
+			add("Cylinder", { r * 2, h, r * 2 }, { 0, y0 + h * (k - 0.5), 0 }, shown)
 		end
 	end
 
@@ -101,7 +118,7 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 				rod({ side * 0.008, 1.508, 0.172 }, { side * 0.066, 1.493, 0.155 }, 0.012, "hair")
 			end
 		end
-		if outfit then
+		if bare then
 			-- Bare-headed, with thick hair.
 			ball({ 0.39, 0.28, 0.38 }, { 0, 1.695, -0.035 }, "hair")
 			ball({ 0.35, 0.4, 0.2 }, { 0, 1.54, -0.11 }, "hair")
@@ -201,7 +218,7 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 			chain({ { side * 0.17, 1.33, 0.1 }, { side * 0.15, 1.2, 0.165 }, { side * 0.165, 1.02, 0.165 } }, 0.045, mantle)
 		end
 		ball({ 0.5, 0.72, 0.2 }, { 0, 1.1, -0.13 }, mantle)
-	else
+	elseif wrapped then
 		for i = 0, 2 do
 			local path = { { 0.23, 1.31, 0.09 }, { 0.13, 1.25, 0.18 }, { 0.0, 1.16, 0.212 }, { -0.11, 1.07, 0.185 }, { -0.19, 0.99, 0.09 }, { -0.2, 0.96, -0.04 } }
 			for _, at in path do
@@ -238,6 +255,11 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 		limb = name .. "UpperArm"
 		ball({ 0.18, 0.18, 0.19 }, { x, 0.085, 0 }, tunic)
 		rod({ x, 0.08, 0 }, { x, if woman then -0.13 else -0.04, 0 }, 0.082, tunic)
+		if stripes then
+			for k = 1, 3 do
+				add("Cylinder", { 0.172, 0.028, 0.172 }, { x, 0.08 - k * 0.035, 0 }, stripes[k + 1])
+			end
+		end
 		rod({ x, 0.06, 0 }, { x, -0.16, 0 }, 0.05, skin)
 		limb = name .. "LowerArm"
 		ball({ 0.1, 0.1, 0.1 }, { x, 0.12, 0 }, skin)
