@@ -5,6 +5,11 @@ _Last updated: 2026-12-19_
 ## Current phase
 **Phase 6: the Genesis 1-3 episodes, on Roblox** (`roblox/`), started when J said to keep going (2026-12-19). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
 
+## Release
+- J published Genesis 1-3 on 2026-12-19. One player per server is set.
+- **Not public yet** when last checked (2026-12-19, 05:18 UTC): Roblox listed it as private and unrated. Left for J: Roblox's content questions, then File > Manage Audience > Release publicly.
+- New features are paused until J says to go on.
+
 ## Completed
 - Phase 0: design, story outline (67 episodes), approval package; J approved.
 - Phase 1: Babylon.js + TypeScript + Vite project; daylight with shadows and fog; third-person character (walk, run, jump, turn to face movement); orbit camera (mouse drag, wheel zoom, Q/E keys, collides with walls); collisions on ground, walls, ramp, stairs, ledges, trees, well; fall-reset; controls help (H); fps readout; dev and production builds; unit and browser tests; GitHub Actions CI; project documents.
