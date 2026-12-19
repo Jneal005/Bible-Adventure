@@ -59,16 +59,26 @@ end
 -- own clothing. While nothing is worn nobody is drawn, and the player looks
 -- through their own eyes. A named man is a man; someone added, whose "as" begins
 -- with "the", may be either.
-local function wear(player: Player, as: string?, outfit: string?, witness: boolean?)
+local function wear(player: Player, as: string?, outfit: string?, witness: boolean?, small: number?)
+	local body = player.Character
+	if body and body:GetScale() ~= 1 then
+		body:ScaleTo(1) -- clothes are cut for a grown body
+	end
 	local look = table.clone(Session.get(player).look or Looks.DEFAULT)
 	if not as or not string.find(as, "^the ") then
 		look.figure = "man"
+	end
+	if small then
+		look.beard = "none" -- a child
 	end
 	local worn: string? = outfit or "unseen"
 	if worn == "own" then
 		worn = nil
 	end
 	Appearance.cast(player, as or "Adam", look, worn)
+	if body and small and outfit then
+		body:ScaleTo(small)
+	end
 	Travel.view(player, not witness and (outfit == nil or outfit == "unseen"))
 end
 
@@ -208,7 +218,8 @@ function act.choice(player, live, step)
 end
 
 function act.wear(player, live, step)
-	wear(player, Rules.scene(live.run.episode.id, step.scene).as, step.wear)
+	local scene = Rules.scene(live.run.episode.id, step.scene)
+	wear(player, scene.as, step.wear, nil, scene.small)
 	if step.tool then
 		player:SetAttribute("Tool", step.tool)
 	end
@@ -280,7 +291,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	end
 	live.place = scene.place
 	if going(player, live) then
-		wear(player, scene.as, scene.wear, scene.witness ~= nil)
+		wear(player, scene.as, scene.wear, scene.witness ~= nil, scene.small)
 	end
 	live.hold = scene.hold == true
 	if going(player, live) then
@@ -301,6 +312,9 @@ local function finish(player: Player, live: Live)
 	Signals.fire("work", player, nil)
 	Signals.fire("raid", player, nil)
 	player:SetAttribute("Tool", nil)
+	if player.Character and player.Character:GetScale() ~= 1 then
+		player.Character:ScaleTo(1)
+	end
 	Appearance.cast(player, nil)
 	remote:FireClient(player, { kind = "over" })
 	Session.showGoals(player, nil)

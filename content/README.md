@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json` | KJV text of all of Genesis (1,533 verses), keyed `"GEN 1:1"`, with its sources |
-| `episodes/ep01.json` ... `ep14.json` | Episodes 1-14: scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py NUM` |
+| `episodes/ep01.json` ... `ep22.json` | Episodes 1-14 and 16-22 (15, Job, is a side episode not yet written): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
-| `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
+| `../roblox/src/shared/Scripture/KJV.luau` and `KJVText/` | Generated: text of the verses the episodes use, a file for each book, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md` | Period-accuracy guide for Genesis, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -25,12 +25,12 @@ Run `python3 tools/content/build.py` after editing, and `python3 tools/content/b
 generated files are current. `luau roblox/tests/content.test.luau` checks the generated Luau loads and fits together.
 
 ## How the KJV text was checked
-Three independent public-domain copies of Genesis were compared verse by verse (all carry the 1769 standard text).
-The primary copy and the tie-break copy agree on every verse (ignoring the tie-break's "Lord" for "LORD" and its
-dashes). The third copy differs in 73 verses, where it modernises spelling ("thoroughly" for the KJV's "throughly",
-Gen 11:3), joins hyphenated names ("Bethel" for "Beth-el") or prints LORD where the KJV has "Lord" or "GOD"
-(for example Gen 6:5 "And GOD saw", Gen 15:2 "Lord GOD"). In each of those the two agreeing copies were used.
-Genesis 1-3 is identical in all three.
+`tools/content/import_kjv.py` compares three independent public-domain copies of each book (all carry the 1769
+standard text) and keeps a verse only when two of the three agree. One copy modernises spelling ("thoroughly" for the
+KJV's "throughly", Gen 11:3; "today" for "to day", Exo 32:29), joins hyphenated names ("Bethel" for "Beth-el") and
+prints LORD where the KJV has "Lord" or "GOD" (Gen 6:5 "And GOD saw"); the primary copy sometimes has a margin note
+glued onto the end of a verse (for example Exo 17:16, 32:11), which is cut off. Anything else stops the import for a
+person to decide. Genesis 1-3 is identical in all three.
 
 Licensing note: the KJV is public domain in most of the world. In the United Kingdom the Crown holds rights under
 letters patent, administered by Cambridge University Press; short quotations are commonly allowed, but a full-text
@@ -55,6 +55,12 @@ episode files until J reviews them.
 9. Left out for an all-ages audience and Roblox rules: Gen 19:4-11 (the men of Sodom at Lot's door) and 19:30-38 (Lot's daughters). Other gaps are scope only; every gap is listed in the episode file.
 10. First combat: the night raid of Gen 14:15, non-gory, with a stealth route.
 11. The three visitors (Gen 18) are hooded travellers; the game does not say which, if any, is the LORD. The wrestler at Peniel (Gen 32) is two dark shapes across the brook.
+
+## Exodus episodes 16-22 working defaults (2026-12-19, for J's review)
+12. One added Hebrew child is the player through Exodus, growing up across the episodes; Moses at the burning bush; Bezaleel's apprentice for the tabernacle.
+13. Left out: Exo 4:24-26 (the inn and Zipporah), genealogies and repeated laws; every gap is listed in the episode files.
+14. Second combat: Amalek at Rephidim (Exo 17), driven by Moses' raised hands, which the player cannot control.
+15. Never shown: the death of the firstborn, drowning soldiers, the Levites' slaughter (Exo 32:27-28), offerings being killed, inside the holy place. Exo 24:10 shows only the sapphire-like pavement.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |

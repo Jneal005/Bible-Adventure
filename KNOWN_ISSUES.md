@@ -25,3 +25,5 @@
 | Episode 8: the raid was played in Studio with scripted requests, not with real keys, a real controller or a thumb | Keys and buttons may feel wrong or clash | J to try it; keys are in Keys.RAID |
 | Episode 8: the raid's difficulty was set by tests and one scripted fight | May be too easy or too hard | J to try all three levels |
 | Episode 8: in the raid the allies' own fight is only seen from far off, as running | Small | Add when people get more movement |
+| Episode 16: played with scripted steps on keyboard layout only, not with a real controller, touch or an Xbox | Same shared controls as before, so the risk is small | J to try it |
+| Episode 16: the basket is larger than a real one for a baby would be | Small | Kept big so it is seen from the reeds; change if J wants |

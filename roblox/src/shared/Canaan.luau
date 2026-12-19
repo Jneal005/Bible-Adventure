@@ -87,7 +87,7 @@ Land.SPOTS = {
 	{ id = "hebronbro2", group = "hebronmeal", at = { -44, 62 }, object = "Two more brothers", action = "Offer them bread", takes = "bread", after = "hebronbro1", reach = 3.4, says = { text = "They look at the coat, and not at you. Then they turn their backs.", label = ADDED }, sends = { cue = "face", at = { -60, 80 } } },
 	{ id = "hebronflock", group = "hebronsheep", at = { -26, 56 }, object = "The flock", action = "Call them", reach = 4.4, sound = "bleat", sends = { cue = "follow", id = "sheepj", group = true } },
 	{ id = "shechemash", group = "shechem", at = { -44, -38 }, object = "A hearth", action = "Feel the ashes", hold = 0.6, reach = 3, says = { text = "Cold. Two days old, or three.", label = ADDED } },
-	{ id = "shechemtrack", group = "shechem", at = { -24, -54 }, object = "Trampled grass", action = "Look at the tracks", hold = 0.6, reach = 3.2, after = "shechemash", says = { text = "Sheep went this way. And that way, and back again.", label = ADDED } },
+	{ id = "shechemtrack", group = "shechem", at = { -24, -54 }, object = "Trampled grass", action = "Look at the tracks", hold = 0.6, reach = 3.2, after = "shechemash", says = { text = "Sheep went this way, then that way, then back again.", label = ADDED } },
 	{ id = "shechemcall", group = "shechem", at = { -12, -38 }, object = "Open country", action = "Call out", hold = 0.6, reach = 3.4, after = "shechemtrack", says = { text = "Only the hills answer.", label = ADDED } },
 	-- GEN 14:14: Abram arms his trained servants.
 	{ id = "musterstaff", group = "muster", at = { -30, 50 }, object = "Staves", action = "Take one", hold = 0.4, reach = 3, sound = "rustle" },

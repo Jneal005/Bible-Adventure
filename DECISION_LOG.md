@@ -180,3 +180,13 @@
 | 2026-12-19 | Episode 8: fire is seen only from Zoar, with nobody in it. The pillar is plain salt with no face | Guess. Restraint for all ages |
 | 2026-12-19 | Episode 8: the cities far below Mamre are now scenery that is there in episodes 7 and 8 and gone afterwards | GEN 19:25 |
 | 2026-12-19 | `tools/release.py` leaves the raid's scripts out of a release before episode 8 | Players get only what J has approved |
+| 2026-12-19 | Episodes 16 and 17 are built before the crowd, the pillar of cloud and fire and the boundary | They do not need them; episode 18 does |
+| 2026-12-19 | Episode 16: the player is a child until EXO 2:10 and grown at EXO 2:11. From episode 18 on the player will be a later child of the same family | The build list has one child who grows up through episodes 16-22. Moses was fourscore before Pharaoh (EXO 7:7), and this child watched him as a baby. Waiting for J to confirm |
+| 2026-12-19 | Episode 16: the child is never named, never helps in the rescue and tells nobody | EXO 2:4 gives the watching to the sister alone |
+| 2026-12-19 | Episode 16: warning three doors and keeping watch is added, and the soldiers only walk past | Guess. EXO 1:22 says what was commanded; no harm to a child is shown |
+| 2026-12-19 | Episode 16: EXO 2:12 is read while the player works on the far side of the wall, and they find only stirred sand | "There was no man" |
+| 2026-12-19 | Episode 16: the taskmasters shout and count; nobody is struck on screen | All ages |
+| 2026-12-19 | Episode 16: Midian (EXO 2:16-22) is a watched scene | The brick-maker was not there |
+| 2026-12-19 | Episode 16: Moses' mother and sister have no names in what the player reads | EXO 2 does not name them; EXO 6:20 and 15:20 do later |
+| 2026-12-19 | Episode 16: the player's beard is left off while they are a child | It is their own made character, made young |
+| 2026-12-19 | Verses are kept in one script for each book | Roblox refuses a script of 200,000 characters or more |

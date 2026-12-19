@@ -88,7 +88,7 @@ return function(): any
 
 	-- A far mountain at x, y, z: a ridge of rough peaks turned every way, with
 	-- snow on the higher ones.
-	function kit.mountain(x: number, y: number, z: number, wide: number, tall: number, seed: number)
+	function kit.mountain(x: number, y: number, z: number, wide: number, tall: number, seed: number, bare: { string }?) -- bare: two colours, and no snow
 		local function cone(cx: number, cz: number, base: number, w: number, h: number, angle: number, light: string, dark: string)
 			for k = 0, 3 do
 				local a = angle + (k + 0.5) * math.pi / 2
@@ -102,8 +102,8 @@ return function(): any
 			local angle = uneven(seed * 7 + i) * math.pi
 			local cx, cz = x + part[1] * wide * side, z + part[2] * wide
 			local h, w = tall * part[3] * (1 + 0.1 * uneven(seed + i)), wide * part[4]
-			cone(cx, cz, y, w, h, angle, "rock", "rockDark")
-			if part[3] > 0.5 then
+			cone(cx, cz, y, w, h, angle, if bare then bare[1] else "rock", if bare then bare[2] else "rockDark")
+			if part[3] > 0.5 and not bare then
 				cone(cx, cz, y + h * 0.66, w * 0.37, h * 0.37, angle + 0.5, "snow", "snowShade")
 			end
 		end

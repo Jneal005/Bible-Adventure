@@ -12,6 +12,8 @@ export type Place = { book: string, chapter: number, verse: number }
 -- Books the data covers so far, in Bible order.
 local BOOKS: { [string]: { name: string, order: number } } = {
 	GEN = { name = "Genesis", order = 1 },
+	EXO = { name = "Exodus", order = 2 },
+	LEV = { name = "Leviticus", order = 3 },
 }
 
 local Verses = {}

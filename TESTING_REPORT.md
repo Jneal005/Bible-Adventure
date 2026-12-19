@@ -409,3 +409,19 @@ Run by Claude in J's open Studio. The code was put into a running play session o
 | All 19 test files | Script | Passed |
 
 **Not tested:** the raid with real keys, mouse, controller or touch; sound; two players; a phone; Xbox; the whole episode from start to end in one sitting; how hard the fight feels to a person.
+
+## 2026-12-19, Episode 16 "Bricks without straw" on Roblox
+
+| Check | How | Result |
+| --- | --- | --- |
+| Goshen, then the brick yard: water, straw, treading, mould, stacking, the higher count next day | Played by a script | Passed |
+| Midwives in the lane, three doors, keeping watch while the soldiers pass | Played by a script | Passed |
+| Following the sister, hiding in the reeds, EXO 2:4-10 | Played by a script | Passed, after moving the hiding place closer, showing it through the child's eyes, and floating the basket further out, since the bank hid it |
+| Grown: work, the cry, the empty sand, the two men, Moses leaving | Played by a script | Passed, after moving a woman who stood in the way |
+| Midian: the well, the shepherds, Reuel, Zipporah, Gershom | Watched | Passed, after taking the snow off the mountains and spreading the daughters out |
+| Night prayer, dawn, reflection | Played by a script | Passed |
+| Every verse in the game against content/scripture/kjv/*.json | Script | 1,579 the same, 0 different |
+| The version for players still holds episodes 1 to 3 only | tools/release.py | Passed |
+| All 19 test files | Script | Passed |
+
+**Not tested:** real keys, controller or touch; sound; a phone; Xbox; the whole episode in one sitting.

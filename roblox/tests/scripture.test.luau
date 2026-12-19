@@ -24,6 +24,13 @@ local episodes = {
 	require("../src/shared/Episodes/Ep12"),
 	require("../src/shared/Episodes/Ep13"),
 	require("../src/shared/Episodes/Ep14"),
+	require("../src/shared/Episodes/Ep16"),
+	require("../src/shared/Episodes/Ep17"),
+	require("../src/shared/Episodes/Ep18"),
+	require("../src/shared/Episodes/Ep19"),
+	require("../src/shared/Episodes/Ep20"),
+	require("../src/shared/Episodes/Ep21"),
+	require("../src/shared/Episodes/Ep22"),
 }
 
 local passed, failed = 0, 0
@@ -46,6 +53,12 @@ end
 for verse = 8, 27 do
 	LEFT_OUT["GEN 46:" .. verse] = true
 end
+for verse = 24, 26 do
+	LEFT_OUT["EXO 4:" .. verse] = true
+end
+for verse = 11, 26 do
+	LEFT_OUT["EXO 34:" .. verse] = true
+end
 
 test("the verse data is whole: every verse the episodes cover, no gaps, clean text", function()
 	local problems = Verses.problems(KJV, LEFT_OUT)
@@ -53,7 +66,9 @@ test("the verse data is whole: every verse the episodes cover, no gaps, clean te
 	local count = {}
 	for ref in KJV do
 		local at: any = Verses.parse(ref)
-		count[at.chapter] = (count[at.chapter] or 0) + 1
+		if at.book == "GEN" then
+			count[at.chapter] = (count[at.chapter] or 0) + 1
+		end
 	end
 	-- Genesis 1:1-3:24, 4:1-16, 6:5-9:17 and 11:1-9.
 	local want = { 31, 25, 24, 16, nil, 18, 24, 22, 17, nil, 9 }
@@ -88,6 +103,8 @@ test("lookup gives the exact verse, and never a near one", function()
 	end
 	assert(Verses.find(nil) == nil)
 	assert(Verses.cite("GEN 2:10") == "Genesis 2:10")
+	assert(Verses.cite("EXO 3:14") == "Exodus 3:14" and Verses.cite("LEV 16:30") == "Leviticus 16:30")
+	assert(Verses.before("GEN 50:26", "EXO 1:1") and Verses.before("EXO 40:38", "LEV 16:1"))
 	assert(not pcall(Verses.cite, "GEN 0:1"))
 end)
 

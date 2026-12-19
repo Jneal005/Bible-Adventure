@@ -25,7 +25,7 @@ end
 local function with(...: any): { any }
 	local all = {}
 	for _, list in { ... } do
-		if list.who then
+		if list[1] == nil and next(list) ~= nil then -- one thing, not a list
 			table.insert(all, list)
 		else
 			for _, it in list do

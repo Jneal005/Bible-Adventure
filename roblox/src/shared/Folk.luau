@@ -197,6 +197,40 @@ Folk.WHO = {
 	EgFarmer3 = { tunic = "linenShade", skin = "skin5", wig = true, holds = "basket" },
 	EgBoy = { tunic = "linen", skin = "skin6", shaven = true, scale = 0.6 },
 	BenjaminLad = { tunic = "bluePale", mantle = "cloth", skin = "skin3", scale = 0.9, bands = { "red", "cloth" } }, -- Benjamin, grown: "the lad" (GEN 44:30)
+	-- Exodus 1 and 2. Wool worn thin, with one woven band; white linen for Egypt.
+	HebMan1 = { tunic = "woolTan", skin = "skin4", beard = "hair", bands = { "red" }, scarf = "cloth" },
+	HebMan2 = { tunic = "wool", skin = "skin5", beard = "hair", bands = { "cloth" } },
+	HebMan3 = { tunic = "woolLight", skin = "skin4", hair = "dove", beard = "dove", bands = { "indigo" }, scarf = "woolTan" },
+	HebMan4 = { tunic = "cloth", skin = "skin5", beard = "hairLight", bands = { "woolTan", "red" }, scarf = "red" },
+	HebWoman1 = { tunic = "woolTan", mantle = "bluePale", skin = "skin4", woman = true, bands = { "red", "cloth" } },
+	HebWoman2 = { tunic = "cloth", mantle = "redPale", skin = "skin5", woman = true, holds = "pitcher", bands = { "indigo" } },
+	HebBoy = { tunic = "woolLight", skin = "skin4", scale = 0.6, bands = { "red" } },
+	HebGirl = { tunic = "bluePale", skin = "skin5", scale = 0.56, bands = { "cloth" } },
+	Taskmaster1 = { tunic = "linen", skin = "skin4", wig = true, holds = "stick", collar = { "leather", "red" } },
+	Taskmaster2 = { tunic = "linenShade", skin = "skin5", wig = true, holds = "stick", collar = { "leather" } },
+	Shiphrah = { tunic = "cloth", mantle = "indigo", skin = "skin4", hair = "dove", woman = true, bands = { "red", "indigo" } },
+	Puah = { tunic = "yellow", mantle = "woolTan", skin = "skin5", woman = true, holds = "firepot", bands = { "indigo" } },
+	Miriam = { tunic = "yellow", skin = "skin4", scale = 0.66, bands = { "red", "cloth", "red" } }, -- "his sister" (EXO 2:4)
+	MosesMother = { tunic = "woolTan", mantle = "red", skin = "skin4", woman = true, bands = { "yellow", "cloth" } },
+	MosesMotherArk = { tunic = "woolTan", mantle = "red", skin = "skin4", woman = true, holds = "ark", bands = { "yellow", "cloth" } },
+	MosesMotherBabe = { tunic = "woolTan", mantle = "red", skin = "skin4", woman = true, holds = "baby", bands = { "yellow", "cloth" } },
+	PharaohsDaughter = { tunic = "linen", skin = "skin5", wig = true, woman = true, collar = { "gold", "turquoise", "red", "gold" }, bands = { "gold", "turquoise" } },
+	PharaohsDaughterBabe = { tunic = "linen", skin = "skin5", wig = true, woman = true, holds = "baby", collar = { "gold", "turquoise", "red", "gold" }, bands = { "gold", "turquoise" } },
+	MosesSmall = { tunic = "woolLight", skin = "skin4", scale = 0.5, bands = { "yellow", "red" } },
+	MosesPrince = { tunic = "linen", skin = "skin4", wig = true, collar = { "gold", "turquoise" }, bands = { "turquoise" } }, -- "An Egyptian", the sisters thought (EXO 2:19)
+	MosesMidian = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", beard = "hair", holds = "staff", bands = { "red", "cloth" }, scarf = "cloth" },
+	Reuel = { tunic = "cloth", mantle = "yellow", skin = "skin5", hair = "white", beard = "white", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "woolLight" }, -- also called Jethro (EXO 3:1)
+	Zipporah = { tunic = "redPale", mantle = "indigo", skin = "skin5", woman = true, bands = { "yellow", "indigo", "yellow" } },
+	ZipporahBabe = { tunic = "redPale", mantle = "indigo", skin = "skin5", woman = true, holds = "baby", bands = { "yellow", "indigo", "yellow" } },
+	MidDaughter1 = { tunic = "indigo", mantle = "yellow", skin = "skin5", woman = true, bands = { "red", "yellow" } },
+	MidDaughter2 = { tunic = "yellow", mantle = "red", skin = "skin6", woman = true, bands = { "indigo" } },
+	MidDaughter3 = { tunic = "cloth", mantle = "doorBlue", skin = "skin5", woman = true, bands = { "red" } },
+	MidDaughter4 = { tunic = "woolTan", mantle = "bluePale", skin = "skin4", woman = true, scale = 0.94, bands = { "red", "cloth" } },
+	MidDaughter5 = { tunic = "red", mantle = "woolLight", skin = "skin5", woman = true, scale = 0.9, bands = { "yellow" } },
+	MidDaughter6 = { tunic = "bluePale", mantle = "redPale", skin = "skin6", woman = true, scale = 0.84, bands = { "cloth", "indigo" } },
+	MidShepherd1 = { tunic = "woolDark", mantle = "wool", skin = "skin6", beard = "hair", holds = "staff", bands = { "red" }, scarf = "leather" },
+	MidShepherd2 = { tunic = "wool", skin = "skin5", beard = "hair", holds = "staff", bands = { "yellow" }, scarf = "woolDark" },
+	MidShepherd3 = { tunic = "red", mantle = "woolDark", skin = "skin5", beard = "hairLight", holds = "staff", bands = { "indigo" }, scarf = "wool" },
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
@@ -277,6 +311,11 @@ function Folk.draw(kit: any, who: string)
 		ball({ 0.32, 0.4, 0.32 }, { 0.3, 1.5, -0.02 }, "brick")
 		add("Cylinder", { 0.16, 0.14, 0.16 }, { 0.3, 1.74, -0.02 }, "brickDark")
 		rod({ 0.3, 1.2, 0.06 }, { 0.42, 1.44, 0.12 }, 0.045, skin)
+	elseif it.holds == "ark" then -- "an ark of bulrushes" (EXO 2:3)
+		part("body")
+		for k = 0, 2 do
+			rod({ -0.36, 0.98 + k * 0.1, 0.36 }, { 0.36, 0.98 + k * 0.1, 0.36 }, 0.15, if k == 2 then "reed" else "pitch")
+		end
 	elseif it.holds == "baby" then
 		part("body")
 		rod({ -0.16, 1.02, 0.27 }, { 0.14, 1.08, 0.27 }, 0.11, "white")

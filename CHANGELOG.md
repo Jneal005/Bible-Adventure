@@ -10,6 +10,13 @@
 - Fixed: a goal line with empty space under it.
 - New: `tools/release.py` makes the version for players, with only the episodes J has approved.
 
+## Exodus (in progress, not published)
+- New: all scripts for episodes 16 to 22 (Exodus and Leviticus 16). The game now holds 1,579 verses, word for word, from three books.
+- New: episode 16, "Bricks without straw" (Exodus 1-2). You are a child in a family of brick-makers. You mix mud and straw, press bricks and carry them while the count grows, warn the neighbours by night, and follow a girl to the river and watch from the reeds as the basket is found. Then you are grown: a cry behind the long wall, and nothing there but stirred sand. You see Moses leave, hear what happened at the well in Midian, and pray with the others by the fire.
+- New: a Hebrew village with its brick yard, a treasure city half built, the river's reeds, and Midian with red desert mountains, a well and Reuel's camp.
+- New: the player can be as small as a child.
+- Fixed: the verses no longer fit in one Roblox script (the limit is 200,000 characters), so each book now has its own.
+
 ## Genesis 12-50 (in progress, not published)
 - New: all scripts for episodes 7 to 14 (903 verses, word for word). Long passages are read one verse at a time.
 - New: episode 7, "Get thee out" (Genesis 12:1-13:18). You are a young herder in Abram's household. You strike a goat-hair tent and load the donkeys at Haran, lead the flock over the ford, pitch camp before dark, carry fieldstones for Abram's altar at Moreh, wait your turn at a crowded well, watch Lot go down to the plain of Jordan, and walk the land to the trees of Mamre.
