@@ -59,6 +59,9 @@
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
+| 2026-12-19 | In Genesis 1 each change in the world waits for its verse, and a test checks the order. The world is drawn on each player's own screen | The witness causes nothing; each player watches at their own pace |
+| 2026-12-19 | Most clouds drift off as the waters are gathered, and the sea hides the land until GEN 1:9 | So the lights of the fourth day can be seen, and nothing shows before its verse. Creative reconstruction |
+| 2026-12-19 | The witness can look round with the arrow keys as well as the mouse | Easier for players who cannot use a mouse |
 | 2026-12-19 | GEN 3:1-6 has no player action at all: the fruit is held out, the eyes go down, and it is dark | The player never presses a button to eat, and no eating is shown |
 | 2026-12-19 | Eve is seen in full only after GEN 3:21; before that, only her face and hair among leaves. Adam is first seen in the fig-leaf apron | Modest framing (J to confirm) |
 | 2026-12-19 | The serpent is only a head and neck among leaves until GEN 3:14, then goes on its belly | The text does not say how it looked before |

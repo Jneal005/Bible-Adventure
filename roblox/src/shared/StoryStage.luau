@@ -84,7 +84,7 @@ Stage.SCENES = {
 			beats = {
 				[2] = { { kind = "cue", cue = "world", state = "light", seconds = 5 } },
 				[5] = {
-					{ kind = "message", title = "You are only watching", text = "Move with W, A, S and D, rise with Space and go down with Q. Look round with the mouse.", label = ADDED },
+					{ kind = "message", title = "You are only watching", text = "Move with W, A, S and D, rise with Space and go down with Q. Look round with the mouse or the arrow keys.", label = ADDED },
 					{ kind = "cue", cue = "day", seconds = 18 },
 				},
 			},

@@ -115,6 +115,7 @@ local function addButton(n: number, text: string)
 		end
 	end)
 	button.Parent = window
+	Ui.whole(button)
 	table.insert(made, button)
 end
 
@@ -181,7 +182,7 @@ local show: { [string]: (any) -> () } = {}
 
 function show.verse(view)
 	local speaker = view.speaker
-	shine(speaker ~= nil and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
+	shine(speaker ~= nil and not World.dark() and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
 	local text = Verses.find(view.ref) :: string
 	if view.after then -- what the verse tells follows once it is on the screen
 		task.delay(1.2, function()

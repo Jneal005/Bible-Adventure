@@ -21,7 +21,7 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 
 ## Genesis 1-3 story (Phase 6)
 - Episode 2, The garden (Genesis 2:4-25), and episode 3, The fall (Genesis 3): built. Claude played both in Studio on 2026-12-19, skipping the long walks and some of the digging by script.
-- Episode 1 (Genesis 1:1-2:3): written on 2026-12-19, but not yet built, tested or played in Studio, so that J can first publish episodes 2 and 3. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
+- Episode 1 (Genesis 1:1-2:3), Let there be light: built. Claude played all seven days in Studio on 2026-12-19 with real keys. The three openings in the clouds and following the flock were passed by script. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
 - Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
 
 ## Remaining (next phases)
@@ -31,7 +31,7 @@ Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results
-Roblox (2026-12-19): 113/113 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
+Roblox (2026-12-19): 116/116 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
 
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
@@ -40,4 +40,4 @@ Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 brow
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 
 ## Recommended next step
-J plays the story from the story stone near the start and says what to change. Claude builds episode 1.
+J plays the story from the story stone near the start and says what to change. Claude adds sounds to the story scenes.

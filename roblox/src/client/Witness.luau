@@ -15,6 +15,7 @@ local NewLand = require(Shared:WaitForChild("NewLand"))
 local S = Layout.STUDS_PER_METRE
 local PACE, FAST = 6, 13 -- metres a second
 local TURN = 0.0045 -- radians for each step of the mouse
+local ARROWS = 1.3 -- radians a second with the arrow keys
 local CENTRE = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
 
 local Witness = {}
@@ -63,7 +64,8 @@ local function step(dt: number)
 	elseif not reading then
 		local delta = UserInputService:GetMouseDelta()
 		yaw -= delta.X * TURN
-		pitch = math.clamp(pitch - delta.Y * TURN, -1.45, 1.45)
+		yaw += (down(Enum.KeyCode.Left) - down(Enum.KeyCode.Right)) * ARROWS * dt
+		pitch = math.clamp(pitch - delta.Y * TURN + (down(Enum.KeyCode.Up) - down(Enum.KeyCode.Down)) * ARROWS * dt, -1.45, 1.45)
 	end
 	local want = Vector3.zero
 	if Witness.free and not typing then

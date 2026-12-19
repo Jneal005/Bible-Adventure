@@ -1,6 +1,7 @@
 --!strict
 -- Small helpers so every panel shares one look: cloth, brown edge, flat colour.
 
+local TextService = game:GetService("TextService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 local Palette = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Palette"))
@@ -109,6 +110,24 @@ function Ui.bottomPanel(parent: Instance): Frame
 	return panel
 end
 
+-- Keeps a label or button at least as tall as its words. Roblox's own automatic
+-- size now and then stays a line short, and a verse must never be cut off.
+function Ui.whole(label: TextLabel | TextButton)
+	local function measure()
+		local pad = label:FindFirstChildOfClass("UIPadding")
+		local across = if pad then pad.PaddingLeft.Offset + pad.PaddingRight.Offset else 0
+		local down = if pad then pad.PaddingTop.Offset + pad.PaddingBottom.Offset else 0
+		local wide = label.AbsoluteSize.X - across
+		if wide > 20 then
+			local tall = if label.Text == "" then 0 else TextService:GetTextSize(label.Text, label.TextSize, label.Font, Vector2.new(wide, 5000)).Y + down
+			label.Size = UDim2.new(label.Size.X, UDim.new(0, tall))
+		end
+	end
+	label:GetPropertyChangedSignal("Text"):Connect(measure)
+	label:GetPropertyChangedSignal("AbsoluteSize"):Connect(measure)
+	measure()
+end
+
 function Ui.text(parent: Instance, order: number, size: number, bold: boolean, key: string): TextLabel
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
@@ -122,6 +141,7 @@ function Ui.text(parent: Instance, order: number, size: number, bold: boolean, k
 	label.LayoutOrder = order
 	label.Text = ""
 	label.Parent = parent
+	Ui.whole(label)
 	return label
 end
 

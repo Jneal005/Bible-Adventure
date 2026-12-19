@@ -33,12 +33,14 @@ end
 
 local made = 0 -- how far the world has come (NewLand.order)
 local folder: Folder? = nil
-local sea: Part
+local sea: { { part: BasePart, at: Vector3 } } = {}
+local TILE = 560 -- metres; as large as one part can be
 local ripples: { { part: BasePart, x: number, z: number, n: number } } = {}
 local clouds: { { part: BasePart, place: Vector3, n: number } } = {}
 local level = change(NewLand.FIRST_SEA, NewLand.FIRST_SEA, 0)
 local dark = change(1, 1, 0) -- 1 is the darkness of GEN 1:2
 local cover = change(0, 0, 0) -- how much of the clouds is there
+local thin = change(0, 0, 0) -- 1 when most clouds have drifted off, so the sky shows
 local green = change(0, 0, 0)
 local lights = false
 local clock, hours = MIDDAY, 0 -- the time of day, and hours passing each second
@@ -114,8 +116,8 @@ local function notice(dt: number, t: number)
 	end
 	if made >= NewLand.order("life") then
 		local x, y, z = NewLand.flock(t)
-		near = if (Vector3.new(x, y, z) - at).Magnitude < 13 then near + dt else math.max(0, near - dt)
-		if near > 6 then
+		near = if (Vector3.new(x, y, z) - at).Magnitude < 15 then near + dt else math.max(0, near - dt)
+		if near > 5 then
 			found("see:flock")
 		end
 		for i = 1, 2 do
@@ -147,19 +149,38 @@ local function draw(dt: number)
 	Lighting.ClockTime = clock
 	local night = now(dark)
 	local under = Witness.at.Y < now(level) - 0.1
+	local evening = math.clamp(0.25 - Lighting:GetSunDirection().Y * 3, 0, 1) -- 1 at night
 	tint.Brightness = -0.62 * night
 	tint.Saturation = -0.6 * night
+	for _, name in { "Ambient", "OutdoorAmbient" } do
+		(Lighting :: any)[name] = before[name]:Lerp(Ui.color("nightAir"), evening)
+	end
 	tint.TintColor = if under then Color3.fromRGB(150, 205, 225) else Color3.new(1, 1, 1)
+	local air = Lighting:FindFirstChildOfClass("Atmosphere")
+	if air then
+		before.Density = before.Density or air.Density
+		before.Haze = before.Haze or air.Color
+		air.Density = if under then 0.62 else before.Density
+		air.Color = if under then Ui.color("sea") else before.Haze
+	end
 	Lighting.FogEnd = if under then 30 * S else (if night > 0.3 then 110 * S else before.FogEnd)
 	Lighting.FogStart = if under then 0 else before.FogStart
 	Lighting.FogColor = if under then Ui.color("sea") else (if night > 0.3 then Ui.color("abyss") else before.FogColor)
 
 	-- The sea, with slow movement over it (GEN 1:2).
 	local height = now(level)
-	sea.CFrame = CFrame.new((CENTRE + Vector3.new(0, height - 0.15, 0)) * S)
-	sea.Color = Ui.color("sea"):Lerp(Ui.color("abyss"), night)
 	table.clear(parts)
 	table.clear(frames)
+	for _, tile in sea do
+		table.insert(parts, tile.part)
+		table.insert(frames, CFrame.new((CENTRE + tile.at + Vector3.new(0, height - 0.15, 0)) * S))
+		tile.part.Color = Ui.color("sea"):Lerp(Ui.color("abyss"), night)
+		tile.part.Transparency = if under then 0.4 else 0 -- what lies beneath is not seen from above
+	end
+	-- As the waters are gathered, the view comes down with them.
+	if made >= NewLand.order("land") and os.clock() < level.began + level.seconds and Witness.at.Y > 11 then
+		Witness.at -= Vector3.yAxis * (Witness.at.Y - 11) * (1 - math.exp(-0.35 * dt))
+	end
 	for _, ripple in ripples do
 		local x = (ripple.x + t * 0.9) % 150 - 75
 		table.insert(parts, ripple.part)
@@ -171,7 +192,8 @@ local function draw(dt: number)
 			if i % 3 == turn % 3 then
 				table.insert(parts, cloud.part)
 				table.insert(frames, CFrame.new((CENTRE + cloud.place + Vector3.new(1.2 * math.sin(t * 0.07 + cloud.n), 0, 0)) * S))
-				cloud.part.Transparency = 1 - here * 0.95
+				cloud.part.Transparency = 1 - here * (if i % 4 == 0 then 1 else 1 - now(thin))
+				cloud.part.Color = Ui.color("white"):Lerp(Ui.color("nightCloud"), evening)
 			end
 		end
 	end
@@ -212,7 +234,7 @@ local function grow(seconds: number)
 		local model = plant:Clone() :: Model
 		task.spawn(function()
 			task.wait(if seconds == 0 then 0 else ((i * 0.618) % 1) * seconds * 0.7)
-			local home = folder and folder:FindFirstChild("Growing")
+			local home = folder and folder:FindFirstChild(if plant.Name:match("^Tree") or plant.Name:match("^Seed") then "Growing" else "Low")
 			if not home then
 				return
 			end
@@ -244,6 +266,7 @@ function become.firmament(seconds)
 end
 function become.land(seconds)
 	level = change(now(level), 0, seconds)
+	thin = change(0, 1, seconds)
 end
 function become.green(seconds)
 	green = change(0, 1, seconds)
@@ -282,7 +305,7 @@ function become.beasts()
 	end
 end
 
-local KEEP = { "ClockTime", "FogEnd", "FogStart", "FogColor" }
+local KEEP = { "ClockTime", "FogEnd", "FogStart", "FogColor", "Ambient", "OutdoorAmbient" }
 local function begin()
 	for _, name in KEEP do
 		before[name] = (Lighting :: any)[name]
@@ -301,20 +324,27 @@ local function begin()
 		outline.Parent = group
 		group.Parent = home
 	end
+	local low = Instance.new("Folder") -- grass and herbs have no outline
+	low.Name = "Low"
+	low.Parent = home
 	home.Parent = workspace
 	made, lights, clock, hours, till, near = 1, false, 0, 0, nil, 0
 	level = change(NewLand.FIRST_SEA, NewLand.FIRST_SEA, 0)
-	dark, cover, green = change(1, 1, 0), change(0, 0, 0), change(0, 0, 0)
+	dark, cover, green, thin = change(1, 1, 0), change(0, 0, 0), change(0, 0, 0), change(0, 0, 0)
 	table.clear(sent)
 	table.clear(animals)
 	table.clear(ripples)
 	table.clear(clouds)
-	sea = plain(nil, Vector3.new(570, 0.3, 570), "sea")
-	sea.Transparency = 0.22
-	for n = 1, 46 do
+	table.clear(sea)
+	for ix = -1, 1 do
+		for iz = -1, 1 do
+			table.insert(sea, { part = plain(nil, Vector3.new(TILE, 0.3, TILE), "sea"), at = Vector3.new(ix * TILE, 0, iz * TILE) })
+		end
+	end
+	for n = 1, 90 do
 		local wide = 5 + 4 * ((n * 0.618) % 1)
-		local part = plain(Enum.PartType.Ball, Vector3.new(wide, 0.09, 0.5), "river")
-		part.Transparency = 0.55
+		local part = plain(Enum.PartType.Ball, Vector3.new(wide, 0.09, 0.5), "white")
+		part.Transparency = 0.6
 		ripples[n] = { part = part, x = (n * 47) % 150, z = (n * 31) % 130 - 65, n = n }
 	end
 	for n, cloud in NewLand.clouds() do
@@ -338,6 +368,9 @@ end
 function World.set(state: string, seconds: number)
 	if not folder then
 		begin()
+		if NewLand.order(state) >= NewLand.order("land") then -- coming back part way
+			Witness.at = Vector3.new(NewLand.START[1], 11, NewLand.START[2])
+		end
 	end
 	local goal = NewLand.order(state)
 	while made < goal do
@@ -371,8 +404,18 @@ function World.stop()
 		for _, name in KEEP do
 			(Lighting :: any)[name] = before[name]
 		end
+		local air = Lighting:FindFirstChildOfClass("Atmosphere")
+		if air and before.Density then
+			air.Density, air.Color = before.Density, before.Haze
+		end
+		table.clear(before)
 		table.clear(animals)
 	end
+end
+
+-- Whether there is light yet (GEN 1:3).
+function World.dark(): boolean
+	return folder ~= nil and made < NewLand.order("light")
 end
 
 function World.running(): boolean

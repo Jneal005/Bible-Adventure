@@ -105,6 +105,8 @@ local Palette = {
 	-- Genesis 1
 	abyss = "#0d1622", -- "darkness was upon the face of the deep"
 	sea = "#3f93b5",
+	nightCloud = "#5a6a8c",
+	nightAir = "#2c3858",
 	whale = "#4d6f8f",
 	whaleLight = "#c3d3dc",
 	fish = "#e08a4f",

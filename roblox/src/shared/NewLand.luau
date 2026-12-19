@@ -11,7 +11,7 @@ type At = { number }
 
 local Land = {}
 
-Land.ORIGIN = { -700, 600 }
+Land.ORIGIN = { -700, 2600 } -- so far off that no other place shows over the sea
 Land.GROUND = 92
 Land.DEEP = -10 -- the sea floor
 Land.FIRST_SEA = 26 -- how high the waters stand before they are gathered (GEN 1:9)
