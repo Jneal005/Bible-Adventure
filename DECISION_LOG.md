@@ -63,6 +63,8 @@
 | 2026-12-19 | The action rules live in their own folder (shared/Action) and nothing in Genesis 1-3 uses them; a test checks the story steps for action words | No conflict is recorded there |
 | 2026-12-19 | Wild animals warn before they charge, stop if you back away, and are driven off, never killed. No blood. With no health left you wake at a safe place | All ages. An episode where the text records a killing will be staged for itself, with its verse |
 | 2026-12-19 | Four levels, from "Story: nothing can hurt you" to "Bold". New players start on Gentle | Everyone can reach the story |
+| 2026-12-19 | Scripture for Genesis 4 onward is to be built from content/scripture/kjv/GEN.json on branch claude/project-thread-l8y9mn (PR 3), not the older genesis-1-3.json | The project coordinator reports that file corrected 73 modernised spellings, and that our 80 verses of GEN 1:1-3:24 match it exactly. Not yet re-checked here |
+| 2026-12-19 | The practice ground is off by default (PracticeGround.ON) and a test fails if it is switched on | Genesis 1-3 stays as tested until J publishes it |
 | 2026-12-19 | In Genesis 1 each change in the world waits for its verse, and a test checks the order. The world is drawn on each player's own screen | The witness causes nothing; each player watches at their own pace |
 | 2026-12-19 | Most clouds drift off as the waters are gathered, and the sea hides the land until GEN 1:9 | So the lights of the fourth day can be seen, and nothing shows before its verse. Creative reconstruction |
 | 2026-12-19 | The witness can look round with the arrow keys as well as the mouse | Easier for players who cannot use a mouse |
