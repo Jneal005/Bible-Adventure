@@ -36,7 +36,7 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 - Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
 
 ## Genesis 4-11 (Phase 8, started)
-- Episode 4, Two brothers: built, tested and played in Studio. Episodes 5 (Noah) and 6 (the tower): written and checked against the KJV; being built.
+- Episodes 4 (Two brothers) and 6 (The tower): built, tested and played in Studio. Episode 5 (Noah): written and checked against the KJV; being built.
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).

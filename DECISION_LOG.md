@@ -89,6 +89,10 @@
 | 2026-12-19 | Episode 4: no altar, no fire from heaven, no mark drawn on Cain | The text describes none of them |
 | 2026-12-19 | Episode 4: "And he said, I know not..." is split, so the player chooses Cain's own words; the words still come from the verse data | One fixed choice, as in Genesis 3 |
 | 2026-12-19 | New work is tested by loading it into a play session that is thrown away, not by changing J's open place | J's place and the published game stay as J left them until J reviews |
+| 2026-12-19 | Episode 6: the player is an added, unnamed brick-maker who never hears GEN 11:6-7; those verses are read with no light and no voice in the scene | The text does not say the builders heard them |
+| 2026-12-19 | Episode 6: strange speech is drawn as plain shapes, not letters of any real language | No real people or language is made the "confused" one |
+| 2026-12-19 | Episode 6: the tower is a stepped brick tower with three levels, and it is not shown falling | The text gives no shape, and says only that they left off to build |
+| 2026-12-19 | Episode 6: the ladder pulled away, the cloth, the goats and the blue door are added, and labelled as added | Gameplay for GEN 11:7-8 that changes nothing in the text |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

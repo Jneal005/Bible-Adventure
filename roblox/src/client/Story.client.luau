@@ -181,6 +181,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 local show: { [string]: (any) -> () } = {}
+local plain = false -- in this scene God's words are not heard by the player
 local scenes = 0 -- goes up with every new scene, and when the story is left
 
 -- A verse in two parts: what comes before the player's own words, and those.
@@ -195,7 +196,7 @@ end
 
 function show.verse(view)
 	local speaker = view.speaker
-	shine(speaker ~= nil and not World.dark() and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
+	shine(speaker ~= nil and not plain and not World.dark() and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
 	local text = Verses.find(view.ref) :: string
 	if view.after and view.after[1] then -- a list of things to see, each in its time
 		local here = scenes
@@ -264,6 +265,7 @@ end
 
 function show.scene(view)
 	scenes += 1
+	plain = view.plain == true
 	shine(false)
 	darken(view.dark, if view.dark then 0.5 else 0.8)
 	if view.witness then

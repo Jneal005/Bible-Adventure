@@ -49,6 +49,7 @@ export type Scene = {
 	around: string?, -- what is heard all round (Sounds.AROUND)
 	close: boolean?, -- a lower, nearer view
 	lurk: any, -- the dark shape of GEN 4:7
+	plain: boolean?, -- no light when God speaks: the player does not hear it
 	confused: boolean?, -- nobody but your own is understood (GEN 11:7)
 }
 
@@ -58,7 +59,7 @@ local Stage = {}
 -- Everything a cue can do: Story.client, then the newer ones in Act.
 Stage.CUES = {}
 for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
-	.. "walk go follow settle face people confuse show hide swap light weather shake around hear wither move", "%a+") do
+	.. "still walk go follow settle face people confuse show hide swap light weather shake around hear wither move", "%a+") do
 	Stage.CUES[name] = true
 end
 
@@ -490,6 +491,7 @@ Stage.SCENES = {
 		},
 	},
 	ep04_two_brothers = require("./Stages/Ep04") :: any,
+	ep06_the_tower = require("./Stages/Ep06") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

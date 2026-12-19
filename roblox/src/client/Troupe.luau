@@ -56,6 +56,7 @@ local Troupe = {}
 local movers: { [string]: Mover } = {}
 local folder: Model? = nil
 local drawing: RBXScriptConnection? = nil
+Troupe.still = false
 Troupe.confused = false -- GEN 11:7: after this, only your own family is understood
 
 local function strideOf(kind: string): number
@@ -182,7 +183,7 @@ local function voices(now: number)
 		for _, mover in movers do
 			if mover.says then
 				local far = (world(mover) - root.Position).Magnitude
-				if far < HEAR then
+				if far < HEAR and not Troupe.still then
 					table.insert(near, { mover = mover, far = far })
 				end
 			end
@@ -240,7 +241,9 @@ local function frame(dt: number)
 	table.clear(frames)
 	local eye = workspace.CurrentCamera.CFrame.Position
 	for _, mover in movers do
-		step(mover, now, dt)
+		if not Troupe.still then
+			step(mover, now, dt)
+		end
 		if movers[mover.id] then
 			local far = (world(mover) - eye).Magnitude
 			-- Those standing still only breathe, so they take turns.
@@ -429,7 +432,7 @@ function Troupe.clear()
 		mover.model:Destroy()
 	end
 	table.clear(movers)
-	Troupe.confused = false
+	Troupe.confused, Troupe.still = false, false
 	if drawing then
 		drawing:Disconnect()
 		drawing = nil

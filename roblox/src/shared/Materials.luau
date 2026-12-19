@@ -31,6 +31,8 @@ local Materials: { [string]: string } = {
 	timberDark = "Wood",
 	brickWet = "Ground",
 	brickFired = "Sandstone",
+	brickDark = "Sandstone",
+	roofTan = "Ground",
 }
 
 return Materials

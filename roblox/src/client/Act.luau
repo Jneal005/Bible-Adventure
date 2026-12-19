@@ -27,6 +27,9 @@ function act.walk(view) -- someone comes, or is told what to do now
 	Troupe.bring(view)
 end
 act.go = Troupe.go
+function act.still(view) -- everyone stops for a breath
+	Troupe.still = view.on == true
+end
 function act.follow(view)
 	Troupe.follow(view.id)
 end
@@ -164,6 +167,7 @@ function Act.scene(view: any)
 	lurk(nil)
 	Sets.only(view.show or {})
 	Troupe.confused = view.confused == true
+	Troupe.still = false
 	Troupe.set(view.cast)
 	Weather.set(view.weather)
 	close(view.close == true)

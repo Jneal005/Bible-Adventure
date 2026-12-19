@@ -185,3 +185,19 @@ Played by Claude in Studio on J's PC, in a play session that was thrown away aft
 | Barley withers when touched; travel to the plain and the walk east | Passed |
 
 By script, not by hand: the long walks, and breaking the hard ground (its "hold E" was not pressed). After this playthrough the far view of GEN 4:8, the fold, the shape at the door and the withered field were changed; those changes pass the tests but have not been seen. Not done: listening to the sounds, two players, touch, gamepad.
+
+## 2026-12-19, Episode 6: The tower (Genesis 11:1-9)
+
+Played by Claude in Studio on J's PC, in a play session that was thrown away afterwards.
+
+| Test | Result |
+| --- | --- |
+| Lands, people and hand-work tests | 10/10 passed |
+| Story tests, with episode 6 staged | 19/19 passed |
+| All six scenes, from GEN 11:1 to the reflection, every verse in order | Passed |
+| Brick yard: clay, water, straw, mould, kiln, fire, brick test and slime, with real key presses | Passed |
+| The ramp, the ladder, the scaffold down and the last walk to the ridge, on foot | Passed |
+| Speech turns to shapes; the family still speaks plainly; family and goats follow | Passed |
+| Finishing the reflection returns the player to the test area with their own clothes and things | Passed |
+
+The first climb to the top level failed: the ledges were too easy to slip under. They are now solid blocks. That climb, the new standing place for GEN 11:5-7, and the families setting out in GEN 11:8 were changed after this playthrough and have not been seen yet. Between work spots I moved by script. Not done: listening to the sounds, two players, touch, gamepad.
