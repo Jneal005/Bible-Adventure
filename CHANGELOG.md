@@ -13,6 +13,7 @@
 - Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
 - Fixed after looking on screen: tall Roblox grass no longer hides the flowers; you wait, held still, until the garden has loaded; you arrive facing the garden; the goals panel always appears; the watering stones are easier to reach; reeds stand clear of the water.
+- New (not yet played in Studio): the story engine, and episode 2, "The garden" (Genesis 2:4-25). A story stone in the test area begins it and keeps your place. You hear each verse, do the work of the garden, name twelve kinds of animal, and meet the woman. It ends with the reflection.
 - New: a watering puzzle in the garden (Genesis 2:15): lead the river to three beds of young plants. Willows and poplars grow along the banks.
 - New: 36 animals in the garden, of 12 kinds. They wander, graze, and turn their heads to you. None hunts.
 - New: the Garden of Eden, first version: ground, one river parting into four, the two trees in the midst, seven kinds of fruit tree, and stones that open the verses. A standing stone in the test area leads there and back. See docs/EDEN.md.

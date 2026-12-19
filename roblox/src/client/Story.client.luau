@@ -1,0 +1,348 @@
+--!strict
+-- What a story shows on this player's screen: the verse and who speaks it, the
+-- dark and the light, the animals to be named, and the closing reflection. The
+-- server decides what comes next. God is never drawn: when he speaks there is
+-- warm light at the edge of the sight, and his words.
+
+local Lighting = game:GetService("Lighting")
+local Players = game:GetService("Players")
+local ProximityPromptService = game:GetService("ProximityPromptService")
+local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
+
+local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Naming = require(Shared:WaitForChild("Naming"))
+local Rules = require(Shared:WaitForChild("StoryRules"))
+local Verses = require(Shared:WaitForChild("Verses"))
+local Cast = require(script.Parent:WaitForChild("Cast"))
+local Ui = require(script.Parent:WaitForChild("Ui"))
+
+local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Story") :: RemoteEvent
+local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
+local MOMENT = 0.8 -- seconds before a window can be moved on, so no verse is skipped by accident
+
+-- Behind the words: darkness, eyelids, and light.
+local veil = Instance.new("ScreenGui")
+veil.Name = "StoryVeil"
+veil.ResetOnSpawn = false
+veil.IgnoreGuiInset = true
+veil.DisplayOrder = 11 -- above the travelling cover
+local function sheet(name: string, color: Color3): Frame
+	local frame = Instance.new("Frame")
+	frame.Name = name
+	frame.BorderSizePixel = 0
+	frame.BackgroundColor3 = color
+	frame.BackgroundTransparency = 1
+	frame.Size = UDim2.fromScale(1, 1)
+	frame.Parent = veil
+	return frame
+end
+local black = Color3.new()
+local dark = sheet("Dark", black)
+local upper, lower = sheet("UpperLid", black), sheet("LowerLid", black)
+upper.Size, lower.Size = UDim2.fromScale(1, 0), UDim2.fromScale(1, 0)
+lower.AnchorPoint, lower.Position = Vector2.new(0, 1), UDim2.fromScale(0, 1)
+upper.BackgroundTransparency, lower.BackgroundTransparency = 0, 0
+local glows: { Frame } = {}
+for i, side in { { 0.22, 1, 0, 0, 0 }, { 0.22, 1, 0.78, 0, 180 }, { 1, 0.3, 0, 0, 90 } } do
+	local glow = sheet("Glow" .. i, Color3.fromRGB(255, 222, 150))
+	glow.Size, glow.Position = UDim2.fromScale(side[1], side[2]), UDim2.fromScale(side[3], side[4])
+	local fade = Instance.new("UIGradient")
+	fade.Rotation = side[5]
+	fade.Transparency = NumberSequence.new(0, 1)
+	fade.Parent = glow
+	glows[i] = glow
+end
+veil.Parent = playerGui
+
+local function tween(thing: Instance, seconds: number, goal: any): Tween
+	local made = TweenService:Create(thing, TweenInfo.new(seconds, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut), goal)
+	made:Play()
+	return made
+end
+local function darken(on: boolean, seconds: number)
+	tween(dark, seconds, { BackgroundTransparency = if on then 0 else 1 })
+end
+local lit = false
+local function shine(on: boolean)
+	if on ~= lit then
+		lit = on
+		for _, glow in glows do
+			tween(glow, if on then 1.6 else 2.2, { BackgroundTransparency = if on then 0.35 else 1 })
+		end
+	end
+end
+
+-- The words.
+local gui = Instance.new("ScreenGui")
+gui.Name = "Story"
+gui.ResetOnSpawn = false
+gui.DisplayOrder = 12
+gui.Parent = playerGui
+local window = Ui.bottomPanel(gui)
+window.Name = "Window";
+(window:FindFirstChildOfClass("UISizeConstraint") :: UISizeConstraint).MaxSize = Vector2.new(680, math.huge)
+local heading = Ui.text(window, 1, 16, true, "red")
+local words = Ui.text(window, 2, 21, false, "outline")
+local source = Ui.text(window, 3, 14, true, "indigo")
+
+local made: { GuiObject } = {} -- buttons and boxes of the window showing now
+local answer: ((number) -> ())? = nil -- what choosing button n does
+local openedAt = 0
+local turn = 0 -- goes up with every new window
+
+local function addButton(n: number, text: string)
+	local button = Instance.new("TextButton")
+	button.Name = "Choice" .. n
+	button.LayoutOrder = 10 + n
+	button.Size = UDim2.new(1, 0, 0, 0)
+	button.AutomaticSize = Enum.AutomaticSize.Y
+	button.Font = Enum.Font.GothamMedium
+	button.TextSize = 17
+	button.TextWrapped = true
+	button.TextXAlignment = Enum.TextXAlignment.Left
+	button.TextColor3 = Ui.color("outline")
+	button.Text = text
+	Ui.style(button, 8)
+	button.Activated:Connect(function()
+		if answer and os.clock() - openedAt >= MOMENT then
+			answer(n)
+		end
+	end)
+	button.Parent = window
+	table.insert(made, button)
+end
+
+local function shut()
+	turn += 1
+	answer = nil
+	ProximityPromptService.Enabled = true
+	Ui.fade(window, false)
+end
+
+-- Someone reading their journal or a scroll is not interrupted.
+local function reading(): boolean
+	local journal = playerGui:FindFirstChild("Journal")
+	local page = journal and journal:FindFirstChild("Panel") :: Frame?
+	return page ~= nil and page.Visible
+end
+
+local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> ())
+	turn += 1
+	local mine = turn
+	while reading() do
+		task.wait(0.1)
+	end
+	if turn ~= mine then
+		return
+	end
+	for _, thing in made do
+		thing:Destroy()
+	end
+	table.clear(made)
+	heading.Text, heading.Visible = title, title ~= ""
+	words.Text, words.Visible = text, text ~= ""
+	source.Text, source.Visible = citation or "", citation ~= nil
+	for n, label in buttons do
+		addButton(n, label)
+	end
+	openedAt = os.clock()
+	answer = chosen
+	ProximityPromptService.Enabled = false -- E moves the story on
+	words:SetAttribute("FullTextTransparency", 0)
+	words.TextTransparency = 1
+	Ui.fade(window, true, 0.45)
+end
+
+local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }
+UserInputService.InputBegan:Connect(function(input, processed)
+	if processed or not answer or os.clock() - openedAt < MOMENT then
+		return
+	end
+	local n = KEYS[input.KeyCode]
+	if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Return then
+		n = 1
+	end
+	if n and window:FindFirstChild("Choice" .. n) then
+		answer(n)
+	end
+end)
+
+local show: { [string]: (any) -> () } = {}
+
+function show.verse(view)
+	local speaker = view.speaker
+	shine(speaker ~= nil and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
+	local text = Verses.find(view.ref) :: string
+	local citation = Verses.cite(view.ref) .. ", " .. Verses.translation
+	local function go()
+		shut()
+		remote:FireServer("next", view.n)
+	end
+	if speaker == "Adam" then -- his own words, as the one thing to say
+		open("You, as Adam", "", citation, { text }, go)
+	else
+		open(speaker or view.title, text, citation, { "E   Go on" }, go)
+	end
+end
+
+function show.reflection(view)
+	shine(false)
+	local closing = Rules.episode(view.episode).reflection
+	local refs = {}
+	for i, ref in closing.refs do
+		refs[i] = Verses.cite(ref)
+	end
+	open("Reflection", closing.text, "Read again: " .. table.concat(refs, ", "), { "E   Finish" }, function()
+		shut()
+		remote:FireServer("next", view.n)
+	end)
+end
+
+function show.scene(view)
+	shine(false)
+	darken(view.dark, if view.dark then 0.5 else 0.8)
+	if #view.cast == 0 then
+		task.delay(0.6, Cast.clear) -- once it is dark
+	end
+	for _, who in view.cast do
+		if who == "pairs" then
+			Cast.pairs()
+		end
+	end
+end
+
+-- Turns the eyes gently toward something.
+local function look(at: Vector3, seconds: number)
+	local camera = workspace.CurrentCamera
+	local from = camera.CFrame.LookVector
+	local began = os.clock()
+	local turning: RBXScriptConnection
+	turning = RunService.PreRender:Connect(function()
+		local t = math.min(1, (os.clock() - began) / seconds)
+		local eye = camera.CFrame.Position
+		local to = (at - eye).Unit
+		camera.CFrame = CFrame.lookAlong(eye, from:Lerp(to, t * t * (3 - 2 * t)))
+		if t >= 1 then
+			turning:Disconnect()
+		end
+	end)
+end
+
+local cue: { [string]: (number) -> () } = {}
+-- Eyes that open for the first time: a blur, a blink, and then the world.
+function cue.wake(seconds)
+	upper.Size, lower.Size = UDim2.fromScale(1, 0.5), UDim2.fromScale(1, 0.5)
+	dark.BackgroundTransparency = 1
+	local blur = Instance.new("BlurEffect")
+	blur.Size = 40
+	blur.Parent = Lighting
+	tween(blur, seconds, { Size = 0 }).Completed:Connect(function()
+		blur:Destroy()
+	end)
+	for _, step in { { 0.36, 0.3 }, { 0.5, 0.16 }, { 0, 0.54 } } do
+		local goal = { Size = UDim2.fromScale(1, step[1]) }
+		tween(upper, seconds * step[2], goal)
+		tween(lower, seconds * step[2], goal).Completed:Wait()
+	end
+end
+-- The deep sleep (GEN 2:21): only darkness. Nothing is shown of what is done.
+function cue.sleep(seconds)
+	shine(false)
+	darken(true, seconds * 0.75)
+end
+function cue.woman()
+	Cast.pairs()
+	Cast.woman()
+end
+function cue.alone()
+	shine(false)
+end
+function show.cue(view)
+	cue[view.cue](view.seconds)
+end
+
+-- Naming: each animal comes, waits for its name, and goes to its mate.
+local waiting: thread? = nil
+local function askName(i: number, refused: boolean)
+	local creature = Naming.CREATURES[i]
+	local buttons = {}
+	for n, name in creature.names do
+		buttons[n] = n .. "   " .. name
+	end
+	local function give(name: string)
+		shut()
+		remote:FireServer("name", i, name)
+	end
+	open("What will you call it?", if refused then "That name cannot be used. Please choose another." else "", nil, buttons, function(n)
+		give(creature.names[n])
+	end)
+	local box = Instance.new("TextBox")
+	box.Name = "OwnName"
+	box.LayoutOrder = 20
+	box.Size = UDim2.new(1, 0, 0, 34)
+	box.BackgroundColor3 = Ui.color("white")
+	box.BorderSizePixel = 0
+	box.ClearTextOnFocus = false
+	box.Font = Enum.Font.GothamMedium
+	box.TextSize = 16
+	box.TextColor3 = Ui.color("indigo")
+	box.PlaceholderColor3 = Ui.color("leather")
+	box.PlaceholderText = "Or click here, type a name of your own, and press Enter"
+	box.Text = ""
+	box.FocusLost:Connect(function(entered)
+		local name = Naming.clean(box.Text)
+		if entered and name and answer then
+			give(name)
+		elseif entered then
+			box.Text = ""
+			box.PlaceholderText = "A name can have up to " .. Naming.MAX .. " letters"
+		end
+	end)
+	box.Parent = window
+	table.insert(made, box)
+end
+
+local function nextAnimal(i: number)
+	if not Naming.CREATURES[i] then
+		return
+	end
+	local seconds = Cast.come(i)
+	waiting = task.delay(math.max(0.1, seconds - 0.9), function()
+		look(Cast.lookAt(i), 0.9)
+		task.wait(1)
+		waiting = nil
+		askName(i, false)
+	end)
+end
+function show.naming()
+	shine(false)
+	Cast.clear()
+	nextAnimal(1)
+end
+function show.named(view)
+	Cast.settle(view.animal)
+	task.wait(1)
+	nextAnimal(view.animal + 1)
+end
+function show.unnamed(view)
+	askName(view.animal, true)
+end
+
+function show.over()
+	if waiting then
+		task.cancel(waiting)
+		waiting = nil
+	end
+	shut()
+	shine(false)
+	darken(false, 1)
+	upper.Size, lower.Size = UDim2.fromScale(1, 0), UDim2.fromScale(1, 0)
+	task.delay(0.5, Cast.clear)
+end
+
+remote.OnClientEvent:Connect(function(view: any)
+	show[view.kind](view)
+end)

@@ -100,7 +100,7 @@ end)
 
 test("the scroll and the way to the garden stand clear of everything else", function()
 	local specs = Layout.build()
-	for _, at in { Layout.SCROLL, Layout.EDEN_WAY } do
+	for _, at in { Layout.SCROLL, Layout.EDEN_WAY, Layout.STORY_STONE } do
 		for _, s in specs do
 			if s.collide and not s.hidden and s.size[1] < 30 and s.size[3] < 30 then
 				local dx, dz = math.abs(s.position[1] - at[1]), math.abs(s.position[3] - at[2])

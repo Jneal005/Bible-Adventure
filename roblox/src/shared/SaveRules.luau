@@ -4,6 +4,7 @@
 -- rather than breaking the game.
 
 local NoteRules = require("./NoteRules")
+local Naming = require("./Naming")
 
 local Rules = {}
 
@@ -16,10 +17,13 @@ export type Known = {
 	checkpoints: { any },
 	look: ((any) -> any)?, -- checks a saved look, or gives nil
 	verse: ((any) -> any)?, -- gives something when this reference is real
+	animals: { [string]: boolean }?, -- kinds that can be named
+	scene: ((any, any) -> any)?, -- gives something when this episode has this scene
+	episode: ((any) -> any)?, -- gives something when there is such an episode
 }
 
 function Rules.fresh(): any
-	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {} }
+	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {} }
 end
 
 function Rules.encode(data: any): any
@@ -33,6 +37,9 @@ function Rules.encode(data: any): any
 		look = if data.look then table.clone(data.look) else nil,
 		verses = table.clone(data.verses),
 		notes = table.clone(data.notes),
+		names = table.clone(data.names),
+		story = if data.story then table.clone(data.story) else nil,
+		finished = table.clone(data.finished),
 	}
 end
 
@@ -92,6 +99,18 @@ function Rules.decode(raw: any, known: Known): (any, string?)
 		local note = NoteRules.clean(text)
 		if data.verses[ref] and note and note ~= "" then
 			data.notes[ref] = note
+		end
+	end
+	for kind in known.animals or {} do
+		data.names[kind] = Naming.clean(asTable(raw.names)[kind])
+	end
+	local story = asTable(raw.story)
+	if known.scene and known.scene(story.episode, story.scene) then
+		data.story = { episode = story.episode, scene = story.scene }
+	end
+	for id, done in asTable(raw.finished) do
+		if done == true and known.episode and known.episode(id) then
+			data.finished[id] = true
 		end
 	end
 	if known.look then

@@ -13,6 +13,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
 
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 local Session = require(script.Parent:WaitForChild("Session"))
+local StoryRun = require(script.Parent:WaitForChild("StoryRun"))
 local Travel = require(script.Parent:WaitForChild("Travel"))
 local showMessage = Remotes.event("ShowMessage")
 local openScroll = Remotes.event("Scroll")
@@ -29,10 +30,14 @@ local function use(player: Player, interaction: Interactions.Interaction)
 	local times = used[interaction.id] or 0
 	used[interaction.id] = times + 1
 	if interaction.reads then
-		local scroll = Scrolls[interaction.reads]
+		local reads = StoryRun.reads(player, interaction.id, interaction.reads)
+		local scroll = Scrolls[reads]
 		Session.met(player, Verses.passage(scroll.from, scroll.to))
-		openScroll:FireClient(player, interaction.reads)
+		openScroll:FireClient(player, reads)
+	elseif interaction.starts then
+		StoryRun.begin(player)
 	elseif interaction.goes then
+		StoryRun.leave(player)
 		task.spawn(Travel.go, player, interaction.goes)
 	else
 		showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)

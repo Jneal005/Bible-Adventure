@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Eden = require(Shared:WaitForChild("Eden"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local Naming = require(Shared:WaitForChild("Naming"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 
 local S = Layout.STUDS_PER_METRE
@@ -24,6 +25,7 @@ Travel.PLACES = {
 	-- Seen through the player's own eyes: the provisional choice for everything
 	-- before GEN 3:7 (DECISION_LOG.md).
 	eden = { at = inEden(Eden.SPAWN[1], Eden.SPAWN[2]), facing = inEden(Eden.MIDST[1], Eden.MIDST[2]), ownEyes = true },
+	lawn = { at = inEden(Naming.STAND[1], Naming.STAND[2]), facing = inEden(Naming.FACE[1], Naming.FACE[2]), ownEyes = true },
 	home = { at = Vector3.new(Layout.EDEN_WAY[1], 0, Layout.EDEN_WAY[2] - 1.6) * S, facing = Vector3.new(0, 0, 20) * S, ownEyes = false },
 } :: { [string]: Place }
 

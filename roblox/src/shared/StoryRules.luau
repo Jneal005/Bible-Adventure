@@ -1,0 +1,219 @@
+--!strict
+-- Plays an episode one step at a time. Pure, so it can be tested outside Studio.
+-- An episode (Episodes/) gives the verses in order; StoryStage says how the
+-- beats between them are acted out.
+
+local Stage = require("./StoryStage")
+
+local Rules = {}
+
+Rules.EPISODES = {
+	require("./Episodes/Ep01") :: any,
+	require("./Episodes/Ep02") :: any,
+	require("./Episodes/Ep03") :: any,
+}
+Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, reflection = true }
+
+export type Run = { episode: any, steps: { any }, at: number, seen: { [string]: boolean } }
+
+function Rules.episode(id: any): any
+	for _, episode in Rules.EPISODES do
+		if episode.id == id then
+			return episode
+		end
+	end
+	return nil
+end
+
+-- Only episodes that have been staged can be played.
+function Rules.playable(): { any }
+	local ready = {}
+	for _, episode in Rules.EPISODES do
+		if Stage.SCENES[episode.id] then
+			table.insert(ready, episode)
+		end
+	end
+	return ready
+end
+
+function Rules.scene(episodeId: any, sceneId: any): any
+	local scenes = if type(episodeId) == "string" then Stage.SCENES[episodeId] else nil
+	return if scenes and type(sceneId) == "string" then scenes[sceneId] else nil
+end
+
+function Rules.steps(episode: any): { any }
+	local steps = {}
+	for _, scene in episode.scenes do
+		local staged = Stage.SCENES[episode.id][scene.id]
+		for i, beat in scene.beats do
+			if beat.type == "scripture" then
+				if not (staged.found and table.find(staged.found, beat.ref)) then
+					local speaker = if type(beat.speaker) == "table" then table.concat(beat.speaker, " / ") else beat.speaker
+					table.insert(steps, { kind = "verse", scene = scene.id, title = scene.title, ref = beat.ref, speaker = speaker })
+				end
+			else
+				for _, step in staged.beats[i] or {} do
+					local copy = table.clone(step)
+					copy.scene = scene.id
+					table.insert(steps, copy)
+				end
+			end
+		end
+	end
+	table.insert(steps, { kind = "reflection", scene = episode.scenes[#episode.scenes].id })
+	return steps
+end
+
+-- Starts an episode, or goes on from the beginning of a scene.
+function Rules.start(episode: any, sceneId: string?): Run
+	local steps = Rules.steps(episode)
+	local at = 1
+	for i, step in steps do
+		if step.scene == sceneId then
+			at = i
+			break
+		end
+	end
+	return { episode = episode, steps = steps, at = at, seen = {} }
+end
+
+function Rules.current(run: Run): any
+	return run.steps[run.at]
+end
+
+-- What the player has done counts even before it is asked for, so nobody has to
+-- do the same thing twice.
+function Rules.saw(run: Run, event: string): boolean
+	if run.seen[event] then
+		return false
+	end
+	run.seen[event] = true
+	return true
+end
+
+local function progress(run: Run, part: any): (number, number)
+	local done = 0
+	for _, event in part.events do
+		done += if run.seen[event] then 1 else 0
+	end
+	local need = part.need or 1
+	return math.min(done, need), need
+end
+
+function Rules.goalDone(run: Run, goal: any): boolean
+	for _, part in goal.parts do
+		local done, need = progress(run, part)
+		if done < need then
+			return false
+		end
+	end
+	return true
+end
+
+-- The same shape the goals panel already draws.
+function Rules.goalView(run: Run, goal: any): any
+	local steps, all = {}, true
+	for i, part in goal.parts do
+		local done, need = progress(run, part)
+		steps[i] = { text = part.text .. (if need > 1 then " (" .. done .. " of " .. need .. ")" else ""), done = done >= need }
+		all = all and done >= need
+	end
+	return { title = goal.title, steps = steps, allDone = all }
+end
+
+-- Which scroll a thing opens for this player now.
+function Rules.reads(run: Run?, id: string, usual: string): string
+	local changes = run and Stage.UNTIL[run.episode.id]
+	local change = changes and changes[id]
+	if run and change then
+		for i, step in run.steps do
+			if step.ref == change.ref and i >= run.at then
+				return change.reads -- that verse is still to come
+			end
+		end
+	end
+	return usual
+end
+
+-- Where to begin: the scene left off at, or the first episode not yet finished,
+-- or the first of all.
+function Rules.next(story: { episode: string, scene: string }?, finished: { [string]: boolean }): (any, string?)
+	if story and Rules.scene(story.episode, story.scene) then
+		return Rules.episode(story.episode), story.scene
+	end
+	local ready = Rules.playable()
+	for _, episode in ready do
+		if not finished[episode.id] then
+			return episode, nil
+		end
+	end
+	return ready[1], nil
+end
+
+-- Returns a list of problems; empty means the staging fits its episode.
+function Rules.validate(episode: any, places: { [string]: any }, events: { [string]: boolean }): { string }
+	local problems = {}
+	local scenes = Stage.SCENES[episode.id]
+	local real = {}
+	for _, scene in episode.scenes do
+		real[scene.id] = true
+		local staged = scenes[scene.id]
+		local function problem(what: string)
+			table.insert(problems, episode.id .. " " .. scene.id .. ": " .. what)
+		end
+		if not staged then
+			problem("not staged")
+			continue
+		end
+		if staged.place and not places[staged.place] then
+			problem("no such place " .. staged.place)
+		end
+		for i, beat in scene.beats do
+			local acted = staged.beats[i] ~= nil or (staged.later ~= nil and staged.later[i] ~= nil)
+			if beat.type == "scripture" or beat.type == "note" then
+				if acted then
+					problem("beat " .. i .. " is a " .. beat.type .. " and needs no staging")
+				end
+			elseif not acted then
+				problem("beat " .. i .. " is not acted out")
+			end
+		end
+		for i, steps in staged.beats do
+			if not scene.beats[i] then
+				problem("there is no beat " .. i)
+			end
+			for _, step in steps do
+				if not Rules.KINDS[step.kind] then
+					problem("unknown step " .. tostring(step.kind))
+				end
+				for _, part in step.parts or {} do
+					if #part.events < (part.need or 1) then
+						problem("cannot be done: " .. part.text)
+					end
+					for _, event in part.events do
+						if not events[event] then
+							problem("nothing sends " .. event)
+						end
+					end
+				end
+			end
+		end
+		for _, ref in staged.found or {} do
+			local here = false
+			for _, beat in scene.beats do
+				here = here or beat.ref == ref
+			end
+			if not here then
+				problem(ref .. " is not in this scene")
+			end
+		end
+	end
+	for id in scenes do
+		if not real[id] then
+			table.insert(problems, episode.id .. ": no scene " .. id)
+		end
+	end
+	return problems
+end
+
+return Rules

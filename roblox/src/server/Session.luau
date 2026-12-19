@@ -16,6 +16,8 @@ local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Looks = require(Shared:WaitForChild("Looks"))
 local SaveRules = require(Shared:WaitForChild("SaveRules"))
 local Verses = require(Shared:WaitForChild("Verses"))
+local Naming = require(Shared:WaitForChild("Naming"))
+local StoryRules = require(Shared:WaitForChild("StoryRules"))
 local SaveStore = require(script.Parent:WaitForChild("SaveStore"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 
@@ -31,6 +33,9 @@ export type Data = {
 	look: Looks.Look?, -- how they chose to look; nil until they choose
 	verses: { [string]: boolean }, -- references they have met, kept in the journal
 	notes: { [string]: string }, -- their own words about a verse
+	names: { [string]: string }, -- what they called each kind of animal
+	story: { episode: string, scene: string }?, -- the scene they have reached
+	finished: { [string]: boolean }, -- episodes played to the end
 }
 
 local Session = {}
@@ -39,7 +44,10 @@ local canSave: { [Player]: boolean } = {}
 local loading: { [Player]: boolean } = {}
 local saving = 0 -- saves on their way
 
-local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find }
+local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode }
+for _, creature in Naming.CREATURES do
+	known.animals[creature.kind] = true
+end
 for _, interaction in Interactions do
 	known.used[interaction.id] = true
 end
@@ -87,15 +95,30 @@ function Session.close(player: Player)
 	sessions[player], canSave[player] = nil, nil
 end
 
+-- A story shows its own goals in place of the usual ones; nil puts them back.
+local storyGoals: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
+local listeners: { (Player, string) -> () } = {}
+
 -- Tell the player's screen what to show.
 function Session.push(player: Player)
 	local data = Session.get(player)
 	progressChanged:FireClient(player, {
-		goals = GoalRules.view(Goals, data.goals),
+		goals = storyGoals[player] or GoalRules.view(Goals, data.goals),
 		items = ItemRules.view(Items, data.items, data.equipped),
 		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
 		notes = data.notes,
+		names = data.names,
 	})
+end
+
+function Session.showGoals(player: Player, view: any)
+	storyGoals[player] = view
+	Session.push(player)
+end
+
+-- Calls fn whenever a player does something, such as "use:well".
+function Session.onEvent(fn: (Player, string) -> ())
+	table.insert(listeners, fn)
 end
 
 -- Roblox gives a message sent early to the first script that listens, and to no
@@ -115,6 +138,9 @@ end)
 
 -- Something happened, such as "use:well". Ticks off any goal waiting for it.
 function Session.record(player: Player, event: string)
+	for _, fn in listeners do
+		fn(player, event)
+	end
 	if GoalRules.record(Goals, Session.get(player).goals, event) then
 		Session.push(player)
 	end

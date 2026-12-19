@@ -14,6 +14,7 @@ export type Interaction = {
 	gives: string?, -- item id the player receives
 	reads: string?, -- scroll id, opened to read
 	goes: string?, -- a place it takes the player to (Travel)
+	starts: boolean?, -- begins the story, or goes on with it
 }
 
 local Interactions: { Interaction } = {
@@ -49,6 +50,17 @@ local Interactions: { Interaction } = {
 		reads = "beginning",
 		lines = {
 			{ text = "A scroll lies open on the stone.", label = "Gameplay addition" },
+		},
+	},
+	{
+		id = "story",
+		part = "^StoryStone$",
+		object = "The story",
+		action = "Begin the story",
+		range = 3,
+		starts = true,
+		lines = {
+			{ text = "The story begins.", label = "Gameplay addition" },
 		},
 	},
 	{

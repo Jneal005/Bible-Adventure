@@ -23,7 +23,7 @@ end
 local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find }
 
 local function progress()
-	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform", verses = {}, notes = {} }
+	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform", verses = {}, notes = {}, names = {}, finished = {} }
 end
 
 local function fakeStore()

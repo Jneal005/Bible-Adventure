@@ -12,6 +12,7 @@ local Palette = require(Shared:WaitForChild("Palette"))
 local Puzzle = require(Shared:WaitForChild("WaterPuzzle"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 local Session = require(script.Parent:WaitForChild("Session"))
+local Signals = require(script.Parent:WaitForChild("Signals"))
 
 local S = Layout.STUDS_PER_METRE
 local NEAR = 30 * S -- how close a player must be to share in the work
@@ -147,3 +148,31 @@ for _, stone in Puzzle.STONES do
 	addPrompt(stone.id, "WaterStone_" .. stone.id, "Stone", "Move")
 end
 addPrompt("dig", "EarthPlug", "Soft earth", "Dig")
+
+-- Someone's story has come to this work and the beds are already green: make
+-- them dry and young again. Work half done is left as it is.
+Signals.on("fresh:water", function()
+	while busy do
+		task.wait()
+	end
+	if not Puzzle.solved(state) then
+		return
+	end
+	state = Puzzle.new()
+	for _, stone in Puzzle.STONES do
+		local to = if stone.id == "mouth" then stone.shut else stone[(state :: any)[stone.id]]
+		local moving = part("WaterStone_" .. stone.id)
+		moving.Position = Vector3.new((Eden.ORIGIN[1] + to[1]) * S, moving.Position.Y, (Eden.ORIGIN[2] + to[2]) * S)
+	end
+	local plug = part("EarthPlug")
+	plug.CanCollide, plug.Transparency = true, 0
+	prompts.dig.Enabled = true
+	for id, plants in beds do
+		soil[id].Color = Color3.fromRGB(Palette.rgb("soil"))
+		for _, plant in plants do
+			plant.part.Size = plant.size * 0.35
+			plant.part.Position = Vector3.new(plant.at.X, plant.foot + (plant.at.Y - plant.foot) * 0.35, plant.at.Z)
+		end
+	end
+	showWater()
+end)

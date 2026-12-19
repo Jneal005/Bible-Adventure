@@ -59,6 +59,10 @@
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
+| 2026-12-19 | Episodes play from their data files; `StoryStage` only says how the beats between verses are acted out | The verses can never be skipped, reordered or retyped, and tests check it |
+| 2026-12-19 | Story animals and people are shown on each player's own screen | One player's story never disturbs another's |
+| 2026-12-19 | What a player does early still counts toward a later goal | Nobody has to do the same thing twice |
+| 2026-12-19 | Before GEN 2:17 is heard, the tree of knowledge shows GEN 2:9, not the command | The command has not been given yet at that point in the story |
 | 2026-12-18 | The garden's grass is an even painted green, not Roblox's tall blades | The blades hid the flowers and small animals |
 | 2026-12-18 | While you read or talk in first person, the view holds still and the mouse is freed | First person locks the mouse, so buttons could not be clicked |
 

@@ -11,6 +11,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
 local Scrolls = require(Shared:WaitForChild("Scrolls"))
 local Notes = require(Shared:WaitForChild("VerseNotes"))
 local NoteRules = require(Shared:WaitForChild("NoteRules"))
+local Naming = require(Shared:WaitForChild("Naming"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
@@ -78,6 +79,7 @@ page.Parent = panel
 
 local met: { string } = {} -- references, in Bible order
 local own: { [string]: string } = {} -- the player's own notes
+local names: { [string]: string } = {} -- what they called each animal
 local showing: string? = nil -- "journal", a scroll's id, or nil when shut
 
 local lineCount = 0
@@ -167,18 +169,29 @@ local function fill()
 			write("Nothing is written here yet. Verses you read or hear will be kept on these pages.", 17, false, "outline", "Empty")
 		end
 		writeVerses(met, true)
+		if next(names) then
+			write("The animals", 17, true, "indigo", "Chapter")
+			for _, creature in Naming.CREATURES do
+				if names[creature.kind] then
+					write(creature.names[1] .. ": " .. names[creature.kind], 16, false, "outline", "AnimalName")
+				end
+			end
+			write(Naming.LABEL .. ": " .. Naming.ABOUT, 14, false, "leather", "Note")
+		end
 	end
 	if scroll or #met > 0 then
 		write(Verses.translation, 14, true, "leather", "Translation")
 	end
 end
 
--- The character maker and talks come first.
+-- The character maker, talks and the story come first.
 local function busy(): boolean
 	local maker, talk = playerGui:FindFirstChild("Maker"), playerGui:FindFirstChild("Dialogue")
 	local making = maker and maker:FindFirstChild("Panel") :: Frame?
 	local talking = talk and talk:FindFirstChildOfClass("Frame")
-	return (making ~= nil and making.Visible) or (talking ~= nil and talking.Visible)
+	local story = playerGui:FindFirstChild("Story")
+	local telling = story and story:FindFirstChild("Window") :: Frame?
+	return (telling ~= nil and telling.Visible) or (making ~= nil and making.Visible) or (talking ~= nil and talking.Visible)
 end
 
 local function show(what: string?)
@@ -207,7 +220,7 @@ end)
 gui.Parent = playerGui
 local progress = remotes:WaitForChild("Progress") :: RemoteEvent
 progress.OnClientEvent:Connect(function(view: any)
-	met, own = view.verses, view.notes
+	met, own, names = view.verses, view.notes, view.names
 	-- Never pull the page away from someone who is writing.
 	if showing == "journal" and not UserInputService:GetFocusedTextBox() then
 		fill()

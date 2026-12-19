@@ -8,12 +8,12 @@ local RunService = game:GetService("RunService")
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
-local WINDOWS = { "Journal", "Dialogue" }
+local WINDOWS = { "Journal", "Dialogue", "Story" }
 
 local function windowOpen(): boolean
 	for _, name in WINDOWS do
 		local gui = playerGui:FindFirstChild(name)
-		local window = gui and gui:FindFirstChildOfClass("Frame")
+		local window = gui and (gui:FindFirstChild("Window") or gui:FindFirstChildOfClass("Frame")) :: Frame?
 		if window and window.Visible then
 			return true
 		end
