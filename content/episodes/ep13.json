@@ -1,0 +1,95 @@
+{
+  "episode": 13,
+  "id": "ep13_the_coat_and_the_pit",
+  "title": "The coat and the pit",
+  "range": ["GEN 37:1-36", "GEN 39:1-23", "GEN 40:1-23"],
+  "scriptDoc": "genesis-12-50-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is Joseph. The story outline suggested an added fellow servant in Potiphar's house, but Genesis 37 happens in Canaan, where no Egyptian servant could be, and the player would miss the heart of the story. Joseph speaks only his KJV words; everything he does in the game is something the text says he did, or ordinary work that fits 'he made him overseer' (GEN 39:4) and 'committed to Joseph's hand all the prisoners' (GEN 39:22). The player never makes up a dream's meaning: Joseph's interpretations are KJV text, because 'do not interpretations belong to God?' (GEN 40:8).",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God does not speak in these chapters. His presence is shown as the text says it: 'the LORD was with Joseph' (GEN 39:2, 39:21, 39:23). Each time one of those verses appears, a small warm light settles over Joseph's work for a moment.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_dreams",
+      "title": "The coat of many colours",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 37:1-4" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Life in Jacob's tent camp: help with the flocks, wearing the coat of many colours. Brothers turn their backs when Joseph walks past." },
+        { "type": "scripture", "refs": "GEN 37:5-8" },
+        { "type": "action", "label": "Gameplay addition", "text": "A short playable dream: binding sheaves in a field, and Joseph's sheaf stands up while the others bow (GEN 37:7)." },
+        { "type": "scripture", "refs": "GEN 37:9-11" },
+        { "type": "action", "label": "Gameplay addition", "text": "A second short dream: a night sky where the sun, the moon and eleven stars bow (GEN 37:9)." }
+      ]
+    },
+    {
+      "id": "s2_search",
+      "title": "I seek my brethren",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 37:12-14" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Find your brothers. Travel to Shechem's fields: they are not there. Wander until 'a certain man' points the way to Dothan (GEN 37:15-17)." },
+        { "type": "scripture", "refs": "GEN 37:15-17" }
+      ]
+    },
+    {
+      "id": "s3_pit",
+      "title": "Cast him into a pit",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 37:18-22" },
+        { "type": "scripture", "refs": "GEN 37:23-24" },
+        { "type": "objective", "label": "Gameplay addition", "text": "In the dry pit. The player can look up at the circle of sky and hear voices above, but cannot climb out; every attempt slides back. The brothers' meal and talk play as text (GEN 37:25-27)." },
+        { "type": "scripture", "refs": "GEN 37:25-28" },
+        { "type": "action", "label": "Gameplay addition", "text": "Pulled out by ropes and handed to the traders. The camel caravan moves off south with Joseph walking behind, roped. Nothing is shown of the coat being dipped in blood; the coat is seen only from far away, carried by the brothers." },
+        { "type": "scripture", "refs": "GEN 37:29-35" },
+        { "type": "scripture", "ref": "GEN 37:36" }
+      ]
+    },
+    {
+      "id": "s4_potiphar",
+      "title": "The LORD was with Joseph",
+      "beats": [
+        { "type": "setting", "label": "Historical context", "text": "An Egyptian official's house: mud-brick walls painted white, a walled garden with a pool and date palms, storerooms, kitchens and servants in white linen (period guide Part 2, Egypt)." },
+        { "type": "scripture", "refs": "GEN 39:1-6" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Run the household: start with simple chores, then oversee storerooms, fields and servants as Potiphar puts more 'into his hand' (GEN 39:4). Tasks go well; the journal notes GEN 39:3 each time." },
+        { "type": "scripture", "refs": "GEN 39:7-12" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Get out. Run from the house, leaving the garment behind. There is no other choice: the only button is 'Flee'." },
+        { "type": "note", "label": "Gameplay addition", "text": "Potiphar's wife is shown only from a distance, in a doorway, while her words appear as KJV text. Nothing else is shown." },
+        { "type": "scripture", "refs": "GEN 39:13-20" }
+      ]
+    },
+    {
+      "id": "s5_prison",
+      "title": "The keeper of the prison",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 39:21-23" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Prison chores: carry water and bread to the cells, sweep, keep the lamps lit, settle quarrels. The keeper gives Joseph more keys as the days pass." },
+        { "type": "scripture", "refs": "GEN 40:1-8" },
+        { "type": "scripture", "refs": "GEN 40:9-11", "speaker": "The chief butler" },
+        { "type": "action", "label": "Gameplay addition", "text": "The butler's dream plays as a short scene the player can walk through: a vine with three branches that bud, blossom and ripen; grapes pressed into Pharaoh's cup." },
+        { "type": "scripture", "refs": "GEN 40:12-15", "speaker": "Joseph" },
+        { "type": "scripture", "refs": "GEN 40:16-17", "speaker": "The chief baker" },
+        { "type": "action", "label": "Gameplay addition", "text": "The baker's dream: three white baskets on the head, birds pecking at the top one." },
+        { "type": "scripture", "refs": "GEN 40:18-19", "speaker": "Joseph" },
+        { "type": "scripture", "refs": "GEN 40:20-22" },
+        { "type": "note", "label": "Gameplay addition", "text": "The baker's end (GEN 40:22) is text only; nothing is shown." },
+        { "type": "scripture", "ref": "GEN 40:23" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The episode ends with days passing in the prison: the player keeps working, and the journal page 'Think on me' (GEN 40:14) stays open with no answer." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["GEN 37:4", "GEN 39:2", "GEN 39:9", "GEN 39:21", "GEN 40:8"],
+    "text": "Joseph's brothers hated him (Genesis 37:4) and sold him. He was taken far from home, falsely accused, and forgotten in prison. But four times the text says the LORD was with Joseph (Genesis 39:2, 39:3, 39:21, 39:23). Joseph refused to do wrong, asking, 'How then can I do this great wickedness, and sin against God?' (Genesis 39:9), and he gave God the credit for understanding dreams (Genesis 40:8). Think about it: when things go wrong for you, how can you keep doing what is right?"
+  },
+  "addedDetail": [
+    "Playable dream scenes, the search for the brothers, the pit, household and prison tasks, the 'Flee' button, the light when 'the LORD was with Joseph': Gameplay addition.",
+    "Egyptian house details: Historical context (period guide)."
+  ]
+}

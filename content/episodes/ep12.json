@@ -1,0 +1,112 @@
+{
+  "episode": 12,
+  "id": "ep12_wrestling_until_dawn",
+  "title": "Wrestling until dawn",
+  "range": ["GEN 29:1-30", "GEN 30:25-43", "GEN 31:1-55", "GEN 32:1-32", "GEN 33:1-17"],
+  "scriptDoc": "genesis-12-50-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "GEN 29:31-30:24", "reason": "The births of Jacob's sons and Dinah amid the sisters' rivalry, including the handmaids given as wives. Long and hard to play; the children's names appear in the journal in a later pass." },
+    { "refs": "GEN 33:18-20", "reason": "Jacob at Shalem; leads into Genesis 34, which this episode does not cover." }
+  ],
+  "playerRole": {
+    "text": "The player is an added young shepherd of Haran, one of the shepherds at the well when Jacob arrives (GEN 29:2-8 'they said'), who then works under Jacob in Laban's flocks and goes with Jacob's household to Canaan (GEN 32:5 'menservants'). Unnamed, never receives revelation. The player is not present at the wrestling (GEN 32:24 'Jacob was left alone').",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "Never drawn. God speaks to Jacob and to Laban only in KJV text (GEN 31:3, 31:11-13, 31:24). 'The angels of God met him' (GEN 32:1) is shown as a far-off company of shining figures on a ridge. The one who wrestles with Jacob is called 'a man' in GEN 32:24 and Jacob says 'I have seen God face to face' (GEN 32:30). The game shows only two shapes in the dark across the brook and does not settle who the wrestler was.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_well",
+      "title": "A well in the field",
+      "beats": [
+        { "type": "setting", "label": "Creative reconstruction", "text": "A well in open pasture near Haran, its mouth covered by a great stone. Three flocks lie waiting. The player is one of the shepherds." },
+        { "type": "scripture", "refs": "GEN 29:1-3" },
+        { "type": "scripture", "refs": "GEN 29:4-8" },
+        { "type": "note", "label": "Gameplay addition", "text": "The shepherds' replies in GEN 29:4-8 are spoken together by the group, the player among them." },
+        { "type": "scripture", "refs": "GEN 29:9-14" },
+        { "type": "action", "label": "Gameplay addition", "text": "Jacob rolls the stone away by himself (GEN 29:10) and waters Rachel's flock. The shepherds stare." }
+      ]
+    },
+    {
+      "id": "s2_service",
+      "title": "Seven years for Rachel",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 29:15-20" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Seasons of work under Jacob: lambing, shearing, moving the flocks to new pasture, driving off wild animals at night with a sling and torch (GEN 31:39-40 tells of beasts, drought and frost). Each year passes in a short loop." },
+        { "type": "scripture", "refs": "GEN 29:21-30" },
+        { "type": "note", "label": "Gameplay addition", "text": "Only the wedding feast and the next morning's argument are shown. Nothing of the wedding night is shown." }
+      ]
+    },
+    {
+      "id": "s3_flocks",
+      "title": "The speckled and spotted",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 30:25-36" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Sorting puzzle, following the text: Laban's sons drive off the speckled, spotted and brown animals three days' journey away (GEN 30:35-36), and the player keeps the rest of Laban's flock with Jacob. Over the next seasons, each newborn speckled or spotted lamb and kid is moved into Jacob's own flock (GEN 30:39-40)." },
+        { "type": "scripture", "refs": "GEN 30:37-43" }
+      ]
+    },
+    {
+      "id": "s4_leave",
+      "title": "Return unto the land of thy fathers",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 31:1-3" },
+        { "type": "scripture", "refs": "GEN 31:4-16" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Leave quietly while Laban is away shearing: load camels, gather the flocks, and move the whole household before anyone in Laban's camp notices. Then cross the river (GEN 31:21)." },
+        { "type": "scripture", "refs": "GEN 31:17-21" },
+        { "type": "scripture", "refs": "GEN 31:22-30" },
+        { "type": "scripture", "refs": "GEN 31:31-42" },
+        { "type": "scripture", "refs": "GEN 31:43-55" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Gather stones for the heap of witness (GEN 31:46: 'Jacob said unto his brethren, Gather stones')." }
+      ]
+    },
+    {
+      "id": "s5_esau",
+      "title": "Two bands",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 32:1-2" },
+        { "type": "scripture", "refs": "GEN 32:3-8" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Split the camp into two bands (GEN 32:7-8): move people, flocks, herds and camels into two groups far enough apart." },
+        { "type": "scripture", "refs": "GEN 32:9-12", "speaker": "Jacob" },
+        { "type": "scripture", "refs": "GEN 32:13-21" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "The present for Esau: build the droves exactly as the text lists them (GEN 32:14-15), each in the hand of a servant, with 'a space betwixt drove and drove' (GEN 32:16). The player leads one of the droves and must say only the words Jacob gave (GEN 32:17-18) when Esau's men meet them." }
+      ]
+    },
+    {
+      "id": "s6_peniel",
+      "title": "Thy name shall be called Israel",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 32:22-23" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Ford the brook Jabbok at night with the women, children and animals, then make camp on the far side." },
+        { "type": "scripture", "refs": "GEN 32:24-30" },
+        { "type": "note", "label": "Gameplay addition", "text": "From the far bank the player sees only two dark shapes struggling by the water until dawn. The words of GEN 32:26-30 are text only." },
+        { "type": "scripture", "refs": "GEN 32:31-32" },
+        { "type": "action", "label": "Gameplay addition", "text": "At sunrise Jacob crosses to the camp, limping." }
+      ]
+    },
+    {
+      "id": "s7_meet",
+      "title": "Esau ran to meet him",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 33:1-7" },
+        { "type": "scripture", "refs": "GEN 33:8-11" },
+        { "type": "scripture", "refs": "GEN 33:12-17" },
+        { "type": "action", "label": "Gameplay addition", "text": "The episode ends at Succoth, building booths for the cattle (GEN 33:17)." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["GEN 31:42", "GEN 32:10", "GEN 32:28", "GEN 33:4"],
+    "text": "Jacob had tricked others, and in Laban's house he was tricked himself. But God was with him through twenty years of hard work (Genesis 31:42). Afraid of meeting Esau, Jacob prayed, 'I am not worthy of the least of all the mercies' (Genesis 32:10). After a night of wrestling, God gave him a new name, Israel (Genesis 32:28). And the brother he feared ran to embrace him (Genesis 33:4). Think about it: is there someone you need to make peace with?"
+  },
+  "addedDetail": [
+    "The young shepherd, the work seasons, the sorting and leaving tasks, stone gathering, splitting the camp, the droves puzzle, the Jabbok crossing, distant shapes at the brook: Creative reconstruction and Gameplay addition.",
+    "Shining figures for the angels in GEN 32:1: Gameplay addition; the text does not describe them."
+  ]
+}
