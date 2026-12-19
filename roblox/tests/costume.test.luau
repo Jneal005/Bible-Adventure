@@ -116,6 +116,21 @@ test("bad choices become the usual ones", function()
 	assert(look.extra == nil)
 end)
 
+test("shoes come off and a hand turns white only when a story asks", function()
+	local look: any = table.clone(Looks.DEFAULT)
+	local function leather(made: any): number
+		local n = 0
+		for _, piece in Costume.build(made) do
+			n += if string.find(piece.limb, "Foot") and piece.color == "leather" then 1 else 0
+		end
+		return n
+	end
+	assert(leather(look) > 0)
+	look.unshod, look.hand = true, "white"
+	assert(leather(look) == 0)
+	assert(Looks.clean(look) and (Looks.clean(look) :: any).unshod == nil, "a player cannot ask for it")
+end)
+
 print(string.format("%d passed, %d failed", passed, failed))
 if failed > 0 then
 	error("tests failed")

@@ -13,6 +13,9 @@
 ## Exodus (in progress, not published)
 - New: all scripts for episodes 16 to 22 (Exodus and Leviticus 16). The game now holds 1,579 verses, word for word, from three books.
 - New: episode 16, "Bricks without straw" (Exodus 1-2). You are a child in a family of brick-makers. You mix mud and straw, press bricks and carry them while the count grows, warn the neighbours by night, and follow a girl to the river and watch from the reeds as the basket is found. Then you are grown: a cry behind the long wall, and nothing there but stirred sand. You see Moses leave, hear what happened at the well in Midian, and pray with the others by the fire.
+- New: episode 17, "The burning bush" (Exodus 3-4). You take the flock across the desert with Moses, clear a rock pool and fetch two goats off the rocks. Then you are Moses, alone at the mountain: you turn aside to the bush, put off your shoes, hear the name I AM THAT I AM, and do each sign as you are told: the rod, the serpent, the hand. Then you are the shepherd again, load the donkey and watch them leave for Egypt.
+- New: a bush with leaping fire that never burns up, bare feet, a hand that turns white and is whole again, a serpent, and a donkey that carries Moses' wife and sons.
+- Changed: the red mountains are broken ridges now. They looked like pyramids.
 - New: a Hebrew village with its brick yard, a treasure city half built, the river's reeds, and Midian with red desert mountains, a well and Reuel's camp.
 - New: the player can be as small as a child.
 - Fixed: the verses no longer fit in one Roblox script (the limit is 200,000 characters), so each book now has its own.

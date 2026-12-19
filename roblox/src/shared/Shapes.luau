@@ -97,13 +97,20 @@ return function(): any
 				add("Corner", { w / 2, h, w / 2 }, { cx + dx * far, base + h / 2, cz + dz * far }, if k % 2 == 0 then light else dark, { axis = { -dx * flip, 0, -dz * flip } })
 			end
 		end
-		for i, part in { { 0, 0, 1, 1 }, { 0.34, 0.07, 0.72, 0.8 }, { -0.36, -0.05, 0.6, 0.78 }, { 0.62, -0.06, 0.4, 0.6 } } do
+		local parts = { { 0, 0, 1, 1 }, { 0.34, 0.07, 0.72, 0.8 }, { -0.36, -0.05, 0.6, 0.78 }, { 0.62, -0.06, 0.4, 0.6 } }
+		if bare then -- a worn ridge of many heads, so that it is not taken for a pyramid
+			parts = { { 0, 0, 0.9, 0.7 }, { 0.2, 0.06, 1, 0.62 }, { -0.2, -0.04, 0.82, 0.66 }, { 0.42, -0.05, 0.74, 0.6 }, { -0.42, 0.08, 0.6, 0.62 }, { 0.66, 0.05, 0.46, 0.56 }, { -0.66, -0.02, 0.38, 0.5 } }
+		end
+		for i, part in parts do
 			local side = if uneven(seed) > 0 then 1 else -1
 			local angle = uneven(seed * 7 + i) * math.pi
 			local cx, cz = x + part[1] * wide * side, z + part[2] * wide
 			local h, w = tall * part[3] * (1 + 0.1 * uneven(seed + i)), wide * part[4]
 			cone(cx, cz, y, w, h, angle, if bare then bare[1] else "rock", if bare then bare[2] else "rockDark")
-			if part[3] > 0.5 and not bare then
+			if bare then -- more sides to each head, and broken shoulders
+				cone(cx, cz, y, w * 0.86, h * 0.97, angle + 0.79, bare[1], bare[2])
+				cone(cx + w * 0.2 * math.sin(angle * 3), cz + w * 0.2 * math.cos(angle * 3), y, w * 0.6, h * 0.8, angle + 0.4, bare[2], bare[1])
+			elseif part[3] > 0.5 then
 				cone(cx, cz, y + h * 0.66, w * 0.37, h * 0.37, angle + 0.5, "snow", "snowShade")
 			end
 		end

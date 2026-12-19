@@ -425,3 +425,17 @@ Run by Claude in J's open Studio. The code was put into a running play session o
 | All 19 test files | Script | Passed |
 
 **Not tested:** real keys, controller or touch; sound; a phone; Xbox; the whole episode in one sitting.
+
+## 2026-12-19, Episode 17 "The burning bush" on Roblox
+
+| Check | How | Result |
+| --- | --- | --- |
+| Leading the flock, the rock pool, two stray goats, the foot of Horeb | Played by a script | Passed |
+| The bush, turning aside, "Here am I", shoes off | Played by a script | Passed, after fixing a script error that stopped the fire from showing |
+| God's words to Moses and the name shown large (EXO 3:7-22) | Played by a script | Passed up to EXO 3:21 |
+| The rod, the serpent, taking it by the tail, the hand white and whole (EXO 4:1-17) | Played by a script | Passed up to EXO 4:14, after fixing bare feet and turning the camera to show the hand |
+| Loading the donkey, walking to the edge, Aaron, the elders (EXO 4:18-31) | Played by a script | Passed, after moving the donkey and the elders |
+| The version for players still holds episodes 1 to 3 only | tools/release.py | Passed |
+| All 19 test files | Script | Passed; lands and story run again after the last small change |
+
+**Not tested:** real keys, controller or touch; sound; a phone; Xbox; the whole episode in one sitting; the reflection at the end of this episode.

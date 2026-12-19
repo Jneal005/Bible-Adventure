@@ -6,6 +6,7 @@
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
+local flames = require(script.Parent:WaitForChild("Flames"))
 local source = ReplicatedStorage:WaitForChild("Sets", 120) :: Instance
 
 local Sets = {}
@@ -39,6 +40,7 @@ function Sets.show(name: string, seconds: number?)
 		end)
 	end
 	model.Parent = workspace
+	flames(model)
 	for _, fn in listeners do
 		fn(model)
 	end

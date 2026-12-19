@@ -40,6 +40,8 @@ Animals.KINDS = {
 	cameldamsel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	camelrachel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 }, -- "upon camels" (GEN 31:17)
 	camelleah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	serpentrod = { speed = 0.5, room = 1, graze = 0, long = 1.2, stride = 0.5 }, -- EXO 4:3
+	donkeyfamily = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 }, -- EXO 4:20
 	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
 	sheepshorn = { speed = 0.5, room = 2.2, graze = 1.0, long = 1.2, stride = 0.5 }, -- Jacob's and Laban's flocks (GEN 30:32)
 	sheepbrown = { speed = 0.5, room = 2.2, graze = 1.0, long = 1.2, stride = 0.5 },
@@ -263,7 +265,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonkin" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonkin" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -379,6 +381,44 @@ function draw.donkeywood(kit, part) -- split wood on both sides, and a water ski
 	end
 	kit.ball({ 0.34, 0.26, 0.5 }, { 0, 1.4, 0 }, "leather")
 end
+-- "Moses took his wife and his sons, and set them upon an ass" (EXO 4:20).
+function draw.donkeyfamily(kit, part)
+	draw.donkeyload(kit, part)
+	part("body")
+	local function rider(x: number, y: number, z: number, s: number, robe: string, shawl: string?)
+		kit.ball({ 0.56 * s, 0.34 * s, 0.44 * s }, { x, y, z }, robe)
+		kit.ball({ 0.26 * s, 0.5 * s, 0.32 * s }, { x + 0.3 * s, y - 0.2 * s, z }, robe)
+		kit.ball({ 0.38 * s, 0.56 * s, 0.28 * s }, { x, y + 0.3 * s, z }, robe)
+		kit.ball({ 0.28 * s, 0.32 * s, 0.28 * s }, { x, y + 0.7 * s, z }, if shawl then "skin5" else "skin4")
+		kit.ball({ 0.35 * s, 0.38 * s, 0.32 * s }, { x - 0.05, y + 0.75 * s, z - 0.03 }, shawl or "hair")
+		if shawl then
+			kit.ball({ 0.42 * s, 0.54 * s, 0.2 * s }, { x - 0.06, y + 0.4 * s, z - 0.12 }, shawl)
+		end
+		for _, side in { -0.06, 0.05 } do
+			kit.ball({ 0.03, 0.06, 0.04 }, { x + 0.135 * s, y + 0.71 * s, z + side * s }, "hoof")
+		end
+	end
+	rider(0, 1.36, -0.08, 1, "redPale", "indigo")
+	rider(0.02, 1.34, 0.34, 0.56, "woolLight")
+	rider(0.02, 1.34, -0.44, 0.66, "bluePale")
+end
+
+-- EXO 4:3, "it became a serpent": a long one, lying in bends with its head up.
+function draw.serpentrod(kit, part)
+	part("body")
+	for k = 0, 25 do
+		local t = k / 25
+		local thick = 0.15 * (1 - 0.75 * t ^ 3)
+		kit.ball({ thick, thick, thick * 1.5 }, { 0.16 * math.sin(k * 0.5), thick / 2, 0.32 - k * 0.058 }, if k % 4 == 0 then "serpentLight" else "serpent")
+	end
+	part("head", { 0, 0.08, 0.32 })
+	for k = 0, 5 do
+		kit.ball({ 0.14, 0.15, 0.14 }, { 0, 0.08 + k * 0.07, 0.34 + 0.06 * math.sin(k * 0.9) }, if k % 2 == 0 then "serpent" else "serpentLight")
+	end
+	kit.ball({ 0.15, 0.1, 0.22 }, { 0, 0.5, 0.42 }, "serpent")
+	eyes(kit, 0.06, 0.53, 0.46, 0.03)
+end
+
 function draw.donkeyload(kit, part) -- with a striped pack cloth, rolls and jars
 	draw.donkey(kit, part)
 	part("body")

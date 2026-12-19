@@ -44,6 +44,7 @@ export type Scene = {
 	later: { [number]: string }?, -- beats not acted out yet, and why
 	-- For Genesis 4 onward (client Act, Troupe and Sets; server Works):
 	as: string?, -- who the player is; nothing means Adam
+	change: { [string]: any }?, -- what is different about the player's own look: unshod, hand
 	small: number?, -- how tall the player stands beside the rest, for a child
 	replies: { [string]: number }?, -- the word of a verse from which the player speaks
 	land: string?, -- what "see" is measured in
@@ -63,7 +64,7 @@ local Stage = {}
 -- Everything a cue can do: Story.client, then the newer ones in Act.
 Stage.CUES = {}
 for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
-	.. "still walk go follow settle face bow people confuse show hide swap light weather shake around hear wither move change map ahead tally", "%a+") do
+	.. "still walk go follow settle face bow people confuse show hide swap light weather shake great around hear wither move change map ahead tally", "%a+") do
 	Stage.CUES[name] = true
 end
 
@@ -506,6 +507,7 @@ Stage.SCENES = {
 	ep13_the_coat_and_the_pit = require("./Stages/Ep13") :: any,
 	ep14_bread_for_the_world = require("./Stages/Ep14") :: any,
 	ep16_bricks_without_straw = require("./Stages/Ep16") :: any,
+	ep17_the_burning_bush = require("./Stages/Ep17") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

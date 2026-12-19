@@ -268,8 +268,9 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 		ball({ 0.1, 0.1, 0.1 }, { x, 0.12, 0 }, skin)
 		rod({ x, 0.13, 0 }, { x, -0.15, 0 }, 0.045, skin)
 		limb = name .. "Hand"
-		ball({ 0.095, 0.13, 0.11 }, { x, -0.01, 0 }, skin)
-		ball({ 0.035, 0.07, 0.04 }, { x - out * 0.03, 0.005, 0.045 }, skin)
+		local palm = if name == "Right" then (look :: any).hand or skin else skin -- EXO 4:6
+		ball({ 0.095, 0.13, 0.11 }, { x, -0.01, 0 }, palm)
+		ball({ 0.035, 0.07, 0.04 }, { x - out * 0.03, 0.005, 0.045 }, palm)
 		-- Legs and sandals.
 		x = -out * 0.03
 		limb = name .. "UpperLeg"
@@ -278,14 +279,18 @@ function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 		limb = name .. "LowerLeg"
 		ball({ 0.12, 0.12, 0.12 }, { x, 0.165, 0 }, skin)
 		rod({ x, 0.165, 0 }, { x, -0.2, 0 }, 0.055, skin)
-		rod({ x, -0.12, 0 }, { x, -0.09, 0 }, 0.063, "leather")
+		if not (look :: any).unshod then
+			rod({ x, -0.12, 0 }, { x, -0.09, 0 }, 0.063, "leather")
+		end
 		if woman then -- cloth that is kicked out by a long step
 			rod({ x, 0.17, 0 }, { x, -0.03, 0 }, 0.07, tunic)
 		end
 		limb = name .. "Foot"
 		ball({ 0.125, 0.1, 0.25 }, { x, 0.01, 0.045 }, skin)
-		add("Block", { 0.135, 0.025, 0.27 }, { x, -0.03, 0.045 }, "leather")
-		ball({ 0.135, 0.05, 0.05 }, { x, 0.045, 0.075 }, "leather")
+		if not (look :: any).unshod then -- "put off thy shoes" (EXO 3:5)
+			add("Block", { 0.135, 0.025, 0.27 }, { x, -0.03, 0.045 }, "leather")
+			ball({ 0.135, 0.05, 0.05 }, { x, 0.045, 0.075 }, "leather")
+		end
 	end
 	return pieces
 end

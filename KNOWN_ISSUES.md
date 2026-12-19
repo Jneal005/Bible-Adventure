@@ -27,3 +27,5 @@
 | Episode 8: in the raid the allies' own fight is only seen from far off, as running | Small | Add when people get more movement |
 | Episode 16: played with scripted steps on keyboard layout only, not with a real controller, touch or an Xbox | Same shared controls as before, so the risk is small | J to try it |
 | Episode 16: the basket is larger than a real one for a baby would be | Small | Kept big so it is seen from the reeds; change if J wants |
+| Episode 17: played with scripted steps on keyboard layout only, not with a real controller, touch or an Xbox | Same shared controls as before, so the risk is small | J to try it |
+| Episode 17: the fire in the bush makes no sound | Small | Look for a free recording |

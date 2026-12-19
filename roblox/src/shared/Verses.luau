@@ -171,4 +171,16 @@ function Verses.uncited(text: string, also: { string }?): string?
 	return nil
 end
 
+-- Some of a verse's own words, counted from 1, without the stop at their end.
+function Verses.words(ref: string, from: number, to: number): string
+	local picked, n = {}, 0
+	for word in string.gmatch(Verses.find(ref) :: string, "%S+") do
+		n += 1
+		if n >= from and n <= to then
+			table.insert(picked, word)
+		end
+	end
+	return (string.gsub(table.concat(picked, " "), "%p$", ""))
+end
+
 return Verses

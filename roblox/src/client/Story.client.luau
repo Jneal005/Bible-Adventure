@@ -188,6 +188,22 @@ UserInputService.InputBegan:Connect(function(input, processed)
 	end
 end)
 
+-- The name of EXO 3:14, large and alone: words "first" to "last" of a verse, as they
+-- are printed. With no verse it goes.
+local great = Instance.new("TextLabel")
+great.Name = "Great"
+great.BackgroundTransparency = 1
+great.AnchorPoint, great.Position, great.Size = Vector2.new(0.5, 0.5), UDim2.fromScale(0.5, 0.3), UDim2.fromScale(0.84, 0.22)
+great.Font = Enum.Font.GothamBlack
+great.TextScaled = true
+great.TextColor3 = Color3.fromRGB(255, 244, 214)
+great.TextTransparency = 1
+great.Visible = false
+great.ZIndex = 5
+local rim = Instance.new("UIStroke")
+rim.Thickness, rim.Color, rim.Transparency = 4, Ui.color("outline"), 1
+rim.Parent = great
+great.Parent = gui
 local show: { [string]: (any) -> () } = {}
 local plain = false -- in this scene God's words are not heard by the player
 local verses = 0 -- how many have been read out
@@ -286,6 +302,7 @@ end
 function show.scene(view)
 	scenes += 1
 	plain = view.plain == true
+	great.TextTransparency, rim.Transparency, great.Visible = 1, 1, false
 	shine(false)
 	darken(view.dark, if view.dark then 0.5 else 0.8)
 	if view.witness then
@@ -370,6 +387,14 @@ function cue.day(seconds)
 end
 function cue.days()
 	World.day(nil)
+end
+function cue.great(_, view)
+	if view.ref then
+		great.Text = Verses.words(view.ref, view.first, view.last)
+		great.Visible = true
+	end
+	tween(great, 1.6, { TextTransparency = if view.ref then 0 else 1 })
+	tween(rim, 1.6, { Transparency = if view.ref then 0 else 1 })
 end
 function cue.near()
 	shine(true)

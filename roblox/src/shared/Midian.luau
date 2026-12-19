@@ -21,12 +21,18 @@ Land.WELL = { -30, 30 }
 Land.CAMP = { -54, 52 }
 Land.SHELF = { 42, -38 } -- a level place on Horeb's side
 local HIGH = 8
+Land.BUSH = { 46, -42 }
+Land.HOLY = { 42.4, -38.4 } -- "the place whereon thou standest" (EXO 3:5)
+Land.ROD = { 43.6, -37 }
+local POOL = { 5, -11 }
 
 Land.PLACES = {
 	midianwell = { at = { -25.4, 38.4 }, face = { -32, 33 } },
 	midiancamp = { at = { -46, 46 }, face = { -54, 54 } },
 	desertedge = { at = { -24, 10 }, face = { 10, -14 } },
-	horebfoot = { at = { 16, -18 }, face = { 40, -38 } },
+	holyground = { at = Land.HOLY, face = Land.BUSH },
+	horebmeet = { at = { 17.6, -26.4 }, face = { 22, -23.6 } },
+	horebfoot = { at = { 33, -30 }, face = Land.BUSH },
 }
 
 local function smooth(x: number): number
@@ -53,11 +59,42 @@ function Land.kind(x: number, z: number, _: number): string
 	return if apart(x, z, Land.WELL) < 9 and math.sin(x) * math.cos(z) > 0.2 then "LeafyGrass" else "Sand"
 end
 
-Land.SPOTS = {} :: { any }
+local ADDED = "Gameplay addition"
+Land.SPOTS = {
+	{ id = "poolclear", group = "rockpool", at = POOL, object = "A rock pool", action = "Lift the stones out", hold = 0.6, strokes = 3, reach = 4, sound = "dig" },
+	{ id = "strayeast", group = "strays", at = { 30, -8 }, object = "A goat on a ledge", action = "Turn it back", hold = 0.5, reach = 3.4, sound = "bleat" },
+	{ id = "straynorth", group = "strays", at = { 9, -33 }, object = "A goat among the rocks", action = "Turn it back", hold = 0.5, reach = 3.4, sound = "bleat" },
+	-- EXO 3:5 and the signs of EXO 4: only what is commanded, when it is commanded.
+	{ id = "shoesoff", group = "shoes", at = Land.HOLY, object = "Holy ground", action = "Put off thy shoes", hold = 1, reach = 4 },
+	{ id = "rodcast", group = "rodcast", at = Land.HOLY, object = "The rod in your hand", action = "Cast it on the ground", hold = 0.5, reach = 4, sound = "tap" },
+	{ id = "rodtake", group = "rodtake", at = Land.ROD, object = "The serpent", action = "Take it by the tail", hold = 0.8, reach = 3 },
+	{ id = "handin", group = "handin", at = Land.HOLY, object = "Your cloak", action = "Put your hand in, and take it out", hold = 1, reach = 5, sound = "rustle" },
+	{ id = "handout", group = "handout", at = { Land.HOLY[1], Land.HOLY[2] + 0.02 }, object = "Your cloak", action = "Put your hand in again, and take it out", hold = 1, reach = 5, sound = "rustle" },
+	-- EXO 4:20: getting the ass ready.
+	{ id = "ridewater", group = "riding", at = { -48.6, 51.4 }, object = "Water skin", action = "Take it up", gives = "skin", reach = 2.8 },
+	{ id = "rideskin", group = "riding", at = { -42.4, 42.4 }, object = "The donkey", action = "Tie the water skin on", takes = "skin", reach = 3 },
+	{ id = "ridecloth", group = "riding", at = { -53, 46.8 }, object = "Rolled tent cloth", action = "Take it up", gives = "tent", reach = 2.8 },
+	{ id = "rideroll", group = "riding", at = { -42.2, 42.6 }, object = "The donkey", action = "Tie the cloth on", takes = "tent", reach = 3 },
+} :: { any }
 Land.SETS = {
 	trough = { at = { -30, 33.4 }, draw = function(kit: any) -- "filled the troughs" (EXO 2:16)
 		for _, x in { -3, 1.6 } do
 			kit.add("Block", { 3.6, 0.05, 0.62 }, { x, 0.4, 0 }, "water")
+		end
+	end },
+	-- "The bush burned with fire, and the bush was not consumed" (EXO 3:2). Only
+	-- flame; nothing and nobody is drawn in it.
+	bushfire = { at = Land.BUSH, draw = function(kit: any)
+		for k = 0, 29 do -- tongues, tall in the middle; each one leaps by itself (client/Flames)
+			local a, out = k * 2.4, 1.2 * math.sqrt((k + 0.5) / 30)
+			local tall = 1.9 - out * 0.8 + 0.3 * kit.uneven(k)
+			kit.add("Ball", { 0.36 + 0.1 * kit.uneven(k + 7), tall, 0.36 }, { math.cos(a) * out, 0.5 + tall * 0.5 + 0.5 * (1.2 - out), math.sin(a) * out }, if k % 3 == 1 then "flameLight" else "flame", { name = "Flame" })
+		end
+		kit.add("Ball", { 0.7, 1.5, 0.7 }, { 0, 1.5, 0 }, "flame", { name = "Fire" })
+	end },
+	holy = { at = Land.HOLY, draw = function(kit: any) -- a faint brightness on the ground
+		for k = 0, 1 do
+			kit.add("Cylinder", { 10 - k * 3.4, 0.03, 10 - k * 3.4 }, { 1.4, 0.03 + k * 0.02, -1.4 }, "flameLight", { name = "Halo" })
 		end
 	end },
 } :: { [string]: any }
@@ -74,6 +111,14 @@ function Land.acacia(kit: any, s: number, seed: number)
 		kit.ball({ 2.3 * s, 0.55 * s, 2 * s }, { x, (3.1 + 0.12 * kit.uneven(seed + k)) * s, z }, if k % 2 == 0 then "leafDark" else "leaf")
 	end
 	kit.ball({ 2.6 * s, 0.6 * s, 2.4 * s }, { lean * 1.3 * s, 3.4 * s, 0 }, "leaf")
+end
+
+local function named(kit: any, name: string, draw: () -> ()) -- scenery that a piece of work takes away or leaves
+	local first = #kit.specs + 1
+	draw()
+	for i = first, #kit.specs do
+		kit.specs[i].name = name
+	end
 end
 
 function Land.build(): { any }
@@ -132,6 +177,38 @@ function Land.build(): { any }
 			end
 		end
 	end
+	-- Where the mountain sheds its rain (Creative reconstruction).
+	start("Pool", POOL[1], POOL[2])
+	kit.add("Cylinder", { 3.6, 0.06, 3.6 }, { 0, 0.03, 0 }, "water")
+	for k = 0, 10 do
+		local a = k * math.pi * 2 / 11
+		local s = 0.9 + 0.25 * kit.uneven(k)
+		kit.ball({ 1.2 * s, 0.6 * s, 0.9 * s }, { math.cos(a) * 2.1, 0.12, math.sin(a) * 2.1 }, if k % 2 == 0 then "rock" else "rockDark")
+	end
+	named(kit, "Before_poolclear", function()
+		for k = 0, 4 do
+			kit.ball({ 0.8, 0.5, 0.7 }, { math.cos(k * 1.3) * 0.8, 0.14, math.sin(k * 1.3) * 0.7 }, if k % 2 == 0 then "rockRed" else "rock")
+		end
+	end)
+	-- The bush, a low desert thorn (EXO 3:2); its kind is not told.
+	start("Bush", Land.BUSH[1], Land.BUSH[2])
+	for k = 0, 7 do
+		local a = k * math.pi / 4
+		kit.rod({ 0, -0.1, 0 }, { math.cos(a) * 0.9, 1.3 + 0.3 * kit.uneven(k), math.sin(a) * 0.9 }, 0.05, "bark", true)
+	end
+	for k = 0, 20 do
+		local a, up = k * 2.4, (k + 0.5) / 21
+		local out = 1.15 * math.sqrt(1 - (up - 0.35) ^ 2 * 1.6)
+		kit.ball({ 0.62, 0.42, 0.62 }, { math.cos(a) * out, 0.45 + up * 1.35, math.sin(a) * out }, ({ "leaf", "leafDark", "thorn" })[k % 3 + 1])
+	end
+	kit.add("Cylinder", { 5.4, 5, 5.4 }, { 0, 2, 0 }, "stone", { hidden = true, collide = true }) -- "Draw not nigh hither" (EXO 3:5)
+	start("Shoes", Land.HOLY[1] - 0.6, Land.HOLY[2] + 0.5)
+	named(kit, "After_shoesoff", function()
+		for _, side in { -0.09, 0.11 } do
+			kit.add("Block", { 0.12, 0.04, 0.28 }, { side, 0.05, side * 0.4 }, "leather")
+			kit.add("Block", { 0.13, 0.05, 0.04 }, { side, 0.09, side * 0.4 + 0.04 }, "leather")
+		end
+	end)
 	local BARE = { "rockRed", "rockRedDark" } -- red desert rock, dry to the top
 	-- The mountain itself, and others round about.
 	kit.start("Horeb", ox, oz, false, 0)

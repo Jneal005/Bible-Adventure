@@ -124,8 +124,16 @@ function Appearance.choose(player: Player, raw: any)
 	end
 end
 
-function Appearance.cast(player: Player, name: string?, look: any, outfit: string?)
-	roles[player] = if name then { name = name, look = assert(Looks.clean(look), "a role needs a look"), outfit = outfit } else nil
+-- "change" is what a story does to the look for a while (EXO 3:5, EXO 4:6);
+-- players can never send it.
+function Appearance.cast(player: Player, name: string?, look: any, outfit: string?, change: { [string]: any }?)
+	local clean = if name then assert(Looks.clean(look), "a role needs a look") else nil
+	if clean then
+		for key, value in change or {} do
+			(clean :: any)[key] = value
+		end
+	end
+	roles[player] = if name and clean then { name = name, look = clean, outfit = outfit } else nil
 	Appearance.refresh(player)
 	Appearance.push(player)
 end

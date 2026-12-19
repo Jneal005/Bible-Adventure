@@ -40,6 +40,7 @@ Land.PLACES = {
 	lanenight = { at = { -10, 17.4 }, face = { 10, 20 } },
 	lanedawn = { at = { 12, 18.6 }, face = { 30, 19 } },
 	reedsdawn = { at = Land.HIDE, face = Land.ARK },
+	eldersmeet = { at = { 7.6, 19.4 }, face = { 0.5, 18.4 } },
 	yardnight = { at = { -4, -4.6 }, face = { -7, -10 } },
 }
 

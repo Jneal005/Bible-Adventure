@@ -103,6 +103,7 @@ test("lookup gives the exact verse, and never a near one", function()
 	end
 	assert(Verses.find(nil) == nil)
 	assert(Verses.cite("GEN 2:10") == "Genesis 2:10")
+	assert(Verses.words("EXO 3:14", 6, 10) == "I AM THAT I AM")
 	assert(Verses.cite("EXO 3:14") == "Exodus 3:14" and Verses.cite("LEV 16:30") == "Leviticus 16:30")
 	assert(Verses.before("GEN 50:26", "EXO 1:1") and Verses.before("EXO 40:38", "LEV 16:1"))
 	assert(not pcall(Verses.cite, "GEN 0:1"))

@@ -59,7 +59,7 @@ end
 -- own clothing. While nothing is worn nobody is drawn, and the player looks
 -- through their own eyes. A named man is a man; someone added, whose "as" begins
 -- with "the", may be either.
-local function wear(player: Player, as: string?, outfit: string?, witness: boolean?, small: number?)
+local function wear(player: Player, as: string?, outfit: string?, witness: boolean?, small: number?, change: { [string]: any }?)
 	local body = player.Character
 	if body and body:GetScale() ~= 1 then
 		body:ScaleTo(1) -- clothes are cut for a grown body
@@ -75,7 +75,7 @@ local function wear(player: Player, as: string?, outfit: string?, witness: boole
 	if worn == "own" then
 		worn = nil
 	end
-	Appearance.cast(player, as or "Adam", look, worn)
+	Appearance.cast(player, as or "Adam", look, worn, change)
 	if body and small and outfit then
 		body:ScaleTo(small)
 	end
@@ -219,7 +219,7 @@ end
 
 function act.wear(player, live, step)
 	local scene = Rules.scene(live.run.episode.id, step.scene)
-	wear(player, scene.as, step.wear, nil, scene.small)
+	wear(player, scene.as, step.wear, nil, scene.small, step.change)
 	if step.tool then
 		player:SetAttribute("Tool", step.tool)
 	end
@@ -291,7 +291,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	end
 	live.place = scene.place
 	if going(player, live) then
-		wear(player, scene.as, scene.wear, scene.witness ~= nil, scene.small)
+		wear(player, scene.as, scene.wear, scene.witness ~= nil, scene.small, scene.change)
 	end
 	live.hold = scene.hold == true
 	if going(player, live) then

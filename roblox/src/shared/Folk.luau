@@ -220,6 +220,7 @@ Folk.WHO = {
 	MosesPrince = { tunic = "linen", skin = "skin4", wig = true, collar = { "gold", "turquoise" }, bands = { "turquoise" } }, -- "An Egyptian", the sisters thought (EXO 2:19)
 	MosesMidian = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", beard = "hair", holds = "staff", bands = { "red", "cloth" }, scarf = "cloth" },
 	Reuel = { tunic = "cloth", mantle = "yellow", skin = "skin5", hair = "white", beard = "white", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "woolLight" }, -- also called Jethro (EXO 3:1)
+	Aaron = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", bands = { "yellow", "red" }, scarf = "woolLight" },
 	Zipporah = { tunic = "redPale", mantle = "indigo", skin = "skin5", woman = true, bands = { "yellow", "indigo", "yellow" } },
 	ZipporahBabe = { tunic = "redPale", mantle = "indigo", skin = "skin5", woman = true, holds = "baby", bands = { "yellow", "indigo", "yellow" } },
 	MidDaughter1 = { tunic = "indigo", mantle = "yellow", skin = "skin5", woman = true, bands = { "red", "yellow" } },

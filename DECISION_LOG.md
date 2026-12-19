@@ -189,4 +189,12 @@
 | 2026-12-19 | Episode 16: Midian (EXO 2:16-22) is a watched scene | The brick-maker was not there |
 | 2026-12-19 | Episode 16: Moses' mother and sister have no names in what the player reads | EXO 2 does not name them; EXO 6:20 and 15:20 do later |
 | 2026-12-19 | Episode 16: the player's beard is left off while they are a child | It is their own made character, made young |
+| 2026-12-19 | Episode 17: the player is an added young shepherd, then Moses from EXO 3:2 to 4:17, then the shepherd again | Moses was alone at the bush. A message says each time whose place the player is in |
+| 2026-12-19 | Episode 17: as Moses the player says only his own words from the verses, with one answer to press | Named people speak only scripture |
+| 2026-12-19 | Episode 17: only fire is drawn in the bush, and nobody in it. God's words come with a warm light at the edge of the screen | God is never drawn. EXO 3:2 names the angel of the LORD and EXO 3:4 God; the verses are shown as they are and not explained |
+| 2026-12-19 | Episode 17: each sign is done only after the verse that commands it, and the next verse waits for it | EXO 4:3-7 |
+| 2026-12-19 | Episode 17: the hand turns plain white, with no sores | EXO 4:6 "as snow"; all ages |
+| 2026-12-19 | Episode 17: EXO 4:24-26 is left out | As in the approved script plan; the omission is listed in the tests |
+| 2026-12-19 | Episode 17: Aaron's meeting and the elders (EXO 4:27-31) are watched scenes | The shepherd stayed in Midian |
+| 2026-12-19 | Episode 17: rock pool, stray goats, loading the donkey and the kind of bush are added | Guesses that fit the desert; labelled as added |
 | 2026-12-19 | Verses are kept in one script for each book | Roblox refuses a script of 200,000 characters or more |
