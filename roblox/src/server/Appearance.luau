@@ -4,7 +4,7 @@
 -- but is not seen. Everyone has Roblox's standard one (StarterPlayer's
 -- LoadCharacterAppearance is off), so the clothing fits every player alike.
 --
--- For episodes: Appearance.cast(player, "Name", look) makes the player look like
+-- For episodes: Appearance.cast(player, "Name", look, outfit) makes the player look like
 -- that person until Appearance.cast(player, nil). It is never saved, and the
 -- player's own look comes back afterwards.
 
@@ -23,7 +23,7 @@ local remote = Remotes.event("Look")
 
 local Appearance = {}
 
-type Role = { name: string, look: Looks.Look }
+type Role = { name: string, look: Looks.Look, outfit: string? }
 local roles: { [Player]: Role } = {}
 Players.PlayerRemoving:Connect(function(player)
 	roles[player] = nil
@@ -32,9 +32,9 @@ end)
 type Pattern = { [string]: { Part } } -- finished pieces to copy from, by limb
 local patterns: { [Model]: Pattern } = setmetatable({}, { __mode = "k" }) :: any
 
-local function patternFor(look: Looks.Look): Pattern
+local function patternFor(look: Looks.Look, outfit: string?): Pattern
 	local pattern: Pattern = {}
-	for _, piece in Costume.build(look) do
+	for _, piece in Costume.build(look, outfit) do
 		local part = makePart(piece.shape, piece.size, piece.at, piece.color, piece.axis, true)
 		part.Name = "Clothing"
 		part.CanCollide, part.CanQuery, part.CanTouch = false, false, false
@@ -49,11 +49,11 @@ end
 local function clothe(character: Model, limb: BasePart)
 	local pattern, costume = patterns[character], character:FindFirstChild("Costume")
 	local pieces = pattern and pattern[limb.Name]
-	if not pieces or not costume then
+	if not pattern or not costume or limb.Name == "InHand" then
 		return
 	end
 	limb.Transparency = 1
-	for _, piece in pieces do
+	for _, piece in pieces or {} do
 		local part = piece:Clone()
 		part.CFrame = limb.CFrame * TURN * piece.CFrame
 		local weld = Instance.new("WeldConstraint")
@@ -74,9 +74,9 @@ local function cover(character: Model, thing: Instance)
 	end
 end
 
-local function dress(character: Model, look: Looks.Look)
+local function dress(character: Model, look: Looks.Look, outfit: string?)
 	local first = patterns[character] == nil
-	patterns[character] = patternFor(look)
+	patterns[character] = patternFor(look, outfit)
 	character:SetAttribute("Stride", Costume.stride(look)) -- used by the Stride script
 	local old = character:FindFirstChild("Costume")
 	if old then
@@ -101,9 +101,9 @@ function Appearance.lookOf(player: Player): Looks.Look
 end
 
 function Appearance.refresh(player: Player)
-	local look = Appearance.lookOf(player)
+	local role = roles[player]
 	if player.Character then
-		dress(player.Character, look)
+		dress(player.Character, Appearance.lookOf(player), role and role.outfit)
 	end
 end
 
@@ -124,8 +124,8 @@ function Appearance.choose(player: Player, raw: any)
 	end
 end
 
-function Appearance.cast(player: Player, name: string?, look: any)
-	roles[player] = if name then { name = name, look = assert(Looks.clean(look), "a role needs a look") } else nil
+function Appearance.cast(player: Player, name: string?, look: any, outfit: string?)
+	roles[player] = if name then { name = name, look = assert(Looks.clean(look), "a role needs a look"), outfit = outfit } else nil
 	Appearance.refresh(player)
 	Appearance.push(player)
 end

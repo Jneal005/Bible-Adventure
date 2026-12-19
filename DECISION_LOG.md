@@ -59,6 +59,11 @@
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
+| 2026-12-19 | GEN 3:1-6 has no player action at all: the fruit is held out, the eyes go down, and it is dark | The player never presses a button to eat, and no eating is shown |
+| 2026-12-19 | Eve is seen in full only after GEN 3:21; before that, only her face and hair among leaves. Adam is first seen in the fig-leaf apron | Modest framing (J to confirm) |
+| 2026-12-19 | The serpent is only a head and neck among leaves until GEN 3:14, then goes on its belly | The text does not say how it looked before |
+| 2026-12-19 | The cherubims are shapes of light, out of reach behind an unseen wall | Their look is not told in Genesis 3, and they are not enemies |
+| 2026-12-19 | Adam has the skin tone and beard each player chose | The text does not describe him, and the player is him |
 | 2026-12-19 | Episodes play from their data files; `StoryStage` only says how the beats between verses are acted out | The verses can never be skipped, reordered or retyped, and tests check it |
 | 2026-12-19 | Story animals and people are shown on each player's own screen | One player's story never disturbs another's |
 | 2026-12-19 | What a player does early still counts toward a later goal | Nobody has to do the same thing twice |

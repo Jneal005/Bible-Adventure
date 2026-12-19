@@ -78,7 +78,7 @@ local function keep(thing: Instance)
 		table.insert(outlines, thing)
 	end
 end
-for _, place in { "TestArea", "Eden" } do
+for _, place in { "TestArea", "Eden", "Field" } do
 	task.spawn(function()
 		local area = workspace:WaitForChild(place, 120) :: Instance -- the garden takes a few seconds to build
 		for _, thing in area:GetDescendants() do

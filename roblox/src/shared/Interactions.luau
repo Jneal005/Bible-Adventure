@@ -88,6 +88,17 @@ local Interactions: { Interaction } = {
 	-- The garden. Eating freely of its trees is GEN 2:16; which fruits grew there,
 	-- and how they taste, are ours.
 	{
+		id = "fromField",
+		part = "^FieldReturn$",
+		object = "Test area",
+		action = "Leave the story for now",
+		range = 2.5,
+		goes = "home",
+		lines = {
+			{ text = "You can come back to this place in the story.", label = "Gameplay addition" },
+		},
+	},
+	{
 		id = "edenFig",
 		part = "^EdenFig%d+$",
 		object = "Fig tree",

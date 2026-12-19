@@ -122,6 +122,7 @@ RunService.RenderStepped:Connect(function(dt)
 	local head = character and character:FindFirstChild("Head") :: BasePart?
 	turn = (turn + 1) % 4
 	local bodyTurn = turn % 2 == 0
+	local gust = Players.LocalPlayer:GetAttribute("Gust") or 1 -- a stronger wind in some scenes (Mood)
 	table.clear(parts)
 	table.clear(frames)
 
@@ -133,7 +134,7 @@ RunService.RenderStepped:Connect(function(dt)
 	if not bodyTurn then
 		for i, clump in order do
 			if i % 2 == turn // 2 and (clump.pivot - eye).Magnitude < SEEN then
-				local push = Rules.breeze(t, clump.pivot.X / S, clump.pivot.Z / S)
+				local push = gust * Rules.breeze(t, clump.pivot.X / S, clump.pivot.Z / S)
 				local frame = if clump.kind == "grass"
 					then around(clump.pivot, CFrame.Angles(0.06 * push, 0, 0.14 * push))
 					else CFrame.new(0.035 * push * S, 0.014 * push * S, 0.02 * push * S)

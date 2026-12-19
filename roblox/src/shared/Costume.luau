@@ -17,7 +17,14 @@ local HEIGHT = { Head = 1.562, UpperTorso = 1.17, LowerTorso = 0.89 }
 type Point = { number }
 export type Piece = { limb: string, shape: string, size: Point, at: Point, axis: Point?, color: string }
 
-function Costume.build(look: Looks.Look): { Piece }
+-- What a story puts on the player instead of the villager's clothes. "unseen"
+-- draws nobody: before GEN 3:7 the player looks through Adam's own eyes.
+Costume.OUTFITS = { unseen = true, apron = true, coat = true }
+
+function Costume.build(look: Looks.Look, outfit: string?): { Piece }
+	if outfit == "unseen" then
+		return {}
+	end
 	local woman = look.figure == "woman"
 	local skin, tunic, mantle, band = Looks.color(look, "skin"), Looks.color(look, "tunic"), Looks.color(look, "mantle"), Looks.color(look, "band")
 	local pieces: { Piece } = {}
@@ -93,16 +100,90 @@ function Costume.build(look: Looks.Look): { Piece }
 				rod({ side * 0.008, 1.508, 0.172 }, { side * 0.066, 1.493, 0.155 }, 0.012, "hair")
 			end
 		end
-		-- A wound scarf.
-		ball({ 0.385, 0.25, 0.38 }, { 0, 1.712, -0.02 }, "cloth")
-		ball({ 0.31, 0.34, 0.14 }, { 0, 1.51, -0.13 }, "cloth")
-		for i = 0, 11 do
-			local a, b = i * math.pi / 6, (i + 1) * math.pi / 6
-			local from = { math.cos(a) * 0.176, 1.7, math.sin(a) * 0.174 - 0.01 }
-			local color = if i % 3 == 0 then "cloth" else band
-			rod(from, { math.cos(b) * 0.176, 1.7, math.sin(b) * 0.174 - 0.01 }, 0.028, color)
-			ball({ 0.056, 0.056, 0.056 }, from, color)
+		if outfit then
+			-- Bare-headed, with thick hair.
+			ball({ 0.39, 0.28, 0.38 }, { 0, 1.695, -0.035 }, "hair")
+			ball({ 0.35, 0.4, 0.2 }, { 0, 1.54, -0.11 }, "hair")
+			for k = -2, 2 do
+				ball({ 0.13, 0.09, 0.1 }, { k * 0.062, 1.745 - 0.008 * k * k, 0.115 }, if k % 2 == 0 then "hairLight" else "hair")
+			end
+		else
+			-- A wound scarf.
+			ball({ 0.385, 0.25, 0.38 }, { 0, 1.712, -0.02 }, "cloth")
+			ball({ 0.31, 0.34, 0.14 }, { 0, 1.51, -0.13 }, "cloth")
+			for i = 0, 11 do
+				local a, b = i * math.pi / 6, (i + 1) * math.pi / 6
+				local from = { math.cos(a) * 0.176, 1.7, math.sin(a) * 0.174 - 0.01 }
+				local color = if i % 3 == 0 then "cloth" else band
+				rod(from, { math.cos(b) * 0.176, 1.7, math.sin(b) * 0.174 - 0.01 }, 0.028, color)
+				ball({ 0.056, 0.056, 0.056 }, from, color)
+			end
 		end
+	end
+
+	if outfit then
+		-- An apron of fig leaves (GEN 3:7), or a coat of skins (GEN 3:21). How they
+		-- were cut is Creative reconstruction.
+		local coat = outfit == "coat"
+		limb = "UpperTorso"
+		rod({ 0, 1.33, 0 }, { 0, 1.47, 0 }, 0.06, skin)
+		local top = if coat then "coat" else skin
+		turned(0.94, 0.18, 1.22, 0.192, 4, top)
+		turned(1.22, 0.192, 1.3, 0.175, 4, top)
+		turned(1.3, 0.175, 1.39, 0.085, 10, top)
+		ball({ 0.52, 0.2, 0.28 }, { 0, 1.28, 0 }, top)
+		for _, side in { -1, 1 } do
+			ball({ 0.26, 0.2, 0.22 }, { side * 0.19, 1.3, 0 }, top)
+		end
+		if coat then
+			chain({ { -0.1, 1.39, 0.05 }, { -0.04, 1.31, 0.15 }, { 0.04, 1.22, 0.2 }, { 0.08, 1.08, 0.205 } }, 0.032, "coatLight")
+		end
+		limb = "LowerTorso"
+		if coat then
+			turned(0.56, 0.275, 0.97, 0.195, 9, "coat")
+			turned(0.95, 0.2, 1.0, 0.2, 2, "leather")
+			for k = 0, 13 do
+				local a = math.pi * 2 * k / 14
+				ball({ 0.15, 0.12, 0.09 }, { math.sin(a) * 0.265, 0.57 + 0.012 * (k % 3), math.cos(a) * 0.265 }, "coatLight")
+			end
+		else
+			turned(0.6, 0.26, 0.97, 0.19, 9, "leafDark")
+			for row = 0, 2 do -- broad leaves, each row over the one below
+				local count, y = 13 - row, 0.63 + row * 0.13
+				for k = 0, count - 1 do
+					local a = math.pi * 2 * (k + row * 0.5) / count
+					local out = 0.265 - row * 0.025
+					ball({ 0.15, 0.2, 0.07 }, { math.sin(a) * out, y, math.cos(a) * out }, if (k + row) % 2 == 0 then "figLeaf" else "leaf")
+				end
+			end
+			turned(0.95, 0.196, 0.985, 0.196, 2, "bark")
+		end
+		for _, name in { "Left", "Right" } do
+			local out = if name == "Left" then 1 else -1
+			local x = -out * 0.155
+			limb = name .. "UpperArm"
+			ball({ 0.18, 0.18, 0.19 }, { x, 0.085, 0 }, top)
+			if coat then
+				rod({ x, 0.08, 0 }, { x, -0.04, 0 }, 0.084, "coat")
+			end
+			rod({ x, 0.06, 0 }, { x, -0.16, 0 }, 0.053, skin)
+			limb = name .. "LowerArm"
+			ball({ 0.1, 0.1, 0.1 }, { x, 0.12, 0 }, skin)
+			rod({ x, 0.13, 0 }, { x, -0.15, 0 }, 0.045, skin)
+			limb = name .. "Hand"
+			ball({ 0.095, 0.13, 0.11 }, { x, -0.01, 0 }, skin)
+			ball({ 0.035, 0.07, 0.04 }, { x - out * 0.03, 0.005, 0.045 }, skin)
+			x = -out * 0.03
+			limb = name .. "UpperLeg"
+			rod({ x, 0.12, 0 }, { x, -0.1, 0 }, 0.082, if coat then "coat" else "leafDark")
+			rod({ x, 0, 0 }, { x, -0.17, 0 }, 0.062, skin)
+			limb = name .. "LowerLeg"
+			ball({ 0.12, 0.12, 0.12 }, { x, 0.165, 0 }, skin)
+			rod({ x, 0.165, 0 }, { x, -0.2, 0 }, 0.055, skin)
+			limb = name .. "Foot"
+			ball({ 0.125, 0.1, 0.25 }, { x, 0.0, 0.045 }, skin)
+		end
+		return pieces
 	end
 
 	-- Chest: the tunic's top and a mantle over the left shoulder, down the back.

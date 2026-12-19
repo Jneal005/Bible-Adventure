@@ -65,6 +65,32 @@ test("pieces have real colours and sizes, and stay near their limb", function()
 	end)
 end)
 
+test("a story's clothes cover what they should, on real limbs", function()
+	local look: any = Looks.clean({})
+	assert(#Costume.build(look, "unseen") == 0)
+	for _, outfit in { "apron", "coat" } do
+		local pieces = Costume.build(look, outfit)
+		assert(#pieces < 190)
+		local seen, hips, hem = {}, 0, 0
+		for _, piece in pieces do
+			Palette.rgb(piece.color)
+			assert(table.find(LIMBS, piece.limb), piece.limb)
+			seen[piece.limb] = true
+			if piece.limb == "LowerTorso" then
+				assert(piece.color ~= "skin4", "no bare hips")
+				if piece.shape == "Cylinder" then
+					hips = math.max(hips, piece.size[1])
+					hem = math.min(hem, piece.at[2] - piece.size[2] / 2)
+				end
+			end
+		end
+		for _, limb in LIMBS do
+			assert(seen[limb], outfit .. " has nothing on " .. limb)
+		end
+		assert(hips > 0.5 and hem < -0.27, "from the waist to the knee")
+	end
+end)
+
 test("light enough for several players", function()
 	each(function(_, pieces)
 		assert(#pieces < 190, tostring(#pieces))

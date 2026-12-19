@@ -91,6 +91,20 @@ local Palette = {
 	dove = "#c9c3c6",
 	doveDark = "#a39aa6",
 	beak = "#d9683f",
+	-- Genesis 3
+	serpent = "#5d7a45",
+	serpentLight = "#cdb862",
+	coat = "#94694a", -- skins with the wool on
+	coatLight = "#c9a57c",
+	dry = "#c9ab78", -- the ground outside the garden
+	clod = "#b08d60",
+	clodDark = "#9d7c53",
+	thorn = "#84864f",
+	thornLight = "#a9a566",
+	thistle = "#9468a8",
+	glory = "#fff1c4", -- light too bright to see into
+	flame = "#ff9b3c",
+	flameLight = "#ffd772",
 }
 
 export type PaletteKey = string

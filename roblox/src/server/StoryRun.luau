@@ -8,8 +8,13 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Eden = require(Shared:WaitForChild("Eden"))
+local Field = require(Shared:WaitForChild("Field"))
+local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local Looks = require(Shared:WaitForChild("Looks"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local Rules = require(Shared:WaitForChild("StoryRules"))
+local Appearance = require(script.Parent:WaitForChild("Appearance"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 local Session = require(script.Parent:WaitForChild("Session"))
 local Signals = require(script.Parent:WaitForChild("Signals"))
@@ -48,6 +53,48 @@ local function hold(player: Player, still: boolean)
 	end
 end
 
+-- Adam: the player's own face and colouring, in what the story gives him. Until
+-- the aprons are made he is not drawn, and the player looks through his eyes.
+local function wear(player: Player, outfit: string?)
+	local look = table.clone(Session.get(player).look or Looks.DEFAULT)
+	look.figure = "man"
+	Appearance.cast(player, "Adam", look, outfit or "unseen")
+	Travel.view(player, outfit == nil or outfit == "unseen")
+end
+
+-- Where the player is, in metres from the middle of the garden or the field.
+local function whereIs(player: Player, land: string?): (number, number)
+	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+	if not root or not root:IsA("BasePart") then
+		return math.huge, math.huge
+	end
+	local origin = if land == "field" then Field.ORIGIN else Eden.ORIGIN
+	return root.Position.X / Layout.STUDS_PER_METRE - origin[1], root.Position.Z / Layout.STUDS_PER_METRE - origin[2]
+end
+
+-- Notices when the player has come somewhere a goal asks for, or has stood a
+-- moment behind a tree.
+local HIDDEN_SECONDS = 1.5
+local function watchPlace(player: Player, live: Live, step: any, hiding: { tree: number?, since: number })
+	for _, part in step.parts do
+		local near = part.near
+		if near then
+			local x, z = whereIs(player, near.land)
+			if (x - near.x) ^ 2 + (z - near.z) ^ 2 < near.r ^ 2 then
+				Rules.saw(live.run, part.events[1])
+			end
+		end
+	end
+	if step.hide then
+		local tree = Eden.cover(whereIs(player))
+		if tree ~= hiding.tree then
+			hiding.tree, hiding.since = tree, os.clock()
+		elseif tree and os.clock() - hiding.since > HIDDEN_SECONDS then
+			Rules.saw(live.run, "hide:" .. tree)
+		end
+	end
+end
+
 -- With no goal, the panel shows only which episode this is.
 local function quiet(player: Player, live: Live)
 	Session.showGoals(player, { title = live.run.episode.title, steps = {}, allDone = false })
@@ -66,10 +113,12 @@ end
 
 function act.goal(player, live, step)
 	if step.fresh and not Rules.goalDone(live.run, step) then
-		Signals.fire("fresh:" .. step.fresh)
+		Signals.fire("fresh:" .. step.fresh, player)
 	end
 	local seen = -1
+	local hiding = { tree = nil :: number?, since = 0 }
 	local finished = wait(player, live, function()
+		watchPlace(player, live, step, hiding)
 		local count = 0
 		for _ in live.run.seen do
 			count += 1
@@ -86,8 +135,20 @@ function act.goal(player, live, step)
 end
 
 function act.cue(player, live, step)
-	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds })
+	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds, who = step.who, at = step.at, to = step.to, face = step.face, high = step.high, land = step.land })
 	pause(player, live, step.seconds)
+end
+
+function act.choice(player, live, step)
+	local n = live.run.at
+	remote:FireClient(player, { kind = "choice", n = n, text = step.text })
+	wait(player, live, function()
+		return live.acked == n
+	end)
+end
+
+function act.wear(player, _, step)
+	wear(player, step.wear)
 end
 
 function act.message(player, _, step)
@@ -131,14 +192,18 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local episode = live.run.episode
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
-	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {} })
-	if scene.place and (first or scene.place ~= live.place) then
+	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see })
+	player:SetAttribute("Tool", scene.tool or "none")
+	if scene.place and (first or (scene.place ~= live.place and not scene.stay)) then
 		hold(player, false)
 		pause(player, live, 0.6) -- let the screen go dark first
 		if going(player, live) then
 			Travel.go(player, scene.place)
 		end
-		live.place = scene.place
+	end
+	live.place = scene.place
+	if going(player, live) then
+		wear(player, scene.wear)
 	end
 	live.hold = scene.hold == true
 	if going(player, live) then
@@ -150,6 +215,8 @@ local function finish(player: Player, live: Live)
 	lives[player] = nil
 	live.ended = true
 	hold(player, false)
+	player:SetAttribute("Tool", nil)
+	Appearance.cast(player, nil)
 	remote:FireClient(player, { kind = "over" })
 	Session.showGoals(player, nil)
 end
@@ -205,6 +272,12 @@ end
 function StoryRun.reads(player: Player, id: string, usual: string): string
 	local live = lives[player]
 	return Rules.reads(if live then live.run else nil, id, usual)
+end
+
+-- What a thing says to this player now, if the story changes it.
+function StoryRun.says(player: Player, id: string): any
+	local live = lives[player]
+	return Rules.says(if live then live.run else nil, id)
 end
 
 Session.onEvent(function(player, event)

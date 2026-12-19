@@ -7,8 +7,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Eden = require(Shared:WaitForChild("Eden"))
+local Field = require(Shared:WaitForChild("Field"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Naming = require(Shared:WaitForChild("Naming"))
+local Stage = require(Shared:WaitForChild("StoryStage"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 
 local S = Layout.STUDS_PER_METRE
@@ -20,14 +22,34 @@ type Place = { at: Vector3, facing: Vector3, ownEyes: boolean }
 local function inEden(x: number, z: number): Vector3
 	return Vector3.new(Eden.ORIGIN[1] + x, Eden.height(x, z), Eden.ORIGIN[2] + z) * S
 end
+local function inField(at: { number }): Vector3
+	return Vector3.new(Field.ORIGIN[1] + at[1], Field.height(at[1], at[2]), Field.ORIGIN[2] + at[2]) * S
+end
 local Travel = {}
 Travel.PLACES = {
 	-- Seen through the player's own eyes: the provisional choice for everything
 	-- before GEN 3:7 (DECISION_LOG.md).
 	eden = { at = inEden(Eden.SPAWN[1], Eden.SPAWN[2]), facing = inEden(Eden.MIDST[1], Eden.MIDST[2]), ownEyes = true },
 	lawn = { at = inEden(Naming.STAND[1], Naming.STAND[2]), facing = inEden(Naming.FACE[1], Naming.FACE[2]), ownEyes = true },
+	tree = { at = inEden(Stage.WATCH[1], Stage.WATCH[2]), facing = inEden(Eden.KNOWLEDGE[1], Eden.KNOWLEDGE[2]), ownEyes = true },
+	open = { at = inEden(Stage.OPEN[1], Stage.OPEN[2]), facing = inEden(Naming.FACE[1], Naming.FACE[2]), ownEyes = false },
+	field = { at = inField(Field.SPAWN), facing = inField(Field.ROW), ownEyes = false },
 	home = { at = Vector3.new(Layout.EDEN_WAY[1], 0, Layout.EDEN_WAY[2] - 1.6) * S, facing = Vector3.new(0, 0, 20) * S, ownEyes = false },
 } :: { [string]: Place }
+
+-- Through their own eyes, or from behind. Roblox keeps the last distance, so
+-- coming out of their eyes needs a push back.
+function Travel.view(player: Player, ownEyes: boolean)
+	if ownEyes then
+		player.CameraMode = Enum.CameraMode.LockFirstPerson
+	elseif player.CameraMode ~= Enum.CameraMode.Classic then
+		player.CameraMode = Enum.CameraMode.Classic
+		player.CameraMinZoomDistance = 13
+		task.delay(0.6, function()
+			player.CameraMinZoomDistance = 0.5
+		end)
+	end
+end
 
 local landed: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 covered.OnServerEvent:Connect(function(player)
@@ -55,7 +77,7 @@ function Travel.go(player: Player, name: string)
 		root.Anchored = true
 		landed[player] = nil
 		character:PivotTo(CFrame.lookAt(at, Vector3.new(place.facing.X, at.Y, place.facing.Z)))
-		player.CameraMode = if place.ownEyes then Enum.CameraMode.LockFirstPerson else Enum.CameraMode.Classic
+		Travel.view(player, place.ownEyes)
 		covered:FireClient(player, true, at, place.facing)
 		local began = os.clock()
 		while not landed[player] and player.Parent and os.clock() - began < PATIENCE do

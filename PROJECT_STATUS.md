@@ -1,9 +1,9 @@
 # Project status
 
-_Last updated: 2026-12-18_
+_Last updated: 2026-12-19_
 
 ## Current phase
-**Phase 3: Visual foundation, on Roblox** (`roblox/`). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
+**Phase 6: the Genesis 1-3 episodes, on Roblox** (`roblox/`), started when J said to keep going (2026-12-19). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
 
 ## Completed
 - Phase 0: design, story outline (67 episodes), approval package; J approved.
@@ -19,6 +19,11 @@ _Last updated: 2026-12-18_
 ## Garden of Eden (Phase 5, started early)
 Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and pass their tests. Seen and played on screen on 2026-12-18; J still has to approve it before Phase 6. See [docs/EDEN.md](docs/EDEN.md).
 
+## Genesis 1-3 story (Phase 6)
+- Episode 2, The garden (Genesis 2:4-25), and episode 3, The fall (Genesis 3): built. Claude played both in Studio on 2026-12-19, skipping the long walks and some of the digging by script.
+- Episode 1 (Genesis 1:1-2:3): next. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
+- Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
+
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 
@@ -26,7 +31,7 @@ Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 None known. Limits are listed in KNOWN_ISSUES.md.
 
 ## Latest test results
-Roblox (2026-12-18): 97/97 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
+Roblox (2026-12-19): 113/113 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
 
 Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
@@ -35,4 +40,4 @@ Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 brow
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 
 ## Recommended next step
-J plays the private game and says what to change. Then the rest of Phase 3 (DEVELOPMENT_ROADMAP.md).
+J plays the story from the story stone near the start and says what to change. Claude builds episode 1.

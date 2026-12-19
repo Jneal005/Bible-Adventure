@@ -268,6 +268,19 @@ function Eden.reeds(): { At }
 	return reeds
 end
 
+-- The tree or vine close enough to hide behind, or nil.
+local trees: { Plant }? = nil
+function Eden.cover(x: number, z: number): number?
+	local all = trees or Eden.plants()
+	trees = all
+	for i, plant in all do
+		if from(plant.at, x, z) < 2.4 then
+			return i
+		end
+	end
+	return nil
+end
+
 -- Places along the rivers where the water is heard.
 function Eden.sounds(): { At }
 	local places: { At } = {}

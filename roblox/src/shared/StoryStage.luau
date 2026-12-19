@@ -4,15 +4,34 @@
 -- shown in order by themselves, so only the other beats need a line here.
 --
 -- Steps: goal (wait for the player), cue (something to see or hear), message,
--- place (move the player), naming, pause. Every word has a content label.
+-- naming, pause, choice (one thing to say or do), wear (what the player has on).
+-- Every word has a content label. Places are metres from the garden's middle, or
+-- from the field's with land = "field".
 
-export type Part = { text: string, label: string, events: { string }?, need: number?, near: { number }? }
+local Eden = require("./Eden")
+local Field = require("./Field")
+local Naming = require("./Naming")
+
+export type Part = {
+	text: string,
+	label: string,
+	events: { string }?, -- any of these, "need" of them
+	like: string?, -- or any events that match this pattern
+	need: number?,
+	near: { x: number, z: number, r: number, land: string? }?, -- sends its event when the player is there
+}
+export type Actor = { who: string, at: { number }, face: { number }, land: string? }
 export type Step = { [string]: any }
 export type Scene = {
 	place: string?, -- where the scene begins (Travel)
 	dark: boolean?, -- begins on a black screen
 	hold: boolean?, -- the player stands still and can only look
-	cast: { string }?, -- who is there from the start (see Cast)
+	stay: boolean?, -- goes on from where the player is; "place" is only for coming back later
+	wear: string?, -- a Costume outfit; nothing means "unseen", through Adam's own eyes
+	tool: string?, -- in the player's hand
+	see: { number }?, -- where the eyes turn when it begins
+	light: string?, -- the colour of the day (see Mood)
+	cast: { string | Actor }?, -- who is there from the start (see Cast)
 	found: { string }?, -- verses read out in the world during a goal, not in the story window
 	beats: { [number]: { Step } }, -- by the beat's place in the scene
 	later: { [number]: string }?, -- beats not acted out yet, and why
@@ -20,6 +39,26 @@ export type Scene = {
 
 local ADDED = "Gameplay addition"
 local Stage = {}
+
+-- Beside the tree of knowledge, where GEN 3:1-7 is watched from.
+Stage.WATCH = { 4.2, -4.2 }
+local WOMAN = { 7.5, -6.6 }
+local HEAD = { 6.1, -7.3 } -- about where the serpent's head hangs
+local BY_TREE = {
+	{ who = "Woman", at = WOMAN, face = { 5.4, -6.3 } },
+	{ who = "SerpentTree", at = Eden.KNOWLEDGE, face = { 6.1, -5 } },
+} :: { string | Actor }
+
+-- The open lawn, for GEN 3:10-21.
+Stage.OPEN = Naming.STAND
+local OPEN = { x = Stage.OPEN[1], z = Stage.OPEN[2], r = 2 }
+local SHE = { 2.4, -5 }
+local BUSH = { -2.2, -5 }
+local CALLED = {
+	{ who = "Woman", at = SHE, face = Stage.OPEN },
+	{ who = "SerpentBush", at = BUSH, face = Stage.OPEN },
+} :: { string | Actor }
+local BESIDE = { 9.5, -7 } -- where Eve stands by the field
 
 -- An id used in the world can read differently until a verse has been heard.
 Stage.UNTIL = {
@@ -120,8 +159,172 @@ Stage.SCENES = {
 			beats = {
 				[2] = {
 					{ kind = "cue", cue = "sleep", seconds = 4 },
-					{ kind = "cue", cue = "woman", seconds = 0.5 },
+					{ kind = "cue", cue = "bring", who = "Woman", at = { 0, -4.7 }, face = Naming.STAND, seconds = 0.5 },
 					{ kind = "cue", cue = "wake", seconds = 4 },
+				},
+			},
+		},
+	},
+	ep03_the_fall = {
+		s1_serpent = {
+			place = "tree",
+			hold = true,
+			cast = BY_TREE,
+			beats = {
+				[1] = {
+					{ kind = "cue", cue = "look", at = HEAD, high = 2.1, seconds = 2.5 },
+				},
+			},
+		},
+		s2_eat = {
+			place = "tree",
+			hold = true,
+			cast = BY_TREE,
+			beats = {
+				[2] = { -- her hand comes out of the leaves with the fruit, the eyes go down, and it is dark
+					{ kind = "cue", cue = "offer", at = WOMAN, face = Stage.WATCH, seconds = 7 },
+				},
+			},
+		},
+		s3_aprons = {
+			place = "tree",
+			dark = true,
+			light = "cool",
+			beats = {
+				[2] = {
+					{ kind = "cue", cue = "wake", seconds = 4 },
+				},
+				[3] = {
+					{
+						kind = "goal",
+						title = "Fig leaves",
+						label = ADDED,
+						parts = {
+							{ text = "Gather leaves from fig trees", label = ADDED, need = 2, like = "^at:EdenFig%d+$" },
+						},
+						says = { edenFig = { text = "You gather an armful of broad leaves.", label = ADDED } },
+					},
+					{ kind = "choice", text = "Sew the leaves together", label = ADDED },
+					{ kind = "cue", cue = "sleep", seconds = 2 }, -- dark while the view moves out
+					{ kind = "wear", wear = "apron" },
+					{ kind = "cue", cue = "wake", seconds = 2.5 },
+				},
+			},
+		},
+		s4_hiding = {
+			place = "open",
+			stay = true,
+			wear = "apron",
+			light = "evening",
+			beats = {
+				[2] = {
+					{ kind = "cue", cue = "near", seconds = 0 },
+					{
+						kind = "goal",
+						title = "Hide",
+						label = ADDED,
+						hide = true,
+						parts = {
+							{ text = "Stand close behind a tree", label = ADDED, like = "^hide:%d+$" },
+						},
+					},
+					{ kind = "message", title = "The trees stir", text = "The light is coming nearer.", label = ADDED },
+					{
+						kind = "goal",
+						title = "Hide",
+						label = ADDED,
+						hide = true,
+						parts = {
+							{ text = "Hide behind another tree", label = ADDED, need = 2, like = "^hide:%d+$" },
+						},
+					},
+				},
+				[4] = {
+					{ kind = "choice", text = "Come out", label = ADDED },
+					{
+						kind = "goal",
+						title = "Come out",
+						label = ADDED,
+						parts = {
+							{ text = "Walk out to the open lawn by the two trees", label = ADDED, events = { "near:open" }, near = OPEN },
+						},
+					},
+				},
+			},
+		},
+		s5_questions = {
+			place = "open",
+			stay = true,
+			hold = true,
+			wear = "apron",
+			light = "evening",
+			see = { 0, -5.5 },
+			cast = CALLED,
+			beats = {},
+		},
+		s6_words = {
+			place = "open",
+			stay = true,
+			hold = true,
+			wear = "apron",
+			light = "evening",
+			cast = CALLED,
+			beats = {
+				[2] = {
+					{ kind = "cue", cue = "belly", at = BUSH, to = { -9.5, -2.5 }, seconds = 7 },
+				},
+			},
+		},
+		s7_clothed = {
+			place = "open",
+			stay = true,
+			dark = true,
+			hold = true,
+			wear = "apron",
+			light = "evening",
+			cast = { { who = "Eve", at = { 1.9, -3.2 }, face = { 0.4, 0 } } :: any },
+			beats = {
+				[3] = {
+					{ kind = "wear", wear = "coat" },
+					{ kind = "cue", cue = "look", at = { -0.4, -5 }, high = 1, seconds = 0.2 },
+					{ kind = "cue", cue = "wake", seconds = 3 },
+					{ kind = "pause", seconds = 4 },
+				},
+			},
+		},
+		s8_east = {
+			place = "field",
+			dark = true,
+			wear = "coat",
+			light = "evening",
+			tool = "stick",
+			cast = { { who = "Eve", at = BESIDE, face = Field.ROW, land = "field" } :: any },
+			beats = {
+				[4] = {
+					{ kind = "cue", cue = "wake", seconds = 3 },
+					{
+						kind = "goal",
+						title = "East of the garden",
+						label = ADDED,
+						parts = {
+							{ text = "Walk out to the bare ground", label = ADDED, events = { "near:ground" }, near = { x = 2, z = 0, r = 3.5, land = "field" } },
+						},
+					},
+					{ kind = "cue", cue = "look", at = { Field.GATE[1], -7 }, high = 2.6, land = "field", seconds = 7 },
+				},
+				[5] = {
+					{ kind = "message", title = "Your strength", text = "Hold E to work. Each stroke is tiring. When your strength is spent, stand and rest.", label = ADDED },
+					{
+						kind = "goal",
+						title = "Till the ground",
+						label = ADDED,
+						fresh = "field",
+						parts = {
+							{ text = "Clear the thorns and thistles", label = ADDED, need = 4, events = { "field:1", "field:2", "field:3", "field:4" } },
+							{ text = "Break the hard ground with the digging stick", label = ADDED, need = 5, events = { "field:5", "field:6", "field:7", "field:8", "field:9" } },
+						},
+					},
+					{ kind = "cue", cue = "sunset", at = Field.ROW, high = 0.4, land = "field", seconds = 8 },
 				},
 			},
 		},

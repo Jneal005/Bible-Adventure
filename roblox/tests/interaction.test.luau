@@ -4,6 +4,7 @@ local Interactions = require("../src/shared/Interactions")
 local Rules = require("../src/shared/InteractionRules")
 local Layout = require("../src/shared/TestAreaLayout")
 local EdenPlants = require("../src/shared/EdenPlants")
+local Field = require("../src/shared/Field")
 local Items = require("../src/shared/Items")
 local Scrolls = require("../src/shared/Scrolls")
 
@@ -25,6 +26,9 @@ local function partNames()
 		table.insert(names, s.name)
 	end
 	for _, s in EdenPlants.build() do
+		table.insert(names, s.name)
+	end
+	for _, s in Field.build() do
 		table.insert(names, s.name)
 	end
 	return names

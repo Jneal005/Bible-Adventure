@@ -17,6 +17,7 @@ local Naming = require(Shared:WaitForChild("Naming"))
 local Rules = require(Shared:WaitForChild("StoryRules"))
 local Verses = require(Shared:WaitForChild("Verses"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
+local Mood = require(script.Parent:WaitForChild("Mood"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Story") :: RemoteEvent
@@ -129,7 +130,7 @@ local function reading(): boolean
 	return page ~= nil and page.Visible
 end
 
-local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> ())
+local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
 	turn += 1
 	local mine = turn
 	while reading() do
@@ -147,6 +148,10 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 	source.Text, source.Visible = citation or "", citation ~= nil
 	for n, label in buttons do
 		addButton(n, label)
+	end
+	if extra then
+		extra.Parent = window
+		table.insert(made, extra)
 	end
 	openedAt = os.clock()
 	answer = chosen
@@ -201,19 +206,6 @@ function show.reflection(view)
 	end)
 end
 
-function show.scene(view)
-	shine(false)
-	darken(view.dark, if view.dark then 0.5 else 0.8)
-	if #view.cast == 0 then
-		task.delay(0.6, Cast.clear) -- once it is dark
-	end
-	for _, who in view.cast do
-		if who == "pairs" then
-			Cast.pairs()
-		end
-	end
-end
-
 -- Turns the eyes gently toward something.
 local function look(at: Vector3, seconds: number)
 	local camera = workspace.CurrentCamera
@@ -231,11 +223,38 @@ local function look(at: Vector3, seconds: number)
 	end)
 end
 
-local cue: { [string]: (number) -> () } = {}
+function show.scene(view)
+	shine(false)
+	darken(view.dark, if view.dark then 0.5 else 0.8)
+	Mood.set(view.light, if view.dark then 0.5 else 4)
+	if view.dark then
+		task.wait(0.6) -- change the scene once it is dark
+	end
+	Cast.set(view.cast)
+	if view.see then
+		look(Cast.point(view.see, 1), 1.5)
+	end
+end
+
+-- One thing to say or do.
+function show.choice(view)
+	open("", "", nil, { "E   " .. view.text }, function()
+		shut()
+		remote:FireServer("next", view.n)
+	end)
+end
+
+local cue: { [string]: (number, any) -> () } = {}
 -- Eyes that open for the first time: a blur, a blink, and then the world.
 function cue.wake(seconds)
 	upper.Size, lower.Size = UDim2.fromScale(1, 0.5), UDim2.fromScale(1, 0.5)
 	dark.BackgroundTransparency = 1
+	-- Look up from the ground, if that is where the last scene left the eyes.
+	local camera = workspace.CurrentCamera
+	local ahead = camera.CFrame.LookVector
+	if ahead.Y < -0.5 then
+		camera.CFrame = CFrame.lookAlong(camera.CFrame.Position, Vector3.new(ahead.X, -0.15 * Vector3.new(ahead.X, 0, ahead.Z).Magnitude, ahead.Z))
+	end
 	local blur = Instance.new("BlurEffect")
 	blur.Size = 40
 	blur.Parent = Lighting
@@ -253,15 +272,39 @@ function cue.sleep(seconds)
 	shine(false)
 	darken(true, seconds * 0.75)
 end
-function cue.woman()
-	Cast.pairs()
-	Cast.woman()
+function cue.bring(_, view)
+	Cast.bring(view)
+end
+function cue.look(seconds, view)
+	look(Cast.point(view.at, view.high, view.land), math.min(seconds, 2.5))
+end
+-- The fruit is held out; then Adam's eyes go down, and it is dark. Nothing is
+-- shown of the eating, and the player presses nothing (GEN 3:6).
+function cue.offer(seconds, view)
+	look(Cast.point(view.at, 1.15), 1)
+	Cast.offer(view.at, view.face, seconds * 0.35)
+	task.wait(seconds * 0.15)
+	local camera = workspace.CurrentCamera
+	look(camera.CFrame.Position + camera.CFrame.LookVector * 3 - Vector3.new(0, 4.5, 0), seconds * 0.3)
+	darken(true, seconds * 0.35)
+end
+function cue.near()
+	shine(true)
+end
+function cue.belly(seconds, view)
+	shine(false)
+	look(Cast.point(view.at, 0.4), 1)
+	Cast.belly(view.at, view.to, seconds)
+end
+function cue.sunset(seconds, view)
+	Mood.set("sunset", seconds * 0.8)
+	look(Cast.point(view.at, view.high, view.land), 2)
 end
 function cue.alone()
 	shine(false)
 end
 function show.cue(view)
-	cue[view.cue](view.seconds)
+	cue[view.cue](view.seconds, view)
 end
 
 -- Naming: each animal comes, waits for its name, and goes to its mate.
@@ -276,9 +319,6 @@ local function askName(i: number, refused: boolean)
 		shut()
 		remote:FireServer("name", i, name)
 	end
-	open("What will you call it?", if refused then "That name cannot be used. Please choose another." else "", nil, buttons, function(n)
-		give(creature.names[n])
-	end)
 	local box = Instance.new("TextBox")
 	box.Name = "OwnName"
 	box.LayoutOrder = 20
@@ -301,8 +341,9 @@ local function askName(i: number, refused: boolean)
 			box.PlaceholderText = "A name can have up to " .. Naming.MAX .. " letters"
 		end
 	end)
-	box.Parent = window
-	table.insert(made, box)
+	open("What will you call it?", if refused then "That name cannot be used. Please choose another." else "", nil, buttons, function(n)
+		give(creature.names[n])
+	end, box)
 end
 
 local function nextAnimal(i: number)
@@ -339,6 +380,7 @@ function show.over()
 	shut()
 	shine(false)
 	darken(false, 1)
+	Mood.set(nil, 1)
 	upper.Size, lower.Size = UDim2.fromScale(1, 0), UDim2.fromScale(1, 0)
 	task.delay(0.5, Cast.clear)
 end

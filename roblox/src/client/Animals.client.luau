@@ -50,7 +50,8 @@ local function move(i: number, creature: Creature.Creature, t: number, dt: numbe
 	local flying = Animals.HERD[i].middle ~= nil
 
 	local want = 0
-	if you and creature.neck and (you - root.Position).Magnitude < NOTICE and pose.graze < 0.3 then
+	local uneasy = Players.LocalPlayer:GetAttribute("Gust") ~= nil -- after GEN 3:7 they no longer turn to you
+	if you and not uneasy and creature.neck and (you - root.Position).Magnitude < NOTICE and pose.graze < 0.3 then
 		local to = root:PointToObjectSpace(you) - creature.neck
 		local angle = math.atan2(to.X, to.Z)
 		if math.abs(angle) < 2 then

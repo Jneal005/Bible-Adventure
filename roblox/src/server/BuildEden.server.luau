@@ -11,11 +11,9 @@ local EdenPlants = require(Shared:WaitForChild("EdenPlants"))
 local Palette = require(Shared:WaitForChild("Palette"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local assemble = require(script.Parent:WaitForChild("Assemble"))
+local fillGround = require(script.Parent:WaitForChild("FillGround"))
 
 local S = Layout.STUDS_PER_METRE
-local CELL = 4 -- studs; the size of Roblox's terrain blocks
-local RISE = 2 -- Roblox draws sloping ground this many studs above what it is given (measured)
-local LOW, HIGH = -4, 12 -- cells below and above the water's surface
 
 local terrain = workspace.Terrain
 local function color(key: string): Color3
@@ -33,43 +31,9 @@ terrain.WaterReflectance = 0.15
 terrain.WaterWaveSize = 0.08
 terrain.WaterWaveSpeed = 6
 
--- The middle, on the edge between two blocks.
-local midX = math.round(Eden.ORIGIN[1] * S / CELL) * CELL
-local midZ = math.round(Eden.ORIGIN[2] * S / CELL) * CELL
-local shiftX, shiftZ = midX - Eden.ORIGIN[1] * S, midZ - Eden.ORIGIN[2] * S
-local reach = math.ceil(Eden.GROUND * S / CELL) -- blocks from the middle to the edge
-
-local STRIP = 16
-for first = -reach, reach - 1, STRIP do
-	local wide = math.min(STRIP, reach - first)
-	local material, solid, water = {}, {}, {}
-	for i = 1, wide do
-		material[i], solid[i], water[i] = {}, {}, {}
-		for j = 1, HIGH - LOW do
-			material[i][j], solid[i][j], water[i][j] = table.create(reach * 2), table.create(reach * 2), table.create(reach * 2)
-		end
-		for k = 1, reach * 2 do
-			local x = ((first + i - 1 + 0.5) * CELL + shiftX) / S
-			local z = ((k - 0.5 - reach) * CELL + shiftZ) / S
-			local height = Eden.height(x, z)
-			local kind = if height < 0.35 and Eden.sandy(x, z) then Enum.Material.Sand else Enum.Material.LeafyGrass
-			for j = 1, HIGH - LOW do
-				local floor = (LOW + j - 1) * CELL
-				local full = math.clamp((height * S - RISE - floor) / CELL, 0, 1)
-				material[i][j][k] = if full > 0 then kind else Enum.Material.Air
-				solid[i][j][k] = full
-				water[i][j][k] = if floor < 0 and full < 1 then 1 else 0
-			end
-		end
-	end
-	local from = Vector3.new(midX + first * CELL, LOW * CELL, midZ - reach * CELL)
-	terrain:WriteVoxelChannels(
-		Region3.new(from, from + Vector3.new(wide, HIGH - LOW, reach * 2) * CELL),
-		CELL,
-		{ SolidMaterial = material, SolidOccupancy = solid, LiquidOccupancy = water }
-	)
-	task.wait() -- a little at a time, so nobody already playing feels it
-end
+fillGround(Eden.ORIGIN, Eden.GROUND, Eden.height, function(x, z, height)
+	return if height < 0.35 and Eden.sandy(x, z) then Enum.Material.Sand else Enum.Material.LeafyGrass
+end, true)
 
 local area = Instance.new("Model")
 area.Name = "Eden"

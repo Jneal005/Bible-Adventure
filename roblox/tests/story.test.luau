@@ -11,6 +11,11 @@ local SaveRules = require("../src/shared/SaveRules")
 local Goals = require("../src/shared/Goals")
 local Animals = require("../src/shared/Animals")
 local Eden = require("../src/shared/Eden")
+local EdenPlants = require("../src/shared/EdenPlants")
+local Field = require("../src/shared/Field")
+local Effort = require("../src/shared/Effort")
+local Costume = require("../src/shared/Costume")
+local Serpent = require("../src/shared/Serpent")
 local Woman = require("../src/shared/Woman")
 local Shapes = require("../src/shared/Shapes")
 local Palette = require("../src/shared/Palette")
@@ -27,10 +32,17 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
-local PLACES = { eden = true, lawn = true }
+local PLACES = { eden = true, lawn = true, tree = true, open = true, field = true }
 local EVENTS = { ["puzzle:water"] = true }
 for _, it in Interactions do
 	EVENTS["use:" .. it.id] = true
+end
+for i, plant in Eden.plants() do
+	EVENTS["hide:" .. i] = true
+	EVENTS["at:" .. EdenPlants.trunkName(plant.kind, i)] = true
+end
+for i in Field.SPOTS do
+	EVENTS["field:" .. i] = true
 end
 
 test("every beat of every staged episode is acted out, and every goal can be done", function()
@@ -57,8 +69,8 @@ test("each verse is shown once, in order, or read out in the world", function()
 			for _, steps in scene.beats do
 				for _, step in steps do
 					for _, part in step.parts or {} do
-						assert(part.need == nil or part.need <= #part.events)
-						for _, event in part.events do
+						assert(part.like or part.need == nil or part.need <= #part.events)
+						for _, event in part.events or {} do
 							for _, it in Interactions do
 								if "use:" .. it.id == event and it.reads and (part.need or 1) == #part.events then
 									for _, ref in Verses.passage(Scrolls[it.reads].from, Scrolls[it.reads].to) do
@@ -100,6 +112,11 @@ test("every word the staging adds has a label and quotes no verse", function()
 						if step.text then
 							table.insert(lines, step)
 						end
+					elseif step.text then
+						table.insert(lines, step)
+					end
+					for _, line in step.says or {} do
+						table.insert(lines, line)
 					end
 					for _, line in lines do
 						local problem = Content.line({ text = line.text, label = line.label })
@@ -219,6 +236,86 @@ test("the woman is framed: hair and leaves reach above the shoulders", function(
 		end
 	end
 	assert(leavesTop > 1.15 and leavesTop < 1.35, tostring(leavesTop))
+end)
+
+test("gathering leaves and hiding count different trees", function()
+	local run = Rules.start(Rules.episode("ep03_the_fall"), "s3_aprons")
+	while Rules.current(run).kind ~= "goal" do
+		run.at += 1
+	end
+	local goal = Rules.current(run)
+	assert(Rules.says(run, "edenFig").text and not Rules.says(run, "edenPalm") and not Rules.says(nil, "edenFig"))
+	Rules.saw(run, "at:EdenFig1")
+	Rules.saw(run, "at:EdenFig1")
+	assert(not Rules.goalDone(run, goal))
+	Rules.saw(run, "at:EdenFig9")
+	assert(Rules.goalDone(run, goal))
+	local tree = Eden.plants()[1]
+	assert(Eden.cover(tree.at[1] + 1, tree.at[2]) == 1 and not Eden.cover(Stage.OPEN[1], Stage.OPEN[2]))
+end)
+
+test("the player never presses a button to eat of the tree of knowledge", function()
+	for _, scene in { "s1_serpent", "s2_eat" } do
+		for _, steps in Stage.SCENES.ep03_the_fall[scene].beats do
+			for _, step in steps do
+				assert(step.kind == "cue", scene)
+			end
+		end
+	end
+end)
+
+test("everyone a scene names has been drawn, and every outfit exists", function()
+	local drawn = { Woman = true, Eve = true, SerpentTree = true, SerpentBush = true }
+	for _, scenes in Stage.SCENES do
+		for name, scene in scenes do
+			assert(not scene.wear or Costume.OUTFITS[scene.wear], name)
+			for _, one in scene.cast or {} do
+				assert(one == "pairs" or drawn[one.who], name)
+			end
+		end
+	end
+	for _, draw in { Woman.draw, Woman.hand, Woman.clothed, Serpent.tree, Serpent.bush, Serpent.belly } do
+		local kit = Shapes()
+		kit.start("X", 0, 0)
+		draw(kit)
+		assert(#kit.specs > 0 and #kit.specs < 130, tostring(#kit.specs))
+		for _, s in kit.specs do
+			Palette.rgb(s.color)
+		end
+	end
+end)
+
+test("work tires you, and rest brings strength back", function()
+	local e = Effort.new(0)
+	local strokes = 0
+	while Effort.spend(e, 0) do
+		strokes += 1
+	end
+	assert(strokes == 4, tostring(strokes))
+	assert(not Effort.spend(e, 1) and Effort.spend(e, 4))
+	assert(Effort.left(e, 1000) == Effort.FULL)
+end)
+
+test("the field has level work, a way in, and what keeps the way out of reach", function()
+	assert(Field.KEPT - Field.GATE[1] > 6 and Field.SPAWN[1] > Field.KEPT + 2)
+	for i, spot in Field.SPOTS do
+		assert(math.abs(Field.height(spot.at[1], spot.at[2]) - 1.2) < 0.1, tostring(i))
+		for k = i + 1, #Field.SPOTS do
+			local other = Field.SPOTS[k].at
+			assert((spot.at[1] - other[1]) ^ 2 + (spot.at[2] - other[2]) ^ 2 > 2.2)
+		end
+	end
+	assert(Field.height(Field.GATE[1], 0) < 2 and Field.height(-38, 12) > 5)
+	local count = { Before = 0, After = 0, Sword = 0, Cherub = 0 }
+	local specs = Field.build()
+	for _, s in specs do
+		Palette.rgb(s.color)
+		local kind = string.match(s.name, "^%a+")
+		if count[kind] then
+			count[kind] += 1
+		end
+	end
+	assert(#specs < 1600 and count.Before > 20 and count.After == 15 and count.Sword > 0 and count.Cherub > 0, tostring(#specs))
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))

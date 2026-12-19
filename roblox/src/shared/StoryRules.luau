@@ -12,7 +12,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep02") :: any,
 	require("./Episodes/Ep03") :: any,
 }
-Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, reflection = true }
+Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, reflection = true }
 
 export type Run = { episode: any, steps: { any }, at: number, seen: { [string]: boolean } }
 
@@ -93,8 +93,14 @@ end
 
 local function progress(run: Run, part: any): (number, number)
 	local done = 0
-	for _, event in part.events do
-		done += if run.seen[event] then 1 else 0
+	if part.like then
+		for event in run.seen do
+			done += if string.find(event, part.like) then 1 else 0
+		end
+	else
+		for _, event in part.events do
+			done += if run.seen[event] then 1 else 0
+		end
 	end
 	local need = part.need or 1
 	return math.min(done, need), need
@@ -133,6 +139,12 @@ function Rules.reads(run: Run?, id: string, usual: string): string
 		end
 	end
 	return usual
+end
+
+-- What a thing says in place of its usual words, while a goal asks for it.
+function Rules.says(run: Run?, id: string): any
+	local step = run and Rules.current(run)
+	return step and step.says and step.says[id]
 end
 
 -- Where to begin: the scene left off at, or the first episode not yet finished,
@@ -187,11 +199,20 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 					problem("unknown step " .. tostring(step.kind))
 				end
 				for _, part in step.parts or {} do
-					if #part.events < (part.need or 1) then
+					local possible = part.events or {}
+					if part.like then
+						possible = {}
+						for event in events do
+							if string.find(event, part.like) then
+								table.insert(possible, event)
+							end
+						end
+					end
+					if #possible < (part.need or 1) then
 						problem("cannot be done: " .. part.text)
 					end
-					for _, event in part.events do
-						if not events[event] then
+					for _, event in possible do
+						if not events[event] and not (part.near and string.find(event, "^near:")) then
 							problem("nothing sends " .. event)
 						end
 					end

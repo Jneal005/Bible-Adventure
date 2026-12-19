@@ -104,7 +104,7 @@ function Session.push(player: Player)
 	local data = Session.get(player)
 	progressChanged:FireClient(player, {
 		goals = storyGoals[player] or GoalRules.view(Goals, data.goals),
-		items = ItemRules.view(Items, data.items, data.equipped),
+		items = if storyGoals[player] then {} else ItemRules.view(Items, data.items, data.equipped), -- not in the story
 		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
 		notes = data.notes,
 		names = data.names,

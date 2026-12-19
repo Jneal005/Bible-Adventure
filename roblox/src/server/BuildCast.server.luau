@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Animals = require(Shared:WaitForChild("Animals"))
 local Naming = require(Shared:WaitForChild("Naming"))
+local Serpent = require(Shared:WaitForChild("Serpent"))
 local Shapes = require(Shared:WaitForChild("Shapes"))
 local Woman = require(Shared:WaitForChild("Woman"))
 local assemble = require(script.Parent:WaitForChild("Assemble"))
@@ -36,8 +37,17 @@ for i, creature in Naming.CREATURES do
 		Animals.drawOne(kit, creature.kind, 0, 0, 0, i)
 	end)
 end
-make("Woman", function(kit)
-	kit.start("Woman", 0, 0)
-	Woman.draw(kit)
-end)
+for name, draw in {
+	Woman = Woman.draw,
+	WomanHand = Woman.hand,
+	Eve = Woman.clothed,
+	SerpentTree = Serpent.tree,
+	SerpentBush = Serpent.bush,
+	SerpentBelly = Serpent.belly,
+} do
+	make(name, function(kit)
+		kit.start(name, 0, 0)
+		draw(kit)
+	end)
+end
 cast.Parent = ReplicatedStorage

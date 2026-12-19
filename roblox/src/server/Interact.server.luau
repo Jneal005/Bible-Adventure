@@ -20,7 +20,7 @@ local openScroll = Remotes.event("Scroll")
 
 local lastUse: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 
-local function use(player: Player, interaction: Interactions.Interaction)
+local function use(player: Player, interaction: Interactions.Interaction, part: BasePart)
 	local now = os.clock()
 	if not Rules.ready(lastUse[player], now) then
 		return
@@ -40,12 +40,14 @@ local function use(player: Player, interaction: Interactions.Interaction)
 		StoryRun.leave(player)
 		task.spawn(Travel.go, player, interaction.goes)
 	else
-		showMessage:FireClient(player, interaction.object, Rules.lineFor(interaction, times).text)
+		local line = StoryRun.says(player, interaction.id) or Rules.lineFor(interaction, times)
+		showMessage:FireClient(player, interaction.object, line.text)
 	end
 	if interaction.gives then
 		Session.give(player, interaction.gives)
 	end
 	Session.record(player, "use:" .. interaction.id)
+	Session.record(player, "at:" .. part.Name) -- this one, where there are many
 end
 
 local function addPrompt(part: BasePart, interaction: Interactions.Interaction)
@@ -57,12 +59,12 @@ local function addPrompt(part: BasePart, interaction: Interactions.Interaction)
 	prompt.RequiresLineOfSight = false
 	prompt.Style = Enum.ProximityPromptStyle.Custom -- drawn by Hud in our own look
 	prompt.Triggered:Connect(function(player)
-		use(player, interaction)
+		use(player, interaction, part)
 	end)
 	prompt.Parent = part
 end
 
-for _, place in { "TestArea", "Eden" } do
+for _, place in { "TestArea", "Eden", "Field" } do
 	for _, part in workspace:WaitForChild(place, 60):GetDescendants() do
 		if part:IsA("BasePart") then
 			for _, interaction in Interactions do

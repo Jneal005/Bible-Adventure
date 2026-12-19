@@ -21,6 +21,7 @@ local lastUse: { [Player]: number } = setmetatable({}, { __mode = "k" }) :: any
 -- How each item looks: a rod, sizes in metres. "above" is how far its middle
 -- sits above the hand, so its foot is near the ground.
 local LOOKS = {
+	stick = { length = 1.15, width = 0.055, above = 0.05, color = "bark" }, -- for digging, in a story
 	staff = { length = 1.5, width = 0.06, above = 0.2, color = "wood" },
 }
 
@@ -29,7 +30,7 @@ local function show(player: Player, character: Model)
 	if old then
 		old:Destroy()
 	end
-	local id = Session.get(player).equipped.hand
+	local id = player:GetAttribute("Tool") or Session.get(player).equipped.hand -- a story can hand them a tool, or "none"
 	local look = id and LOOKS[id]
 	local hand = character:FindFirstChild("RightHand") or character:FindFirstChild("Right Arm")
 	if not look or player:GetAttribute("ArmsFull") or not hand or not hand:IsA("BasePart") then
@@ -70,6 +71,9 @@ end)
 
 local function watch(player: Player)
 	player:GetAttributeChangedSignal("ArmsFull"):Connect(function()
+		refresh(player)
+	end)
+	player:GetAttributeChangedSignal("Tool"):Connect(function()
 		refresh(player)
 	end)
 	local function ready(character: Model)
