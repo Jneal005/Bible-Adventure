@@ -96,6 +96,16 @@ Burdens.draw = {
 		kit.ball({ 0.2, 0.26, 0.2 }, { 0, 0, 0 }, "brick")
 		kit.add("Cylinder", { 0.08, 0.14, 0.08 }, { 0, 0.17, 0 }, "brickDark")
 	end,
+	torch = function(kit)
+		kit.rod({ 0.1, -0.4, 0 }, { 0, 0.3, 0.1 }, 0.035, "barkDark", true)
+		kit.add("Ball", { 0.2, 0.34, 0.2 }, { 0, 0.44, 0.1 }, "flame", { name = "Fire" })
+	end,
+	branches = function(kit)
+		for k = 0, 4 do
+			kit.rod({ -0.6, 0, k * 0.1 - 0.2 }, { 0.5, 0.06 * (k % 2), k * 0.1 - 0.2 }, 0.025, "barkDark", true)
+			kit.ball({ 0.5, 0.2, 0.3 }, { 0.2 + 0.1 * (k % 3), 0.08, k * 0.1 - 0.2 }, if k % 2 == 0 then "leaf" else "leafDark")
+		end
+	end,
 	wood = function(kit)
 		for k = 0, 5 do
 			kit.rod({ -0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, { 0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, 0.06, if k % 2 == 0 then "timber" else "bark", true)

@@ -41,6 +41,9 @@ act.map = MapCard.show
 function act.settle(view)
 	Troupe.settle(view.at, view.room)
 end
+function act.bow(view)
+	Troupe.bow(view.id, view.times)
+end
 function act.face(view)
 	Troupe.face(view.at)
 end

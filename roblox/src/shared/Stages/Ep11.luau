@@ -11,35 +11,7 @@ local says, one, with, flock, goal, part, walkTo, message = Kit.says, Kit.one, K
 local ME, JACOB = "the shepherd", "Jacob"
 local B, H = "beersheba", "bethel"
 
-local function cue(name: string, more: any?): any
-	local made = { kind = "cue", cue = name, seconds = 0 }
-	for key, value in more or {} do
-		(made :: any)[key] = value
-	end
-	return made
-end
-local function pause(seconds: number): any
-	return { kind = "pause", seconds = seconds }
-end
-local function steps(...: { any }): { any }
-	local list = {}
-	for _, some in { ... } do
-		for _, step in if some.kind then { some } else some do
-			table.insert(list, step)
-		end
-	end
-	return list
-end
-local function scene(cast: { any }, place: string, light: string?, around: string): { any }
-	return {
-		cue("sleep", { seconds = 2.5 }),
-		cue("people", { cast = cast, afresh = true }),
-		{ kind = "travel", place = place },
-		cue("light", { light = light, fade = 0.5, seconds = 0.6 }),
-		cue("around", { around = around }),
-		cue("wake", { seconds = 2.5 }),
-	}
-end
+local cue, pause, steps, scene = Kit.cue, Kit.pause, Kit.steps, Kit.scene
 
 -- The flock coming in, and the pottage (GEN 25:29).
 local COOK = one(B, "Jacob", "jacob", { -9.4, 1.2 }, { face = { -8, 0 } })

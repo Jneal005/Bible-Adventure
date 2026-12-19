@@ -49,6 +49,7 @@ type Mover = {
 	swing: number,
 	head: number,
 	seed: number,
+	bowing: { from: number, times: number }?, -- GEN 33:3
 	says: { any }?,
 	tongue: number?,
 }
@@ -245,11 +246,26 @@ local function voices(now: number)
 	end
 end
 
+local BOW = 2.4 -- seconds for one bow to the ground
 local parts: { BasePart }, frames: { CFrame } = {}, {}
 local turn = 0
 local function draw(mover: Mover, now: number)
 	local kind = Animals.KINDS[mover.kind]
-	Creature.frames(mover.creature, CFrame.new(world(mover)) * CFrame.Angles(0, mover.yaw, 0), {
+	local lean = CFrame.identity
+	local bowing = mover.bowing
+	if bowing then
+		local t = (now - bowing.from) / BOW
+		if t >= bowing.times then
+			mover.bowing = nil
+		elseif t > 0 then
+			lean = CFrame.Angles(1.05 * math.sin(t % 1 * math.pi) ^ 2, 0, 0)
+		end
+	end
+	local who = Folk.WHO[mover.kind]
+	if who and who.limp then
+		lean *= CFrame.Angles(0, 0, 0.13 * mover.swing * math.max(0, math.sin(mover.phase)))
+	end
+	Creature.frames(mover.creature, CFrame.new(world(mover)) * CFrame.Angles(0, mover.yaw, 0) * lean, {
 		stride = mover.phase,
 		swing = mover.swing * (if kind then 1 else 0.85),
 		graze = mover.head * (if kind then kind.graze else 0),
@@ -285,7 +301,7 @@ local function frame(dt: number)
 			-- Those standing still only breathe, so they take turns. So do those far
 			-- off, where nobody can tell, and those behind you, who still cast shadows.
 			local every = if far > 14 * S and to:Dot(ahead) < 0 then 12
-				elseif mover.swing <= 0.02 and not mover.fly then 5
+				elseif mover.swing <= 0.02 and not mover.fly and not mover.bowing then 5
 				elseif far > 45 * S then 3
 				elseif far > 22 * S then 2
 				else 1
@@ -468,6 +484,15 @@ function Troupe.settle(at: At, room: number)
 		mover.path, mover.leg, mover.began = { { at[1], at[2] }, { at[1] + math.cos(a) * out, at[2] + math.sin(a) * out } }, 1, os.clock() + i * 0.15
 		mover.follow, mover.loop, mover.gone = nil, false, false
 		mover.graze = true
+	end
+end
+
+-- One, or all whose id begins so, bows to the ground, so many times.
+function Troupe.bow(id: string, times: number)
+	for other, mover in movers do
+		if string.sub(other, 1, #id) == id then
+			mover.bowing = { from = os.clock(), times = times }
+		end
 	end
 end
 

@@ -1332,6 +1332,8 @@ Covers Genesis 29:1-30; Genesis 30:25-43; Genesis 31:1-55; Genesis 32:1-32; Gene
 > And Jacob said unto his brethren, Gather stones; and they took stones, and made an heap: and they did eat there upon the heap.
 > — *Genesis 31:46*
 
+- **Objective** (*Gameplay addition*): Gather stones for the heap of witness (GEN 31:46: 'Jacob said unto his brethren, Gather stones').
+
 > And Laban called it Jegar-sahadutha: but Jacob called it Galeed.
 > — *Genesis 31:47*
 
@@ -1358,8 +1360,6 @@ Covers Genesis 29:1-30; Genesis 30:25-43; Genesis 31:1-55; Genesis 32:1-32; Gene
 
 > And early in the morning Laban rose up, and kissed his sons and his daughters, and blessed them: and Laban departed, and returned unto his place.
 > — *Genesis 31:55*
-
-- **Objective** (*Gameplay addition*): Gather stones for the heap of witness (GEN 31:46: 'Jacob said unto his brethren, Gather stones').
 
 ### Two bands
 

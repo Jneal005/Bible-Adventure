@@ -27,6 +27,12 @@ Land.PASTURE = { 10, -24 }
 Land.PLACES = {
 	harancamp = { at = { -6, 14 }, face = { -20, 4 } },
 	haranroad = { at = { 6, 2 }, face = { 40, 0 } },
+	harantalk = { at = { -9.4, 9.6 }, face = { -15, 3.6 } },
+	haranacross = { at = { 56, 3 }, face = { 66, 3 } },
+	haranfield = { at = { -14, -42 }, face = { -36, -30 } },
+	haranpasture = { at = { 4, -14 }, face = { 12, -24 } },
+	haranfold = { at = { 12, 11 }, face = { 14, 22 } },
+	haranwell = { at = { -26, -24 }, face = { -34, -30 } },
 	harannight = { at = { 66, 14 }, face = { 72, 10 } },
 }
 
@@ -86,6 +92,28 @@ Land.SPOTS = {
 	{ id = "stray2", group = "road", at = { 27, 28 }, object = "Stray lamb", action = "Call it", reach = 3.4, sound = "bleat", sends = { cue = "follow", id = "lamb2" }, says = { text = "It comes running, all legs.", label = ADDED } },
 	{ id = "raise", group = "pitch", at = { Land.NIGHT[1], Land.NIGHT[2] + 2.2 }, object = "Tent", action = "Raise the poles", hold = 0.6, strokes = 3, reach = 3.2, sound = "tap", sends = { cue = "swap", from = "haran_flat2", set = "haran_tent2" } },
 	{ id = "light", group = "pitch", at = { Land.NIGHT[1] - 5, Land.NIGHT[2] + 4 }, object = "Hearth", action = "Light the fire", hold = 1, after = "raise", sends = { cue = "show", set = "haran_fire2", fade = 1 } },
+	-- Genesis 29 to 31: at the well, and the years in Laban's service.
+	{ id = "welldraw", group = "wellwork", at = { -34.8, -28.8 }, object = "Well", action = "Draw water", hold = 1, gives = "water", reach = 3 },
+	{ id = "wellpour", group = "wellwork", at = { -32.6, -29 }, object = "Trough", action = "Pour it in", takes = "water", reach = 3 },
+	{ id = "wellshut", group = "wellwork", at = { -37.8, -28.2 }, object = "Great stone", action = "Roll it back, all together", hold = 1.2, strokes = 2, after = "wellpour", reach = 3.4, sound = "dig", sends = { cue = "swap", from = "haran_stoneoff", set = "haran_bigstone" }, says = { text = "It takes four of you, and all your breath.", label = ADDED } },
+	{ id = "farlamb", group = "lambing", at = { 24, -38 }, object = "Lost lamb", action = "Call it", reach = 3.4, sound = "bleat", sends = { cue = "follow", id = "lostlamb" }, says = { text = "Two days old, and already it thinks it knows the way.", label = ADDED } },
+	{ id = "shear1", group = "shearing", at = { 7, -20 }, object = "Sheep", action = "Shear it", hold = 1.2, reach = 3, sound = "rustle", sends = { cue = "change", id = "woolly1", who = "sheepshorn" } },
+	{ id = "shear2", group = "shearing", at = { 11, -22.4 }, object = "Sheep", action = "Shear it", hold = 1.2, reach = 3, sound = "rustle", sends = { cue = "change", id = "woolly2", who = "sheepshorn" }, says = { text = "The fleece comes away almost in one piece, heavy with grease.", label = PERIOD } },
+	{ id = "shear3", group = "shearing", at = { 15, -20 }, object = "Sheep", action = "Shear it", hold = 1.2, reach = 3, sound = "rustle", sends = { cue = "change", id = "woolly3", who = "sheepshorn" } },
+	{ id = "taketorch", group = "beasts", at = { 8, -17 }, object = "Watch fire", action = "Take a burning branch", gives = "torch", reach = 3 },
+	{ id = "wolf1", group = "beasts", at = { 21, -27 }, object = "Wolf", action = "Wave the fire at it", takes = "torch", reach = 5, sends = { cue = "go", id = "wolfa", path = { { 34, -46 }, { 36, -66 } }, pace = 6, gone = true }, says = { text = "It is gone before the sparks come down.", label = ADDED } },
+	{ id = "wolf2", group = "beasts", at = { -3, -32 }, object = "Wolf", action = "Wave the fire at it", takes = "torch", reach = 5, sends = { cue = "go", id = "wolfb", path = { { -14, -52 }, { -20, -66 } }, pace = 6, gone = true } },
+	{ id = "mark1", group = "newborn", at = { 1, -30 }, object = "Kid", action = "Look, and call it", reach = 3, sound = "bleat", sends = { cue = "follow", id = "newa" }, says = { text = "Spotted white all down its sides. It goes to Jacob's flock.", label = ADDED } },
+	{ id = "mark2", group = "newborn", at = { 20, -31 }, object = "Lamb", action = "Look, and call it", reach = 3, sound = "bleat", sends = { cue = "follow", id = "newb" }, says = { text = "A brown lamb, from a white mother. It goes to Jacob's flock.", label = ADDED } },
+	{ id = "mark3", group = "newborn", at = { 25, -17 }, object = "Kid", action = "Look, and call it", reach = 3, sound = "bleat", sends = { cue = "follow", id = "newc" }, says = { text = "Speckled, even on its back.", label = ADDED } },
+	{ id = "mark4", group = "newborn", at = { 7, -39 }, object = "Lamb", action = "Look, and call it", reach = 3, sound = "bleat", sends = { cue = "follow", id = "newd" }, says = { text = "Brown as bread.", label = ADDED } },
+	{ id = "plain1", group = "newborn", at = { 13, -35 }, object = "Lamb", action = "Look at it", reach = 2.6, says = { text = "White all over. It stays with Laban's flock.", label = ADDED } },
+	{ id = "plain2", group = "newborn", at = { -3, -22 }, object = "Kid", action = "Look at it", reach = 2.6, says = { text = "Dark all over, not one spot. It stays with Laban's flock.", label = ADDED } },
+	{ id = "leavebags", group = "leaving", at = { -18.5, 12 }, object = "Saddle bags", action = "Take a pair", gives = "bags", reach = 3 },
+	{ id = "leaveload1", group = "leaving", at = { -8, 9 }, object = "Camel", action = "Tie them on", takes = "bags", hold = 0.6, reach = 3.4, sends = { cue = "change", id = "pack1", who = "camelkneelload" } },
+	{ id = "leaveload2", group = "leaving", at = { -2, 11 }, object = "Camel", action = "Tie them on", takes = "bags", hold = 0.6, reach = 3.4, sends = { cue = "change", id = "pack2", who = "camelkneelload" } },
+	{ id = "leavesheep", group = "leaving", at = { 14, 12 }, object = "Sheep", action = "Call them softly", reach = 4, sends = { cue = "follow", id = "sheepa", group = true } },
+	{ id = "leavegoats", group = "leaving", at = { 5, -6 }, object = "Goats", action = "Call them softly", reach = 4, sends = { cue = "follow", id = "goata", group = true } },
 } :: { any }
 for n = 1, 4 do
 	table.insert(Land.SPOTS, { id = "rope" .. n, group = "ropes", at = peg(n), object = "Tent rope", action = "Untie it", hold = 0.5, sound = "rustle" })
@@ -168,6 +196,45 @@ Land.SETS = {
 			moved(kit, at[1], at[2], i == 3, function()
 				Camp.tent(kit, at[3])
 			end)
+		end
+	end },
+	-- "A great stone was upon the well's mouth" (GEN 29:2).
+	bigstone = { at = Land.WELL, draw = function(kit: any)
+		kit.add("Cylinder", { 2.5, 0.55, 2.5 }, { 0, 0.92, 0 }, "stoneDark")
+		kit.ball({ 2.3, 0.5, 2.3 }, { 0, 1.14, 0 }, "stone")
+	end },
+	stoneoff = { at = Land.WELL, draw = function(kit: any)
+		kit.add("Cylinder", { 2.5, 0.55, 2.5 }, { -2, 1.2, 1.3 }, "stoneDark", { axis = { 0.9, 0.35, -0.25 } })
+	end },
+	rods = { at = { Land.WELL[1] + 3.4, Land.WELL[2] + 0.4 }, draw = function(kit: any) -- GEN 30:37-38
+		for k = 0, 7 do
+			local x = k * 0.32 - 1.1
+			for j = 0, 4 do
+				kit.rod({ x + 0.04 * j, 0.2 + j * 0.2, 0.5 - j * 0.09 }, { x + 0.04 * (j + 1), 0.4 + j * 0.2, 0.41 - j * 0.09 }, 0.03, if (j + k) % 2 == 0 then "white" else "poplarLeaf")
+			end
+		end
+	end },
+	folds = { at = { 0, 0 }, draw = function(kit: any) -- Laban's, and Jacob's
+		moved(kit, 6, 30, false, function()
+			Camp.fold(kit, 5)
+		end)
+		moved(kit, 26, 28, false, function()
+			Camp.fold(kit, 5)
+		end)
+	end },
+	watch = { at = { 8, -17 }, draw = function(kit: any)
+		Camp.hearth(kit, true)
+	end },
+	wedding = { at = { -18, 4.6 }, draw = function(kit: any) -- GEN 29:22
+		for i, x in { -3, 0, 3 } do
+			kit.add("Block", { 2.4, 0.04, 1.6 }, { x, 0.03, 0 }, ({ "red", "indigo", "yellow" })[i])
+			kit.add("Cylinder", { 0.7, 0.12, 0.7 }, { x - 0.5, 0.1, 0 }, "brick")
+			kit.ball({ 0.5, 0.2, 0.5 }, { x - 0.5, 0.17, 0 }, "barley")
+			kit.ball({ 0.34, 0.44, 0.34 }, { x + 0.5, 0.24, 0.2 }, "brickDark")
+		end
+		for _, at in { { -5.4, -1.4 }, { 5.4, -1.4 }, { -5.4, 2.6 }, { 5.4, 2.6 } } do
+			kit.rod({ at[1], 0, at[2] }, { at[1], 1.9, at[2] }, 0.05, "barkDark")
+			kit.add("Ball", { 0.26, 0.4, 0.26 }, { at[1], 2.1, at[2] }, "flame", { name = "Fire" })
 		end
 	end },
 	fire2 = { at = { Land.NIGHT[1] - 5, Land.NIGHT[2] + 4 }, draw = function(kit: any)

@@ -39,7 +39,7 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 - Episodes 4 (Two brothers), 5 (The ark) and 6 (The tower): built, tested and played in Studio. They follow on from Genesis 1-3 at the story stone, and each scene is a save point. Waiting for J to review; not published.
 
 ## Genesis 12-50
-- Scripts for episodes 7 to 14 are in the game's content. Episodes 7 (Get thee out), 9 (The mountain of the LORD), 10 (Water for the camels) and 11 (The ladder) are built, tested and played in Studio. Next: 12, 13, 14, then 8. Not published; J reviews later.
+- Scripts for episodes 7 to 14 are in the game's content. Episodes 7 (Get thee out), 9 (The mountain of the LORD), 10 (Water for the camels), 11 (The ladder) and 12 (Wrestling until dawn) are built, tested and played in Studio. Next: 13, 14, then 8. Not published; J reviews later.
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).

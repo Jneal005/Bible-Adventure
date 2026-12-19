@@ -38,7 +38,13 @@ Animals.KINDS = {
 	camelkneelload = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	camelrebekah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	cameldamsel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	camelrachel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 }, -- "upon camels" (GEN 31:17)
+	camelleah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
+	sheepshorn = { speed = 0.5, room = 2.2, graze = 1.0, long = 1.2, stride = 0.5 }, -- Jacob's and Laban's flocks (GEN 30:32)
+	sheepbrown = { speed = 0.5, room = 2.2, graze = 1.0, long = 1.2, stride = 0.5 },
+	goatspeck = { speed = 0.6, room = 2.4, graze = 0.95, long = 1.1, stride = 0.5 },
+	wolf = { speed = 0.8, room = 3, graze = 0.4, long = 1.4, stride = 0.7 }, -- "that which was torn of beasts" (GEN 31:39); it only runs away
 	angel = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true }, -- GEN 28:12, in a dream; not an animal, but moved the same way
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
@@ -243,7 +249,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -268,18 +274,35 @@ local function ears(kit: Kit, x: number, y: number, z: number, size: At, color: 
 	end
 end
 
-function draw.sheep(kit, part)
-	legs(kit, part, { leg = 0.3, w = 0.5, h = 0.5, l = 0.9, r = 0.045, color = "wool" })
+local function sheep(kit: Kit, part: (string, At?) -> (), fleece: string, under: string, face: string)
+	legs(kit, part, { leg = 0.3, w = 0.5, h = 0.5, l = 0.9, r = 0.045, color = face })
 	part("body")
-	kit.ball({ 0.58, 0.56, 0.95 }, { 0, 0.6, 0 }, "cloth")
-	kit.ball({ 0.52, 0.5, 0.5 }, { 0, 0.66, 0.26 }, "white")
-	kit.ball({ 0.54, 0.5, 0.5 }, { 0, 0.64, -0.26 }, "white")
-	kit.ball({ 0.12, 0.26, 0.12 }, { 0, 0.52, -0.5 }, "cloth")
+	kit.ball({ 0.58, 0.56, 0.95 }, { 0, 0.6, 0 }, under)
+	kit.ball({ 0.52, 0.5, 0.5 }, { 0, 0.66, 0.26 }, fleece)
+	kit.ball({ 0.54, 0.5, 0.5 }, { 0, 0.64, -0.26 }, fleece)
+	kit.ball({ 0.12, 0.26, 0.12 }, { 0, 0.52, -0.5 }, under)
 	part("head", { 0, 0.74, 0.4 })
-	kit.ball({ 0.3, 0.34, 0.34 }, { 0, 0.8, 0.46 }, "white")
-	kit.ball({ 0.2, 0.22, 0.34 }, { 0, 0.84, 0.64 }, "wool")
-	kit.ball({ 0.24, 0.14, 0.2 }, { 0, 0.95, 0.54 }, "white")
-	ears(kit, 0.15, 0.86, 0.55, { 0.16, 0.07, 0.09 }, "wool")
+	kit.ball({ 0.3, 0.34, 0.34 }, { 0, 0.8, 0.46 }, fleece)
+	kit.ball({ 0.2, 0.22, 0.34 }, { 0, 0.84, 0.64 }, face)
+	kit.ball({ 0.24, 0.14, 0.2 }, { 0, 0.95, 0.54 }, fleece)
+	ears(kit, 0.15, 0.86, 0.55, { 0.16, 0.07, 0.09 }, face)
+	eyes(kit, 0.085, 0.88, 0.68, 0.04)
+end
+function draw.sheep(kit, part)
+	sheep(kit, part, "white", "cloth", "wool")
+end
+function draw.sheepbrown(kit, part)
+	sheep(kit, part, "ox", "wool", "hoof")
+end
+function draw.sheepshorn(kit, part) -- the fleece is off
+	legs(kit, part, { leg = 0.3, w = 0.38, h = 0.4, l = 0.85, r = 0.045, color = "wool" })
+	part("body")
+	kit.ball({ 0.4, 0.42, 0.9 }, { 0, 0.58, 0 }, "cloth")
+	kit.ball({ 0.08, 0.2, 0.08 }, { 0, 0.5, -0.46 }, "cloth")
+	part("head", { 0, 0.7, 0.4 })
+	kit.ball({ 0.2, 0.24, 0.3 }, { 0, 0.76, 0.44 }, "cloth")
+	kit.ball({ 0.18, 0.2, 0.32 }, { 0, 0.82, 0.62 }, "wool")
+	ears(kit, 0.14, 0.86, 0.55, { 0.16, 0.07, 0.09 }, "wool")
 	eyes(kit, 0.085, 0.88, 0.68, 0.04)
 end
 
@@ -298,6 +321,13 @@ function draw.goat(kit, part)
 	eyes(kit, 0.08, 1.06, 0.62, 0.04)
 	for _, side in { -1, 1 } do
 		kit.chain({ { side * 0.05, 1.1, 0.54 }, { side * 0.08, 1.26, 0.46 }, { side * 0.13, 1.3, 0.32 } }, 0.028, { "horn" })
+	end
+end
+function draw.goatspeck(kit, part)
+	draw.goat(kit, part)
+	part("body")
+	for k, at in { { 0.17, 0.74, 0.22 }, { -0.18, 0.7, -0.05 }, { 0.16, 0.62, -0.28 }, { -0.12, 0.8, 0.28 }, { 0.06, 0.84, -0.12 }, { -0.16, 0.6, -0.34 } } do
+		kit.ball({ 0.14, 0.15 + 0.03 * (k % 2), 0.2 }, at, "white")
 	end
 end
 
@@ -420,6 +450,12 @@ end
 function draw.camelrebekah(kit, part)
 	camel(kit, part, false, false, { "yellow", "doorBlue" })
 end
+function draw.camelrachel(kit, part)
+	camel(kit, part, false, false, { "bluePale", "red" })
+end
+function draw.camelleah(kit, part)
+	camel(kit, part, false, false, { "woolTan", "indigo" })
+end
 function draw.cameldamsel(kit, part)
 	camel(kit, part, false, false, { "redPale", "cloth" })
 end
@@ -527,6 +563,20 @@ function draw.leopard(kit, part)
 	part("head", { 0, 0.75, 0.55 })
 	kit.ball({ 0.3, 0.34, 0.44 }, { 0, 0.8, 0.6 }, "leopard")
 	catHead(kit, "leopard", 0.9)
+end
+
+function draw.wolf(kit, part)
+	legs(kit, part, { leg = 0.44, w = 0.34, h = 0.36, l = 0.95, r = 0.045, color = "wolf" })
+	part("body")
+	kit.ball({ 0.36, 0.42, 1.0 }, { 0, 0.66, 0 }, "wolf")
+	kit.ball({ 0.4, 0.44, 0.4 }, { 0, 0.72, 0.3 }, "woolDark")
+	kit.ball({ 0.16, 0.17, 0.56 }, { 0, 0.56, -0.66 }, "woolDark")
+	part("head", { 0, 0.8, 0.42 })
+	kit.ball({ 0.28, 0.28, 0.32 }, { 0, 0.9, 0.56 }, "wolf")
+	kit.ball({ 0.14, 0.13, 0.28 }, { 0, 0.85, 0.76 }, "wool")
+	kit.ball({ 0.05, 0.05, 0.05 }, { 0, 0.88, 0.9 }, "hoof")
+	ears(kit, 0.09, 1.08, 0.52, { 0.08, 0.18, 0.05 }, "wolf")
+	eyes(kit, 0.08, 0.95, 0.68, 0.04)
 end
 
 function draw.fox(kit, part)

@@ -132,3 +132,12 @@
 - Player role in Genesis 1-3: observer during creation days, then Adam from Genesis 2:7.
 - God shown only through light, voice-as-text and presence.
 - Free-licence (CC0) models and sounds first; hired artist optional later.
+| 2026-12-19 | Episode 12: the player is an added young shepherd who goes with Jacob from the well to Succoth | One pair of eyes for twenty years; the named people speak only the verses |
+| 2026-12-19 | Episode 12: Galeed, Mahanaim, the Jabbok and Succoth lie in one valley | The real places are days apart; the verses give the order, and the walk stays short |
+| 2026-12-19 | Episode 12: the man of GEN 32:24 and Jacob are two dark shapes seen from over the brook. Who the man was is not said | The text says "a man", then "I have seen God face to face"; readers differ, so the game adds nothing |
+| 2026-12-19 | Episode 12: the angels of GEN 32:1-2 are far shapes of light on the ridge, like those at the ladder | The verses do not say what they looked like |
+| 2026-12-19 | Episode 12: all four hundred men are drawn, simply, behind Esau. No weapons are drawn | GEN 33:1 gives the number; it does not mention weapons |
+| 2026-12-19 | Episode 12: the wolves only run from a torch; no fighting | GEN 31:39 speaks of beasts; combat stays in episode 8 |
+| 2026-12-19 | Episode 12: lambing, shearing and the night watch stand for Jacob's seven years; they are marked as added | GEN 31:38-40 describes this work |
+| 2026-12-19 | Episode 12: nothing is drawn of the wedding night; the feast fades to morning. The kisses of GEN 29:11 and 33:4 are read, not acted | Modest framing |
+| 2026-12-19 | Episode 12: the stones are gathered when GEN 31:46 says so, so the last passage of scene 4 is read in two parts | The order follows the text |

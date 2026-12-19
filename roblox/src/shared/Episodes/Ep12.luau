@@ -258,12 +258,23 @@ local Episode = {
 				},
 				{
 					type = "scripture",
-					refs = "GEN 31:43-55",
+					refs = "GEN 31:43-46",
 					verses = {
 						"GEN 31:43",
 						"GEN 31:44",
 						"GEN 31:45",
 						"GEN 31:46",
+					},
+				},
+				{
+					type = "objective",
+					label = "Gameplay addition",
+					text = "Gather stones for the heap of witness (GEN 31:46: 'Jacob said unto his brethren, Gather stones').",
+				},
+				{
+					type = "scripture",
+					refs = "GEN 31:47-55",
+					verses = {
 						"GEN 31:47",
 						"GEN 31:48",
 						"GEN 31:49",
@@ -274,11 +285,6 @@ local Episode = {
 						"GEN 31:54",
 						"GEN 31:55",
 					},
-				},
-				{
-					type = "objective",
-					label = "Gameplay addition",
-					text = "Gather stones for the heap of witness (GEN 31:46: 'Jacob said unto his brethren, Gather stones').",
 				},
 			},
 		},

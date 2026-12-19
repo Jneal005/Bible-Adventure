@@ -49,6 +49,8 @@ Rules.BURDENS = {
 	cloth = "a bundle of fine cloth",
 	chest = "a small chest",
 	oil = "a small flask of oil",
+	torch = "a burning branch",
+	branches = "an armful of green branches",
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State

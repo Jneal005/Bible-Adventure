@@ -315,3 +315,20 @@ Played from beginning to end in Studio on J's PC with real keys, in parts. Some 
 | All 18 logic test files; 903 verses against the KJV text | Passed |
 
 **Not tested:** the turn of the view at the start of the far pasture (changed after playing); sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 12 (Genesis 29:1-33:17)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script, and the goals that were wrong were played again after the correction unless noted below.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: the well, the great stone, the trough | Passed |
+| Scene 2: lamb, shearing, wolves, the feast, the morning | Passed |
+| Scene 3: four newborn, Jacob's fold, the rods | Passed |
+| Scene 4: leaving, the river, Laban, the heap | Passed after the heap was made easier to reach, a son was moved off the stones, and the wives were set on camels (GEN 31:17) |
+| Scene 5: two bands, five droves | Passed. Afterwards the order of the band goals was fixed (they could be ticked too early) and the bands now stay apart |
+| Scene 6: the ford by night, the far fire, the wrestling, the limp | Passed; the two shapes were brought nearer |
+| Scene 7: Esau, seven bows, the booths, reflection | Passed; the player now stands close enough to see the bowing. About 40 frames a second with all 400 men |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** the corrected goals for leading each band, the turn of the view as the asses cross, and the longer reach of the far fire (all changed after playing); sounds by ear; phone, gamepad; two players.

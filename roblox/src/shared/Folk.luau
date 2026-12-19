@@ -16,6 +16,8 @@ export type Person = {
 	scale: number?, -- children are smaller, with a larger head
 	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back), "firepot" or "pitcher" (on the shoulder)
 	vail: boolean?, -- GEN 24:65
+	limp: boolean?, -- "he halted upon his thigh" (GEN 32:31)
+	dark: boolean?, -- only a shape at night (GEN 32:24)
 	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
@@ -97,6 +99,23 @@ Folk.WHO = {
 	Jacob = { tunic = "cloth", mantle = "indigo", skin = "skin3", bands = { "indigo", "red" } },
 	JacobEsau = { tunic = "red", mantle = "woolDark", skin = "skin3", fleece = true, holds = "basket", bands = { "yellow", "indigo" } },
 	JacobGoing = { tunic = "cloth", mantle = "indigo", skin = "skin3", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth" },
+	-- Genesis 29 to 33.
+	JacobMan = { tunic = "cloth", mantle = "indigo", skin = "skin3", beard = "hair", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth" },
+	JacobLimp = { tunic = "cloth", mantle = "indigo", skin = "skin3", beard = "hair", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth", limp = true },
+	Rachel = { tunic = "bluePale", mantle = "red", skin = "skin3", woman = true, holds = "staff", bands = { "yellow", "cloth" } },
+	Leah = { tunic = "woolTan", mantle = "indigo", skin = "skin4", woman = true, bands = { "cloth", "yellow", "cloth" } },
+	Handmaid1 = { tunic = "cloth", mantle = "redPale", skin = "skin5", woman = true, bands = { "indigo" } }, -- Zilpah
+	Handmaid2 = { tunic = "yellow", mantle = "woolTan", skin = "skin6", woman = true, bands = { "red" } }, -- Bilhah
+	LabanSon1 = { tunic = "cloth", mantle = "red", skin = "skin4", beard = "hair", holds = "staff", bands = { "yellow", "red" }, scarf = "red" },
+	LabanSon2 = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", holds = "staff", bands = { "red", "yellow" }, scarf = "doorBlue" },
+	Son1 = { tunic = "woolTan", skin = "skin4", scale = 0.74, bands = { "indigo", "red" } },
+	Son2 = { tunic = "cloth", mantle = "bluePale", skin = "skin3", scale = 0.68, bands = { "red" } },
+	Son3 = { tunic = "woolLight", skin = "skin5", scale = 0.62, bands = { "cloth", "yellow" } },
+	Son4 = { tunic = "redPale", skin = "skin4", scale = 0.56, bands = { "indigo" } },
+	JosephSmall = { tunic = "yellow", skin = "skin3", scale = 0.5, bands = { "red", "indigo" } },
+	EsauMan1 = { tunic = "woolDark", mantle = "red", skin = "skin5", beard = "hair", holds = "staff", bands = { "yellow" }, scarf = "red" },
+	EsauMan2 = { tunic = "red", mantle = "wool", skin = "skin4", beard = "hairRed", holds = "staff", bands = { "cloth" }, scarf = "woolTan" },
+	NightShape = { tunic = "abyss", mantle = "abyss", skin = "abyss", dark = true },
 	Nurse = { tunic = "woolTan", mantle = "wool", skin = "skin5", hair = "doveDark", woman = true, bands = { "cloth" } },
 	Damsel = { tunic = "redPale", mantle = "cloth", skin = "skin4", woman = true, bands = { "indigo", "yellow" } },
 	Damsel2 = { tunic = "cloth", mantle = "yellow", skin = "skin6", woman = true, holds = "pitcher", bands = { "red", "indigo" } },
@@ -230,6 +249,11 @@ function Folk.draw(kit: any, who: string)
 	rod({ -0.032, 1.482, 0.168 }, { 0.032, 1.482, 0.168 }, 0.009, "lip", true)
 	kit.move, kit.pivot = nil, nil
 
+	if it.dark then
+		for i = first, #kit.specs do
+			kit.specs[i].color = "abyss"
+		end
+	end
 	local scale = it.scale or 1
 	if scale ~= 1 then -- drawn at 0, 0, so everything shrinks toward the feet
 		for i = first, #kit.specs do
