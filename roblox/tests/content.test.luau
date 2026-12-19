@@ -16,13 +16,22 @@ local episodes = {
 	require("../src/shared/Episodes/Ep12"),
 	require("../src/shared/Episodes/Ep13"),
 	require("../src/shared/Episodes/Ep14"),
+	require("../src/shared/Episodes/Ep16"),
+	require("../src/shared/Episodes/Ep17"),
+	require("../src/shared/Episodes/Ep18"),
+	require("../src/shared/Episodes/Ep19"),
+	require("../src/shared/Episodes/Ep20"),
+	require("../src/shared/Episodes/Ep21"),
+	require("../src/shared/Episodes/Ep22"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 903, "expected the 903 verses episodes 1-14 use, got " .. count)
+assert(count == 1579, "expected the 1579 verses episodes 1-22 use, got " .. count)
+assert(KJV["EXO 3:14"] and string.find(KJV["EXO 3:14"], "I AM THAT I AM", 1, true), "EXO 3:14 text")
+assert(KJV["LEV 16:30"], "Leviticus loads")
 assert(KJV["GEN 1:1"] == "In the beginning God created the heaven and the earth.", "GEN 1:1 text")
 assert(KJV["GEN 11:3"] == "And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter.", "GEN 11:3 keeps the KJV spelling throughly")
 assert(KJV["GEN 3:9"] == "And the LORD God called unto Adam, and said unto him, Where art thou?", "GEN 3:9 text")

@@ -2,7 +2,7 @@
   "translation": "KJV",
   "edition": "1769 standard text (Blayney), as carried by the public-domain sources below. GUESS: awaiting J's choice of 1769 vs 1611.",
   "license": "Public domain outside the United Kingdom. In the United Kingdom the KJV is held under Crown letters patent; see content/README.md.",
-  "coverage": "Genesis 1-50 (1533 verses)",
+  "coverage": "Genesis (1533 verses)",
   "sources": [
     {
       "name": "thiagobodruk/bible",
@@ -10,17 +10,17 @@
       "role": "primary text (spacing cleaned up)"
     },
     {
-      "name": "aruljohn/Bible-kjv",
-      "url": "https://github.com/aruljohn/Bible-kjv/blob/master/Genesis.json",
-      "role": "cross-check: same text in 1459 of 1533 verses; the 73 others modernise spelling (thoroughly for throughly), join hyphenated names (Bethel for Beth-el) or print LORD where the KJV has Lord or GOD"
-    },
-    {
       "name": "scrollmapper/bible_databases",
       "url": "https://github.com/scrollmapper/bible_databases/blob/master/formats/json/KJV.json",
-      "role": "tie-break: agrees with the primary text in every one of those 73 verses (ignoring its Lord for LORD and en dashes)"
+      "role": "tie-break: a verse is used when two of the three copies agree (ignoring this copy's Lord for LORD and en dashes); margin notes glued onto the primary text are cut off"
+    },
+    {
+      "name": "aruljohn/Bible-kjv",
+      "url": "https://github.com/aruljohn/Bible-kjv/blob/master/Genesis.json",
+      "role": "third copy: differs from the final text in 73 verses (it modernises spelling and capitals)"
     }
   ],
-  "verifiedOn": "2026-12-18",
+  "verifiedOn": "see git history",
   "verses": {
     "GEN 1:1": "In the beginning God created the heaven and the earth.",
     "GEN 1:2": "And the earth was without form, and void; and darkness was upon the face of the deep. And the Spirit of God moved upon the face of the waters.",

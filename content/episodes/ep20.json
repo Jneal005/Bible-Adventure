@@ -1,0 +1,78 @@
+{
+  "episode": 20,
+  "id": "ep20_bread_from_heaven",
+  "title": "Bread from heaven",
+  "range": ["EXO 15:22-27", "EXO 16:1-36", "EXO 17:1-16"],
+  "scriptDoc": "exodus-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The same young Israelite, now a young gatherer for the family. In the battle with Amalek the player is one of the men Joshua chooses (EXO 17:9). The player never holds up Moses' hands: the text gives that to Aaron and Hur (EXO 17:12).",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "The glory of the LORD appears in the cloud (EXO 16:10), shown as a bright light inside the pillar of cloud. God's words are KJV text. Manna and quails come as the text says; the player only gathers.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_marah",
+      "title": "The waters were made sweet",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 15:22-24" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Three days in the wilderness with no water: the thirst meter drops. At Marah the player tastes the water; it is bitter." },
+        { "type": "scripture", "refs": "EXO 15:25-26" },
+        { "type": "scripture", "ref": "EXO 15:27" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Elim: find all twelve wells and count the seventy palm trees (EXO 15:27). A rest stop with no danger." }
+      ]
+    },
+    {
+      "id": "s2_manna",
+      "title": "Gather a certain rate every day",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 16:1-3" },
+        { "type": "scripture", "refs": "EXO 16:4-5", "speaker": "The LORD" },
+        { "type": "scripture", "refs": "EXO 16:6-12" },
+        { "type": "scripture", "ref": "EXO 16:13" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Evening: quails cover the camp. Gather enough for the family." },
+        { "type": "scripture", "refs": "EXO 16:14-18" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "The manna loop (one in-game week). Each morning, gather an omer for each person in your tent (EXO 16:16) before the sun melts it (EXO 16:21). Whatever you gather, the measure comes out right (EXO 16:18). Keep some overnight and it breeds worms and stinks (EXO 16:20). On the sixth day gather twice as much (EXO 16:22). On the seventh day there is none: going out to look finds nothing (EXO 16:27), and the right choice is to rest." },
+        { "type": "scripture", "refs": "EXO 16:19-21" },
+        { "type": "scripture", "refs": "EXO 16:22-30" },
+        { "type": "scripture", "refs": "EXO 16:31-36" },
+        { "type": "note", "label": "Gameplay addition", "text": "Manna looks as the text says: small, round, white like coriander seed, tasting like wafers made with honey (EXO 16:14, 16:31)." }
+      ]
+    },
+    {
+      "id": "s3_rock",
+      "title": "Is the LORD among us, or not?",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 17:1-4" },
+        { "type": "scripture", "refs": "EXO 17:5-6", "speaker": "The LORD" },
+        { "type": "action", "label": "Gameplay addition", "text": "The player watches from the crowd as Moses strikes the rock at Horeb with the rod; water pours out. The player fills the family's water skins." },
+        { "type": "scripture", "ref": "EXO 17:7" }
+      ]
+    },
+    {
+      "id": "s4_amalek",
+      "title": "When Moses held up his hand",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 17:8-10" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Battle in the valley of Rephidim (second combat in the game). The player fights in Joshua's line. On the hilltop, always visible, Moses holds up the rod. While his hands are up, Israel pushes forward; when they drop, Amalek pushes back (EXO 17:11). The player cannot change what happens on the hill and wins only by holding the line until the sun goes down (EXO 17:12). Non-gory: enemies are knocked down or retreat; no blood, no deaths shown." },
+        { "type": "scripture", "refs": "EXO 17:11-13" },
+        { "type": "scripture", "refs": "EXO 17:14-16" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Watch Moses build the altar 'Jehovah-nissi' (EXO 17:15). The episode ends at the altar at sunset." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["EXO 16:4", "EXO 16:18", "EXO 17:7", "EXO 17:11"],
+    "text": "In the wilderness the people complained again and again, and asked, 'Is the LORD among us, or not?' (Exodus 17:7). God answered by caring for them every single day: sweet water, quails, and bread from heaven every morning (Exodus 16:4), always enough, never too much (Exodus 16:18). In the battle, the victory came from God, as everyone could see on the hill (Exodus 17:11). Think about it: what does God give you every day that you might forget to thank him for?"
+  },
+  "addedDetail": [
+    "Thirst meter, counting wells and palms, the quail and manna gathering loop, filling water skins, the battle mechanic tied to Moses' hands: Gameplay addition.",
+    "Sinai wilderness landscape (wadis, acacia, granite mountains, oases with palms): Historical context (period guide, Exodus)."
+  ]
+}
