@@ -34,6 +34,7 @@ export type Scene = {
 	witness: string?, -- GEN 1: "still" or "free"; nobody is there, only a view
 	world: string?, -- what has been made when the scene begins (NewLand.STATES)
 	when: { [string]: any }?, -- what follows a verse: a new state of the world, or somewhere to look
+	before: { [string]: { Step } }?, -- steps taken just before a verse, as when a passage moves to another place
 	see: { number }?, -- where the eyes turn when it begins
 	light: string?, -- the colour of the day (see Mood)
 	cast: { string | Actor }?, -- who is there from the start (see Cast)
@@ -496,6 +497,7 @@ Stage.SCENES = {
 	ep06_the_tower = require("./Stages/Ep06") :: any,
 	ep07_get_thee_out = require("./Stages/Ep07") :: any,
 	ep09_the_mountain_of_the_lord = require("./Stages/Ep09") :: any,
+	ep10_water_for_the_camels = require("./Stages/Ep10") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

@@ -45,6 +45,9 @@ Rules.BURDENS = {
 	milk = "a jar of milk",
 	skin = "a full water skin",
 	wood = "split wood",
+	bags = "a pair of saddle bags",
+	cloth = "a bundle of fine cloth",
+	chest = "a small chest",
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State

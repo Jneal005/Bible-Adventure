@@ -44,6 +44,11 @@ local function each(fn: (any, string, any) -> ())
 					fn(step, id .. " " .. name, scene)
 				end
 			end
+			for _, steps in scene.before or {} do
+				for _, step in steps do
+					fn(step, id .. " " .. name, scene)
+				end
+			end
 			for _, after in scene.when or {} do
 				for _, cue in after[1] and after or {} do
 					fn(cue, id .. " " .. name, scene)
@@ -267,7 +272,7 @@ test("what changes looks, waits a turn or fills the map makes sense", function()
 	end
 	each(function(step, where)
 		cue(step, where)
-		if step.kind == "goal" and step.turn then
+		if step.kind == "goal" and step.turn and step.turn.spoil then
 			turns += 1
 			says(step.turn.title, step.turn.label, where)
 			says(step.turn.text, step.turn.label, where)

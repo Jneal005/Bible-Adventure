@@ -76,6 +76,22 @@ Burdens.draw = {
 		kit.ball({ 0.6, 0.28, 0.3 }, { 0, 0, 0 }, "leather")
 		kit.ball({ 0.16, 0.13, 0.13 }, { 0.34, 0.06, 0 }, "leather")
 	end,
+	bags = function(kit)
+		for _, side in { -1, 1 } do
+			kit.ball({ 0.4, 0.46, 0.3 }, { side * 0.3, -0.04, 0 }, if side > 0 then "indigo" else "woolTan")
+		end
+		kit.add("Block", { 0.4, 0.06, 0.26 }, { 0, 0.16, 0 }, "redPale")
+	end,
+	cloth = function(kit)
+		for k = 0, 3 do
+			kit.add("Block", { 0.62, 0.08, 0.4 }, { 0, k * 0.085 - 0.12, 0 }, ({ "red", "bluePale", "yellow", "white" })[k + 1])
+		end
+	end,
+	chest = function(kit)
+		kit.add("Block", { 0.5, 0.28, 0.32 }, { 0, 0, 0 }, "timberDark")
+		kit.add("Block", { 0.54, 0.07, 0.36 }, { 0, 0.16, 0 }, "timber")
+		kit.add("Block", { 0.08, 0.12, 0.37 }, { 0, 0.07, 0 }, "gold")
+	end,
 	wood = function(kit)
 		for k = 0, 5 do
 			kit.rod({ -0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, { 0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, 0.06, if k % 2 == 0 then "timber" else "bark", true)

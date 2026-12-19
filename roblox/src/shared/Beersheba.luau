@@ -23,6 +23,8 @@ Land.YARD = { 6, 8 } -- where the donkey is loaded
 Land.PLACES = {
 	beerfeast = { at = { -2, 6 }, face = { -8, -1 } },
 	beernight = { at = { -16, 12 }, face = { -34, 22 } },
+	beerfield = { at = { 58, -44 }, face = { 48, -18 } },
+	beertent = { at = { -2, -2 }, face = { -8, -6 } },
 	beerhome = { at = { 30, 4 }, face = { 0, 0 } },
 }
 
@@ -46,6 +48,9 @@ function Land.height(x: number, z: number): number
 	return math.min(land + smooth((math.sqrt(x * x + z * z) - 62) / 26) * (5 + 2 * math.sin(x * 0.07 + z * 0.05)), 12)
 end
 function Land.kind(x: number, z: number, _: number): string
+	if apart(x, z, { 47, -16 }) < 17 + 2 * math.sin(x * 0.4) then -- the field of GEN 24:63
+		return "LeafyGrass"
+	end
 	local patch = math.sin(x * 0.11 + 1) * math.sin(z * 0.09 + 2)
 	return if apart(x, z, Land.WELL) > 8 and apart(x, z, Land.WELL) < 17 + 2 * math.sin(x * 0.6) or patch > 0.62 then "LeafyGrass" else "Mud"
 end
@@ -68,6 +73,21 @@ Land.SPOTS = {
 	{ id = "loadskin", group = "leave", at = { 5, 9 }, object = "Donkey", action = "Hang it on the saddle", takes = "skin", reach = 3 },
 	{ id = "takewood", group = "leave", at = { 9.6, 4 }, object = "Split wood", action = "Take it up", gives = "wood", after = "loadskin" },
 	{ id = "loadwood", group = "leave", at = { 5, 9.2 }, object = "Donkey", action = "Tie on the wood", takes = "wood", hold = 0.8, reach = 3, after = "loadskin", sound = "rustle", sends = { cue = "change", id = "donkey1", who = "donkeywood" } },
+	-- Ten camels and their loads (GEN 24:10). Four are the player's to load.
+	{ id = "kneel1", group = "camels", at = { 7, 11.6 }, object = "Old grey camel", action = "Make it kneel", hold = 0.6, reach = 3.2, sends = { cue = "change", id = "camel01", who = "camelkneel" }, says = { text = "Down it goes, front knees first. It has done this all its life.", label = ADDED } },
+	{ id = "kneel2", group = "camels", at = { 11, 11.6 }, object = "Noisy camel", action = "Make it kneel", hold = 0.6, strokes = 2, reach = 3.2, sends = { cue = "change", id = "camel02", who = "camelkneel" }, says = { text = "It complains the whole way down, loudly.", label = ADDED } },
+	{ id = "kneel3", group = "camels", at = { 15, 11.6 }, object = "Stubborn camel", action = "Make it kneel", hold = 0.6, strokes = 4, reach = 3.2, sends = { cue = "change", id = "camel03", who = "camelkneel" }, says = { text = "It looked away as if it had thought of it by itself.", label = ADDED } },
+	{ id = "kneel4", group = "camels", at = { 19, 11.6 }, object = "Young camel", action = "Make it kneel", hold = 0.6, reach = 3.2, sends = { cue = "change", id = "camel04", who = "camelkneel" }, says = { text = "It tries to eat your scarf.", label = ADDED } },
+	{ id = "takebags", group = "camels", at = { 4, 4.6 }, object = "Saddle bags", action = "Take them up", gives = "bags" },
+	{ id = "takeskins", group = "camels", at = { 6, 4.2 }, object = "Water skins", action = "Take one up", gives = "skin" },
+	{ id = "takecloths", group = "camels", at = { 8, 4.6 }, object = "Fine cloth", action = "Take a bundle", gives = "cloth" },
+	{ id = "takechest", group = "camels", at = { 10, 4.2 }, object = "Small chest", action = "Take it up", gives = "chest" },
+	{ id = "pack1", group = "camels", at = { 7, 11.7 }, object = "Old grey camel", action = "Tie on the saddle bags", takes = "bags", hold = 0.6, reach = 3.2, after = "kneel1", sound = "rustle", sends = { cue = "change", id = "camel01", who = "camelkneelload" } },
+	{ id = "pack2", group = "camels", at = { 11, 11.7 }, object = "Noisy camel", action = "Tie on the water skins", takes = "skin", hold = 0.6, reach = 3.2, after = "kneel2", sound = "rustle", sends = { cue = "change", id = "camel02", who = "camelkneelload" } },
+	{ id = "pack3", group = "camels", at = { 15, 11.7 }, object = "Stubborn camel", action = "Tie on the cloth", takes = "cloth", hold = 0.6, reach = 3.2, after = "kneel3", sound = "rustle", sends = { cue = "change", id = "camel03", who = "camelkneelload" } },
+	{ id = "pack4", group = "camels", at = { 19, 11.7 }, object = "Young camel", action = "Tie on the chest", takes = "chest", hold = 0.6, reach = 3.2, after = "kneel4", sound = "rustle", sends = { cue = "change", id = "camel04", who = "camelkneelload" } },
+	{ id = "unload1", group = "unload", at = { 2.4, 4 }, object = "Camel", action = "Take off its load", hold = 0.8, reach = 3.2, sound = "rustle", sends = { cue = "change", id = "camel02", who = "camelkneel" } },
+	{ id = "unload2", group = "unload", at = { 7, 5 }, object = "Camel", action = "Take off its load", hold = 0.8, reach = 3.2, sound = "rustle", sends = { cue = "change", id = "camel03", who = "camelkneel" } },
 } :: { any }
 
 local function moved(kit: any, x: number, z: number, turned: boolean, draw: () -> ())
@@ -101,6 +121,18 @@ Land.SETS = {
 			kit.add("Block", { 2.4, 0.04, 1.5 }, { k * 2.6, 0.04, -0.1 * math.abs(k) }, ({ "redPale", "indigo", "yellow" })[k + 2])
 			kit.add("Block", { 2.1, 0.05, 0.16 }, { k * 2.6, 0.045, 0.4 }, "cloth")
 		end
+	end },
+	loads = { at = { 7, 3.6 }, draw = function(kit: any) -- "all the goods of his master were in his hand" (GEN 24:10)
+		for k = 0, 2 do
+			kit.ball({ 0.6, 0.6, 0.5 }, { -3.2 + k * 0.5, 0.26, 0.5 - k % 2 * 0.4 }, if k % 2 == 0 then "indigo" else "woolTan")
+			kit.ball({ 0.6, 0.3, 0.34 }, { -1.4 + k * 0.4, 0.16 + k % 2 * 0.2, 0.1 }, "leather")
+		end
+		for k = 0, 4 do
+			kit.add("Block", { 0.8, 0.1, 0.5 }, { 1, 0.08 + k * 0.1, 0.5 }, ({ "red", "bluePale", "yellow", "white", "indigo" })[k + 1])
+		end
+		kit.add("Block", { 0.6, 0.36, 0.4 }, { 3, 0.18, 0.2 }, "timberDark")
+		kit.add("Block", { 0.64, 0.08, 0.44 }, { 3, 0.4, 0.2 }, "timber")
+		kit.add("Block", { 0.1, 0.16, 0.46 }, { 3, 0.3, 0.2 }, "gold")
 	end },
 	wood = { at = { 10, 3.4 }, draw = function(kit: any) -- "and clave the wood" (GEN 22:3)
 		for k = 0, 11 do

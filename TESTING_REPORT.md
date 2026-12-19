@@ -287,3 +287,17 @@ Played from beginning to end in Studio on J's PC with real keys. Long walks were
 | All 18 logic test files; 903 verses against the KJV text | Passed |
 
 **Not tested:** Abraham and Isaac walking up to their places at GEN 22:5 after the last fix; the lamb's new place; sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 10 (Genesis 24)
+
+Played from beginning to end in Studio on J's PC with real keys. Long walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: four camels kneel, four loads tied on | Passed after moving the signs to the camels' heads |
+| Scene 2: desert by day and night, kneeling at the well, Rebekah's ten trips | Passed; a ridge now hides the city until you arrive |
+| Scene 3: Laban comes, the yard, the errand, the gifts, the morning | Passed after moving two signs and the morning's starting place |
+| Scene 4: the way back, Isaac in the field, the tent, reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** Rebekah's new place in the field and the softer light at the tent (changed after playing); sounds by ear; phone, gamepad; two players.

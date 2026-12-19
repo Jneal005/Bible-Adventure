@@ -19,6 +19,7 @@ Lands.ALL = {
 	canaan = require("./Canaan") :: any,
 	beersheba = require("./Beersheba") :: any,
 	moriah = require("./Moriah") :: any,
+	nahor = require("./Nahor") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.

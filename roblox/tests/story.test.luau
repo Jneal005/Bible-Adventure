@@ -51,7 +51,7 @@ end
 for i in Field.SPOTS do
 	EVENTS["field:" .. i] = true
 end
-for n = 1, 5 do -- waiting a turn (a goal's "turn")
+for n = 1, 10 do -- waiting a turn (a goal's "turn")
 	EVENTS["turn:" .. n] = true
 end
 for name in Lands.places() do
@@ -224,7 +224,7 @@ test("the story goes on where it was left, then to the next part", function()
 		local words = Rules.farewell(done)
 		assert(if ready[i + 1] then string.find(words, ready[i + 1].title, 1, true) ~= nil else string.find(words, "so far") ~= nil)
 	end
-	assert(#ready == 8)
+	assert(#ready == 9)
 	assert(Rules.next({ episode = "ep02_the_garden", scene = "gone" }, {}).id == ready[1].id)
 end)
 

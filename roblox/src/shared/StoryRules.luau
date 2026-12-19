@@ -16,6 +16,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep06") :: any,
 	require("./Episodes/Ep07") :: any,
 	require("./Episodes/Ep09") :: any,
+	require("./Episodes/Ep10") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, reflection = true }
 
@@ -61,22 +62,26 @@ end
 
 function Rules.steps(episode: any): { any }
 	local steps = {}
+	local function act(scene: any, list: { any }?)
+		for _, step in list or {} do
+			local copy = table.clone(step)
+			copy.scene = scene.id
+			table.insert(steps, copy)
+		end
+	end
 	for _, scene in episode.scenes do
 		local staged = Stage.SCENES[episode.id][scene.id]
 		for i, beat in scene.beats do
 			if beat.type == "scripture" then
 				local speaker = if type(beat.speaker) == "table" then table.concat(beat.speaker, " / ") else beat.speaker
 				for _, ref in Rules.verses(beat) do
+					act(scene, staged.before and staged.before[ref])
 					if not (staged.found and table.find(staged.found, ref)) then
 						table.insert(steps, { kind = "verse", scene = scene.id, title = scene.title, ref = ref, speaker = speaker })
 					end
 				end
 			else
-				for _, step in staged.beats[i] or {} do
-					local copy = table.clone(step)
-					copy.scene = scene.id
-					table.insert(steps, copy)
-				end
+				act(scene, staged.beats[i])
 			end
 		end
 	end
@@ -240,10 +245,20 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 				problem("beat " .. i .. " is not acted out")
 			end
 		end
+		local acted = {}
 		for i, steps in staged.beats do
 			if not scene.beats[i] then
 				problem("there is no beat " .. i)
 			end
+			table.insert(acted, steps)
+		end
+		for ref, steps in staged.before or {} do
+			if not holds(scene, ref) then
+				problem(ref .. " has something before it but is not in this scene")
+			end
+			table.insert(acted, steps)
+		end
+		for _, steps in acted do
 			for _, step in steps do
 				if not Rules.KINDS[step.kind] then
 					problem("unknown step " .. tostring(step.kind))

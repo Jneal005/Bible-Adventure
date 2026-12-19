@@ -114,6 +114,10 @@
 | 2026-12-19 | Episode 9: Isaac is drawn as a youth on the mountain, and says only his KJV words | The text says "the lad" and gives no age |
 | 2026-12-19 | Episode 9: Isaac is seen coming back with Abraham. GEN 22:19 names only Abraham; GEN 22:5 says "come again to you". Labelled as added | J to say if it should show only Abraham |
 | 2026-12-19 | Episode 9: the game does not say which mountain this was | The text says only "one of the mountains" in "the land of Moriah" |
+| 2026-12-19 | Episode 10: Rebekah draws all the water. The player only counts ten trips, then "you stop counting". No verse gives a number | It is the sign the servant prayed for (GEN 24:14, 24:19-20) |
+| 2026-12-19 | Episode 10: the servant has no name in the game | GEN 24 does not name him |
+| 2026-12-19 | Episode 10: the oath (GEN 24:2-9) is read while the two men talk by the tent; the hand under the thigh is not drawn | Modest for all ages; the words are complete |
+| 2026-12-19 | Episode 10: ten camels are drawn at the loading, on the road and at the well; four in the yard, so that it is not crowded | GEN 24:10; the yard is added |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

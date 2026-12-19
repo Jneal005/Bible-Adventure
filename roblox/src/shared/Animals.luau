@@ -31,6 +31,13 @@ Animals.KINDS = {
 	doveleaf = { speed = 6, room = 26, graze = 0, long = 0.4, stride = 1 },
 	donkey = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 }, -- from GEN 12 on
 	donkeyload = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
+	-- "Ten camels" (GEN 24:10).
+	camel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	camelload = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	camelkneel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	camelkneelload = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	camelrebekah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	cameldamsel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
@@ -235,7 +242,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -339,6 +346,81 @@ function draw.donkeyload(kit, part) -- with a striped pack cloth, rolls and jars
 	end
 	kit.add("Cylinder", { 0.46, 0.06, 0.46 }, { 0, 1.42, 0.2 }, "straw", { axis = { 0, 0, 1 } })
 	kit.add("Cylinder", { 0.46, 0.06, 0.46 }, { 0, 1.42, -0.2 }, "straw", { axis = { 0, 0, 1 } })
+end
+
+-- A camel with one hump, standing or kneeling, bare, loaded, or with a rider
+-- (GEN 24:61) whose mantle is "rider".
+local function camel(kit: Kit, part: (string, At?) -> (), kneel: boolean, load: boolean, rider: { string }?)
+	local up = if kneel then -0.92 else 0
+	if kneel then
+		for i, side in { -1, 1 } do
+			for j, fore in { -1, 1 } do
+				part(if i == j then "legA" else "legB", { side * 0.2, 0.3, fore * 0.55 })
+				kit.rod({ side * 0.27, 0.12, fore * 0.55 - 0.28 }, { side * 0.27, 0.12, fore * 0.55 + 0.28 }, 0.085, "camelDark")
+			end
+		end
+	else
+		legs(kit, part, { leg = 1.05, w = 0.62, h = 0.62, l = 1.5, r = 0.075, color = "camel", foot = "camelDark" })
+	end
+	part("body")
+	kit.ball({ 0.74, 0.82, 1.8 }, { 0, 1.36 + up, 0 }, "camel")
+	kit.ball({ 0.6, 0.5, 1.2 }, { 0, 1.14 + up, 0.1 }, "camelDark")
+	kit.ball({ 0.46, 0.72, 0.74 }, { 0, 1.86 + up, -0.08 }, "camelDark")
+	kit.rod({ 0, 1.4 + up, -0.86 }, { 0, 0.98 + up, -0.98 }, 0.03, "camel", true)
+	kit.ball({ 0.1, 0.18, 0.1 }, { 0, 0.92 + up, -0.99 }, "camelDark")
+	if load or rider then
+		kit.ball({ 0.82, 0.36, 1.06 }, { 0, 1.62 + up, -0.06 }, "redPale")
+		kit.ball({ 0.83, 0.3, 0.3 }, { 0, 1.62 + up, -0.06 }, "yellow")
+		for _, z in { -0.5, 0.4 } do
+			kit.rod({ -0.3, 1.74 + up, z }, { 0.3, 1.74 + up, z }, 0.04, "wood", true)
+		end
+	end
+	if load then
+		for _, side in { -1, 1 } do
+			kit.ball({ 0.42, 0.66, 0.9 }, { side * 0.54, 1.46 + up, -0.06 }, if side > 0 then "indigo" else "woolTan")
+			kit.rod({ side * 0.62, 1.2 + up, -0.06 }, { side * 0.66, 1.72 + up, -0.06 }, 0.05, "cloth", true)
+		end
+		kit.ball({ 0.5, 0.3, 0.32 }, { 0, 2.26 + up, -0.06 }, "leather")
+	end
+	part("head", { 0, 1.5 + up, 0.75 })
+	kit.chain({ { 0, 1.42 + up, 0.72 }, { 0, 1.36 + up, 1.12 }, { 0, 1.72 + up, 1.38 }, { 0, 2.12 + up, 1.4 } }, 0.13, { "camel" })
+	kit.ball({ 0.28, 0.3, 0.46 }, { 0, 2.2 + up, 1.52 }, "camel")
+	kit.ball({ 0.22, 0.2, 0.3 }, { 0, 2.12 + up, 1.76 }, "cloth")
+	ears(kit, 0.12, 2.36 + up, 1.36, { 0.07, 0.13, 0.06 }, "camelDark")
+	eyes(kit, 0.125, 2.25 + up, 1.6, 0.06)
+	for _, side in { -1, 1 } do
+		kit.rod({ side * 0.12, 2.3 + up, 1.42 }, { side * 0.1, 2.06 + up, 1.72 }, 0.014, "red", true)
+	end
+	if rider then -- sitting sideways on the saddle, as she travels
+		part("body")
+		kit.ball({ 0.62, 0.36, 0.5 }, { 0.1, 2.3 + up, -0.06 }, rider[1])
+		kit.ball({ 0.3, 0.6, 0.36 }, { 0.36, 2.06 + up, -0.02 }, rider[1])
+		kit.ball({ 0.42, 0.6, 0.3 }, { 0, 2.62 + up, -0.06 }, rider[1])
+		kit.ball({ 0.3, 0.34, 0.3 }, { 0.02, 3.06 + up, -0.04 }, "skin3")
+		kit.ball({ 0.38, 0.42, 0.34 }, { -0.03, 3.1 + up, -0.1 }, rider[2])
+		kit.ball({ 0.46, 0.6, 0.2 }, { -0.04, 2.74 + up, -0.2 }, rider[2])
+		for _, z in { -0.07, 0.05 } do
+			kit.ball({ 0.03, 0.07, 0.05 }, { 0.165, 3.07 + up, z }, "hoof")
+		end
+	end
+end
+function draw.camel(kit, part)
+	camel(kit, part, false, false)
+end
+function draw.camelload(kit, part)
+	camel(kit, part, false, true)
+end
+function draw.camelkneel(kit, part)
+	camel(kit, part, true, false)
+end
+function draw.camelkneelload(kit, part)
+	camel(kit, part, true, true)
+end
+function draw.camelrebekah(kit, part)
+	camel(kit, part, false, false, { "yellow", "doorBlue" })
+end
+function draw.cameldamsel(kit, part)
+	camel(kit, part, false, false, { "redPale", "cloth" })
 end
 
 function draw.ox(kit, part)

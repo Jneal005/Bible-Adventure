@@ -113,7 +113,7 @@ type Waiting = { waited: number, last: number, scolded: boolean }
 local function keepTurn(player: Player, live: Live, turn: any, state: Waiting)
 	local x, z = whereIs(player, turn.land)
 	local now, seen = os.clock(), live.run.seen
-	if seen[turn.spoil] and not state.scolded then
+	if turn.spoil and seen[turn.spoil] and not state.scolded then
 		state.scolded, state.waited = true, 0
 		for n = 1, turn.need do
 			seen[turn.event .. n] = nil

@@ -14,7 +14,8 @@ export type Person = {
 	beard: string?, -- its colour; nothing means none
 	woman: boolean?,
 	scale: number?, -- children are smaller, with a larger head
-	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back) or "firepot"
+	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back), "firepot" or "pitcher" (on the shoulder)
+	vail: boolean?, -- GEN 24:65
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
 	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
@@ -78,6 +79,20 @@ Folk.WHO = {
 	Isaac = { tunic = "bluePale", mantle = "cloth", skin = "skin3", scale = 0.86, bands = { "red", "cloth" } },
 	IsaacWood = { tunic = "bluePale", skin = "skin3", scale = 0.86, holds = "wood", bands = { "red", "cloth" } },
 	YoungMan = { tunic = "woolLight", mantle = "yellow", skin = "skin5", hair = "hairLight", holds = "staff", bands = { "indigo", "cloth" } },
+	-- Genesis 24. The servant has no name in the chapter, so he has none here.
+	Servant = { tunic = "woolTan", mantle = "indigo", skin = "skin5", hair = "dove", beard = "dove", holds = "staff", bands = { "red", "cloth", "red" }, scarf = "woolLight" },
+	IsaacMan = { tunic = "bluePale", mantle = "cloth", skin = "skin3", beard = "hair", bands = { "red", "cloth" }, scarf = "cloth" },
+	Rebekah = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", woman = true, bands = { "red", "cloth", "red" } },
+	RebekahPitcher = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", woman = true, holds = "pitcher", bands = { "red", "cloth", "red" } },
+	RebekahVail = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", woman = true, vail = true, bands = { "red", "cloth", "red" } },
+	Laban = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", beard = "hair", bands = { "yellow", "red", "yellow" }, scarf = "red" },
+	Bethuel = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "white", beard = "dove", holds = "staff", bands = { "indigo", "red" } },
+	HerMother = { tunic = "bluePale", mantle = "woolTan", skin = "skin4", hair = "dove", woman = true, bands = { "red", "yellow" } },
+	Nurse = { tunic = "woolTan", mantle = "wool", skin = "skin5", hair = "doveDark", woman = true, bands = { "cloth" } },
+	Damsel = { tunic = "redPale", mantle = "cloth", skin = "skin4", woman = true, bands = { "indigo", "yellow" } },
+	Damsel2 = { tunic = "cloth", mantle = "yellow", skin = "skin6", woman = true, holds = "pitcher", bands = { "red", "indigo" } },
+	Driver = { tunic = "wool", skin = "skin6", beard = "hair", scarf = "yellow", holds = "stick", bands = { "red", "cloth" } },
+	Driver2 = { tunic = "woolLight", mantle = "woolTan", skin = "skin5", scarf = "cloth", holds = "stick", bands = { "cloth", "red" } },
 	CampBoy = { tunic = "woolLight", skin = "skin4", scale = 0.66, holds = "stick", bands = { "red", "cloth" } },
 } :: { [string]: Person }
 
@@ -139,6 +154,11 @@ function Folk.draw(kit: any, who: string)
 		ball({ 0.24, 0.22, 0.24 }, { 0.3, 0.66, 0.16 }, "brickDark")
 		ball({ 0.13, 0.2, 0.13 }, { 0.3, 0.83, 0.16 }, "flame")
 		ball({ 0.07, 0.13, 0.07 }, { 0.3, 0.86, 0.16 }, "flameLight")
+	elseif it.holds == "pitcher" then
+		part("body")
+		ball({ 0.32, 0.4, 0.32 }, { 0.3, 1.5, -0.02 }, "brick")
+		add("Cylinder", { 0.16, 0.14, 0.16 }, { 0.3, 1.74, -0.02 }, "brickDark")
+		rod({ 0.3, 1.2, 0.06 }, { 0.42, 1.44, 0.12 }, 0.045, skin)
 	elseif it.holds == "baby" then
 		part("body")
 		rod({ -0.16, 1.02, 0.27 }, { 0.14, 1.08, 0.27 }, 0.11, "white")
@@ -181,6 +201,10 @@ function Folk.draw(kit: any, who: string)
 	else
 		ball({ 0.385 * big, 0.27 * big, 0.375 * big }, { 0, 1.7, -0.035 }, it.scarf or hair)
 		ball({ 0.34, 0.36, 0.18 }, { 0, 1.55, -0.11 }, it.scarf or hair)
+	end
+	if it.vail then
+		ball({ 0.3, 0.26, 0.1 }, { 0, 1.5, 0.15 }, "cloth")
+		ball({ 0.36, 0.3, 0.14 }, { 0, 1.36, 0.14 }, "cloth")
 	end
 	if it.beard then
 		ball({ 0.28, 0.19, 0.24 }, { 0, 1.445, 0.045 }, it.beard)

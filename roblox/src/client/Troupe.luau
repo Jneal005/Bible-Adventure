@@ -42,6 +42,7 @@ type Mover = {
 	gone: boolean, -- leaves the scene at the end of the path
 	pace: number,
 	follow: number?, -- its place in the flock
+	file: boolean, -- follows in single file, over the ground the player has walked
 	graze: boolean,
 	fly: boolean,
 	phase: number,
@@ -91,6 +92,30 @@ local function slot(n: number, behind: Vector3): Vector3
 	return behind * (1.3 + row * 1.25) + side * across * 1.25
 end
 
+-- Where the player has walked, half a metre apart, newest last; a string of
+-- camels comes after them over the same ground. In metres of the world.
+local FILE, GAP = 90, 3.3
+local trail: { Vector3 } = {}
+local function tread(at: Vector3)
+	local last = trail[#trail]
+	if last and (at - last).Magnitude > 12 then -- brought somewhere else
+		table.clear(trail)
+		last = nil :: any
+	end
+	if not last or (at - last).Magnitude > 0.5 then
+		table.insert(trail, at)
+		if #trail > FILE * 2 then
+			table.move(trail, FILE, #trail, 1)
+			for i = #trail, FILE + 2, -1 do
+				trail[i] = nil
+			end
+		end
+	end
+end
+local function inFile(n: number): Vector3?
+	return trail[#trail - math.floor(n * GAP / 0.5)]
+end
+
 local heading = Vector3.new(0, 0, 1)
 local function step(mover: Mover, now: number, dt: number)
 	local target: Vector3? = nil
@@ -99,8 +124,14 @@ local function step(mover: Mover, now: number, dt: number)
 		target = vector(mover.land, mover.path[mover.leg])
 	elseif mover.follow then
 		local at = you(mover.land)
+		local behind: Vector3? = nil
+		if at and mover.file then
+			local origin = Lands.ALL[mover.land].ORIGIN
+			local trod = inFile(mover.follow)
+			behind = if trod then trod - Vector3.new(origin[1], 0, origin[2]) else mover.at
+		end
 		if at then
-			local place = at + slot(mover.follow, -heading)
+			local place = behind or at + slot(mover.follow, -heading)
 			local far = ((place - mover.at) * Vector3.new(1, 0, 1)).Magnitude
 			if far > (if mover.swing > 0.5 then NEAR_FLOCK else FAR_FLOCK) then
 				target, near = Vector3.new(place.X, heightOf(mover.land, place.X, place.Z), place.Z), 0.3
@@ -237,6 +268,9 @@ local function frame(dt: number)
 			heading = if heading.Magnitude > 0.1 then heading.Unit else v.Unit
 		end
 	end
+	if root then
+		tread(root.Position / S * Vector3.new(1, 0, 1))
+	end
 	table.clear(parts)
 	table.clear(frames)
 	local camera = workspace.CurrentCamera.CFrame
@@ -326,7 +360,7 @@ function Troupe.bring(one: any)
 		end
 		mover = {
 			id = id, kind = one.who, land = land, creature = creature, model = model, at = vector(land, one.at), yaw = 0, want = 0,
-			path = nil, leg = 1, began = 0, loop = false, gone = false, pace = 1, follow = nil, graze = false, fly = false,
+			path = nil, file = false, leg = 1, began = 0, loop = false, gone = false, pace = 1, follow = nil, graze = false, fly = false,
 			phase = count * 1.3, swing = 0, head = 0, seed = count * 1.7, says = nil, tongue = nil,
 		} :: Mover
 		movers[id] = mover
@@ -345,6 +379,7 @@ function Troupe.bring(one: any)
 	mover.graze = one.graze == true
 	mover.fly = one.fly == true
 	mover.follow = one.follow
+	mover.file = one.file == true
 	mover.says, mover.tongue = one.says, one.tongue
 	mover.pace = one.pace or (if Animals.KINDS[one.who] then 1.3 else Folk.PACE)
 	mover.path = nil
@@ -383,7 +418,7 @@ function Troupe.change(id: string, who: string)
 	if not mover then
 		return
 	end
-	local one = { id = id, who = who, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, graze = mover.graze, says = mover.says, pace = mover.pace }
+	local one = { id = id, who = who, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, file = mover.file, graze = mover.graze, says = mover.says, pace = mover.pace }
 	local yaw = mover.yaw
 	mover.model:Destroy()
 	movers[id] = nil
