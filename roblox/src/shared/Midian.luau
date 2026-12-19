@@ -88,7 +88,7 @@ Land.SETS = {
 		for k = 0, 29 do -- tongues, tall in the middle; each one leaps by itself (client/Flames)
 			local a, out = k * 2.4, 1.2 * math.sqrt((k + 0.5) / 30)
 			local tall = 1.9 - out * 0.8 + 0.3 * kit.uneven(k)
-			kit.add("Ball", { 0.36 + 0.1 * kit.uneven(k + 7), tall, 0.36 }, { math.cos(a) * out, 0.5 + tall * 0.5 + 0.5 * (1.2 - out), math.sin(a) * out }, if k % 3 == 1 then "flameLight" else "flame", { name = "Flame" })
+			kit.add("Ball", { 0.36 + 0.1 * kit.uneven(k + 7), tall, 0.36 }, { math.cos(a) * out, 0.5 + tall * 0.5 + 0.5 * (1.2 - out), math.sin(a) * out }, if k % 3 == 1 then "flameGlow" else "flameDeep", { name = "Flame" })
 		end
 		kit.add("Ball", { 0.7, 1.5, 0.7 }, { 0, 1.5, 0 }, "flame", { name = "Fire" })
 	end },

@@ -197,4 +197,7 @@
 | 2026-12-19 | Episode 17: EXO 4:24-26 is left out | As in the approved script plan; the omission is listed in the tests |
 | 2026-12-19 | Episode 17: Aaron's meeting and the elders (EXO 4:27-31) are watched scenes | The shepherd stayed in Midian |
 | 2026-12-19 | Episode 17: rock pool, stray goats, loading the donkey and the kind of bush are added | Guesses that fit the desert; labelled as added |
+| 2026-12-19 | People in a great crowd are made of a few plain shapes, drawn only on the player's own screen, and the last of them are left out if the game runs slowly | It must stay smooth on a phone and an Xbox |
+| 2026-12-19 | The pillar is only cloud or fire, with no figure or face in it | God is never drawn; EXO 13:21 |
+| 2026-12-19 | Boundaries are unseen walls on the player's screen, and the server checks them too and says why they cannot go on | EXO 10:23, EXO 19:12 |
 | 2026-12-19 | Verses are kept in one script for each book | Roblox refuses a script of 200,000 characters or more |

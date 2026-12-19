@@ -5,6 +5,7 @@
 --
 -- Steps: goal (wait for the player), cue (something to see or hear), message,
 -- naming, pause, choice (one thing to say or do), wear (what the player has on),
+-- bound (a line that cannot be crossed, or none from now on),
 -- hold (the player stands still and can only look, as in a cutaway).
 -- Every word has a content label. Places are metres from the garden's middle, or
 -- from the field's with land = "field".
@@ -53,6 +54,9 @@ export type Scene = {
 	weather: string?, -- "rain" or "heavy"
 	around: string?, -- what is heard all round (Sounds.AROUND)
 	close: boolean?, -- a lower, nearer view
+	crowds: { any }?, -- great companies (Crowd, client Crowds)
+	pillar: any, -- of cloud or of fire (Pillar)
+	bound: any, -- a line the player cannot cross (Bounds)
 	lurk: any, -- the dark shape of GEN 4:7
 	plain: boolean?, -- no light when God speaks: the player does not hear it
 	confused: boolean?, -- nobody but your own is understood (GEN 11:7)
@@ -64,7 +68,7 @@ local Stage = {}
 -- Everything a cue can do: Story.client, then the newer ones in Act.
 Stage.CUES = {}
 for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
-	.. "still walk go follow settle face bow people confuse show hide swap light weather shake great around hear wither move change map ahead tally", "%a+") do
+	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar great around hear wither move change map ahead tally", "%a+") do
 	Stage.CUES[name] = true
 end
 

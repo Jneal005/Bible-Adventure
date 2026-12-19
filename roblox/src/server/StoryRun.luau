@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TextService = game:GetService("TextService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Bounds = require(Shared:WaitForChild("Bounds"))
 local Eden = require(Shared:WaitForChild("Eden"))
 local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
@@ -24,7 +25,7 @@ local Travel = require(script.Parent:WaitForChild("Travel"))
 local remote = Remotes.event("Story")
 local showMessage = Remotes.event("ShowMessage")
 
-type Live = { run: Rules.Run, ended: boolean, acked: number, chose: number, place: string?, hold: boolean, animal: number, busy: boolean }
+type Live = { run: Rules.Run, ended: boolean, acked: number, chose: number, place: string?, hold: boolean, animal: number, busy: boolean, bound: any }
 local lives: { [Player]: Live } = {}
 
 local StoryRun = {}
@@ -230,6 +231,11 @@ function act.hold(player, live, step)
 	hold(player, live.hold)
 end
 
+function act.bound(player, live, step)
+	live.bound = step.bound
+	remote:FireClient(player, { kind = "bound", bound = step.bound })
+end
+
 function act.message(player, _, step)
 	showMessage:FireClient(player, step.title, step.text)
 end
@@ -276,7 +282,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
 	Signals.fire("raid", player, nil)
-	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, plain = scene.plain })
+	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, crowds = scene.crowds, pillar = scene.pillar, bound = scene.bound, plain = scene.plain })
 	player:SetAttribute("Tool", scene.tool or "none")
 	local away = scene.place ~= live.place or scene.rise -- a new morning finds the player back at their place
 	if scene.place and (first or (away and not scene.stay)) then
@@ -290,6 +296,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 		pause(player, live, 0.8) -- dark first, whether or not anyone was moved
 	end
 	live.place = scene.place
+	live.bound = scene.bound
 	if going(player, live) then
 		wear(player, scene.as, scene.wear, scene.witness ~= nil, scene.small, scene.change)
 	end
@@ -346,6 +353,39 @@ local function play(player: Player, live: Live)
 	end
 end
 
+-- Keeps each player on their own side of a boundary. Their screen has walls there;
+-- this is for whoever gets past them. Coming up to the line sends "edge:" and its
+-- id, and says why they can go no farther.
+local AT_EDGE, AGAIN, OVER = 1.3, 12, 1
+local function keepBounds(player: Player, live: Live)
+	local good: CFrame? = nil
+	local said, last = -AGAIN, nil
+	while not live.ended and player.Parent do
+		local bound = live.bound
+		local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
+		if bound ~= last then
+			last, good = bound, nil
+		end
+		if bound and root and root:IsA("BasePart") and not root.Anchored then
+			local x, z = whereIs(player, bound.land)
+			local gap, allowed = Bounds.gap(bound.ring, x, z), Bounds.allowed(bound, x, z)
+			if gap < 60 and (gap < AT_EDGE or not allowed) then
+				Rules.saw(live.run, "edge:" .. bound.id)
+				if os.clock() - said > AGAIN then
+					said = os.clock()
+					showMessage:FireClient(player, bound.title, bound.text)
+				end
+			end
+			if allowed and gap > AT_EDGE then
+				good = root.CFrame
+			elseif not allowed and gap > OVER and good then
+				(player.Character :: Model):PivotTo(good)
+			end
+		end
+		task.wait(0.2)
+	end
+end
+
 -- Begins the story, or goes on from the scene they had reached.
 function StoryRun.begin(player: Player)
 	if lives[player] then
@@ -356,6 +396,7 @@ function StoryRun.begin(player: Player)
 	local live: Live = { run = Rules.start(episode, scene), ended = false, acked = 0, chose = 1, place = nil, hold = false, animal = 0, busy = false }
 	lives[player] = live
 	task.spawn(play, player, live)
+	task.spawn(keepBounds, player, live)
 end
 
 -- Leaves the story. Their place in it is kept.

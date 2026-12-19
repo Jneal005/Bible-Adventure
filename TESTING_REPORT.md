@@ -439,3 +439,15 @@ Run by Claude in J's open Studio. The code was put into a running play session o
 | All 19 test files | Script | Passed; lands and story run again after the last small change |
 
 **Not tested:** real keys, controller or touch; sound; a phone; Xbox; the whole episode in one sitting; the reflection at the end of this episode.
+
+## 2026-12-19, Crowds, the pillar and boundaries
+
+| Check | How | Result |
+| --- | --- | --- |
+| 120 people and animals marching, with the pillar of cloud | Measured in Studio on this laptop for 5 seconds each | 31 frames a second with them, 38 without |
+| Bowing, shouting, a night march with torches | Watched in Studio | Passed |
+| Cloud, fire, and both at once | Watched in Studio | Passed, after making the cloud thicker and the fire deeper in colour |
+| Coming near a dark boundary | Watched in Studio | Passed: dim, then all black at the line |
+| All 20 test files, with the new crowd.test.luau | Script | Passed |
+
+**Not tested:** the server's own check of a boundary, the pillar leading the player, a phone, an Xbox. The first two come with episodes 18 and 19.

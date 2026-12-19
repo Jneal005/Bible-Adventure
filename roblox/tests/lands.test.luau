@@ -8,6 +8,8 @@ local Burdens = require("../src/shared/Burdens")
 local Folk = require("../src/shared/Folk")
 local Babel = require("../src/shared/Babel")
 local Animals = require("../src/shared/Animals")
+local Bounds = require("../src/shared/Bounds")
+local Pillar = require("../src/shared/Pillar")
 local Content = require("../src/shared/ContentRules")
 local Palette = require("../src/shared/Palette")
 local Shapes = require("../src/shared/Shapes")
@@ -209,6 +211,17 @@ test("every goal's work is there, and nothing else is asked for", function()
 end)
 
 test("every scene asks only for things that exist", function()
+	local function crowd(view: any, where: string)
+		assert(type(view.id) == "string", where)
+		assert(not view.count or (Lands.ALL[view.land] and (view.at or view.path)), where)
+		assert(not view.path or #view.path >= 2, where)
+		assert(not view.act or table.find({ "bow", "shout", "stand", "gone" }, view.act), where)
+	end
+	local function pillar(view: any, where: string)
+		assert(not view.by or Pillar.KINDS[view.by], where)
+		assert(not view.land or Lands.ALL[view.land], where)
+		assert(not view.path or #view.path >= 2, where)
+	end
 	for id, scenes in Stage.SCENES do
 		for name, scene in scenes do
 			local where = id .. " " .. name
@@ -219,6 +232,16 @@ test("every scene asks only for things that exist", function()
 			assert(not scene.lurk or (SETS[scene.lurk.set] and table.find(scene.show, scene.lurk.set)), where)
 			assert(not scene.land or Lands.ALL[scene.land], where)
 			assert(not scene.wear or Costume.OUTFITS[scene.wear], where)
+			for _, company in scene.crowds or {} do
+				assert(company.count, where)
+				crowd(company, where)
+			end
+			if scene.pillar then
+				pillar(scene.pillar, where)
+			end
+			if scene.bound then
+				assert(not Bounds.validate(scene.bound) and Lands.ALL[scene.bound.land], where)
+			end
 		end
 	end
 	local function someone(one: any, where: string)
@@ -239,6 +262,11 @@ test("every scene asks only for things that exist", function()
 	each(function(step, where)
 		if step.cue then
 			assert(Stage.CUES[step.cue], where .. ": " .. step.cue)
+			if step.cue == "crowd" then
+				crowd(step, where)
+			elseif step.cue == "pillar" then
+				pillar(step, where)
+			end
 		end
 		for _, key in { "set", "from" } do
 			assert(not step[key] or SETS[step[key]], where .. ": " .. tostring(step[key]))

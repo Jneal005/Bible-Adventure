@@ -13,8 +13,11 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Ahead = require(script.Parent:WaitForChild("Ahead"))
+local Bounds = require(script.Parent:WaitForChild("Bounds"))
+local Crowds = require(script.Parent:WaitForChild("Crowds"))
 local MapCard = require(script.Parent:WaitForChild("MapCard"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
+local Pillar = require(script.Parent:WaitForChild("Pillar"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
 local Troupe = require(script.Parent:WaitForChild("Troupe"))
 local Weather = require(script.Parent:WaitForChild("Weather"))
@@ -39,6 +42,8 @@ function act.change(view) -- the same one, looking different: a donkey with its 
 	Troupe.change(view.id, view.who)
 end
 act.map = MapCard.show
+act.crowd = Crowds.tell
+act.pillar = Pillar.set
 function act.ahead(view) -- GEN 19:17: no looking back
 	Ahead.watch(if view.on == false then nil else view)
 end
@@ -116,6 +121,7 @@ function act.move(view)
 end
 
 Act.KNOWN = act
+Act.bound = Bounds
 
 function Act.cue(view: any)
 	if view.sound then
@@ -184,6 +190,10 @@ function Act.scene(view: any)
 	Troupe.confused = view.confused == true
 	Troupe.still = false
 	Troupe.set(view.cast, view.dark)
+	Crowds.set(view.crowds or {})
+	Pillar.set(nil)
+	Pillar.set(view.pillar)
+	Bounds(view.bound)
 	Weather.set(view.weather)
 	close(view.close == true)
 	lurk(view.lurk)
@@ -196,6 +206,9 @@ function Act.over()
 	MapCard.hide()
 	Sets.only({})
 	Troupe.clear()
+	Crowds.set({})
+	Pillar.set(nil)
+	Bounds(nil)
 	Weather.set(nil)
 	close(false)
 	player:SetAttribute("Around", nil)

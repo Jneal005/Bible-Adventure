@@ -16,6 +16,7 @@
 - New: episode 17, "The burning bush" (Exodus 3-4). You take the flock across the desert with Moses, clear a rock pool and fetch two goats off the rocks. Then you are Moses, alone at the mountain: you turn aside to the bush, put off your shoes, hear the name I AM THAT I AM, and do each sign as you are told: the rod, the serpent, the hand. Then you are the shepherd again, load the donkey and watch them leave for Egypt.
 - New: a bush with leaping fire that never burns up, bare feet, a hand that turns white and is whole again, a serpent, and a donkey that carries Moses' wife and sons.
 - Changed: the red mountains are broken ridges now. They looked like pyramids.
+- New, for episodes 18 to 22: great crowds with flocks and herds that march, shout and bow; a pillar of cloud and of fire; and lines the player cannot cross.
 - New: a Hebrew village with its brick yard, a treasure city half built, the river's reeds, and Midian with red desert mountains, a well and Reuel's camp.
 - New: the player can be as small as a child.
 - Fixed: the verses no longer fit in one Roblox script (the limit is 200,000 characters), so each book now has its own.

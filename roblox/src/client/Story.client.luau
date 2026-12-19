@@ -320,6 +320,10 @@ function show.scene(view)
 	Act.scene(view)
 end
 
+function show.bound(view)
+	Act.bound(view.bound)
+end
+
 -- One thing to say or do.
 function show.choice(view)
 	local words = { view.text }

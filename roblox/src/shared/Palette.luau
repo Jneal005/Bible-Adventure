@@ -119,6 +119,8 @@ local Palette = {
 	glory = "#fff1c4", -- light too bright to see into
 	flame = "#ff9b3c",
 	flameLight = "#ffd772",
+	flameDeep = "#e8560f", -- for fire that shines by itself, which looks paler on the screen
+	flameGlow = "#f08a1c",
 	-- Genesis 4-11
 	timber = "#b58353",
 	timberDark = "#93663c",
