@@ -6,17 +6,18 @@ translation can be swapped later and the Roblox build can load them.
 | Path | What it is |
 | --- | --- |
 | `scripture/kjv/GEN.json` | KJV text of all of Genesis (1,533 verses), keyed `"GEN 1:1"`, with its sources |
-| `episodes/ep01.json` ... `ep06.json` | Episodes 1-6: scenes, beats, player role, reflection. Scripture beats hold only a ref, never words |
+| `episodes/ep01.json` ... `ep14.json` | Episodes 1-14: scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md` | Generated: readable scripts with the KJV words filled in, for review |
 | `../docs/research/genesis-period-guide.md` | Period-accuracy guide for Genesis, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
-- Each episode uses every verse in its range exactly once, in order.
+- Each episode uses every verse in its range (one passage or a list of passages) exactly once, in order.
+- Verses inside an episode's span that are left out on purpose are listed under `omitted` with a reason, so nothing is dropped silently.
 - Every other beat has text and one label: Historical context, Creative reconstruction or Gameplay addition.
 - Each episode ends with a reflection labelled `Reflection` that cites the verses it rests on.
 
@@ -48,6 +49,12 @@ episode files until J reviews them.
 5. Episode 4: the player is Abel for the shepherding and offering, then Cain from Gen 4:5. The killing is never played or shown. (The story outline's "added younger family member" is not used, because the text records no other child before Seth.)
 6. Episode 5: the player is Japheth, one of the eight in the ark, and acts without speaking.
 7. Episode 6: the player is an added, unnamed brick-maker with an added family.
+
+## Episodes 7-14 working defaults (2026-12-19, for J's review)
+8. Players: ep7 added herder; ep8 added servant, then Lot for the escape from Sodom; ep9 that servant as one of the two young men; ep10 added camel driver; ep11 added shepherd boy, then Jacob; ep12 added shepherd of Haran; ep13 Joseph (the outline's added servant could not be in Canaan for Genesis 37); ep14 added Egyptian clerk.
+9. Left out for an all-ages audience and Roblox rules: Gen 19:4-11 (the men of Sodom at Lot's door) and 19:30-38 (Lot's daughters). Other gaps are scope only; every gap is listed in the episode file.
+10. First combat: the night raid of Gen 14:15, non-gory, with a stealth route.
+11. The three visitors (Gen 18) are hooded travellers; the game does not say which, if any, is the LORD. The wrestler at Peniel (Gen 32) is two dark shapes across the brook.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |
