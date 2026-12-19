@@ -27,7 +27,7 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
-test("the verse data is whole: 31, 25 and 24 verses, no gaps, clean text", function()
+test("the verse data is whole: every verse the episodes cover, no gaps, clean text", function()
 	local problems = Verses.problems(KJV)
 	assert(#problems == 0, table.concat(problems, "; "))
 	local count = {}
@@ -35,7 +35,12 @@ test("the verse data is whole: 31, 25 and 24 verses, no gaps, clean text", funct
 		local at: any = Verses.parse(ref)
 		count[at.chapter] = (count[at.chapter] or 0) + 1
 	end
-	assert(count[1] == 31 and count[2] == 25 and count[3] == 24)
+	-- Genesis 1:1-3:24, 4:1-16, 6:5-9:17 and 11:1-9.
+	local want = { 31, 25, 24, 16, nil, 18, 24, 22, 17, nil, 9 }
+	for chapter = 1, 11 do
+		assert(count[chapter] == want[chapter], "chapter " .. chapter .. ": " .. tostring(count[chapter]))
+	end
+	assert(KJV["GEN 1:1"] and KJV["GEN 4:1"] and KJV["GEN 6:5"] and KJV["GEN 11:1"])
 end)
 
 test("damaged verse data is noticed", function()
@@ -67,7 +72,7 @@ test("passages and lists are in Bible order", function()
 	local refs = Verses.passage("GEN 1:30", "GEN 2:2")
 	assert(table.concat(refs, ",") == "GEN 1:30,GEN 1:31,GEN 2:1,GEN 2:2")
 	assert(not pcall(Verses.passage, "GEN 2:2", "GEN 1:30"))
-	assert(not pcall(Verses.passage, "GEN 1:1", "GEN 9:9"))
+	assert(not pcall(Verses.passage, "GEN 1:1", "GEN 9:99"))
 	local sorted = Verses.sorted({ ["GEN 1:10"] = true, ["GEN 3:1"] = true, ["GEN 1:9"] = true })
 	assert(table.concat(sorted, ",") == "GEN 1:9,GEN 1:10,GEN 3:1")
 end)

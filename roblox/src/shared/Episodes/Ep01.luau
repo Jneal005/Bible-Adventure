@@ -7,6 +7,7 @@ local Episode = {
 	id = "ep01_let_there_be_light",
 	title = "Let there be light",
 	range = "GEN 1:1-2:3",
+	scriptDoc = "genesis-1-3-script.md",
 	status = "DRAFT, needs J's approval (biblical content)",
 	playerRole = {
 		text = "The player is an unseen witness: a plain camera view that can move and look, with a journal. The witness has no body, no light and no power. It never causes anything to be made. Every change in the world happens only after the verse that records it is shown.",

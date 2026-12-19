@@ -69,10 +69,11 @@ function Verses.passage(from: string, to: string): { string }
 	return table.move(all, first, last, 1, {})
 end
 
--- Checks verse data: real references, no gaps, and clean text. Returns a list
--- of problems; empty means it is good.
+-- Checks verse data: real references, no gaps between the first and last verse
+-- of a chapter that is here, and clean text. (The data holds only what the
+-- episodes use, so a chapter may begin late.) Returns a list of problems.
 function Verses.problems(texts: { [string]: string }): { string }
-	local problems, highest = {}, {}
+	local problems, lowest, highest = {}, {}, {}
 	for ref, text in texts do
 		local at = parse(ref)
 		if not at then
@@ -81,12 +82,13 @@ function Verses.problems(texts: { [string]: string }): { string }
 		end
 		local chapter = at.book .. " " .. at.chapter
 		highest[chapter] = math.max(highest[chapter] or 0, at.verse)
+		lowest[chapter] = math.min(lowest[chapter] or math.huge, at.verse)
 		if text == "" or string.find(text, "^%s") or string.find(text, "%s$") or string.find(text, "%s%s") or string.find(text, "[<>%[%]{}\n]") then
 			table.insert(problems, ref .. ": stray spaces or marks")
 		end
 	end
 	for chapter, last in highest do
-		for verse = 1, last do
+		for verse = lowest[chapter], last do
 			if not texts[chapter .. ":" .. verse] then
 				table.insert(problems, "missing " .. chapter .. ":" .. verse)
 			end

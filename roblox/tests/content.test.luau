@@ -5,14 +5,18 @@ local episodes = {
 	require("../src/shared/Episodes/Ep01"),
 	require("../src/shared/Episodes/Ep02"),
 	require("../src/shared/Episodes/Ep03"),
+	require("../src/shared/Episodes/Ep04"),
+	require("../src/shared/Episodes/Ep05"),
+	require("../src/shared/Episodes/Ep06"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 80, "expected 80 verses of Genesis 1-3, got " .. count)
+assert(count == 186, "expected the 186 verses episodes 1-6 use, got " .. count)
 assert(KJV["GEN 1:1"] == "In the beginning God created the heaven and the earth.", "GEN 1:1 text")
+assert(KJV["GEN 11:3"] == "And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter.", "GEN 11:3 keeps the KJV spelling throughly")
 assert(KJV["GEN 3:9"] == "And the LORD God called unto Adam, and said unto him, Where art thou?", "GEN 3:9 text")
 
 local used = {}
