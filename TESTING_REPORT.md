@@ -388,3 +388,24 @@ In Studio on J's PC, with the device simulator set to Xbox One (1920 x 1080, ten
 | All 18 test files | Script | Passed (903 verses, 14 episodes) |
 
 **Not tested:** a real Xbox or a real controller; the console's on-screen keyboard; rising and sinking in Genesis 1 with the controller; the buzz; the ark's strength bar and map on a TV; the phone view after these changes; PlayStation controllers; a whole episode from start to end with only a controller.
+
+## 2026-12-19, Episode 8 "Stars and strangers" on Roblox
+
+Run by Claude in J's open Studio. The code was put into a running play session only; the place itself was not changed.
+
+| Test | How | Result |
+| --- | --- | --- |
+| Raid rules: reach the rock unseen at 4 levels; running upright is seen; reach the captives without a fight; drive off all four guards; a stone draws a watchman; everyone runs at the end | 8 pure tests | Passed |
+| Make ready, choose a level, arrive above the camp | Played | Passed |
+| Being noticed, the bar filling, being seen and pulled back | Played | Passed, after fixing watchmen who stopped walking |
+| The fight: four guards driven off, none shown hurt | Played by a script | Passed |
+| Standing still and being beaten: pulled back, courage full again | Played by a script | Passed |
+| Freeing the three groups, dawn, GEN 14:16 | Played | Passed |
+| Stars, new name, meal, Sarah, the plea with its numbers | Played | Passed, after fixing stars that stood in a line and a herdman behind a tree |
+| Lot: gate, meal, sons in law, morning, answers in GEN 19:18-20 | Played | Passed, after fixing a verse that did not open |
+| Looking back on the plain: dark, the verse, turned forward | Played | Passed |
+| Zoar, fire, pillar, smoke, reflection | Played | Passed, after redrawing the smoke |
+| Every verse in the game against content/scripture/kjv/GEN.json | Script | 903 the same, 0 different |
+| All 19 test files | Script | Passed |
+
+**Not tested:** the raid with real keys, mouse, controller or touch; sound; two players; a phone; Xbox; the whole episode from start to end in one sitting; how hard the fight feels to a person.

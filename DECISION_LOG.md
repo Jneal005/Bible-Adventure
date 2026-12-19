@@ -169,3 +169,14 @@
 | 2026-12-19 | The chosen button is marked blue-green, not red | In the character maker red already marks what is picked |
 | 2026-12-19 | The update for players holds Genesis 1-3 only, made by `tools/release.py` | J has not yet reviewed episodes 4-14 |
 | 2026-12-19 | The update was put in J's open Studio place, not published | J asked to play it on Xbox, and a second Studio would not start here ("Studio is unable to connect"). The place held exactly commit 633c998, so it can be put back |
+| 2026-12-19 | Episode 8: the raid is two parts, creeping near and bringing the captives out. Fighting and slipping past both finish it | The coordinator's brief and J's rule "faithful to the text, realistic but never gory"; GEN 14:15 gives the night and the divided bands, nothing more |
+| 2026-12-19 | Episode 8: the servant carries a staff only, though the script lists a sling and a short blade | Guess. Keeps the fight bloodless for an all-ages game |
+| 2026-12-19 | Episode 8: failing never ends the scene. Your own people pull you back, and after two failures the watchmen notice less | Guess. The text's ending is never in doubt |
+| 2026-12-19 | Episode 8: the player picks Story, Gentle or Steady before the raid | Guess. So children can play it too |
+| 2026-12-19 | Episode 8: the three men look alike, with covered heads, and only Abraham is shown on the hill in GEN 18:22-33 | Christians read GEN 18 differently; the game takes no side |
+| 2026-12-19 | Episode 8: the meal has no timer, and the calf is led away out of sight | Guess. The script had a timer; hurry is told in words instead |
+| 2026-12-19 | Episode 8: the star count and the new name are shown in messages, not on journal pages as the script says | Guess. Smaller first version |
+| 2026-12-19 | Episode 8: looking back on the plain darkens the screen, shows GEN 19:17 and turns the view forward. Nothing is lost by it | Guess. The warning is the verse's own |
+| 2026-12-19 | Episode 8: fire is seen only from Zoar, with nobody in it. The pillar is plain salt with no face | Guess. Restraint for all ages |
+| 2026-12-19 | Episode 8: the cities far below Mamre are now scenery that is there in episodes 7 and 8 and gone afterwards | GEN 19:25 |
+| 2026-12-19 | `tools/release.py` leaves the raid's scripts out of a release before episode 8 | Players get only what J has approved |

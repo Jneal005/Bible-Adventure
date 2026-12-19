@@ -311,9 +311,11 @@ test("no scene stays in the dark", function()
 	for id, scenes in Stage.SCENES do
 		for name, scene in scenes do
 			local lifts = not scene.dark or scene.rise or scene.hold
-			for _, steps in scene.beats do
-				for _, step in steps do
-					lifts = lifts or step.cue == "wake"
+			for _, list in { scene.beats, scene.before or {} } :: { any } do
+				for _, steps in list do
+					for _, step in steps do
+						lifts = lifts or step.cue == "wake"
+					end
 				end
 			end
 			assert(lifts, id .. " " .. name .. " never grows light")
@@ -328,8 +330,8 @@ test("the player's own words are cut from the verse in the right place", functio
 			for ref, from in scene.replies or {} do
 				count += 1
 				local words = string.split(Verses.find(ref), " ")
-				assert(from > 1 and from <= #words, ref)
-				assert(string.find(words[from - 1], "[,:;]$") and string.find(words[from], "^%u"), id .. " " .. name .. " " .. ref .. " begins with " .. words[from])
+				assert(from >= 1 and from <= #words, ref)
+				assert(from == 1 or string.find(words[from - 1], "[,:;]$") and string.find(words[from], "^%u"), id .. " " .. name .. " " .. ref .. " begins with " .. words[from])
 			end
 		end
 	end

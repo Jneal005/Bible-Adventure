@@ -259,6 +259,7 @@ return {
 				{ kind = "cue", cue = "around", around = "flock", seconds = 0 },
 				{ kind = "cue", cue = "people", cast = with(ALONE, BY_OAKS), afresh = true, seconds = 0 },
 				{ kind = "cue", cue = "show", set = "canaan_camp1", seconds = 0 },
+				{ kind = "cue", cue = "show", set = "canaan_cities", seconds = 0 },
 				{ kind = "travel", place = "moreh" },
 				{ kind = "cue", cue = "light", fade = 0.5, seconds = 0.6 },
 				{ kind = "cue", cue = "wake", seconds = 3 },
@@ -294,7 +295,7 @@ return {
 		around = "flock",
 		plain = true,
 		done = { "stones" },
-		show = { "canaan_altar1", "canaan_altar2", "canaan_camp", "canaan_lots" },
+		show = { "canaan_altar1", "canaan_altar2", "canaan_camp", "canaan_lots", "canaan_cities" },
 		cast = RICH,
 		when = {
 			["GEN 13:4"] = { { cue = "look", aside = 10, at = Canaan.ALTAR, high = 1.2, land = C, seconds = 2.5 } },
@@ -360,7 +361,7 @@ return {
 		around = "hush",
 		plain = true, -- the herder does not hear GEN 13:14-17
 		done = { "stones" },
-		show = { "canaan_altar1", "canaan_altar2", "canaan_lotsplain" },
+		show = { "canaan_altar1", "canaan_altar2", "canaan_lotsplain", "canaan_cities" },
 		light = "bright",
 		cast = LEFT,
 		when = {

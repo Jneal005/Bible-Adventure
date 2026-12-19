@@ -20,10 +20,14 @@ end
 local KINDS: { Keys.Kind } = { "keys", "pad", "touch" }
 
 test("no key or gamepad button does two things", function()
-	for _, actions in { Keys.ACTIONS, Keys.WITNESS } do
+	local raid = table.clone(Keys.ACTIONS) :: any
+	for _, it in Keys.RAID do
+		raid[it.act] = it
+	end
+	for _, actions in { Keys.ACTIONS, Keys.WITNESS, raid } :: { any } do
 		local used = { One = true, Two = true, Three = true, Four = true, Return = true, W = true, A = true, S = true, D = true }
 		used.ButtonR3 = true -- zoom
-		used[Keys.BACK] = actions == Keys.ACTIONS -- in GEN 1 it also takes you down
+		used[Keys.BACK] = actions == Keys.ACTIONS -- in the raid it rolls, since no window is open; in GEN 1 it also takes you down
 		for action, key in actions do
 			for _, code in { key.pad, table.unpack(key.keys) } do
 				assert(not used[code], action .. " uses " .. code .. " again")
@@ -103,4 +107,6 @@ test("sounds are played within Roblox's limits, and about as loud as meant", fun
 end)
 
 print(passed .. " passed, " .. failed .. " failed")
-assert(failed == 0)
+if failed > 0 then
+	error("tests failed")
+end

@@ -37,6 +37,9 @@ def make_tree() -> None:
                 f.unlink()
     edit(TREE / "shared/StoryRules.luau", r'require\("\./Episodes/Ep(\d+)"\)', lambda m: not keep(m[1]))
     edit(TREE / "shared/StoryStage.luau", r'require\("\./Stages/Ep(\d+)"\)', lambda m: not keep(m[1]))
+    if LAST < 8:  # the night raid of GEN 14:15
+        for name in ("client/Raid.client.luau", "server/Raid.server.luau"):
+            (TREE / name).unlink()
     if LAST <= 3:  # the newer lands belong to later episodes, so they are not built
         p = TREE / "shared/Lands.luau"
         text = p.read_text(encoding="utf-8")

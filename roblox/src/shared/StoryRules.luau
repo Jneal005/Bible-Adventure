@@ -15,6 +15,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep05") :: any,
 	require("./Episodes/Ep06") :: any,
 	require("./Episodes/Ep07") :: any,
+	require("./Episodes/Ep08") :: any,
 	require("./Episodes/Ep09") :: any,
 	require("./Episodes/Ep10") :: any,
 	require("./Episodes/Ep11") :: any,
@@ -22,7 +23,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep13") :: any,
 	require("./Episodes/Ep14") :: any,
 }
-Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, hold = true, reflection = true }
+Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, hold = true, raid = true, reflection = true }
 
 export type Run = { episode: any, steps: { any }, at: number, seen: { [string]: boolean } }
 

@@ -22,3 +22,6 @@
 | Practice ground: players move their own characters, as Roblox does, so the server does not yet check for impossible speed | A cheater could outrun animals; health, strength and blows stay with the server | Before it is used in an episode |
 | Genesis 4-11: sounds not listened to; never played by two people | May need changes | J to review; test with a second player |
 | Episode 7: donkeys make no sound, and drawing water uses the splash already in the game | Small | Look for free recordings |
+| Episode 8: the raid was played in Studio with scripted requests, not with real keys, a real controller or a thumb | Keys and buttons may feel wrong or clash | J to try it; keys are in Keys.RAID |
+| Episode 8: the raid's difficulty was set by tests and one scripted fight | May be too easy or too hard | J to try all three levels |
+| Episode 8: in the raid the allies' own fight is only seen from far off, as running | Small | Add when people get more movement |

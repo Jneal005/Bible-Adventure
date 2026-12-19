@@ -12,6 +12,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local Ahead = require(script.Parent:WaitForChild("Ahead"))
 local MapCard = require(script.Parent:WaitForChild("MapCard"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
@@ -38,6 +39,10 @@ function act.change(view) -- the same one, looking different: a donkey with its 
 	Troupe.change(view.id, view.who)
 end
 act.map = MapCard.show
+function act.ahead(view) -- GEN 19:17: no looking back
+	Ahead.watch(if view.on == false then nil else view)
+end
+act.tally = Ahead.tally
 function act.settle(view)
 	Troupe.settle(view.at, view.room)
 end
@@ -173,6 +178,7 @@ end
 -- Everything a scene begins with.
 function Act.scene(view: any)
 	lurk(nil)
+	Ahead.over()
 	Sets.only(view.show or {})
 	MapCard.hide()
 	Troupe.confused = view.confused == true
@@ -186,6 +192,7 @@ end
 
 function Act.over()
 	lurk(nil)
+	Ahead.over()
 	MapCard.hide()
 	Sets.only({})
 	Troupe.clear()

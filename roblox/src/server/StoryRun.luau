@@ -24,7 +24,7 @@ local Travel = require(script.Parent:WaitForChild("Travel"))
 local remote = Remotes.event("Story")
 local showMessage = Remotes.event("ShowMessage")
 
-type Live = { run: Rules.Run, ended: boolean, acked: number, place: string?, hold: boolean, animal: number, busy: boolean }
+type Live = { run: Rules.Run, ended: boolean, acked: number, chose: number, place: string?, hold: boolean, animal: number, busy: boolean }
 local lives: { [Player]: Live } = {}
 
 local StoryRun = {}
@@ -197,14 +197,21 @@ end
 
 function act.choice(player, live, step)
 	local n = live.run.at
-	remote:FireClient(player, { kind = "choice", n = n, text = step.text })
-	wait(player, live, function()
+	remote:FireClient(player, { kind = "choice", n = n, text = step.text, title = step.title, options = step.options })
+	live.chose = 1
+	local told = wait(player, live, function()
 		return live.acked == n
 	end)
+	if told and step.sets then -- how they want to play, kept for this visit
+		player:SetAttribute(step.sets, step.options[live.chose].value)
+	end
 end
 
 function act.wear(player, live, step)
 	wear(player, Rules.scene(live.run.episode.id, step.scene).as, step.wear)
+	if step.tool then
+		player:SetAttribute("Tool", step.tool)
+	end
 end
 
 function act.hold(player, live, step)
@@ -214,6 +221,10 @@ end
 
 function act.message(player, _, step)
 	showMessage:FireClient(player, step.title, step.text)
+end
+
+function act.raid(player, _, step) -- GEN 14:15 (Raid.server)
+	Signals.fire("raid", player, step.part)
 end
 
 function act.pause(player, live, step)
@@ -253,6 +264,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local episode = live.run.episode
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
+	Signals.fire("raid", player, nil)
 	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, plain = scene.plain })
 	player:SetAttribute("Tool", scene.tool or "none")
 	local away = scene.place ~= live.place or scene.rise -- a new morning finds the player back at their place
@@ -287,6 +299,7 @@ local function finish(player: Player, live: Live)
 	live.ended = true
 	hold(player, false)
 	Signals.fire("work", player, nil)
+	Signals.fire("raid", player, nil)
 	player:SetAttribute("Tool", nil)
 	Appearance.cast(player, nil)
 	remote:FireClient(player, { kind = "over" })
@@ -326,7 +339,7 @@ function StoryRun.begin(player: Player)
 	end
 	local data = Session.get(player)
 	local episode, scene = Rules.next(data.story, data.finished)
-	local live: Live = { run = Rules.start(episode, scene), ended = false, acked = 0, place = nil, hold = false, animal = 0, busy = false }
+	local live: Live = { run = Rules.start(episode, scene), ended = false, acked = 0, chose = 1, place = nil, hold = false, animal = 0, busy = false }
 	lives[player] = live
 	task.spawn(play, player, live)
 end
@@ -365,6 +378,10 @@ remote.OnServerEvent:Connect(function(player, kind, a, b)
 		return
 	elseif kind == "next" and a == live.run.at then
 		live.acked = a
+		local step = Rules.current(live.run)
+		if type(b) == "number" and step.options and step.options[b] then
+			live.chose = b
+		end
 	elseif kind == "found" and type(a) == "string" and NewLand.EVENTS[a] then
 		-- The witness's place is only on their own screen. It touches nothing but
 		-- their own story, so their word is enough.

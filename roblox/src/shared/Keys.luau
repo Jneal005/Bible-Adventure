@@ -19,6 +19,15 @@ Keys.WITNESS = {
 	rise = { keys = { "Space" }, pad = "ButtonA", name = "Space", padName = "A" },
 	sink = { keys = { "Q" }, pad = "ButtonB", name = "Q", padName = "B" },
 } :: { [string]: Key }
+-- Only during the night raid of GEN 14:15 (Raid.client). "creep": also before the
+-- fight begins.
+Keys.RAID = {
+	{ act = "crouch", words = "Crouch", keys = { "V" }, pad = "DPadDown", name = "V", padName = "D-pad down", creep = true },
+	{ act = "strike", words = "Strike", keys = {}, mouse = true, pad = "ButtonR2", name = "Click", padName = "RT" },
+	{ act = "sweep", words = "Sweep", keys = { "Q" }, pad = "ButtonR1", name = "Q", padName = "RB" },
+	{ act = "guard", words = "Guard", keys = { "F" }, pad = "ButtonL1", name = "F", padName = "LB" },
+	{ act = "roll", words = "Roll", keys = { "X" }, pad = "ButtonB", name = "X", padName = "B" },
+} :: { { act: string, words: string, keys: { string }, mouse: boolean?, pad: string, name: string, padName: string, creep: boolean? } }
 Keys.BACK = "ButtonB" -- shuts the journal and the character maker
 
 -- Gamepad buttons are named as on an Xbox controller. On a PlayStation the same
@@ -63,6 +72,7 @@ end
 -- Added text names what to press in braces, such as "{journal}", and each player
 -- reads what their own device has.
 Keys.WORDS = {
+	crouch = { keys = "press V", pad = "press D-pad down", touch = "tap Crouch" },
 	view = { keys = "Look round with the mouse", pad = "Look round with the right stick", touch = "Look round with your right thumb" },
 	walk = { keys = "walk with W, A, S and D", pad = "walk with the left stick", touch = "walk with your left thumb" },
 	use = { keys = "press E", pad = "press X", touch = "tap the sign" },

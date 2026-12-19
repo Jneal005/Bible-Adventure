@@ -27,6 +27,8 @@ Lands.ALL = {
 	egypt = require("./Egypt") :: any,
 	palace = require("./Palace") :: any,
 	city = require("./City") :: any,
+	dan = require("./Dan") :: any,
+	plain = require("./Plain") :: any,
 	goshen = require("./Goshen") :: any,
 } :: { [string]: any }
 

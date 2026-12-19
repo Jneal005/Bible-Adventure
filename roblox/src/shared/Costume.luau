@@ -20,7 +20,7 @@ export type Piece = { limb: string, shape: string, size: Point, at: Point, axis:
 -- What a story puts on the player instead of the villager's clothes. "unseen"
 -- draws nobody: before GEN 3:7 the player looks through Adam's own eyes. "own"
 -- is the clothing the player chose, for the families of GEN 6 onward.
-Costume.OUTFITS = { unseen = true, apron = true, coat = true, own = true, plain = true, colours = true, linen = true, garment = true, scribe = true, scribeold = true }
+Costume.OUTFITS = { unseen = true, apron = true, coat = true, own = true, plain = true, colours = true, linen = true, garment = true, scribe = true, scribeold = true, lot = true }
 -- Clothing a story gives in the villager's own cut, whatever the player chose.
 -- GEN 37:3 says only "a coat of many colours"; Egypt's servants wear linen.
 -- "stripes" run round the cloth; "bare" leaves off the scarf.
@@ -30,6 +30,7 @@ local DRESSED = {
 	linen = { tunic = "linen", band = "linenShade", bare = true },
 	garment = { tunic = "linen", band = "linenShade", mantle = "bluePale", bare = true }, -- GEN 39:12, until he leaves it
 	scribe = { tunic = "linen", band = "red", mantle = "linenShade", bare = true, either = true }, -- an added clerk, man or woman
+	lot = { tunic = "woolTan", band = "indigo", mantle = "indigo", bare = true }, -- as he is drawn in GEN 12-14
 	scribeold = { tunic = "linenShade", band = "turquoise", mantle = "linen", bare = true, either = true },
 } :: { [string]: { tunic: string, band: string, mantle: string?, bare: boolean?, either: boolean?, stripes: { string }? } }
 

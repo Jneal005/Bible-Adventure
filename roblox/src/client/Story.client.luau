@@ -195,6 +195,9 @@ local scenes = 0 -- goes up with every new scene, and when the story is left
 
 -- A verse in two parts: what comes before the player's own words, and those.
 local function parted(text: string, from: number): (string, string)
+	if from <= 1 then
+		return "", text -- all of it is theirs
+	end
 	local at, count = 1, 1
 	while count < from do
 		at = (string.find(text, " ", at, true) :: number) + 1
@@ -242,7 +245,7 @@ function show.verse(view)
 	end
 	if view.own then -- the player's own words, as the one thing to say
 		local before, said = parted(text, view.own.from)
-		open(if before == "" then "You, as " .. (view.as or "Adam") else speaker, before, citation, { said }, go)
+		open(if before == "" then "You, as " .. (view.as or "Adam") else speaker or view.title, before, citation, { said }, go)
 	else
 		open(speaker or view.title, text, citation, { "Go on" }, go)
 	end
@@ -302,9 +305,13 @@ end
 
 -- One thing to say or do.
 function show.choice(view)
-	open("", "", nil, { view.text }, function()
+	local words = { view.text }
+	for n, option in view.options or {} do
+		words[n] = option.text
+	end
+	open(view.title or "", if view.options then view.text else "", nil, words, function(n)
 		shut()
-		remote:FireServer("next", view.n)
+		remote:FireServer("next", view.n, n)
 	end)
 end
 

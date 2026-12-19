@@ -21,6 +21,7 @@ export type Person = {
 	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
+	hood: boolean?,
 	wig: boolean?, -- an Egyptian cut of black hair, with no scarf or shawl
 	nemes: boolean?, -- the striped head-cloth of a king of Egypt
 	shaven: boolean?, -- a bare head, as Egyptian priests had
@@ -75,6 +76,20 @@ Folk.WHO = {
 	CampWoman = { tunic = "yellow", mantle = "redPale", skin = "skin5", woman = true, bands = { "red", "cloth", "indigo" } },
 	CampWoman2 = { tunic = "bluePale", mantle = "cloth", skin = "skin6", woman = true, bands = { "indigo", "yellow", "indigo" } },
 	CampGirl = { tunic = "redPale", skin = "skin5", scale = 0.6, bands = { "yellow", "red" } },
+	-- Genesis 14 to 19. The kings' men are added; so are the captives besides Lot.
+	KingMan1 = { tunic = "woolDark", mantle = "red", skin = "skin5", beard = "hair", holds = "spear", bands = { "yellow", "red", "yellow" }, scarf = "leather" },
+	KingMan2 = { tunic = "red", skin = "skin4", beard = "hair", holds = "spear", bands = { "indigo", "yellow" }, scarf = "woolDark" },
+	Captive1 = { tunic = "bluePale", mantle = "woolTan", skin = "skin5", woman = true, bands = { "cloth", "indigo" } },
+	Captive2 = { tunic = "woolLight", mantle = "yellow", skin = "skin6", woman = true, bands = { "red" } },
+	Captive3 = { tunic = "wool", skin = "skin4", hair = "white", beard = "white", bands = { "cloth" } },
+	-- "three men" (GEN 18:2) and "two angels" whom the text also calls "the men"
+	-- (GEN 19:1, 12): travellers with covered heads, alike, and nothing more.
+	Stranger = { tunic = "woolLight", mantle = "cloth", skin = "skin5", beard = "hair", holds = "staff", bands = { "woolTan" }, scarf = "cloth", hood = true },
+	LotsWife = { tunic = "woolTan", mantle = "redPale", skin = "skin4", woman = true, bands = { "cloth", "red", "cloth" } },
+	LotsDaughter1 = { tunic = "yellow", mantle = "indigo", skin = "skin4", woman = true, scale = 0.94, bands = { "red", "cloth" } },
+	LotsDaughter2 = { tunic = "bluePale", mantle = "yellow", skin = "skin4", woman = true, scale = 0.9, bands = { "indigo" } },
+	SonInLaw1 = { tunic = "indigo", mantle = "yellow", skin = "skin4", beard = "hair", bands = { "red", "yellow", "red" }, scarf = "red" },
+	SonInLaw2 = { tunic = "redPale", mantle = "doorBlue", skin = "skin5", beard = "hairLight", bands = { "cloth", "indigo" } },
 	-- Genesis 21-22. Nothing says how old Isaac was on the mountain; "the lad" is
 	-- drawn as a youth, smaller than his father.
 	Abraham = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "cloth" },
@@ -237,6 +252,9 @@ function Folk.draw(kit: any, who: string)
 		ball({ 0.095, 0.12, 0.1 }, { side * 0.3, 0.8, 0.12 }, skin)
 		if side == 1 and it.holds == "staff" then
 			rod({ 0.3, 0.02, 0.16 }, { 0.3, 1.62, 0.12 }, 0.024, "wood", true)
+		elseif side == 1 and it.holds == "spear" then
+			rod({ 0.3, 0.1, 0.16 }, { 0.3, 1.74, 0.12 }, 0.02, "wood", true)
+			ball({ 0.07, 0.24, 0.03 }, { 0.3, 1.82, 0.12 }, "brickFired") -- a bronze point
 		elseif side == 1 and it.holds == "stick" then
 			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
 		end
@@ -328,6 +346,13 @@ function Folk.draw(kit: any, who: string)
 	else
 		ball({ 0.385 * big, 0.27 * big, 0.375 * big }, { 0, 1.7, -0.035 }, it.scarf or hair)
 		ball({ 0.34, 0.36, 0.18 }, { 0, 1.55, -0.11 }, it.scarf or hair)
+	end
+	if it.hood then -- a mantle drawn over the head, so the face is in its shade
+		ball({ 0.44, 0.34, 0.44 }, { 0, 1.72, 0.01 }, it.scarf or "cloth")
+		ball({ 0.4, 0.46, 0.22 }, { 0, 1.5, -0.12 }, it.scarf or "cloth")
+		for _, side in { -1, 1 } do
+			ball({ 0.11, 0.44, 0.28 }, { side * 0.18, 1.52, 0.03 }, it.scarf or "cloth")
+		end
 	end
 	if it.vail then
 		ball({ 0.3, 0.26, 0.1 }, { 0, 1.5, 0.15 }, "cloth")
