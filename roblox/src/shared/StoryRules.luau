@@ -24,6 +24,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep14") :: any,
 	require("./Episodes/Ep16") :: any, -- 15, the book of Job, is not written yet
 	require("./Episodes/Ep17") :: any,
+	require("./Episodes/Ep18") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
 
@@ -265,6 +266,17 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 			end
 			table.insert(acted, steps)
 		end
+		local edges = {} -- a boundary tells when the player comes up to it
+		if staged.bound then
+			edges["edge:" .. staged.bound.id] = true
+		end
+		for _, steps in acted do
+			for _, step in steps do
+				if step.kind == "bound" and step.bound then
+					edges["edge:" .. step.bound.id] = true
+				end
+			end
+		end
 		for _, steps in acted do
 			for _, step in steps do
 				if not Rules.KINDS[step.kind] then
@@ -284,7 +296,7 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 						problem("cannot be done: " .. part.text)
 					end
 					for _, event in possible do
-						if not events[event] and not (part.near and string.find(event, "^near:")) then
+						if not events[event] and not edges[event] and not (part.near and string.find(event, "^near:")) then
 							problem("nothing sends " .. event)
 						end
 					end

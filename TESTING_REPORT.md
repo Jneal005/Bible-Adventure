@@ -450,4 +450,24 @@ Run by Claude in J's open Studio. The code was put into a running play session o
 | Coming near a dark boundary | Watched in Studio | Passed: dim, then all black at the line |
 | All 20 test files, with the new crowd.test.luau | Script | Passed |
 
-**Not tested:** the server's own check of a boundary, the pillar leading the player, a phone, an Xbox. The first two come with episodes 18 and 19.
+**Not tested:** the pillar leading the player (comes with episode 19), a phone, an Xbox. The server's own check of a boundary was played in episode 18.
+
+## 2026-12-19, Episode 18 "Let my people go" on Roblox
+
+Played in Studio by a script that jumps to parts of a scene. Not every verse was shown on screen.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Court, stubble, bricks, the officers, the people not listening (EXO 5:1-6:9) | Played by a script | Passed |
+| The rods and serpents (EXO 7:10-12) | Played by a script | Passed, after fixing people who vanished when a serpent joined them |
+| The red river, digging, frogs, lice | Played by a script | Passed |
+| Flies and the border: the player is turned back | Played by a script | Passed |
+| Cattle under a roof, then hail | Played by a script | Passed, after moving the cattle out of the crops |
+| Locusts, then darkness at the border | Played by a script | Passed, after making the land beyond fully black |
+| The lamb, the supper, the door, midnight in the house | Played by a script | Passed, after moving the father and taking away a floating staff |
+| Packing, asking the neighbours, the night march, the reflection | Played by a script | Passed; about 34 to 50 frames a second on this laptop |
+| All 20 test files | Script | Passed |
+| Raking the frogs, counting the animals, a lamb with a blemish, the new colours of locusts and fire | Played by a script | Passed |
+| Episode 17 again: the family on the donkey while Moses stands by | Played by a script | Passed, after the fix |
+
+**Not tested:** real keys, controller or touch; sound; a phone; Xbox; the whole episode in one sitting; the walk to the stones after the hail and after the locusts; the magicians leaving (EXO 9:11); the hearth fire after its last change; the stray goats and the serpent of episode 17 after the fix.

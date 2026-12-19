@@ -58,6 +58,12 @@ function act.face(view)
 	Troupe.face(view.at)
 end
 function act.people(view) -- "afresh": time has passed, and all are at their own places
+	if view.add then -- these join whoever is here
+		for _, one in view.cast do
+			Troupe.bring(one)
+		end
+		return
+	end
 	Troupe.set(view.cast, view.afresh)
 end
 function act.confuse()

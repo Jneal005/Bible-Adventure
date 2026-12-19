@@ -183,7 +183,7 @@ return {
 		rise = true,
 		hold = true,
 		around = "flock",
-		show = { "goshen_tents", "goshen_fires" },
+		show = { "goshen_tents", "goshen_fires", "bondage_straw", "bondage_barley" },
 		cast = FILLED,
 		when = {
 			["EXO 1:1"] = { look(G, 14, -6, 1.6, 12, 4) },
@@ -240,7 +240,7 @@ return {
 		rise = true,
 		light = "night",
 		around = "camp",
-		show = { "bondage_lamps" },
+		show = { "bondage_lamps", "bondage_straw", "bondage_barley" },
 		cast = with(
 			one(B, "HebWoman1", "mother", { -9.4, 15.8 }, { face = { -10, 17.4 } }),
 			one(B, "HebMan1", "father", { -14.6, 15.6 }, { face = { -10, 17.4 } })
@@ -275,6 +275,7 @@ return {
 
 	s3_basket = {
 		place = "lanedawn",
+		show = { "bondage_straw", "bondage_barley" },
 		as = CHILD,
 		small = SMALL,
 		wear = "own",
@@ -365,6 +366,7 @@ return {
 
 	s4_moses = {
 		place = "brickpath",
+		show = { "bondage_straw", "bondage_barley" },
 		as = GROWN,
 		wear = "own",
 		land = B,
@@ -436,7 +438,7 @@ return {
 		rise = true,
 		light = "night",
 		around = "camp",
-		show = { "bondage_fire", "bondage_lamps" },
+		show = { "bondage_fire", "bondage_lamps", "bondage_straw", "bondage_barley" },
 		cast = ROUND,
 		when = {
 			["EXO 2:23"] = { look(B, F[1], F[2], 1, 12, 3) },

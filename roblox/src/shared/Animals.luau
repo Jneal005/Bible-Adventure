@@ -40,6 +40,7 @@ Animals.KINDS = {
 	cameldamsel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	camelrachel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 }, -- "upon camels" (GEN 31:17)
 	camelleah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
+	frog = { speed = 0.5, room = 1.6, graze = 0, long = 0.3, stride = 0.3 }, -- EXO 8:6
 	serpentrod = { speed = 0.5, room = 1, graze = 0, long = 1.2, stride = 0.5 }, -- EXO 4:3
 	donkeyfamily = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 }, -- EXO 4:20
 	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
@@ -265,7 +266,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonkin" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonkin" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -401,6 +402,18 @@ function draw.donkeyfamily(kit, part)
 	rider(0, 1.36, -0.08, 1, "redPale", "indigo")
 	rider(0.02, 1.34, 0.34, 0.56, "woolLight")
 	rider(0.02, 1.34, -0.44, 0.66, "bluePale")
+end
+
+function draw.frog(kit, part)
+	legs(kit, part, { leg = 0.05, w = 0.2, h = 0.05, l = 0.2, r = 0.03, color = "reed", foot = "leafDark" })
+	part("body")
+	kit.ball({ 0.28, 0.2, 0.32 }, { 0, 0.13, 0 }, "reed")
+	kit.ball({ 0.2, 0.12, 0.24 }, { 0, 0.08, 0.04 }, "grassLight")
+	part("head", { 0, 0.16, 0.1 })
+	for _, side in { -0.07, 0.07 } do
+		kit.ball({ 0.09, 0.09, 0.09 }, { side, 0.23, 0.1 }, "yellow")
+		kit.ball({ 0.04, 0.05, 0.03 }, { side, 0.235, 0.145 }, "hoof")
+	end
 end
 
 -- EXO 4:3, "it became a serpent": a long one, lying in bends with its head up.

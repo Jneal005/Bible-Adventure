@@ -40,7 +40,7 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 - Episodes 4 (Two brothers), 5 (The ark) and 6 (The tower): built, tested and played in Studio. They follow on from Genesis 1-3 at the story stone, and each scene is a save point. Waiting for J to review; not published.
 
 ## Exodus
-- Scripts for episodes 16 to 22 are in the game's content. Episodes 16 (Bricks without straw) and 17 (The burning bush) are built, tested and played by script in Studio. Waiting for J to review; not published. Episode 15 (Job) is not written yet.
+- Scripts for episodes 16 to 22 are in the game's content. Episodes 16 (Bricks without straw), 17 (The burning bush) and 18 (Let my people go) are built, tested and played by script in Studio. Waiting for J to review; not published. Episode 15 (Job) is not written yet.
 - The crowd, the pillar of cloud and fire and the boundary are built. Next: episodes 18 to 22.
 
 ## Genesis 12-50

@@ -201,3 +201,13 @@
 | 2026-12-19 | The pillar is only cloud or fire, with no figure or face in it | God is never drawn; EXO 13:21 |
 | 2026-12-19 | Boundaries are unseen walls on the player's screen, and the server checks them too and says why they cannot go on | EXO 10:23, EXO 19:12 |
 | 2026-12-19 | Verses are kept in one script for each book | Roblox refuses a script of 200,000 characters or more |
+| 2026-12-19 | Episode 18: the player is an added young brick-maker of the same family, born later | Moses was fourscore years old (EXO 7:7), so the child of episode 16 would be old by then |
+| 2026-12-19 | Episode 18: Pharaoh's court is only watched, and a message says the player is not there | No Israelite child stood in the court |
+| 2026-12-19 | Episode 18: the player never causes a plague. They live through each one and help | The signs are God's, by Moses and Aaron |
+| 2026-12-19 | Episode 18: the beating of the officers is hidden by a ring of men and the father turning the player away | EXO 5:14; all ages, no violence shown |
+| 2026-12-19 | Episode 18: water, frogs and lice also reach the family; from the flies on, the border stones divide | The text names the division first at EXO 8:22. It does not say whether the first three reached Goshen, so this is a guess for J to review |
+| 2026-12-19 | Episode 18: the darkness is a solid black beyond the border stones | EXO 10:21-23: no one saw another, but Israel had light |
+| 2026-12-19 | Episode 18: the lamb is chosen by the player; its death is told in one line and never shown | EXO 12:5-6; all ages |
+| 2026-12-19 | Episode 18: at midnight the player is inside a shut house. There is silence, then a far cry | EXO 12:22, 12:29-30. The deaths are never shown |
+| 2026-12-19 | Episode 18: EXO 6:14-30 and 12:43-51 are left out | As in the approved script plan; the omission is listed in the content |
+| 2026-12-19 | Episode 18: added: the border stones, the message, the neighbour with cattle | Labelled as added in the game |

@@ -29,3 +29,6 @@
 | Episode 16: the basket is larger than a real one for a baby would be | Small | Kept big so it is seen from the reeds; change if J wants |
 | Episode 17: played with scripted steps on keyboard layout only, not with a real controller, touch or an Xbox | Same shared controls as before, so the risk is small | J to try it |
 | Episode 17: the fire in the bush makes no sound | Small | Look for a free recording |
+| Episode 18: played with scripted steps only, not with a real controller, touch or an Xbox | Same shared controls as before | J to try it |
+| Episode 18: the frogs, flies, locusts and hail make no sound of their own; only thunder is heard | Small | Look for free recordings |
+| Episode 18: in the night march, people in the crowd can walk very close to the camera | Small | Widen the path if it bothers J |

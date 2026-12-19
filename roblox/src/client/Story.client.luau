@@ -222,18 +222,49 @@ local function parted(text: string, from: number): (string, string)
 	return string.sub(text, 1, at - 2), string.sub(text, at)
 end
 
+-- What a verse shows bit by bit. If the player goes on before it is finished, the
+-- rest of it happens at once, except for turning the eyes and sounds.
+local HOLDS = { go = true, people = true, hear = true }
+local EYES = { look = true, hear = true, shake = true }
+local pending: { { view: any, done: boolean } } = {}
+local function catchUp()
+	local list = pending
+	pending = {}
+	for _, entry in list do
+		if not entry.done then
+			entry.done = true
+			if not EYES[entry.view.cue] then
+				show.cue(entry.view)
+			end
+		end
+	end
+end
+
 function show.verse(view)
 	local speaker = view.speaker
 	shine(speaker ~= nil and not plain and not World.dark() and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
 	local text = Verses.find(view.ref) :: string
 	if view.after and view.after[1] then -- a list of things to see, each in its time
 		local here = scenes
+		local offset = 0 -- a pause, or a step that takes some seconds, holds back what follows it
 		for _, one in view.after do
-			task.delay(one.wait or 1.2, function()
-				if scenes == here then -- the story has not gone on to another scene
+			if one.kind == "pause" then
+				offset += one.seconds
+				continue
+			end
+			local entry = { view = one, done = false }
+			if offset > 0 then
+				table.insert(pending, entry)
+			end
+			task.delay((one.wait or 1.2) + offset, function()
+				if scenes == here and not entry.done then -- the story has not gone on to another scene
+					entry.done = true
 					show.cue(one)
 				end
 			end)
+			if HOLDS[one.cue] then
+				offset += one.seconds or 0
+			end
 		end
 	elseif view.after then -- what the verse tells follows once it is on the screen
 		task.delay(1.2, function()
@@ -524,5 +555,10 @@ function show.over()
 end
 
 remote.OnClientEvent:Connect(function(view: any)
+	if view.kind == "scene" or view.kind == "over" then
+		pending = {}
+	else
+		catchUp()
+	end
 	show[view.kind](view)
 end)

@@ -108,7 +108,67 @@ local function drove(land: string, who: string, id: string, at: { number }, coun
 	return list
 end
 
+-- Where the eyes turn, who goes where, and what changes.
+local function look(land: string, x: number, z: number, high: number?, aside: number?, seconds: number?): any
+	return cue("look", { aside = aside or 12, at = { x, z }, high = high or 1.2, land = land, seconds = seconds or 2 })
+end
+local function go(id: string, path: { { number } }, pace: number?, more: any?): any
+	local made = cue("go", { id = id, path = path, pace = pace or 1.4 })
+	for key, value in more or {} do
+		made[key] = value
+	end
+	return made
+end
+local function walks(land: string, who: string, id: string, from: { number }, path: { { number } }, pace: number?, more: any?): any
+	local made = one(land, who, id, from, { path = path, pace = pace or 1.2 })
+	for key, value in more or {} do
+		made[key] = value
+	end
+	return made
+end
+local function change(id: string, who: string): any
+	return cue("change", { id = id, who = who })
+end
+local function show(set: string, fade: number?): any
+	return cue("show", { set = set, fade = fade or 0.4 })
+end
+local function hide(set: string, fade: number?): any
+	return cue("hide", { set = set, fade = fade })
+end
+local function hold(on: boolean): any
+	return { kind = "hold", on = on }
+end
+local function bound(it: any?): any
+	return { kind = "bound", bound = it }
+end
+-- To another time or place behind a moment of darkness. With "own" the player is
+-- there, in their own clothes; without it they only watch. "more" is whatever
+-- else changes in the dark.
+local function cut(cast: { any }, place: string, own: boolean, light: string?, around: string, more: { any }?): { any }
+	return steps(
+		cue("sleep", { seconds = 1.6 }),
+		{ kind = "wear", wear = if own then "own" else nil },
+		hold(false),
+		cue("people", { cast = cast, afresh = true }),
+		more or {},
+		{ kind = "travel", place = place },
+		cue("light", { light = light, fade = 0.5, seconds = 0.6 }),
+		cue("around", { around = around }),
+		hold(not own),
+		cue("wake", { seconds = 2 })
+	)
+end
+
 return {
+	look = look,
+	go = go,
+	walks = walks,
+	change = change,
+	show = show,
+	hide = hide,
+	hold = hold,
+	bound = bound,
+	cut = cut,
 	cue = cue,
 	pause = pause,
 	steps = steps,

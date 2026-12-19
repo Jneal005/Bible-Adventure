@@ -17,6 +17,9 @@
 - New: a bush with leaping fire that never burns up, bare feet, a hand that turns white and is whole again, a serpent, and a donkey that carries Moses' wife and sons.
 - Changed: the red mountains are broken ridges now. They looked like pyramids.
 - New, for episodes 18 to 22: great crowds with flocks and herds that march, shout and bow; a pillar of cloud and of fire; and lines the player cannot cross.
+- New: episode 18, "Let my people go" (Exodus 5:1-6:13 and 7:1-12:42). You are a young brick-maker of the same family, years later. You gather stubble for bricks whose count cannot be met, dig for water by the red river, chase frogs out of the oven, carry a message to the border where the flies stop, lead a neighbour's cattle under a roof before the hail, and reach the edge of the darkness. You choose the lamb, make the meal, strike the door posts and go in. Then you pack in haste and walk out of Egypt in a torchlit crowd.
+- Fixed: people vanished when somebody new joined a scene (this also affected episode 17).
+- Fixed: a pause between two things in a verse did nothing. If the player reads on quickly, the rest now happens at once.
 - New: a Hebrew village with its brick yard, a treasure city half built, the river's reeds, and Midian with red desert mountains, a well and Reuel's camp.
 - New: the player can be as small as a child.
 - Fixed: the verses no longer fit in one Roblox script (the limit is 200,000 characters), so each book now has its own.

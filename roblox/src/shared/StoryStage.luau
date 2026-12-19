@@ -512,6 +512,7 @@ Stage.SCENES = {
 	ep14_bread_for_the_world = require("./Stages/Ep14") :: any,
 	ep16_bricks_without_straw = require("./Stages/Ep16") :: any,
 	ep17_the_burning_bush = require("./Stages/Ep17") :: any,
+	ep18_let_my_people_go = require("./Stages/Ep18") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

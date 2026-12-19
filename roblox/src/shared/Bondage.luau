@@ -10,6 +10,7 @@ local Camp = require("./Camp")
 local EdenPlants = require("./EdenPlants")
 local Houses = require("./Houses")
 local Nile = require("./Nile")
+local Plagues = require("./Plagues")
 local Shapes = require("./Shapes")
 
 local Land = {}
@@ -178,6 +179,17 @@ Land.SETS = {
 	end },
 } :: { [string]: any }
 
+-- What EXO 5-12 brings.
+for name, place in Plagues.PLACES do
+	(Land.PLACES :: any)[name] = place
+end
+for _, spot in Plagues.SPOTS do
+	table.insert(Land.SPOTS, spot)
+end
+for name, set in Plagues.sets(Land.height, Land.HOUSES, shore) do
+	Land.SETS[name] = set
+end
+
 function Land.build(): { any }
 	local kit = Shapes()
 	local ox, oz = Land.ORIGIN[1], Land.ORIGIN[2]
@@ -229,15 +241,6 @@ function Land.build(): { any }
 			kit.rod({ -1.4 + k * 0.2, 0.13, math.sin(k) * 1.1 }, { -1.1 + k * 0.2, 0.15, math.cos(k * 2) * 1.3 }, 0.022, "straw", true)
 		end
 	end)
-	for n, at in { { -24, -36.6, 1.5 }, { -26.6, -34.6, 1.1 }, { -23.4, -39.2, 1.2 } } do
-		start("Straw" .. n, at[1], at[2])
-		local s = at[3]
-		kit.ball({ 2.4 * s, 1.3 * s, 2 * s }, { 0, 0.35, 0 }, "straw")
-		kit.ball({ 1.4 * s, 1 * s, 1.3 * s }, { 0.9 * s, 0.25, 0.4 }, "barley")
-		for k = 0, 8 do
-			kit.rod({ math.cos(k * 2.4) * s, 0.05, math.sin(k * 2.4) * s * 1.1 }, { math.cos(k * 2.4 + 0.5) * s * 1.4, 0.08, math.sin(k * 2.4 + 0.5) * s * 1.4 }, 0.02, "straw", true)
-		end
-	end
 	local function mould(x: number, z: number)
 		for _, side in { -1, 1 } do
 			kit.add("Block", { 1.3, 0.16, 0.07 }, { x, 0.1, z + side * 0.24 }, "timber")
@@ -338,14 +341,6 @@ function Land.build(): { any }
 		start("Border", Land.BORDER, -16 + k * 8.4)
 		kit.ball({ 0.7, 1.5, 0.5 }, { 0, 0.5, 0 }, if k % 2 == 0 then "stone" else "stoneDark")
 	end
-	for row = 0, 6 do
-		for k = 0, 16 do
-			local x, z = -40 - k * 2.3, -14 + row * 12
-			start("Barley" .. row % 4, x, z)
-			kit.add("Block", { 2.3, 0.9, 5 }, { 0, 0.45, 0 }, if row % 2 == 0 then "barleyGreen" else "straw")
-			kit.ball({ 2.3, 0.4, 5 }, { 0.1 * kit.uneven(k + row), 0.95, 0 }, if row % 2 == 0 then "grassLight" else "barley")
-		end
-	end
 	for k = 0, 3 do
 		start("White" .. k, -82 + 5 * (k % 2), -8 + k * 18, Land.height(-80, -8 + k * 18) - 0.05)
 		kit.add("Block", { 7, 3.4, 6 }, { 0, 1.7, 0 }, "lime", { collide = true })
@@ -431,6 +426,9 @@ function Land.build(): { any }
 			kit.ball({ 8, 5, 10 }, { side * (114 + 6 * (i % 2)), 3, -140 + i * 28 }, if i % 2 == 0 then "leafDark" else "palmLeaf")
 		end
 	end
+
+	start("Room", Plagues.ROOM[1], Plagues.ROOM[2])
+	Plagues.room(kit)
 
 	start("Return", 4, 8)
 	kit.add("Block", { 0.9, 1.0, 0.5 }, { 0, 0.45, 0 }, "stoneDark", { name = "LandReturn", collide = true })

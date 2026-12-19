@@ -16,11 +16,30 @@ local fillGround = require(script.Parent:WaitForChild("FillGround"))
 local S = Layout.STUDS_PER_METRE
 
 local GLOWS = { Fire = 14, Lamp = 12, Kiln = 16 } -- how far each throws light, in metres
+-- Unseen boxes that swarms, hail and fire come from (Plagues).
+local FROM_AIR = {
+	Swarm = { rate = 260, size = 0.34, life = 2.4, speed = 9, spread = 180 },
+	Locusts = { rate = 500, size = 1.1, life = 4, speed = 14, spread = 180 },
+	Hailfall = { rate = 420, size = 0.55, life = 1.1, speed = 70, spread = 4, bright = 0.4 },
+	Firefall = { rate = 150, size = 2.4, life = 1.1, speed = 70, spread = 6, bright = 1 },
+}
 local function finish(model: Instance)
 	for _, part in model:GetDescendants() do
 		if part:IsA("BasePart") then
 			local glow = GLOWS[part.Name]
-			if glow then
+			local air = FROM_AIR[part.Name]
+			if air then
+				part.Transparency, part.CanCollide, part.CastShadow = 1, false, false
+				local emitter = Instance.new("ParticleEmitter")
+				emitter.Texture = "rbxasset://textures/particles/smoke_main.dds"
+				emitter.Color = ColorSequence.new(part.Color)
+				emitter.Rate, emitter.Speed, emitter.Lifetime = air.rate, NumberRange.new(air.speed * 0.6, air.speed), NumberRange.new(air.life)
+				emitter.Size, emitter.Transparency = NumberSequence.new(air.size), NumberSequence.new(0)
+				emitter.SpreadAngle = Vector2.new(air.spread, air.spread)
+				emitter.EmissionDirection = Enum.NormalId.Bottom
+				emitter.LightEmission, emitter.LightInfluence = air.bright or 0, if air.bright then 0 else 1
+				emitter.Parent = part
+			elseif glow then
 				part.Material, part.CastShadow = Enum.Material.SmoothPlastic, false
 				if part:GetAttribute("Light") == nil and not (part.Parent :: Instance):FindFirstChild("Glow") then
 					local light = Instance.new("PointLight")

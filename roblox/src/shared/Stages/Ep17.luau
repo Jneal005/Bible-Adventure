@@ -43,14 +43,14 @@ local HOME = with(
 )
 local SETTING_OUT = with(
 	HOME,
-	one(M, "MosesMidian", "moses", { -41, 44 }, { face = { -46, 46 }, says = says("Keep them close to you. They know your step.") }),
+	one(M, "MosesOld", "moses", { -41, 44 }, { face = { -46, 46 }, says = says("Keep them close to you. They know your step.") }),
 	flock(M, "sheep", "flocka", { -38, 53 }, 8),
 	flock(M, "goat", "flockb", { -36, 50 }, 3)
 )
 local AT_REST = with(flock(M, "sheep", "flocka", { 8, -12 }, 8), flock(M, "goat", "flockb", { 12, -8 }, 5))
 local GOING = with(
 	one(M, "Reuel", "jethro", { -50.6, 50.6 }, { face = { -46.6, 49 } }),
-	one(M, "MosesMidian", "moses", { -47.6, 49.4 }, { face = { -50.6, 50.6 } }),
+	one(M, "MosesOld", "moses", { -47.6, 49.4 }, { face = { -50.6, 50.6 } }),
 	one(M, "Zipporah", "zipporah", { -51, 46.8 }, { face = { -47, 46 } }),
 	one(M, "HebBoy", "son1", { -50, 46 }, { face = { -46, 46 } }), -- "his sons" (EXO 4:20)
 	one(M, "MosesSmall", "son2", { -50.4, 45 }, { face = { -46, 46 } }),
@@ -58,7 +58,7 @@ local GOING = with(
 	flock(M, "sheep", "flocka", { -36, 56 }, 5)
 )
 local MEETING = with( -- EXO 4:27
-	one(M, "MosesMidian", "moses", { 21.4, -23 }, { face = { 30, -30 } }),
+	one(M, "MosesOld", "moses", { 21.4, -23 }, { face = { 30, -30 } }),
 	one(M, "donkeyfamily", "donkey1", { 16, -15 }, { graze = true }),
 	one(M, "Aaron", "aaron", { 33, -33 }, { path = { { 22.6, -24.2 } }, pace = 1.7, face = { 21.4, -23 } })
 )
@@ -69,7 +69,7 @@ end
 local GATHERED = with(
 	ELDERS,
 	one(B, "Aaron", "aaron", { -0.2, 16.8 }, { face = { 1, 21 } }),
-	one(B, "MosesMidian", "moses", { 1.6, 16.2 }, { face = { 1, 21 } })
+	one(B, "MosesOld", "moses", { 1.6, 16.2 }, { face = { 1, 21 } })
 )
 
 return {
@@ -97,7 +97,7 @@ return {
 				goal("Where there is grass", nil, { walkTo("Lead the flock out across the desert after Moses, to the rock pool", "rockpool", M, { 0, -6 }, 5) }),
 				cue("settle", { at = { 6, -12 }, room = 4 }),
 				goal("Water", { "rockpool" }, { part("Clear the stones out of the pool, so that they can drink", "do:poolclear") }),
-				cue("people", { cast = with(one(M, "goat", "stray1", { 30, -8 }, { graze = true }), one(M, "goat", "stray2", { 9, -33 }, { graze = true })) }),
+				cue("people", { cast = with(one(M, "goat", "stray1", { 30, -8 }, { graze = true }), one(M, "goat", "stray2", { 9, -33 }, { graze = true })), add = true }),
 				message("Two are missing", "Two of the goats have gone up among the rocks, as goats do."),
 				goal("Off the cliffs", { "strays" }, { all("Find both goats and turn them back", { "do:strayeast", "do:straynorth" }) }),
 				cue("follow", { id = "stray", group = true }),
@@ -200,7 +200,7 @@ return {
 			["EXO 4:4"] = steps(
 				goal("As you were told", { "rodcast" }, { part("Cast the rod on the ground", "do:rodcast") }),
 				wear({ unshod = true }, "none"),
-				cue("people", { cast = with(one(M, "serpentrod", "serpent", Midian.ROD, { face = { HOLY[1], HOLY[2] } })) }),
+				cue("people", { cast = with(one(M, "serpentrod", "serpent", Midian.ROD, { face = { HOLY[1], HOLY[2] } })), add = true }),
 				look(M, Midian.ROD[1], Midian.ROD[2], 0.2, 14, 1.2),
 				hold(false),
 				goal("Away from it", nil, { walkTo("Get back from it", "rodflee", M, { 37, -33 }, 2.6) })
@@ -243,7 +243,8 @@ return {
 		when = {
 			["EXO 4:18"] = { look(M, -49, 50, 1.3, 12, 3) },
 			["EXO 4:20"] = {
-				cue("people", { cast = { one(M, "donkeyfamily", "donkey1", { -42.4, 42.4 }, { face = { -40, 40 } }), one(M, "MosesMidian", "moses", { -40.6, 43.8 }, { face = { -40, 40 } }) } }),
+				change("donkey1", "donkeyfamily"),
+				go("moses", { { -40.6, 43.8 } }, 2, { face = { -38, 40 } }),
 				go("zipporah", { { -51, 46.8 } }, 1, { gone = true }),
 				go("son", { { -50, 46 } }, 1, { group = true, gone = true, apart = 0 }),
 				look(M, -42.4, 42.4, 1.2, 12, 2),
@@ -276,7 +277,7 @@ return {
 				message("At the mountain", "You are not there. This is what was told afterward."),
 				pause(4)
 			),
-			["EXO 4:29"] = scene(GATHERED, "eldersmeet", "evening", "hush"),
+			["EXO 4:29"] = steps(cue("show", { set = "bondage_barley" }), scene(GATHERED, "eldersmeet", "evening", "hush")),
 		},
 		beats = {
 			[2] = steps(pause(1)),
