@@ -19,6 +19,12 @@ _Last updated: 2026-12-19_
 ## Garden of Eden (Phase 5, started early)
 Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and pass their tests. Seen and played on screen on 2026-12-18; J still has to approve it before Phase 6. See [docs/EDEN.md](docs/EDEN.md).
 
+## Action skills (Phase 7, started early)
+- J asked for the next part while their playtest of Genesis 1-3 waits (2026-12-19). Rules, practice ground, controls and screens are written in `roblox/src/shared/Action`, `Practice.server`, `Practice.client` and `ActionPose`.
+- Switched off by `PracticeGround.ON = false`, so the scripts stop at once and nothing is built. A test fails if it is on.
+- Checked so far: logic tests, and that the scripts compile. **Not yet seen or played in Studio**: the look, poses, keys, pool water, speed and feel are all unproven.
+- Next: after J has published Genesis 1-3, switch it on in Studio only, play it, and fix what that shows.
+
 ## Genesis 1-3 story (Phase 6)
 - Episode 2, The garden (Genesis 2:4-25), and episode 3, The fall (Genesis 3): built. Claude played both in Studio on 2026-12-19, skipping the long walks and some of the digging by script.
 - Episode 1 (Genesis 1:1-2:3), Let there be light: built. Claude played all seven days in Studio on 2026-12-19 with real keys. The three openings in the clouds and following the flock were passed by script. Until then the misty ground of Genesis 2:5-6 is read on a black screen.

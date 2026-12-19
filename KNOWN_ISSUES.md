@@ -17,3 +17,5 @@
 | Camera can clip into large trees' leaves | Minor visual | Revisit with real models in Phase 3 |
 | The garden runs at 25 to 30 fps on J's PC with the processor fully busy. Switching off trees, animals or shadows made little difference | Below 60 fps there | Measure on a quiet PC before adding more |
 | The river sounds load but have not been listened to | Volume may need changing | Listen |
+| Practice ground: difficulty and accessibility choices are not saved between visits | Chosen again each time | Add to the save once J likes them |
+| Practice ground: players move their own characters, as Roblox does, so the server does not yet check for impossible speed | A cheater could outrun animals; health, strength and blows stay with the server | Before it is used in an episode |

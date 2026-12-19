@@ -106,6 +106,7 @@ local Palette = {
 	abyss = "#0d1622", -- "darkness was upon the face of the deep"
 	sea = "#3f93b5",
 	-- Practice ground
+	water = "#6fa9b8",
 	wolf = "#7d7a78",
 	wolfLight = "#b9b2a8",
 	boar = "#6b4f3f",

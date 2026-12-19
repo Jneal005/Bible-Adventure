@@ -1,6 +1,7 @@
 # Changelog
 
 ## Phase 7 (in progress, not in the game yet)
+- A practice ground with straw posts, a wolf, a boar, a bear and a lion, tall grass, a pool, a rock to climb, ledges, dangers of the land and a companion. Switched off (PracticeGround.ON), and never built or played in Studio so far.
 - Rules for strength, staff blows, guarding, rolling, wild animals, hiding, climbing, swimming, dangers of the land, a companion, four levels of difficulty and accessibility choices.
 
 ## Roblox 0.2.0 (in progress), Phase 2: Core gameplay systems

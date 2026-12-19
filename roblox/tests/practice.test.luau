@@ -3,6 +3,7 @@
 -- Run from the repo root: luau roblox/tests/practice.test.luau
 local Ground = require("../src/shared/Action/PracticeGround")
 local Sim = require("../src/shared/Action/PracticeSim")
+local Scene = require("../src/shared/Action/PracticeScene")
 local Beasts = require("../src/shared/Action/Beasts")
 local Hazard = require("../src/shared/Action/HazardRules")
 local Shapes = require("../src/shared/Shapes")
@@ -274,6 +275,34 @@ test("each animal can be drawn, light enough and on the ground", function()
 			assert(s.position[2] > -0.05 and s.position[2] < 2, kind)
 		end
 	end
+end)
+
+test("the scene is light enough, inside its edge, and leaves the ways clear", function()
+	local specs = Scene.build(Ground.ORIGIN[1], Ground.ORIGIN[2])
+	assert(#specs > 300 and #specs < 2600, "parts: " .. #specs)
+	local outlined, count, prompt = {}, 0, false
+	for _, s in specs do
+		Palette.rgb(s.color)
+		local x, z = s.position[1] - Ground.ORIGIN[1], s.position[3] - Ground.ORIGIN[2]
+		assert(math.max(math.abs(x), math.abs(z)) < Ground.HALF + 8, s.name)
+		prompt = prompt or s.name == "SpringPrompt"
+		if not outlined[s.group] and s.group ~= "Grass" and not s.hidden then
+			outlined[s.group] = true
+			count += 1
+		end
+		if s.collide then -- nothing solid where a player wakes or an animal lives
+			local function clear(at: { number }, room: number)
+				local dx = math.max(0, math.abs(x - at[1]) - s.size[1] / 2)
+				local dz = math.max(0, math.abs(z - at[2]) - s.size[3] / 2)
+				assert(math.max(dx, dz) >= room, s.name)
+			end
+			clear(Ground.SPAWN, 1)
+			for _, it in Ground.BEASTS do
+				clear(it.at, 2)
+			end
+		end
+	end
+	assert(prompt and count <= 8, "outlines " .. count)
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))
