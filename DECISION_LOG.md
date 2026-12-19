@@ -59,6 +59,10 @@
 | 2026-12-18 | No purple in the maker | True purple came from sea snails and was a rare luxury |
 | 2026-12-18 | Stories change a player's look with `Appearance.cast(player, name, look)`; it is never saved | The player's own look always comes back |
 | 2026-12-18 | Game title: "Bible: The Game"; goal: fun while learning about the LORD | J named it |
+| 2026-12-19 | Phase 7 begins while J's playtest of Genesis 1-3 is still to come | J: "Until I come to test it can you begin on the next part please?" |
+| 2026-12-19 | The action rules live in their own folder (shared/Action) and nothing in Genesis 1-3 uses them; a test checks the story steps for action words | No conflict is recorded there |
+| 2026-12-19 | Wild animals warn before they charge, stop if you back away, and are driven off, never killed. No blood. With no health left you wake at a safe place | All ages. An episode where the text records a killing will be staged for itself, with its verse |
+| 2026-12-19 | Four levels, from "Story: nothing can hurt you" to "Bold". New players start on Gentle | Everyone can reach the story |
 | 2026-12-19 | In Genesis 1 each change in the world waits for its verse, and a test checks the order. The world is drawn on each player's own screen | The witness causes nothing; each player watches at their own pace |
 | 2026-12-19 | Most clouds drift off as the waters are gathered, and the sea hides the land until GEN 1:9 | So the lights of the fourth day can be seen, and nothing shows before its verse. Creative reconstruction |
 | 2026-12-19 | The witness can look round with the arrow keys as well as the mouse | Easier for players who cannot use a mouse |

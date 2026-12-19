@@ -1,5 +1,8 @@
 # Changelog
 
+## Phase 7 (in progress, not in the game yet)
+- Rules for strength, staff blows, guarding, rolling, wild animals, hiding, climbing, swimming, dangers of the land, a companion, four levels of difficulty and accessibility choices.
+
 ## Roblox 0.2.0 (in progress), Phase 2: Core gameplay systems
 - New: press E to draw water at the well or look at the olive trees, with short messages.
 - New: a placeholder villager you can talk to, with answers to choose from.
