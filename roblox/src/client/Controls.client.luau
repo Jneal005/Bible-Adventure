@@ -1,5 +1,5 @@
 --!strict
--- Hold Shift to run (6.5 m/s, as in Phase 1), and a small help panel (H hides it).
+-- Running (6.5 m/s, as in Phase 1), and a small help panel.
 -- Movement, jumping and the camera use Roblox's built-in controls.
 
 local Players = game:GetService("Players")
@@ -8,6 +8,10 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Palette = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Palette"))
 local Layout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TestAreaLayout"))
+
+local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
+local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
 
 local S = Layout.STUDS_PER_METRE
 local WALK, RUN = 3.2 * S, 6.5 * S
@@ -22,8 +26,7 @@ end
 -- Reads the keys rather than tracking presses, so it stays right with two Shift
 -- keys and when Shift is held through a respawn.
 local function updateSpeed()
-	local running = UserInputService:IsKeyDown(Enum.KeyCode.LeftShift)
-		or UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
+	local running = Device.down("run")
 	local h = humanoid()
 	if h then
 		h.WalkSpeed = if running then RUN else WALK
@@ -60,11 +63,11 @@ if player.Character then
 end
 
 -- Help panel
-local Ui = require(script.Parent:WaitForChild("Ui"))
 local HELP_SECONDS = 15 -- then it folds away by itself
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "Help"
+gui.DisplayOrder = 6 -- over the buttons under it on a phone
 gui.ResetOnSpawn = false
 local panel = Instance.new("Frame")
 panel.Position = UDim2.new(0, 16, 0, 16)
@@ -98,19 +101,8 @@ title.TextColor3 = color("red")
 title.Text = "Bible: The Game"
 title.Parent = panel
 
-local rows = {
-	{ "Move", "W A S D" },
-	{ "Run", "Hold Shift" },
-	{ "Jump", "Space" },
-	{ "Camera", "Right-drag / left, right" },
-	{ "Zoom", "Mouse wheel" },
-	{ "Use / talk", "E" },
-	{ "Hold / put away", "R" },
-	{ "Change your look", "C" },
-	{ "Journal", "J" },
-	{ "Hide help", "H" },
-}
-for _, row in rows do
+local lines: { TextLabel } = {}
+for i in Keys.HELP do
 	local label = Instance.new("TextLabel")
 	label.BackgroundTransparency = 1
 	label.Size = UDim2.new(1, 0, 0, 20)
@@ -118,20 +110,20 @@ for _, row in rows do
 	label.TextSize = 15
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.TextColor3 = color("outline")
-	label.Text = row[1] .. "   " .. row[2]
 	label.Parent = panel
+	lines[i] = label
 end
 Ui.fit(panel)
 
 -- What is left when the help is folded away.
-local hint = Instance.new("TextLabel")
+local hint = Instance.new("TextButton")
 hint.Name = "Hint"
 hint.Position = panel.Position
 hint.AutomaticSize = Enum.AutomaticSize.XY
 hint.Font = Enum.Font.GothamMedium
 hint.TextSize = 15
 hint.TextColor3 = color("outline")
-hint.Text = "H   Help"
+Device.name(hint, "help", "Help")
 hint.Visible = false
 Ui.style(hint, 6)
 Ui.fit(hint)
@@ -144,6 +136,9 @@ local function showHelp(on: boolean)
 	Ui.fade(hint, not on)
 end
 local touched = false
+if Device.kind() == "touch" then
+	showHelp(false) -- the left thumb needs the room
+end
 task.delay(HELP_SECONDS, function()
 	if not touched then
 		showHelp(false)
@@ -151,24 +146,27 @@ task.delay(HELP_SECONDS, function()
 end)
 gui.Parent = player:WaitForChild("PlayerGui")
 
-UserInputService.InputBegan:Connect(function(input, processed)
-	if processed then
-		return
-	end
-	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
-		updateSpeed()
-	elseif input.KeyCode == Enum.KeyCode.R then
-		equip:FireServer()
-	elseif input.KeyCode == Enum.KeyCode.H then
-		touched = true
-		showHelp(not helpOpen)
+local function toggleHelp()
+	touched = true
+	showHelp(not helpOpen)
+end
+Device.on("help", toggleHelp)
+hint.Activated:Connect(toggleHelp)
+panel.InputBegan:Connect(function(input)
+	if input.UserInputType == Enum.UserInputType.Touch and helpOpen then
+		toggleHelp()
 	end
 end)
-
-UserInputService.InputEnded:Connect(function(input)
-	if input.KeyCode == Enum.KeyCode.LeftShift or input.KeyCode == Enum.KeyCode.RightShift then
-		updateSpeed()
+Device.on("hold", function()
+	equip:FireServer()
+end)
+Device.on("run", updateSpeed)
+Device.on("run ended", updateSpeed)
+Device.watch(function(kind)
+	for i, row in Keys.help(kind) do
+		lines[i].Text = row[1] .. "   " .. row[2]
 	end
+	updateSpeed()
 end)
 
 -- If the window loses focus while Shift is down, the release may never arrive.

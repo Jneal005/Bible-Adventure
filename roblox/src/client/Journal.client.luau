@@ -4,6 +4,7 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -13,6 +14,7 @@ local Notes = require(Shared:WaitForChild("VerseNotes"))
 local NoteRules = require(Shared:WaitForChild("NoteRules"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
 
 local remotes = ReplicatedStorage:WaitForChild("Remotes")
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -36,9 +38,13 @@ local function button(parent: Instance, name: string, text: string): TextButton
 	return made
 end
 
-local opener = button(gui, "Open", "J   Journal")
-opener.AnchorPoint = Vector2.new(0, 1)
-opener.Position = UDim2.new(0, 16, 1, -58) -- above "Change your look"
+local opener = button(gui, "Open", "Journal")
+Device.name(opener, "journal", "Journal")
+Device.watch(function(kind)
+	local touch = kind == "touch" -- the bottom of the screen is for the thumbs
+	opener.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
+	opener.Position = if touch then UDim2.new(0, 16, 0, 54) else UDim2.new(0, 16, 1, -58) -- above "Change your look"
+end)
 Ui.fit(opener)
 
 local panel = Instance.new("Frame")
@@ -204,6 +210,8 @@ local function show(what: string?)
 		page.CanvasPosition = Vector2.zero
 	end
 	Ui.fade(panel, what ~= nil)
+	Device.focus(if what then close else nil)
+	gui.DisplayOrder = if what then 8 else 3 -- over the buttons at the side
 end
 
 local function toggle()
@@ -211,9 +219,17 @@ local function toggle()
 end
 opener.Activated:Connect(toggle)
 close.Activated:Connect(toggle)
-UserInputService.InputBegan:Connect(function(input, processed)
-	if not processed and input.KeyCode == Enum.KeyCode.J then
-		toggle()
+Device.on("journal", toggle)
+Device.on("back", function()
+	if showing then
+		show(nil)
+	end
+end)
+-- The right stick turns the pages.
+RunService.Heartbeat:Connect(function(dt)
+	if showing and Device.kind() == "pad" then
+		local by = Device.stick(Enum.KeyCode.Thumbstick2).Y
+		page.CanvasPosition = Vector2.new(0, math.max(0, page.CanvasPosition.Y - by * 700 * dt))
 	end
 end)
 

@@ -20,6 +20,7 @@ local Act = require(script.Parent:WaitForChild("Act"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
 local hear = require(script.Parent:WaitForChild("Hear"))
 local Witness = require(script.Parent:WaitForChild("Witness"))
 local World = require(script.Parent:WaitForChild("World"))
@@ -98,7 +99,7 @@ local answer: ((number) -> ())? = nil -- what choosing button n does
 local openedAt = 0
 local turn = 0 -- goes up with every new window
 
-local function addButton(n: number, text: string)
+local function addButton(n: number, text: string, alone: boolean)
 	local button = Instance.new("TextButton")
 	button.Name = "Choice" .. n
 	button.LayoutOrder = 10 + n
@@ -109,7 +110,11 @@ local function addButton(n: number, text: string)
 	button.TextWrapped = true
 	button.TextXAlignment = Enum.TextXAlignment.Left
 	button.TextColor3 = Ui.color("outline")
-	button.Text = text
+	if alone then
+		Device.name(button, "use", text)
+	else
+		button.Text = text
+	end
 	Ui.style(button, 8)
 	button.Activated:Connect(function()
 		if answer and os.clock() - openedAt >= MOMENT then
@@ -126,6 +131,7 @@ local function shut()
 	answer = nil
 	ProximityPromptService.Enabled = true
 	Ui.fade(window, false)
+	Device.focus(nil)
 end
 
 -- Someone reading their journal or a scroll is not interrupted.
@@ -152,7 +158,7 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 	words.Text, words.Visible = text, text ~= ""
 	source.Text, source.Visible = citation or "", citation ~= nil
 	for n, label in buttons do
-		addButton(n, label)
+		addButton(n, label, #buttons == 1)
 	end
 	if extra then
 		extra.Parent = window
@@ -164,6 +170,7 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 	words:SetAttribute("FullTextTransparency", 0)
 	words.TextTransparency = 1
 	Ui.fade(window, true, 0.45)
+	Device.focus(made[1])
 end
 
 local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }
@@ -172,7 +179,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		return
 	end
 	local n = KEYS[input.KeyCode]
-	if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Return then
+	if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.ButtonX then
 		n = 1
 	end
 	if n and window:FindFirstChild("Choice" .. n) then
@@ -236,7 +243,7 @@ function show.verse(view)
 		local before, said = parted(text, view.own.from)
 		open(if before == "" then "You, as " .. (view.as or "Adam") else speaker, before, citation, { said }, go)
 	else
-		open(speaker or view.title, text, citation, { "E   Go on" }, go)
+		open(speaker or view.title, text, citation, { "Go on" }, go)
 	end
 end
 
@@ -248,7 +255,7 @@ function show.reflection(view)
 		refs[i] = Verses.cite(ref)
 	end
 	darken(false, 1)
-	open("Reflection", closing.text, "Read again: " .. table.concat(refs, ", "), { "E   Finish" }, function()
+	open("Reflection", closing.text, "Read again: " .. table.concat(refs, ", "), { "Finish" }, function()
 		shut()
 		remote:FireServer("next", view.n)
 	end)
@@ -293,7 +300,7 @@ end
 
 -- One thing to say or do.
 function show.choice(view)
-	open("", "", nil, { "E   " .. view.text }, function()
+	open("", "", nil, { view.text }, function()
 		shut()
 		remote:FireServer("next", view.n)
 	end)
@@ -394,7 +401,7 @@ local function askName(i: number, refused: boolean)
 	local creature = Naming.CREATURES[i]
 	local buttons = {}
 	for n, name in creature.names do
-		buttons[n] = n .. "   " .. name
+		buttons[n] = if Device.kind() == "keys" then n .. "   " .. name else name
 	end
 	local function give(name: string)
 		shut()
@@ -411,7 +418,7 @@ local function askName(i: number, refused: boolean)
 	box.TextSize = 16
 	box.TextColor3 = Ui.color("indigo")
 	box.PlaceholderColor3 = Ui.color("leather")
-	box.PlaceholderText = "Or click here, type a name of your own, and press Enter"
+	box.PlaceholderText = if Device.kind() == "keys" then "Or click here, type a name of your own, and press Enter" else "Or choose this and type a name of your own"
 	box.Text = ""
 	box.FocusLost:Connect(function(entered)
 		local name = Naming.clean(box.Text)

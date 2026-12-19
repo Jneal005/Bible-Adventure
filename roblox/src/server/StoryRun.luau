@@ -302,7 +302,7 @@ function StoryRun.leave(player: Player)
 	local live = lives[player]
 	if live then
 		finish(player, live)
-		showMessage:FireClient(player, "The story", "Your place is kept. Press E at the story stone to go on.")
+		showMessage:FireClient(player, "The story", "Your place is kept. At the story stone, {use} to go on.")
 	end
 end
 

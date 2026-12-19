@@ -232,3 +232,30 @@ Changed after it was last seen: the dove being sent out a second time (GEN 8:10)
 | Standing on the ledge at GEN 11:7; strange speech; families leaving; leading the family away | Passed |
 
 Still not seen: the fold with the flock settled in it, the last climb of the tower. `GenesisReview.rbxlx` (a local copy for J, not in git) was written but not opened.
+
+## 2026-12-19, Speed, sound and controls for episodes 1 to 6
+
+**Speed**, in Studio on J's PC (2-core i5-6300U, Intel HD 520), editor, server and player all on one machine, processor busy:
+
+| Scene | Before | After |
+| --- | --- | --- |
+| Yard | 44 fps | 53 fps |
+| Ark valley, all animals (about 1,440 parts) | 29 fps | 39 fps |
+| Garden (about 4,300 parts) | 29 fps | 37 fps |
+| Looking at nothing but sky | 59 fps | not measured again |
+
+60 everywhere is not reached. Even an empty sky gives 59 here, so a published game on its own should do better, but that has **not** been measured.
+
+**Sound.** All 30 recordings load and play. Loudness was measured across each whole recording and evened out; volumes were read back in three scenes. **Nobody has listened to them yet.**
+
+**Controls**, with Studio's device simulator:
+
+| Test | Result |
+| --- | --- |
+| iPhone 7 (667 x 375): walk stick, Run on and off, Journal open and shut, story buttons, character maker, staying still in it | Passed |
+| iPhone 7, Genesis 1: fly with the stick, rise, sink, look round | Passed after two fixes |
+| Xbox layout (1920 x 1080): labels, first choice selected, X goes on, Y journal, B shuts, D-pad look, help and hold, L2 runs | Passed |
+| Keyboard still works: W, Shift, E | Passed |
+
+**Not tested:** a real phone, tablet or gamepad; tapping signs over things; the sticks of a gamepad; writing notes on a phone; naming the animals by touch.
+All 18 logic test files pass, including a new one for keys.

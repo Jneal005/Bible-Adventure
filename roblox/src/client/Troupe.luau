@@ -239,15 +239,24 @@ local function frame(dt: number)
 	end
 	table.clear(parts)
 	table.clear(frames)
-	local eye = workspace.CurrentCamera.CFrame.Position
+	local camera = workspace.CurrentCamera.CFrame
+	local eye, ahead = camera.Position, camera.LookVector
 	for _, mover in movers do
 		if not Troupe.still then
 			step(mover, now, dt)
 		end
 		if movers[mover.id] then
-			local far = (world(mover) - eye).Magnitude
-			-- Those standing still only breathe, so they take turns.
-			if far < SEEN and (mover.swing > 0.02 or mover.fly or (turn + math.floor(mover.seed)) % 5 == 0) then
+			local to = world(mover) - eye
+			local far = to.Magnitude
+			-- Those standing still only breathe, so they take turns. So do those far
+			-- off, where nobody can tell, and those behind you, who still cast shadows.
+			local every = if far > 14 * S and to:Dot(ahead) < 0 then 12
+				elseif mover.swing <= 0.02 and not mover.fly then 5
+				elseif far > 45 * S then 3
+				elseif far > 22 * S then 2
+				else 1
+			if far < SEEN and (turn + math.floor(mover.seed)) % every == 0 then
+				Creature.distance(mover.creature, far)
 				draw(mover, now)
 			end
 		end

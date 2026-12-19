@@ -95,12 +95,16 @@
 | 2026-12-19 | Episode 6: the ladder pulled away, the cloth, the goats and the blue door are added, and labelled as added | Gameplay for GEN 11:7-8 that changes nothing in the text |
 | 2026-12-19 | Episode 5: the player is Japheth, who says nothing | Scripture gives Japheth no words here |
 | 2026-12-19 | Episode 5: the ark is a plain long box of 300 x 50 x 30 cubits (a cubit taken as 45 cm), three stories, one door in the side, a window under the roof. Inside, only the middle 60 m can be walked | GEN 6:14-16. The text gives no bow or keel shape |
-| 2026-12-19 | Episode 5: "by sevens" is shown as seven of each | GEN 7:2-3 is read as seven or as seven pairs; we show the plain number and say nothing more. For J to review |
+| 2026-12-19 | Episode 5: "by sevens" is shown as seven of each | GEN 7:2-3 is read as seven or as seven pairs; we show the plain number and say nothing more. Provisional default; for J to review |
 | 2026-12-19 | Episode 5: clean beasts shown are sheep, goats and oxen; doves and storks come by sevens because GEN 7:3 says fowls by sevens | The text does not list the kinds |
 | 2026-12-19 | Episode 5: the flood is seen only through the window, with rain, sea and sound; nobody is shown in the water | Weight without anything graphic |
 | 2026-12-19 | Episode 5: the door closes by itself, with no hand or figure shown | "And the LORD shut him in" (GEN 7:16) |
 | 2026-12-19 | Episode 5: the daily round, the leak, the stores' places and the family's wives standing by are added, and labelled as added. The mountain is not named | The text says only "the mountains of Ararat" |
 | 2026-12-19 | Episode 5: no length is given for the building of the ark | The text does not plainly say |
+| 2026-12-19 | Animals far away or behind you move less often, and their smallest parts (eyes, toes) are not drawn from afar | Nobody can see it, and it frees a quarter of the frame |
+| 2026-12-19 | Every sound's own loudness was measured in Studio and is taken out before a volume is set | Recordings differed by up to 80 times, so birds and crowds were all but silent |
+| 2026-12-19 | One list of keys, gamepad buttons and touch buttons (Keys.luau); added text says {use} or {journal} and each player reads their own button | Nothing has to be written three times |
+| 2026-12-19 | On touch, Run stays on until tapped again | Both thumbs are busy already |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

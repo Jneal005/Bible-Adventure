@@ -57,7 +57,7 @@ return function(specs: { any }, area: Model, barriers: Model)
 		-- Shadows are redrawn whenever something casting one moves, and tiny shadows
 		-- cannot be seen, so leaves, grass and small details cast none.
 		local widest = math.max(spec.size[1], spec.size[2], spec.size[3])
-		if spec.move == "leaves" or spec.move == "grass" or widest < 0.2 then
+		if spec.move == "leaves" or spec.move == "grass" or widest < 0.35 then
 			part.CastShadow = false
 		end
 		if spec.hidden or spec.ghost then

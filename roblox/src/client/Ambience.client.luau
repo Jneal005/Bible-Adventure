@@ -42,13 +42,13 @@ RunService.Heartbeat:Connect(function(dt)
 		})
 	end
 	for name, sound in loops do
-		local want = mix[name] or 0
+		local want = Sounds.loopVolume(name, mix[name] or 0)
 		-- A living thing that must not be heard here stops much sooner.
 		local pace = if Sounds.LOOPS[name].alive and want == 0 then 3 else 0.8
 		sound.Volume += (want - sound.Volume) * (1 - math.exp(-pace * dt))
 		if want > 0 and not sound.Playing then
 			sound:Play()
-		elseif want == 0 and sound.Volume < 0.004 and sound.Playing then
+		elseif want == 0 and sound.Volume < Sounds.loopVolume(name, 0.004) and sound.Playing then
 			sound:Pause()
 		end
 	end

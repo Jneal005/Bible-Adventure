@@ -8,6 +8,8 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
+local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 local MESSAGE_SECONDS = 5
@@ -27,7 +29,7 @@ local showMessage = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Show
 showMessage.OnClientEvent:Connect(function(title: string, text: string)
 	shown += 1
 	local mine = shown
-	heading.Text, body.Text = title, text
+	heading.Text, body.Text = title, Keys.words(text, Device.kind())
 	Ui.fade(message, true)
 	task.delay(MESSAGE_SECONDS, function()
 		if shown == mine then

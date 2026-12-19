@@ -10,11 +10,15 @@ local Animals = require(Shared:WaitForChild("Animals"))
 local Burdens = require(Shared:WaitForChild("Burdens"))
 local Folk = require(Shared:WaitForChild("Folk"))
 local Naming = require(Shared:WaitForChild("Naming"))
+local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local NewLand = require(Shared:WaitForChild("NewLand"))
 local Serpent = require(Shared:WaitForChild("Serpent"))
 local Shapes = require(Shared:WaitForChild("Shapes"))
 local Woman = require(Shared:WaitForChild("Woman"))
 local assemble = require(script.Parent:WaitForChild("Assemble"))
+
+local S = Layout.STUDS_PER_METRE
+local SHADOW = 0.45 -- metres
 
 local cast = Instance.new("Folder")
 cast.Name = "Cast"
@@ -28,6 +32,9 @@ local function make(name: string, draw: (any) -> (), where: Instance?): Model
 	for _, part in built:GetDescendants() do
 		if part:IsA("BasePart") then
 			part.CanCollide, part.CanQuery, part.CanTouch = false, false, false
+			-- Shadows of things that move are drawn anew each frame: the body and
+			-- the head make the shape, and the rest cannot be told apart.
+			part.CastShadow = part.CastShadow and math.max(part.Size.X, part.Size.Y, part.Size.Z) > SHADOW * S
 			part.Parent = model
 		end
 	end

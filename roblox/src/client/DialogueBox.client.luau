@@ -7,6 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local UserInputService = game:GetService("UserInputService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
+local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Dialogue") :: RemoteEvent
 
 local gui = Instance.new("ScreenGui")
@@ -40,6 +42,7 @@ remote.OnClientEvent:Connect(function(view: any)
 	ProximityPromptService.Enabled = not open -- no prompts while talking
 	if not view then
 		Ui.fade(panel, false)
+		Device.focus(nil)
 		return
 	end
 	for _, button in buttons do
@@ -47,7 +50,7 @@ remote.OnClientEvent:Connect(function(view: any)
 	end
 	table.clear(buttons)
 	speaker.Text = view.speaker
-	words.Text = view.text
+	words.Text = Keys.words(view.text, Device.kind())
 	citation.Text = view.citation or ""
 	citation.Visible = view.citation ~= nil
 	for i, text in view.choices do
@@ -59,7 +62,7 @@ remote.OnClientEvent:Connect(function(view: any)
 		button.TextSize = 16
 		button.TextXAlignment = Enum.TextXAlignment.Left
 		button.TextColor3 = Ui.color("outline")
-		button.Text = i .. "   " .. text
+		button.Text = if Device.kind() == "keys" then i .. "   " .. text else text
 		Ui.style(button, 6)
 		button.Activated:Connect(function()
 			choose(i)
@@ -70,8 +73,14 @@ remote.OnClientEvent:Connect(function(view: any)
 	words:SetAttribute("FullTextTransparency", 0) -- what the fade returns to
 	words.TextTransparency = 1 -- each new line of speech fades in
 	Ui.fade(panel, true)
+	Device.focus(buttons[1])
 end)
 
+Device.on("use", function()
+	if Device.kind() == "pad" then
+		choose(1)
+	end
+end)
 UserInputService.InputBegan:Connect(function(input, processed)
 	if not processed and KEYS[input.KeyCode] then
 		choose(KEYS[input.KeyCode])

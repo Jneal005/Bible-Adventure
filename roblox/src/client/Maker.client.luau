@@ -7,12 +7,12 @@ local Players = game:GetService("Players")
 local ProximityPromptService = game:GetService("ProximityPromptService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local UserInputService = game:GetService("UserInputService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Looks = require(Shared:WaitForChild("Looks"))
 local Rules = require(Shared:WaitForChild("MotionRules"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
 
 local player = Players.LocalPlayer
 local playerGui = player:WaitForChild("PlayerGui")
@@ -48,11 +48,15 @@ local function button(parent: Instance, text: string, width: number, height: num
 	return made
 end
 
-local reopen = button(gui, "C   Change your look", 0, 32)
+local reopen = button(gui, "", 0, 32)
+Device.name(reopen, "look", "Change your look")
 reopen.Name = "Reopen"
 reopen.AutomaticSize = Enum.AutomaticSize.X
-reopen.AnchorPoint = Vector2.new(0, 1)
-reopen.Position = UDim2.new(0, 16, 1, -16)
+Device.watch(function(kind)
+	local touch = kind == "touch"
+	reopen.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
+	reopen.Position = if touch then UDim2.new(0, 16, 0, 92) else UDim2.new(0, 16, 1, -16)
+end)
 reopen.TextSize = 15
 reopen.Visible = false
 local pad = Instance.new("UIPadding")
@@ -68,7 +72,18 @@ panel.Size = UDim2.fromOffset(340, 0)
 panel.AutomaticSize = Enum.AutomaticSize.Y
 panel.Visible = false
 Ui.style(panel, 12)
-Ui.fit(panel)
+-- It is tall, so on a small screen it shrinks until all of it shows.
+local size = Instance.new("UIScale")
+size.Parent = panel
+local function fit()
+	local tall = panel.AbsoluteSize.Y / size.Scale
+	local view = gui.AbsoluteSize
+	if tall > 0 and view.Y > 0 then
+		size.Scale = math.clamp(math.min((view.Y - 12) / tall, view.X / 900), 0.45, 1)
+	end
+end
+panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
+gui:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
 local list = Instance.new("UIListLayout")
 list.Padding = UDim.new(0, 5)
 list.SortOrder = Enum.SortOrder.LayoutOrder
@@ -148,27 +163,15 @@ right.Activated:Connect(function()
 	wantAngle -= math.pi / 4
 end)
 
-local function controls(): any
-	local module = player:WaitForChild("PlayerScripts"):FindFirstChild("PlayerModule")
-	return module and (require(module) :: any):GetControls()
-end
-
 local function quiet(on: boolean)
 	ProximityPromptService.Enabled = not on
-	for _, name in { "Goals", "Help", "Hud", "Journal" } do
+	for _, name in { "Goals", "Help", "Hud", "Journal", "Touch" } do
 		local other = playerGui:FindFirstChild(name)
 		if other and other:IsA("ScreenGui") then
 			other.Enabled = not on
 		end
 	end
-	local walking = controls()
-	if walking then
-		if on then
-			walking:Disable()
-		else
-			walking:Enable()
-		end
-	end
+	Device.walking(not on)
 end
 
 local function rootPart(): BasePart?
@@ -198,6 +201,7 @@ local function setOpen(on: boolean)
 	open = on
 	quiet(on)
 	Ui.fade(panel, on)
+	Device.focus(if on then done else nil)
 	if on then
 		returning = camera.CFrame
 		angle, wantAngle, near = 0, 0, 0
@@ -244,8 +248,13 @@ local function ask()
 end
 done.Activated:Connect(ask)
 reopen.Activated:Connect(ask)
-UserInputService.InputBegan:Connect(function(input, processed)
-	if not processed and input.KeyCode == Enum.KeyCode.C then
+Device.on("look", function()
+	if not (open and Device.kind() == "pad") then -- there the D-pad moves between the choices
+		ask()
+	end
+end)
+Device.on("back", function()
+	if open then
 		ask()
 	end
 end)

@@ -50,7 +50,7 @@ local Dialogues: { [string]: Dialogue } = {
 				},
 			},
 			staff = {
-				text = "Take this one. It has steadied me over many a stony hill. Press R to hold it or put it away.",
+				text = "Take this one. It has steadied me over many a stony hill. {Hold} to hold it or put it away.",
 				label = "Gameplay addition",
 				choices = {
 					{ text = "What is this place?", next = "place" },

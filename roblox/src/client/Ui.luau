@@ -4,6 +4,7 @@
 local TextService = game:GetService("TextService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
+local UserInputService = game:GetService("UserInputService")
 local Palette = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Palette"))
 
 local Ui = {}
@@ -84,7 +85,7 @@ function Ui.fit(target: GuiObject)
 	local camera = workspace.CurrentCamera
 	local function update()
 		local view = camera.ViewportSize
-		scale.Scale = math.clamp(math.min(view.X / 900, view.Y / 600), 0.6, 1)
+		scale.Scale = math.clamp(math.min(view.X / 900, view.Y / 600), if UserInputService.TouchEnabled then 0.8 else 0.6, 1) -- a finger needs room
 	end
 	camera:GetPropertyChangedSignal("ViewportSize"):Connect(update)
 	update()

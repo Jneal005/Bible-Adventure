@@ -38,16 +38,19 @@ area.DescendantAdded:Connect(track)
 area.DescendantRemoving:Connect(function(part)
 	local creature = creatures[part:GetAttribute("Animal")]
 	if creature then
-		creature.parts[part :: any] = nil
+		Creature.drop(creature, part :: any)
 	end
 end)
 
+local turn = 0
 local parts: { BasePart }, frames: { CFrame } = {}, {}
 local function move(i: number, creature: Creature.Creature, t: number, dt: number, you: Vector3?)
 	local pose = Animals.pose(i, t)
 	local kind = Animals.KINDS[Animals.HERD[i].kind]
 	local root = CFrame.new(Vector3.new(Eden.ORIGIN[1] + pose.x, pose.y, Eden.ORIGIN[2] + pose.z) * S) * CFrame.Angles(0, pose.yaw, 0)
 	local flying = Animals.HERD[i].middle ~= nil
+	local far = (root.Position - workspace.CurrentCamera.CFrame.Position).Magnitude
+	Creature.distance(creature, far)
 
 	local want = 0
 	local uneasy = Players.LocalPlayer:GetAttribute("Gust") ~= nil -- after GEN 3:7 they no longer turn to you
@@ -70,7 +73,9 @@ local function move(i: number, creature: Creature.Creature, t: number, dt: numbe
 end
 
 RunService.PreRender:Connect(function(dt)
-	local eye = workspace.CurrentCamera.CFrame.Position
+	local camera = workspace.CurrentCamera.CFrame
+	local eye, ahead = camera.Position, camera.LookVector
+	turn += 1
 	if (eye - Vector3.new(Eden.ORIGIN[1], 0, Eden.ORIGIN[2]) * S).Magnitude > 180 * S then
 		return -- not in the garden
 	end
@@ -81,7 +86,15 @@ RunService.PreRender:Connect(function(dt)
 	table.clear(frames)
 	for i, creature in creatures do
 		local x, z = (Eden.ORIGIN[1] + Animals.HERD[i].home[1]) * S, (Eden.ORIGIN[2] + Animals.HERD[i].home[2]) * S
-		if Animals.HERD[i].middle or (Vector3.new(x, eye.Y, z) - eye).Magnitude < SEEN then
+		local to = Vector3.new(x, eye.Y, z) - eye
+		local far = to.Magnitude
+		-- Far off, and behind you, they need not move on every frame.
+		local every = if Animals.HERD[i].middle then 1
+			elseif far > 20 * S and to:Dot(ahead) < 0 then 12
+			elseif far > 45 * S then 3
+			elseif far > 25 * S then 2
+			else 1
+		if (Animals.HERD[i].middle or far < SEEN) and (turn + i) % every == 0 then
 			move(i, creature, t, dt, if head then head.Position else nil)
 		end
 	end

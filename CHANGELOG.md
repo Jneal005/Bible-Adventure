@@ -7,6 +7,9 @@
 - Fixed: scenes that opened on a verse stayed dark; people kept their old places after time had passed; the light for God's words stayed on into the next task.
 - New: episode 6, "The tower" (Genesis 11:1-9). You make and burn bricks in the plain of Shinar, carry slime and bricks up a growing tower by ramp, ladder and great blocks, and then nobody understands you. You find your family by their cloth, their goats and their blue door, and leave the city together.
 - New: people who walk, flocks that follow you, carrying and hand work, rain, and scenery that changes as the story goes on.
+- New: play with a gamepad, or by touch on a phone or tablet. Help, signs and buttons show what you are holding. (The game is still set to computers only; opening it to phones is a setting on Roblox's site.)
+- Changed: smoother in the garden and round the ark. Birds, crowds, rain and wind can be heard now, and the sea and the deep are softer.
+- Fixed: you could walk about while choosing how you look.
 
 ## Phase 7 (in progress, not in the game yet)
 - A practice ground with straw posts, a wolf, a boar, a bear and a lion, tall grass, a pool, a rock to climb, ledges, dangers of the land and a companion. Switched off (PracticeGround.ON), and never built or played in Studio so far.

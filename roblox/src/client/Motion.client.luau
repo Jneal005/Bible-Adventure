@@ -14,6 +14,7 @@ local Rules = require(Shared:WaitForChild("MotionRules"))
 
 local S = Layout.STUDS_PER_METRE
 local SEEN = 30 * S -- farther than this nothing needs to move
+local CLOSE = 14 * S
 local GREET = 6 * S
 local AGAIN = 12 * S -- walk this far away and you will be greeted again
 
@@ -116,11 +117,12 @@ end
 
 local turn = 0
 RunService.RenderStepped:Connect(function(dt)
-	local eye = workspace.CurrentCamera.CFrame.Position
+	local camera = workspace.CurrentCamera.CFrame
+	local eye, ahead = camera.Position, camera.LookVector
 	local t = os.clock()
 	local character = Players.LocalPlayer.Character
 	local head = character and character:FindFirstChild("Head") :: BasePart?
-	turn = (turn + 1) % 4
+	turn = (turn + 1) % 12
 	local bodyTurn = turn % 2 == 0
 	local gust = Players.LocalPlayer:GetAttribute("Gust") or 1 -- a stronger wind in some scenes (Mood)
 	table.clear(parts)
@@ -133,7 +135,11 @@ RunService.RenderStepped:Connect(function(dt)
 	end
 	if not bodyTurn then
 		for i, clump in order do
-			if i % 2 == turn // 2 and (clump.pivot - eye).Magnitude < SEEN then
+			-- Near ones move often, those farther off more seldom, and those behind
+			-- you stand still: this is the most work of any scene in the garden.
+			local to = clump.pivot - eye
+			local far = to.Magnitude
+			if far < SEEN and (i + turn // 2) % (if far < CLOSE then 2 else 6) == 0 and (far < 4 * S or to:Dot(ahead) > 0) then
 				local push = gust * Rules.breeze(t, clump.pivot.X / S, clump.pivot.Z / S)
 				local frame = if clump.kind == "grass"
 					then around(clump.pivot, CFrame.Angles(0.06 * push, 0, 0.14 * push))

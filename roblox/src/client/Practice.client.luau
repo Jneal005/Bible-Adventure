@@ -24,6 +24,7 @@ local TravelRules = require(Folder:WaitForChild("TravelRules"))
 local ActionPose = require(script.Parent:WaitForChild("ActionPose"))
 local Creature = require(script.Parent:WaitForChild("Creature"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
 
 local S = Layout.STUDS_PER_METRE
 local WALK, RUN = 3.2, 6.5 -- metres a second, as in Controls
@@ -587,7 +588,7 @@ RunService.PreRender:Connect(function(dt)
 		climbed = want
 		ask:FireServer("climb", want)
 	end
-	local running = UserInputService:IsKeyDown(Enum.KeyCode.LeftShift) or UserInputService:IsKeyDown(Enum.KeyCode.RightShift)
+	local running = Device.down("run")
 	if running ~= fast then
 		fast = running
 		ask:FireServer("fast", running)

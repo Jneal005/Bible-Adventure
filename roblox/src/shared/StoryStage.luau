@@ -104,7 +104,7 @@ Stage.SCENES = {
 			beats = {
 				[2] = { { kind = "cue", cue = "world", state = "light", seconds = 5 } },
 				[5] = {
-					{ kind = "message", title = "You are only watching", text = "Move with W, A, S and D, rise with Space and go down with Q. Look round with the mouse or the arrow keys.", label = ADDED },
+					{ kind = "message", title = "You are only watching", text = "{view}. Move with {move}, rise with {rise} and go down with {sink}. {run} is faster.", label = ADDED },
 					{ kind = "cue", cue = "day", seconds = 18 },
 				},
 			},
@@ -243,7 +243,7 @@ Stage.SCENES = {
 			beats = {
 				[2] = {
 					{ kind = "cue", cue = "wake", seconds = 4, sound = "breath" },
-					{ kind = "message", title = "You are Adam", text = "Look round with the mouse, walk with W, A, S and D, and press E to use what is near you.", label = ADDED },
+					{ kind = "message", title = "You are Adam", text = "{view}, {walk}, and {use} to use what is near you.", label = ADDED },
 					{ kind = "pause", seconds = 5 },
 				},
 			},
@@ -297,7 +297,7 @@ Stage.SCENES = {
 					},
 				},
 				[5] = {
-					{ kind = "message", title = "Your journal", text = "The one command is written in your journal. Press J to read it again at any time.", label = ADDED },
+					{ kind = "message", title = "Your journal", text = "The one command is written in your journal. {Journal} to read it again at any time.", label = ADDED },
 					{ kind = "pause", seconds = 4 },
 				},
 			},

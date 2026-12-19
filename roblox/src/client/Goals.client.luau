@@ -6,6 +6,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Device = require(script.Parent:WaitForChild("Device"))
+local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "Goals"
@@ -14,7 +16,10 @@ gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 local panel = Instance.new("Frame")
 panel.AnchorPoint = Vector2.new(1, 0)
-panel.Position = UDim2.new(1, -16, 0, 80) -- below Roblox's own player list
+Device.watch(function(kind)
+	-- Below Roblox's own player list, which phones keep shut.
+	panel.Position = UDim2.new(1, -16, 0, if kind == "touch" then 8 else 80)
+end)
 panel.Size = UDim2.fromOffset(230, 0)
 panel.AutomaticSize = Enum.AutomaticSize.Y
 panel.Visible = false
@@ -80,7 +85,7 @@ progress.OnClientEvent:Connect(function(view: any)
 	local names = {}
 	for i, item in view.items do
 		names[i] = item.name .. (if item.count > 1 then " x" .. item.count else "")
-			.. (if item.inUse then " (in hand)" elseif item.slot then " (R to hold)" else "")
+			.. (if item.inUse then " (in hand)" elseif item.slot then Keys.words(" ({Hold} to hold)", Device.kind()) else "")
 	end
 	carried.Text = "Carrying: " .. table.concat(names, ", ")
 	carried.Visible = #names > 0
