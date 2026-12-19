@@ -33,6 +33,10 @@ local function finish(model: Instance)
 				end
 			elseif string.find(part.Name, "^Haze") then
 				part.Material, part.Transparency, part.CastShadow = Enum.Material.SmoothPlastic, 0.55, false
+			elseif part.Name == "Halo" then
+				part.Material, part.Transparency, part.CastShadow = Enum.Material.Neon, 0.88, false
+			elseif part.Name == "Glory" then
+				part.Material, part.Transparency, part.CastShadow = Enum.Material.Neon, 0.15, false
 			elseif string.find(part.Name, "^Bow") then
 				part.Material, part.Transparency, part.CastShadow = Enum.Material.Neon, 0.6, false
 			elseif part.Name == "Ladder" then

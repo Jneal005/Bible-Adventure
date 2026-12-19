@@ -301,3 +301,17 @@ Played from beginning to end in Studio on J's PC with real keys. Long walks were
 | All 18 logic test files; 903 verses against the KJV text | Passed |
 
 **Not tested:** Rebekah's new place in the field and the softer light at the tent (changed after playing); sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 11 (Genesis 25, 27, 28)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: flock in, trough, firewood, the pottage | Passed |
+| Scene 2: the blessing, the far pasture, the quiet camp, Jacob leaves | Passed after moving a herdsman who stood in front of Jacob |
+| Scene 3: spring, stone piles, hilltop at sunset, stone pillow | Passed |
+| Scene 4: ladder, angels, waking, pillar, oil, reflection | Passed after the ladder was leaned further back, so that Jacob does not hide it |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** the turn of the view at the start of the far pasture (changed after playing); sounds by ear; phone, gamepad; two players.

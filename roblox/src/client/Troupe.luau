@@ -374,7 +374,9 @@ function Troupe.bring(one: any)
 		table.clear(frames)
 		draw(mover, os.clock()) -- in its place before anyone sees it
 		workspace:BulkMoveTo(parts, frames, Enum.BulkMoveMode.FireCFrameChanged)
-		model.Parent = onStage()
+		local stage = onStage()
+		local kind = Animals.KINDS[one.who]
+		model.Parent = if kind and kind.light then workspace else stage -- light has no dark outline
 	end
 	mover.graze = one.graze == true
 	mover.fly = one.fly == true

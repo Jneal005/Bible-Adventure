@@ -25,6 +25,7 @@ Land.PLACES = {
 	beernight = { at = { -16, 12 }, face = { -34, 22 } },
 	beerfield = { at = { 58, -44 }, face = { 48, -18 } },
 	beertent = { at = { -2, -2 }, face = { -8, -6 } },
+	beereast = { at = { 40, 34 }, face = { 28, 16 } },
 	beerhome = { at = { 30, 4 }, face = { 0, 0 } },
 }
 
@@ -88,6 +89,13 @@ Land.SPOTS = {
 	{ id = "pack4", group = "camels", at = { 19, 11.7 }, object = "Young camel", action = "Tie on the chest", takes = "chest", hold = 0.6, reach = 3.2, after = "kneel4", sound = "rustle", sends = { cue = "change", id = "camel04", who = "camelkneelload" } },
 	{ id = "unload1", group = "unload", at = { 2.4, 4 }, object = "Camel", action = "Take off its load", hold = 0.8, reach = 3.2, sound = "rustle", sends = { cue = "change", id = "camel02", who = "camelkneel" } },
 	{ id = "unload2", group = "unload", at = { 7, 5 }, object = "Camel", action = "Take off its load", hold = 0.8, reach = 3.2, sound = "rustle", sends = { cue = "change", id = "camel03", who = "camelkneel" } },
+	-- Isaac's camp (GEN 25 and 27).
+	{ id = "flockdraw", group = "beerflock", at = { 26, 16.2 }, object = "Well", action = "Draw water", hold = 1, gives = "water", reach = 3 },
+	{ id = "flockpour", group = "beerflock", at = { 30.4, 15.4 }, object = "Trough", action = "Pour it in", takes = "water", strokes = 1, reach = 3, says = { text = "Ten noses in the water at once.", label = ADDED } },
+	{ id = "firewood", group = "firewood", at = { 9.6, 4 }, object = "Split wood", action = "Take an armful", gives = "wood" },
+	{ id = "feedfire", group = "firewood", at = { -7, 1.2 }, object = "Cooking fire", action = "Feed the fire", takes = "wood", hold = 0.6, reach = 3, says = { text = "Red lentils, onions and cumin. It has been on the fire since noon.", label = ADDED } },
+	{ id = "countgoats", group = "counting", at = { 46, -15 }, object = "Goats", action = "Count them", hold = 1, reach = 5, says = { text = "There should be four. You count again. Two young goats are gone.", label = ADDED } },
+	{ id = "covercoals", group = "quiet", at = { -8, 1 }, object = "Fire", action = "Cover the coals", hold = 1, reach = 3, sound = "dig" },
 } :: { any }
 
 local function moved(kit: any, x: number, z: number, turned: boolean, draw: () -> ())
@@ -133,6 +141,17 @@ Land.SETS = {
 		kit.add("Block", { 0.6, 0.36, 0.4 }, { 3, 0.18, 0.2 }, "timberDark")
 		kit.add("Block", { 0.64, 0.08, 0.44 }, { 3, 0.4, 0.2 }, "timber")
 		kit.add("Block", { 0.1, 0.16, 0.46 }, { 3, 0.3, 0.2 }, "gold")
+	end },
+	pottage = { at = Land.HEARTH, draw = function(kit: any)
+		kit.ball({ 0.8, 0.62, 0.8 }, { 0, 0.72, 0 }, "brickDark")
+		kit.add("Cylinder", { 0.7, 0.16, 0.7 }, { 0, 0.98, 0 }, "brickDark")
+		kit.add("Cylinder", { 0.6, 0.02, 0.6 }, { 0, 1.07, 0 }, "red")
+	end }, -- "that same red pottage" (GEN 25:30)
+	cooking = { at = Land.HEARTH, draw = function(kit: any)
+		Camp.hearth(kit, true)
+		kit.ball({ 0.8, 0.62, 0.8 }, { 0, 0.72, 0 }, "brickDark")
+		kit.add("Cylinder", { 0.7, 0.16, 0.7 }, { 0, 0.98, 0 }, "brickDark")
+		kit.add("Cylinder", { 0.6, 0.02, 0.6 }, { 0, 1.07, 0 }, "red")
 	end },
 	wood = { at = { 10, 3.4 }, draw = function(kit: any) -- "and clave the wood" (GEN 22:3)
 		for k = 0, 11 do

@@ -35,6 +35,9 @@ local function make(name: string, draw: (any) -> (), where: Instance?): Model
 			-- Shadows of things that move are drawn anew each frame: the body and
 			-- the head make the shape, and the rest cannot be told apart.
 			part.CastShadow = part.CastShadow and math.max(part.Size.X, part.Size.Y, part.Size.Z) > SHADOW * S
+			if part.Name == "Glory" then
+				part.Material, part.Transparency, part.CastShadow = Enum.Material.Neon, 0.25, false
+			end
 			part.Parent = model
 		end
 	end

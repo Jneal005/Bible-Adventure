@@ -92,6 +92,10 @@ Burdens.draw = {
 		kit.add("Block", { 0.54, 0.07, 0.36 }, { 0, 0.16, 0 }, "timber")
 		kit.add("Block", { 0.08, 0.12, 0.37 }, { 0, 0.07, 0 }, "gold")
 	end,
+	oil = function(kit)
+		kit.ball({ 0.2, 0.26, 0.2 }, { 0, 0, 0 }, "brick")
+		kit.add("Cylinder", { 0.08, 0.14, 0.08 }, { 0, 0.17, 0 }, "brickDark")
+	end,
 	wood = function(kit)
 		for k = 0, 5 do
 			kit.rod({ -0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, { 0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, 0.06, if k % 2 == 0 then "timber" else "bark", true)

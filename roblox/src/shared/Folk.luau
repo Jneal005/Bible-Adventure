@@ -16,6 +16,7 @@ export type Person = {
 	scale: number?, -- children are smaller, with a larger head
 	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back), "firepot" or "pitcher" (on the shoulder)
 	vail: boolean?, -- GEN 24:65
+	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
 	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
@@ -88,6 +89,14 @@ Folk.WHO = {
 	Laban = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", beard = "hair", bands = { "yellow", "red", "yellow" }, scarf = "red" },
 	Bethuel = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "white", beard = "dove", holds = "staff", bands = { "indigo", "red" } },
 	HerMother = { tunic = "bluePale", mantle = "woolTan", skin = "skin4", hair = "dove", woman = true, bands = { "red", "yellow" } },
+	-- Genesis 25 to 28.
+	IsaacOld = { tunic = "bluePale", mantle = "cloth", skin = "skin3", hair = "white", beard = "white", bands = { "red", "cloth" } },
+	RebekahOlder = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", hair = "dove", woman = true, bands = { "red", "cloth", "red" } },
+	Esau = { tunic = "red", mantle = "woolDark", skin = "skin4", hair = "hairRed", beard = "hairRed", holds = "stick", bands = { "yellow", "indigo" } },
+	EsauVenison = { tunic = "red", mantle = "woolDark", skin = "skin4", hair = "hairRed", beard = "hairRed", holds = "basket", bands = { "yellow", "indigo" } },
+	Jacob = { tunic = "cloth", mantle = "indigo", skin = "skin3", bands = { "indigo", "red" } },
+	JacobEsau = { tunic = "red", mantle = "woolDark", skin = "skin3", fleece = true, holds = "basket", bands = { "yellow", "indigo" } },
+	JacobGoing = { tunic = "cloth", mantle = "indigo", skin = "skin3", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth" },
 	Nurse = { tunic = "woolTan", mantle = "wool", skin = "skin5", hair = "doveDark", woman = true, bands = { "cloth" } },
 	Damsel = { tunic = "redPale", mantle = "cloth", skin = "skin4", woman = true, bands = { "indigo", "yellow" } },
 	Damsel2 = { tunic = "cloth", mantle = "yellow", skin = "skin6", woman = true, holds = "pitcher", bands = { "red", "indigo" } },
@@ -147,6 +156,14 @@ function Folk.draw(kit: any, who: string)
 			rod({ 0.3, 0.02, 0.16 }, { 0.3, 1.62, 0.12 }, 0.024, "wood", true)
 		elseif side == 1 and it.holds == "stick" then
 			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
+		end
+	end
+	if it.fleece then
+		part("body")
+		ball({ 0.3, 0.2, 0.28 }, { 0, 1.4, -0.03 }, "woolDark")
+		for i, side in { -1, 1 } do
+			part(if i == 1 then "legB" else "legA", { side * 0.25, 1.28, 0 })
+			ball({ 0.15, 0.2, 0.16 }, { side * 0.3, 0.83, 0.1 }, "woolDark")
 		end
 	end
 	if it.holds == "firepot" then

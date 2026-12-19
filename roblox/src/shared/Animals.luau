@@ -12,7 +12,7 @@ local Animals = {}
 
 -- speed in metres a second; room is how far from home it wanders; graze is how
 -- far the head goes down, in radians.
-type Kind = { speed: number, room: number, graze: number, long: number, stride: number }
+type Kind = { speed: number, room: number, graze: number, long: number, stride: number, light: boolean? }
 Animals.KINDS = {
 	sheep = { speed = 0.5, room = 2.2, graze = 1.0, long = 1.2, stride = 0.5 },
 	goat = { speed = 0.6, room = 2.4, graze = 0.95, long = 1.1, stride = 0.5 },
@@ -39,6 +39,7 @@ Animals.KINDS = {
 	camelrebekah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	cameldamsel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
+	angel = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true }, -- GEN 28:12, in a dream; not an animal, but moved the same way
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -242,7 +243,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -421,6 +422,19 @@ function draw.camelrebekah(kit, part)
 end
 function draw.cameldamsel(kit, part)
 	camel(kit, part, false, false, { "redPale", "cloth" })
+end
+
+-- A tall shape of light, with no face and no wings: GEN 28:12 does not say what
+-- the angels looked like.
+function draw.angel(kit, part)
+	part("body")
+	local first = #kit.specs + 1
+	kit.ball({ 0.86, 2.9, 0.6 }, { 0, 1.45, 0 }, "glory")
+	kit.ball({ 0.66, 1.5, 0.46 }, { 0, 2.2, 0 }, "glory")
+	kit.ball({ 0.34, 0.44, 0.34 }, { 0, 3.08, 0 }, "glory")
+	for k = first, #kit.specs do
+		kit.specs[k].name = "Glory"
+	end
 end
 
 function draw.ox(kit, part)

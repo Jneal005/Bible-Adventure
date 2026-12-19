@@ -17,6 +17,7 @@ local MOODS = {
 	dim = { clock = DAY, tint = Color3.fromRGB(206, 208, 218), strength = -0.42, gust = 1.2 }, -- Cain's anger (GEN 4:5)
 	dawn = { clock = 6.7, tint = Color3.fromRGB(255, 226, 208), strength = -0.04, gust = 0.8 },
 	night = { clock = 20.5, tint = Color3.fromRGB(190, 205, 255), strength = -0.2, gust = 0.6 },
+	dream = { clock = 21.5, tint = Color3.fromRGB(255, 240, 214), strength = 0.05, gust = 0.1 }, -- GEN 28:12
 	storm = { clock = 16.9, tint = Color3.fromRGB(176, 190, 206), strength = -0.5, gust = 2.6 },
 	inside = { clock = 12, tint = Color3.fromRGB(246, 232, 214), strength = -0.22, gust = 0.2 }, -- lamplight in the ark
 	bright = { clock = 12.6, tint = Color3.fromRGB(255, 247, 222), strength = 0.1, gust = 0.4 }, -- GEN 12:7, from far off

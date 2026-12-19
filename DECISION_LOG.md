@@ -118,6 +118,10 @@
 | 2026-12-19 | Episode 10: the servant has no name in the game | GEN 24 does not name him |
 | 2026-12-19 | Episode 10: the oath (GEN 24:2-9) is read while the two men talk by the tent; the hand under the thigh is not drawn | Modest for all ages; the words are complete |
 | 2026-12-19 | Episode 10: ten camels are drawn at the loading, on the road and at the well; four in the yard, so that it is not crowded | GEN 24:10; the yard is added |
+| 2026-12-19 | Episode 11: the player is a shepherd of Isaac's camp in GEN 25 and 27, and Jacob from GEN 28:10. The shepherd is away with the flock while the plan is carried out, and never helps in it | The lie is shown as the text tells it, and is not the player's |
+| 2026-12-19 | Episode 11: angels are tall shapes of light with no face and no wings, and above the ladder there is only light | GEN 28:12-13 does not say what they looked like; God is never drawn |
+| 2026-12-19 | Episode 11: the ladder has two sides and rungs. Some read the Hebrew word as a stairway; the game follows the KJV word | KJV is the text used |
+| 2026-12-19 | Episode 11: Jacob and Esau are drawn as grown men, Esau with red hair | "A cunning hunter" (GEN 25:27); "red, all over like an hairy garment" (GEN 25:25) |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.
