@@ -12,6 +12,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Rules = require(Shared:WaitForChild("MotionRules"))
 local NewLand = require(Shared:WaitForChild("NewLand"))
+local hear = require(script.Parent:WaitForChild("Hear"))
 local Creature = require(script.Parent:WaitForChild("Creature"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Witness = require(script.Parent:WaitForChild("Witness"))
@@ -20,6 +21,8 @@ local S = Layout.STUDS_PER_METRE
 local CENTRE = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
 local MIDDAY = 12
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Story") :: RemoteEvent
+
+local player = Players.LocalPlayer
 
 local World = {}
 
@@ -53,6 +56,7 @@ local before: { [string]: any } = {} -- the light as it was outside the story
 type Animal = { creature: Creature.Creature, move: (number) -> (number, number, number, number), swing: number, pace: number, graze: number, flap: boolean, seed: number }
 local animals: { Animal } = {}
 local sent: { [string]: boolean } = {}
+local sang = 0 -- when a whale was last heard
 local near = 0 -- seconds spent close to the flock
 
 local function found(event: string)
@@ -122,6 +126,10 @@ local function notice(dt: number, t: number)
 		end
 		for i = 1, 2 do
 			local wx, wy, wz = NewLand.whale(i, t)
+			if at.Y < 0 and t - sang > 9 then
+				sang = t
+				hear("whale")
+			end
 			if at.Y < 0 and (Vector3.new(wx, wy, wz) - at).Magnitude < 9 then
 				found("see:whale")
 			end
@@ -166,6 +174,14 @@ local function draw(dt: number)
 	Lighting.FogEnd = if under then 30 * S else (if night > 0.3 then 110 * S else before.FogEnd)
 	Lighting.FogStart = if under then 0 else before.FogStart
 	Lighting.FogColor = if under then Ui.color("sea") else (if night > 0.3 then Ui.color("abyss") else before.FogColor)
+
+	for _, name in { "Growing", "Flying" } do -- their outlines do not show through the water
+		local group = (folder :: Folder):FindFirstChild(name)
+		local outline = group and group:FindFirstChildOfClass("Highlight")
+		if outline then
+			outline.Enabled = not under
+		end
+	end
 
 	-- The sea, with slow movement over it (GEN 1:2).
 	local height = now(level)
@@ -213,6 +229,10 @@ local function draw(dt: number)
 	if green.to > 0 and turn % 4 == 0 then
 		workspace.Terrain:SetMaterialColor(Enum.Material.Slate, Ui.color("dry"):Lerp(Ui.color("lawn"), now(green)))
 	end
+	if turn % 10 == 0 then
+		player:SetAttribute("World", NewLand.STATES[made])
+		player:SetAttribute("High", Witness.at.Y - height)
+	end
 	notice(dt, t)
 end
 
@@ -225,7 +245,7 @@ local function animal(kind: string, move: (number) -> (number, number, number, n
 		end
 	end
 	table.insert(animals, { creature = creature, move = move, swing = how.swing or 0, pace = how.pace or 0, graze = how.graze or 0, flap = how.flap == true, seed = #animals * 1.3 })
-	model.Parent = (folder :: Folder):FindFirstChild("Living")
+	model.Parent = (folder :: Folder):FindFirstChild(if kind == "flying" then "Flying" else "Living")
 end
 
 -- Plants spring up one after another.
@@ -313,7 +333,7 @@ local function begin()
 	local home = Instance.new("Folder")
 	home.Name = "World"
 	folder = home
-	for _, name in { "Growing", "Living" } do
+	for _, name in { "Growing", "Flying", "Living" } do
 		local group = Instance.new("Model") -- one outline for each
 		group.Name = name
 		local outline = Instance.new("Highlight")
@@ -397,6 +417,7 @@ function World.stop()
 	if folder then
 		(drawing :: RBXScriptConnection):Disconnect()
 		Witness.stop()
+		player:SetAttribute("World", nil)
 		folder:Destroy()
 		folder = nil
 		tint:Destroy()

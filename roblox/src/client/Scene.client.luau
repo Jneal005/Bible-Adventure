@@ -5,7 +5,6 @@
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
-local SoundService = game:GetService("SoundService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -59,17 +58,6 @@ end)
 player.CharacterAdded:Connect(function()
 	fadeIn(0.9)
 end)
-
--- "Mountain Birds 2 (SFX)" by Pro Sound Effects, free in Roblox's Creator
--- Store: light, distant birds and air. See ASSET_LICENSES.md.
-local air = Instance.new("Sound")
-air.Name = "OpenAir"
-air.SoundId = "rbxassetid://9112832297"
-air.Looped = true
-air.Volume = 0
-air.Parent = SoundService
-air:Play()
-TweenService:Create(air, TweenInfo.new(4), { Volume = 0.35 }):Play()
 
 -- Outlines: crisp close by, faint far away.
 local outlines: { Highlight } = {}

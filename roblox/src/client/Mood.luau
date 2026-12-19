@@ -26,6 +26,7 @@ function Mood.set(name: string?, seconds: number)
 	TweenService:Create(colours, info, { TintColor = mood.tint, Saturation = mood.strength }):Play()
 	TweenService:Create(Lighting, info, { ClockTime = mood.clock }):Play()
 	Players.LocalPlayer:SetAttribute("Gust", mood.gust)
+	Players.LocalPlayer:SetAttribute("Mood", name)
 end
 
 return Mood

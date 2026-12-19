@@ -222,7 +222,7 @@ Stage.SCENES = {
 			hold = true,
 			beats = {
 				[2] = {
-					{ kind = "cue", cue = "wake", seconds = 4 },
+					{ kind = "cue", cue = "wake", seconds = 4, sound = "breath" },
 					{ kind = "message", title = "You are Adam", text = "Look round with the mouse, walk with W, A, S and D, and press E to use what is near you.", label = ADDED },
 					{ kind = "pause", seconds = 5 },
 				},

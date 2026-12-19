@@ -136,7 +136,7 @@ function act.goal(player, live, step)
 end
 
 function act.cue(player, live, step)
-	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds, who = step.who, at = step.at, to = step.to, face = step.face, high = step.high, land = step.land, state = step.state })
+	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds, who = step.who, at = step.at, to = step.to, face = step.face, high = step.high, land = step.land, state = step.state, sound = step.sound })
 	pause(player, live, step.seconds)
 end
 

@@ -89,6 +89,7 @@ bar.Size = UDim2.fromScale(1, 1)
 bar.Parent = track0
 gui.Parent = player:WaitForChild("PlayerGui")
 
+local hear = require(script.Parent:WaitForChild("Hear"))
 local effort = Effort.new(0)
 local bentAt = -10
 
@@ -112,6 +113,7 @@ local function dust(i: number)
 	cloud.Parent = puff
 	puff.Parent = workspace
 	cloud:Emit(14)
+	hear("dig")
 	task.delay(1.5, puff.Destroy, puff)
 end
 

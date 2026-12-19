@@ -19,6 +19,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local hear = require(script.Parent:WaitForChild("Hear"))
 local Witness = require(script.Parent:WaitForChild("Witness"))
 local World = require(script.Parent:WaitForChild("World"))
 
@@ -339,6 +340,9 @@ function cue.alone()
 	shine(false)
 end
 function show.cue(view)
+	if view.sound then
+		hear(view.sound)
+	end
 	cue[view.cue](view.seconds, view)
 end
 

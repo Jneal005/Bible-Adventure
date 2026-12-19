@@ -14,6 +14,7 @@ local Eden = require("../src/shared/Eden")
 local EdenPlants = require("../src/shared/EdenPlants")
 local Field = require("../src/shared/Field")
 local NewLand = require("../src/shared/NewLand")
+local Sounds = require("../src/shared/Sounds")
 local Effort = require("../src/shared/Effort")
 local Costume = require("../src/shared/Costume")
 local Serpent = require("../src/shared/Serpent")
@@ -404,6 +405,34 @@ test("what grows is light enough, and each creature can be drawn", function()
 	end
 	for _, beast in NewLand.HERD do
 		assert(Animals.KINDS[beast.kind] or beast.kind == "Lizard")
+	end
+end)
+
+test("nothing living is heard in Genesis 1 before the fifth day", function()
+	for _, state in NewLand.STATES do
+		for _, high in { -6, 0, 10, 45 } do
+			local any = false
+			for name, volume in Sounds.mix({ world = state, high = high, mood = "evening", field = true }) do
+				assert(Sounds.LOOPS[name], name)
+				assert(volume >= 0 and volume <= 0.5, name)
+				any = any or volume > 0
+				if volume > 0 and Sounds.LOOPS[name].alive then
+					assert(NewLand.order(state) >= NewLand.order("life"), name .. " in " .. state)
+				end
+			end
+			assert(any, state)
+		end
+	end
+	assert(Sounds.mix({}).birds and not Sounds.mix({}).waves)
+	for _, at in { { mood = "cool" }, { mood = "evening" }, { mood = "sunset", field = true }, { field = true } } do
+		for name in Sounds.mix(at) do
+			assert(Sounds.LOOPS[name], name)
+		end
+	end
+	for _, episode in Rules.EPISODES do
+		for _, step in Rules.start(episode, nil).steps do
+			assert(not step.sound or Sounds.ONCE[step.sound], tostring(step.sound))
+		end
 	end
 end)
 

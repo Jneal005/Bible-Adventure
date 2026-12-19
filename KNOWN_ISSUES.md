@@ -4,7 +4,8 @@
 | --- | --- | --- |
 | In the story, animals stop turning to you after GEN 3:7, but do not yet move away as the script says | Small | Add when the animals get more movement |
 | The fig-leaf aprons are sewn with one choice in the story window, not in the journal as the script says | Small | J to say whether it should be a task |
-| In Genesis 1-3 the scenes have no sounds of their own yet (breath, evening wind, digging) | Quieter than planned | Sound pass, free licences only |
+| The story sounds play in the right scenes, but Claude cannot hear them. Clearing thorns uses the digging sound | Some may be too loud, too quiet or not fit | J to listen; volumes are in shared/Sounds.luau |
+| Genesis 1 was tested with the keyboard only. Looking round with the mouse was not tested | Turning may feel too fast or slow | J to try it |
 | Other players see nothing where you stand while you look through Adam's eyes | Only matters with several players | Decide when playing together is planned |
 | Bundle is 7.3 MB (1.6 MB gzipped) because the whole Babylon.js library is imported | Slower first load | Switch to tree-shaken deep imports in Phase 8 (or sooner if load time hurts) |
 | 3D inside the private Claude playtest page is unconfirmed | Link may show an error instead of the game | J to try it; fallback is a free static host |
