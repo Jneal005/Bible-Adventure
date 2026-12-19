@@ -1,11 +1,16 @@
-# By Instruction Brings Life Eternally
+# Bible: The Game
 
-A 3D browser adventure that lets the player live through the story of the Bible, Genesis to Revelation, using the King James Version text.
+A project of *By Instruction Brings Life Eternally*. Goal: people have fun while learning about the LORD.
 
-**Status:** Phase 1 (game foundation). See [PROJECT_STATUS.md](PROJECT_STATUS.md).
+A 3D adventure on Roblox that lets the player live through the story of the Bible, Genesis to Revelation, using the King James Version text.
+
+**Status:** Phase 2 (core gameplay systems), on Roblox. See [roblox/README.md](roblox/README.md). See [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
 ## Play the current build
-- Ask Claude in the project thread for the latest playtest link, or run it locally (below).
+Open the place file in Roblox Studio and press Play. It is not published yet.
+
+# Browser backup
+The earlier browser version, kept untouched.
 
 ## Run locally
 Requires Node.js 20 or newer.

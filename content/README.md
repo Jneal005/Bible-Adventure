@@ -1,0 +1,67 @@
+# Story content (scripture data and episode scripts)
+
+Scripture words and story scripts live here as plain data, apart from game code, so the
+translation can be swapped later and the Roblox build can load them.
+
+| Path | What it is |
+| --- | --- |
+| `scripture/kjv/GEN.json` | KJV text of all of Genesis (1,533 verses), keyed `"GEN 1:1"`, with its sources |
+| `episodes/ep01.json` ... `ep14.json` | Episodes 1-14: scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `../tools/content/build.py` | Checks everything and generates the files below |
+| `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
+| `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md` | Period-accuracy guide for Genesis, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md` | What the Roblox build needs for each group of episodes |
+
+## Rules the checker enforces
+- Every scripture beat points to a verse that exists in the data, and carries no words of its own.
+- Each episode uses every verse in its range (one passage or a list of passages) exactly once, in order.
+- Verses inside an episode's span that are left out on purpose are listed under `omitted` with a reason, so nothing is dropped silently.
+- Every other beat has text and one label: Historical context, Creative reconstruction or Gameplay addition.
+- Each episode ends with a reflection labelled `Reflection` that cites the verses it rests on.
+
+Run `python3 tools/content/build.py` after editing, and `python3 tools/content/build.py --check` to confirm the
+generated files are current. `luau roblox/tests/content.test.luau` checks the generated Luau loads and fits together.
+
+## How the KJV text was checked
+Three independent public-domain copies of Genesis were compared verse by verse (all carry the 1769 standard text).
+The primary copy and the tie-break copy agree on every verse (ignoring the tie-break's "Lord" for "LORD" and its
+dashes). The third copy differs in 73 verses, where it modernises spelling ("thoroughly" for the KJV's "throughly",
+Gen 11:3), joins hyphenated names ("Bethel" for "Beth-el") or prints LORD where the KJV has "Lord" or "GOD"
+(for example Gen 6:5 "And GOD saw", Gen 15:2 "Lord GOD"). In each of those the two agreeing copies were used.
+Genesis 1-3 is identical in all three.
+
+Licensing note: the KJV is public domain in most of the world. In the United Kingdom the Crown holds rights under
+letters patent, administered by Cambridge University Press; short quotations are commonly allowed, but a full-text
+release there may need permission. Worth checking before publishing in the UK.
+
+## Working defaults (adopted 2026-12-18 under J's go-ahead to proceed; still for J's review)
+These four were guesses in the first draft. On 2026-12-18 J asked Claude to carry on without waiting for
+approval, so they are now the working defaults the build can use. They stay marked `guess: true` in the
+episode files until J reviews them.
+1. Player's role: unseen witness in Genesis 1 (no body, no power), then Adam in first-person view from Genesis 2:7, third person after the aprons (Genesis 3:7).
+2. How God is shown: never drawn; his words as KJV text, his presence as light and wind.
+3. KJV edition: 1769 standard text.
+4. Adam and Eve before Genesis 3:7: first-person view and careful framing; no clothing shown.
+
+## Episodes 4-6 working defaults (2026-12-19, for J's review)
+5. Episode 4: the player is Abel for the shepherding and offering, then Cain from Gen 4:5. The killing is never played or shown. (The story outline's "added younger family member" is not used, because the text records no other child before Seth.)
+6. Episode 5: the player is Japheth, one of the eight in the ark, and acts without speaking.
+7. Episode 6: the player is an added, unnamed brick-maker with an added family.
+
+## Episodes 7-14 working defaults (2026-12-19, for J's review)
+8. Players: ep7 added herder; ep8 added servant, then Lot for the escape from Sodom; ep9 that servant as one of the two young men; ep10 added camel driver; ep11 added shepherd boy, then Jacob; ep12 added shepherd of Haran; ep13 Joseph (the outline's added servant could not be in Canaan for Genesis 37); ep14 added Egyptian clerk.
+9. Left out for an all-ages audience and Roblox rules: Gen 19:4-11 (the men of Sodom at Lot's door) and 19:30-38 (Lot's daughters). Other gaps are scope only; every gap is listed in the episode file.
+10. First combat: the night raid of Gen 14:15, non-gory, with a stealth route.
+11. The three visitors (Gen 18) are hooded travellers; the game does not say which, if any, is the LORD. The wrestler at Peniel (Gen 32) is two dark shapes across the brook.
+
+## Decisions taken in this draft (for J's review)
+| Decision | Why |
+| --- | --- |
+| Speech lines show the whole verse, with the speaker named | Cutting verses into spoken parts would mean storing scripture words inside game data. Whole verses stay exact and swap cleanly between translations |
+| New label `Reflection` for the closing reflection | It is neither scripture nor a reconstruction; it is the game's own teaching words, so it gets its own label |
+| The man and woman are not shown in episode 1 (Gen 1:26-30 is read over the land) | Keeps one first meeting, from inside Adam's life, in episode 2 |
+| The fall plays as a scene; the player never presses a button to eat | The player cannot change the outcome, and a fake choice would be misleading |
+| Original fruit for the two trees, not an apple | The text names no fruit |
+| Camels appear where Genesis names them | Follow the text; the dating debate is noted in the research guide without taking a side |

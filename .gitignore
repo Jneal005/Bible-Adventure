@@ -4,3 +4,10 @@ test-results/
 playwright-report/
 *.log
 .DS_Store
+
+# Local only: the place is built from roblox/src
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+playtest-screenshots/

@@ -1,5 +1,7 @@
 # Game design (summary)
 
+Title: **Bible: The Game** (J, 2026-12-18). Goal: people have fun while learning about the LORD.
+
 Full approved design, with reasoning and examples: [Game design document](https://claude.ai/artifact/XUxC5ptGChtqXJdHYLgCcH). This file is the working summary; keep both in step.
 
 ## Pillars (priority order)
@@ -27,10 +29,10 @@ Dialogue boxes and narration cards show KJV words with a citation tag. Scrolls u
 Quiet scene, key verse, one plain sentence of the message, one open question. No sides taken on disputed interpretations.
 
 ## Save and progress
-Autosave at episode start, each scripture event and camp spots; saves in the browser; episodes unlock in Bible order and can be replayed; Journey Map and timeline.
+Autosave at episode start, each scripture event and camp spots; saves on Roblox (once published); episodes unlock in Bible order and can be replayed; Journey Map and timeline.
 
 ## Look and platform
-3D, third-person camera, cel-shaded toon look with bold outlines (see ART_DIRECTION.md). Browser game, desktop first.
+3D, third-person camera, cel-shaded toon look with bold outlines (see ART_DIRECTION.md). On Roblox, desktop first.
 
 ## Accessibility (from day one)
 Remappable keys, always-on text, text size, reduced camera motion, difficulty, pause anywhere.

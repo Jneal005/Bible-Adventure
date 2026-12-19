@@ -1,31 +1,60 @@
 # Project status
 
-_Last updated: 2026-12-17_
+_Last updated: 2026-12-19_
 
 ## Current phase
-**Phase 1: Game foundation** (built, awaiting J's playtest and approval).
+**Phase 6: the Genesis 1-3 episodes, on Roblox** (`roblox/`), started when J said to keep going (2026-12-19). Roblox is the final platform (J, 2026-12-18); the browser build is kept untouched as a backup.
+
+## Release
+- J published Genesis 1-3 on 2026-12-19. One player per server is set.
+- **Not public yet** when last checked (2026-12-19, 05:18 UTC): Roblox listed it as private and unrated. Left for J: Roblox's content questions, then File > Manage Audience > Release publicly.
+- J asked for the next part on 2026-12-19, to review later. Nothing from Genesis 4-11 is published until J has reviewed it.
 
 ## Completed
 - Phase 0: design, story outline (67 episodes), approval package; J approved.
 - Phase 1: Babylon.js + TypeScript + Vite project; daylight with shadows and fog; third-person character (walk, run, jump, turn to face movement); orbit camera (mouse drag, wheel zoom, Q/E keys, collides with walls); collisions on ground, walls, ramp, stairs, ledges, trees, well; fall-reset; controls help (H); fps readout; dev and production builds; unit and browser tests; GitHub Actions CI; project documents.
 
+- Roblox pilot of Phase 1: movement, obstacles, camera, outlines, help panel.
+- Phase 2 slice 1: press E to use or look at things. Slice 2: a placeholder villager with branching dialogue. Slice 3: goals on screen. Slice 4: carrying items, and checkpoints. Slice 5: save system; progress lasts in the published private game. Slice 6: carrying jars and a first puzzle. Slice 7: equipment (a walking staff). Report: PHASE_2_REPORT.md.
+
 ## In progress
-- J's playtest of the Phase 1 build.
+- Phase 3: J approved the softer look ("go ahead"). The whole test area and the player's character now have it (STYLE_SAMPLE.md). A character maker is in. It was checked on screen on 2026-12-18.
+- Phase 4, started early: verse data (Genesis 1-3), lookup, references, scrolls, journal, linked verses, sourced notes, and checks that fail on uncited lines. The player's own notes are in. More books are added as episodes need them.
+
+## Garden of Eden (Phase 5, started early)
+Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and pass their tests. Seen and played on screen on 2026-12-18; J still has to approve it before Phase 6. See [docs/EDEN.md](docs/EDEN.md).
+
+## Action skills (Phase 7, started early)
+- J asked for the next part while their playtest of Genesis 1-3 waits (2026-12-19). Rules, practice ground, controls and screens are written in `roblox/src/shared/Action`, `Practice.server`, `Practice.client` and `ActionPose`.
+- Switched off by `PracticeGround.ON = false`, so the scripts stop at once and nothing is built. A test fails if it is on.
+- Checked so far: logic tests, and that the scripts compile. **Not yet seen or played in Studio**: the look, poses, keys, pool water, speed and feel are all unproven.
+- Next: after J has published Genesis 1-3, switch it on in Studio only, play it, and fix what that shows.
+
+## Genesis 1-3 story (Phase 6)
+- Episode 2, The garden (Genesis 2:4-25), and episode 3, The fall (Genesis 3): built. Claude played both in Studio on 2026-12-19, skipping the long walks and some of the digging by script.
+- Episode 1 (Genesis 1:1-2:3), Let there be light: built. Claude played all seven days in Studio on 2026-12-19 with real keys. The three openings in the clouds and following the flock were passed by script. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
+- Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
+
+## Genesis 4-11 (Phase 8)
+- Episodes 4 (Two brothers), 5 (The ark) and 6 (The tower): built, tested and played in Studio. They follow on from Genesis 1-3 at the story stone, and each scene is a save point. Waiting for J to review; not published.
+
+## Genesis 12-50
+- Scripts for episodes 7 to 14 are in the game's content. Episodes 7 (Get thee out), 9 (The mountain of the LORD), 10 (Water for the camels), 11 (The ladder), 12 (Wrestling until dawn), 13 (The coat and the pit) and 14 (Bread for the world) are built, tested and played in Studio. Next: 8 (Stars and strangers), the last of this part. Not published; J reviews later.
 
 ## Remaining (next phases)
-Phase 2 core gameplay systems, then Phases 3-10 (DEVELOPMENT_ROADMAP.md).
+Phases 3-10 (DEVELOPMENT_ROADMAP.md).
 
 ## Known bugs
 None known. Limits are listed in KNOWN_ISSUES.md.
 
-## Latest test results (2026-12-17)
-Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
+## Latest test results
+Roblox (2026-12-19): 117/117 logic tests, plus the content check, passed in Studio; slice 1 to 7 playtests passed before the softer look, and the parts it touched were checked again.
+
+Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 browser tests passed (headless Chrome, software WebGL). Not yet done: testing on J's own computer, performance on real hardware. See TESTING_REPORT.md.
 
 ## Outstanding decisions for J
-- Confirm the playtest link works on your computer (3D in the private Claude page is unconfirmed).
 - KJV 1769 text and 66-book canon.
-- Which computer and browser you play on.
 - Genesis 1-3 player role and how God is shown (DECISION_LOG.md proposals).
 
 ## Recommended next step
-After J's approval of Phase 1: Phase 2, core gameplay systems (interaction, dialogue, objectives, saves), built and demoed in the same test area.
+J plays the story from the story stone near the start and says what to change. Claude then works through what J reports.

@@ -1,5 +1,149 @@
 # Testing report
 
+## 2026-12-18, Phase 2 on Roblox
+
+Run by Claude in Studio on J's PC with simulated key presses.
+
+### Slice 1: look at and use things
+| Test | Result |
+| --- | --- |
+| Interaction tests (data valid, line order, cooldown, bad data caught, no typed scripture) | 5/5 passed |
+| Layout tests | 9/9 passed |
+| Prompt appears near the well and an olive tree, not at spawn, and goes when you walk away | Passed |
+| E shows the first line, then the second, which then repeats | Passed |
+| Message hides by itself after 5 seconds | Passed |
+| Prompt and progress still work after a respawn | Passed |
+| Studio output | No errors or warnings |
+
+Not performed: touch, mouse click and gamepad on the prompt; more than one player.
+
+### Slice 2: talk to a villager
+| Test | Result |
+| --- | --- |
+| Dialogue tests (branching, refused choices, scripture only by reference, bad data caught) | 6/6 passed |
+| Interaction tests, layout tests | 5/5 and 9/9 passed |
+| E starts the talk; number keys and a mouse click answer; a goodbye ends it | Passed |
+| Prompts hide during a talk and come back after | Passed |
+| Invalid choices sent straight to the server are ignored | Passed |
+| Walking away or respawning ends the talk | Passed |
+| The player cannot walk through the villager; the well still works | Passed |
+| Studio output | No errors or warnings |
+
+### Look of slices 1 and 2
+Studio was minimized during the first tests, so the 3D view came out blank white (also in Edit mode with none of our code running). Checked again with the window open:
+- Help panel covered the villager on a small window: **fixed**. It now shrinks to fit and folds away after 15 seconds.
+- Villager looked like a barrel: **fixed** with a slimmer robe, sleeves and hands.
+- The floating "E" sign was missing from screenshots. Seen on the real screen: it was there (the screenshot tool does not capture that kind of sign) but sat too low, over the player. **Fixed**: it is now drawn above the person or thing, and shows in screenshots.
+
+### Slice 3: goals on screen
+| Test | Result |
+| --- | --- |
+| Goal tests (every goal reachable, ticked once in any order, all done, bad data caught) | 4/4 passed |
+| Dialogue, interaction and layout tests | 6/6, 5/5 and 9/9 passed |
+| Goals show at the start; talking, the well and an olive tree tick them off; "all done" appears | Passed |
+| H folds and opens the help | Passed |
+| Studio output | No errors or warnings |
+
+### Slice 4: items and checkpoints
+| Test | Result |
+| --- | --- |
+| Item and checkpoint tests | 5/5 passed |
+| Dialogue, goal, interaction and layout tests | 7/7, 4/4, 5/5 and 10/10 passed |
+| "E" sign sits above the villager and the well; works by key and by mouse click | Passed |
+| Drawing water gives one skin of water, also when drawn twice | Passed |
+| The "I have brought you water" answer only shows when carrying it; giving it removes it and ticks the goal | Passed |
+| Repeated false choices sent to the server change nothing | Passed |
+| Coming back: at the start with no checkpoint, then by the well, then on the platform, also after falling out of the world | Passed |
+| The camera faces the right way each time | Passed |
+| Outlines in the game | 23, within the budget of 31 |
+| Studio output | No errors or warnings |
+
+### Slice 5: saving (test version)
+| Test | Result |
+| --- | --- |
+| Save tests: same progress back, new player, failed load, damaged or newer save, impossible values, failed save | 7/7 passed |
+| All other logic tests | 31/31 passed |
+| In the game: the session is closed and loaded again (as when leaving and coming back); goals, uses, water and checkpoint are the same, on the server and on screen | Passed |
+| After coming back: the water can still be given, and a fall returns to the saved checkpoint | Passed |
+| Studio output | No errors or warnings |
+
+**Lasting saves (Roblox DataStores), in the published private game:**
+
+| Test | Result |
+| --- | --- |
+| Play, stop the game fully, start it again: goals and checkpoint come back, and the player starts at the checkpoint | Passed |
+| Progress made after the last checkpoint is kept too (saved as the game closed) | Passed |
+| What Roblox stored matches what was done | Passed |
+| With data access refused: the game still plays, tries three times, and warns that nothing will be saved | Passed |
+| Studio output | No errors or warnings with access on |
+
+These runs were in Studio, which uses its own test saves. Removing that test save was refused by Roblox ("Access forbidden"), so Studio runs continue from it.
+
+Not tested: playing from the Roblox app, the 60-second autosave, and leaving while others stay. In an unpublished place saves are only kept in memory, so they are gone when a test stops.
+
+### Slice 6: carrying jars, and the first puzzle
+| Test | Result |
+| --- | --- |
+| Carrying and puzzle tests | 6/6 passed |
+| All other logic tests | 40/40 passed |
+| Lift a jar; it moves with the player | Passed |
+| Wrong stone and right stone each give their own message | Passed |
+| Lifting with full arms swaps the two jars | Passed |
+| Falling out of the world, or dying, while carrying puts the jar back | Passed |
+| All three right: message shown and goal ticked | Passed |
+| Outlines in the game | 25, within the budget of 31 |
+| Studio output | No errors or warnings |
+
+Not tested: two players sharing the jars, and leaving the game while carrying one.
+
+### Slice 7: equipment, and a last check of Phase 2
+| Test | Result |
+| --- | --- |
+| All logic tests | 50/50 passed |
+| The villager offers the staff once, and not to someone who has it | Passed |
+| R holds it and puts it away; does nothing without a staff | Passed |
+| Lifting a jar puts the staff away; setting the jar down brings it back | Passed |
+| Still in hand after dying, and after a full stop and restart | Passed |
+| Checked again: stairs, ramp, low ledge, north wall with jumps, walking and running speed | Passed |
+| Studio output | No errors or warnings |
+
+One test run froze while starting, during a network problem on the PC, and Studio had to be restarted. It has not happened again.
+
+## 2026-12-18, Roblox pilot of Phase 1 (`roblox/`)
+
+Run by Claude in Roblox Studio on J's Windows 10 PC through the Studio MCP connection, with simulated key presses and the character's position recorded every frame. Sizes in studs (1 stud = 0.28 m).
+
+### Performed
+| Test | Result |
+| --- | --- |
+| Studio connection: build, play, read output, take screenshots | Passed |
+| Scripts in Studio match the repo files | Passed |
+| Layout tests, run inside Studio (`luau` is not installed on this PC) | 9/9 passed |
+| Walk with W (11.4 studs/s), and A, S, D directions | Passed |
+| Hold Shift to run (23.2 studs/s), back to walking on release | Passed |
+| Jump on the spot and land | Passed |
+| Jump onto each of the 3 ledges | Passed |
+| Climb the stairs; walk up the ramp onto the platform | Passed |
+| Help panel shows; H hides and shows it | Passed |
+| Boundary walls: run and jump at all 4 sides | **Failed first** (escaped over 3 of 4), passed after the fix |
+| Boundary corner: run and jump into one corner | Passed (checked after the wall fix) |
+| Start view faces the course, on first spawn and after respawn | **Failed first**, passed after the fix |
+| Outlines visible on objects against the ground | **Failed first**, passed after the fix (20 Highlights) |
+| Shift held through a respawn; one of two Shift keys released | **Failed first** (dropped to a walk), passed after the fix |
+| Zoom out stops at 14 m, like the browser build | **Failed first** (no useful limit), passed after the fix |
+| Arrow keys: up and down move, left and right turn the camera | Works; the help panel wrongly said all four move, now corrected |
+| Frame rate in Studio on J's PC, 4-second sample | 60 fps average, worst frame 25 ms |
+| Studio output during the playtests | No errors or warnings |
+
+After the outline change, ledges, stairs, ramp, walls and layout tests were run again. After the later Shift and zoom fixes, running, respawn, zoom and layout tests were run again, but not the obstacles.
+
+### Not performed (pending)
+- J's own playtest: does Roblox feel right?
+- Right-drag camera: the simulated mouse sends no movement, so this needs a person.
+- Switching to another window while holding Shift (written to stop the run, not tested).
+- Phones, gamepads, and more than one player.
+- Running the published game; nothing has been published.
+
 ## 2026-12-17, Phase 1 (branch `phase-1-foundation`)
 
 ### Performed
@@ -26,3 +170,200 @@ Browser tests: 8/8 passed locally. The first CI run failed 4 tests because the s
 - Mouse-drag camera orbit and wheel zoom (built in, not covered by automated tests).
 - Firefox and Safari.
 - Accessibility review (Phase 8).
+
+## 2026-12-19, Episode 4: Two brothers (Genesis 4:1-16)
+
+Played by Claude in Studio on J's PC, in a play session that was thrown away afterwards. J's place and the published game were not changed.
+
+| Test | Result |
+| --- | --- |
+| Lands, people and hand-work tests (new) | 10/10 passed |
+| Story tests, with episode 4 staged | 19/19 passed |
+| All six scenes, from GEN 4:1 to the reflection, every verse in order | Passed |
+| The flock follows; pasture, spring, stray lamb, fold, choosing a first-born lamb, the open place | Passed |
+| GEN 4:9 stops before Cain's answer and offers only his own words | Passed |
+| Barley withers when touched; travel to the plain and the walk east | Passed |
+
+By script, not by hand: the long walks, and breaking the hard ground (its "hold E" was not pressed). After this playthrough the far view of GEN 4:8, the fold, the shape at the door and the withered field were changed; those changes pass the tests but have not been seen. Not done: listening to the sounds, two players, touch, gamepad.
+
+## 2026-12-19, Episode 6: The tower (Genesis 11:1-9)
+
+Played by Claude in Studio on J's PC, in a play session that was thrown away afterwards.
+
+| Test | Result |
+| --- | --- |
+| Lands, people and hand-work tests | 10/10 passed |
+| Story tests, with episode 6 staged | 19/19 passed |
+| All six scenes, from GEN 11:1 to the reflection, every verse in order | Passed |
+| Brick yard: clay, water, straw, mould, kiln, fire, brick test and slime, with real key presses | Passed |
+| The ramp, the ladder, the scaffold down and the last walk to the ridge, on foot | Passed |
+| Speech turns to shapes; the family still speaks plainly; family and goats follow | Passed |
+| Finishing the reflection returns the player to the test area with their own clothes and things | Passed |
+
+The first climb to the top level failed: the ledges were too easy to slip under. They are now solid blocks. That climb, the new standing place for GEN 11:5-7, and the families setting out in GEN 11:8 were changed after this playthrough and have not been seen yet. Between work spots I moved by script. Not done: listening to the sounds, two players, touch, gamepad.
+
+## 2026-12-19, Episode 5: The ark (Genesis 6:5-9:17)
+
+Played by Claude in Studio on J's PC, in play sessions that were thrown away afterwards. J's place and the published game were not changed.
+
+| Test | Result |
+| --- | --- |
+| All 17 logic test files | All passed |
+| All nine scenes, from GEN 6:5 to the reflection, verses in order | Passed |
+| Measuring, beams, pegs, pitch, door, stores (real keys; some walks moved by script) | Passed |
+| All ten kinds led in, seven or two of each; the ark filling | Passed, about 29 frames a second with all the animals |
+| The door shuts itself; the daily round on all three decks; ramps walked | Passed |
+| Raven, dove, olive leaf in her mouth, dove gone | Passed after fixes |
+| Covering removed, animals led out, altar, bow in the cloud, sitting with the family | Passed after fixes |
+| Ending leads to episode 6 by one key; leaving and coming back keeps the place | Passed |
+
+Found and fixed while playing: five scenes stayed dark; the player was left on another deck between scenes; the family stayed behind in the ark; the raven took the dove's place; stepped mountains; lamps far too orange; work places set on stall walls; birds flying with folded wings.
+
+Changed after it was last seen: the dove being sent out a second time (GEN 8:10) and the new places of the pitch jar, leak, water and sheep. Not done: listening to the sounds, two players, touch, gamepad, phones.
+
+## 2026-12-19, Episodes 4 and 6 looked at again
+
+| Test | Result |
+| --- | --- |
+| All 17 logic test files, after the last change | All passed |
+| Far view of GEN 4:8: two small figures far off, then black and silence | Passed after a fix: the view was turned before the player had arrived, so the shelter hid them |
+| Darkness at the door (GEN 4:7) | Passed after a fix: Cain stood in front of it |
+| Withered field (GEN 4:12) | Passed |
+| Standing on the ledge at GEN 11:7; strange speech; families leaving; leading the family away | Passed |
+
+Still not seen: the fold with the flock settled in it, the last climb of the tower. `GenesisReview.rbxlx` (a local copy for J, not in git) was written but not opened.
+
+## 2026-12-19, Speed, sound and controls for episodes 1 to 6
+
+**Speed**, in Studio on J's PC (2-core i5-6300U, Intel HD 520), editor, server and player all on one machine, processor busy:
+
+| Scene | Before | After |
+| --- | --- | --- |
+| Yard | 44 fps | 53 fps |
+| Ark valley, all animals (about 1,440 parts) | 29 fps | 39 fps |
+| Garden (about 4,300 parts) | 29 fps | 37 fps |
+| Looking at nothing but sky | 59 fps | not measured again |
+
+60 everywhere is not reached. Even an empty sky gives 59 here, so a published game on its own should do better, but that has **not** been measured.
+
+**Sound.** All 30 recordings load and play. Loudness was measured across each whole recording and evened out; volumes were read back in three scenes. **Nobody has listened to them yet.**
+
+**Controls**, with Studio's device simulator:
+
+| Test | Result |
+| --- | --- |
+| iPhone 7 (667 x 375): walk stick, Run on and off, Journal open and shut, story buttons, character maker, staying still in it | Passed |
+| iPhone 7, Genesis 1: fly with the stick, rise, sink, look round | Passed after two fixes |
+| Xbox layout (1920 x 1080): labels, first choice selected, X goes on, Y journal, B shuts, D-pad look, help and hold, L2 runs | Passed |
+| Keyboard still works: W, Shift, E | Passed |
+
+**Not tested:** a real phone, tablet or gamepad; tapping signs over things; the sticks of a gamepad; writing notes on a phone; naming the animals by touch.
+All 18 logic test files pass, including a new one for keys.
+
+## 2026-12-19, Episode 7 (Genesis 12:1-13:18)
+
+Played from beginning to end in Studio on J's PC with real keys. Long walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: strike the tent, roll it, load the donkeys, call the three parts of the flock | Passed after moving two signs nearer the tent's open side |
+| Scene 2: strays, river, ford, first camp, stones, the altar, the camp by Beth-el | Passed after changing the ground (tall grass hid everything) and where people stand after a journey |
+| Scene 3: wait your turn at the well, calm the animals, push in, draw water, Abram and Lot on the height, Lot goes | Passed |
+| Scene 4: walk the land in four directions, the map fills, Mamre, the fire at night, reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** what happens on screen after pushing in (the rule is tested), the start place on the height after it was moved nearer the edge, sounds by ear, phone and gamepad in this episode, two players, a real gamepad or phone.
+
+## 2026-12-19, Episode 9 (Genesis 21:1-7, 22:1-19)
+
+Played from beginning to end in Studio on J's PC with real keys. Long walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: the feast, the lamb, water with Isaac | Passed; the lamb was then moved outside the fold, where it can be seen |
+| Scene 2: the night, loading, three days with two camps, stones on the path | Passed |
+| Scene 3: waiting, two figures climbing, verses over the mountain, smoke | Passed after moving two signs that lay on each other |
+| Scene 4: the return, the way home, reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** Abraham and Isaac walking up to their places at GEN 22:5 after the last fix; the lamb's new place; sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 10 (Genesis 24)
+
+Played from beginning to end in Studio on J's PC with real keys. Long walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: four camels kneel, four loads tied on | Passed after moving the signs to the camels' heads |
+| Scene 2: desert by day and night, kneeling at the well, Rebekah's ten trips | Passed; a ridge now hides the city until you arrive |
+| Scene 3: Laban comes, the yard, the errand, the gifts, the morning | Passed after moving two signs and the morning's starting place |
+| Scene 4: the way back, Isaac in the field, the tent, reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** Rebekah's new place in the field and the softer light at the tent (changed after playing); sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 11 (Genesis 25, 27, 28)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: flock in, trough, firewood, the pottage | Passed |
+| Scene 2: the blessing, the far pasture, the quiet camp, Jacob leaves | Passed after moving a herdsman who stood in front of Jacob |
+| Scene 3: spring, stone piles, hilltop at sunset, stone pillow | Passed |
+| Scene 4: ladder, angels, waking, pillar, oil, reflection | Passed after the ladder was leaned further back, so that Jacob does not hide it |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** the turn of the view at the start of the far pasture (changed after playing); sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 12 (Genesis 29:1-33:17)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script, and the goals that were wrong were played again after the correction unless noted below.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: the well, the great stone, the trough | Passed |
+| Scene 2: lamb, shearing, wolves, the feast, the morning | Passed |
+| Scene 3: four newborn, Jacob's fold, the rods | Passed |
+| Scene 4: leaving, the river, Laban, the heap | Passed after the heap was made easier to reach, a son was moved off the stones, and the wives were set on camels (GEN 31:17) |
+| Scene 5: two bands, five droves | Passed. Afterwards the order of the band goals was fixed (they could be ticked too early) and the bands now stay apart |
+| Scene 6: the ford by night, the far fire, the wrestling, the limp | Passed; the two shapes were brought nearer |
+| Scene 7: Esau, seven bows, the booths, reflection | Passed; the player now stands close enough to see the bowing. About 40 frames a second with all 400 men |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** the corrected goals for leading each band, the turn of the view as the asses cross, and the longer reach of the far fire (all changed after playing); sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 13 (Genesis 37, 39, 40)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: bread, flock, the two dreams | Passed after the sheaves, sun, moon and stars were made to appear (a missing entry; a new test now guards it) |
+| Scene 2: the tracks, the certain man | Passed |
+| Scene 3: Dothan, the pit, the rope, the caravan | Passed after the pit wall was rebuilt and the brothers moved to where they can be seen |
+| Scene 4: water, storehouses, the house and field, the flight, the accusation | Passed after the light was softened and moved into view |
+| Scene 5: the ward, the keys, both dreams, the third day, the last days, reflection | Passed after the vine was hidden from the baker's dream |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 14 (Genesis 41-47, 50)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: Pharaoh's hall, both dreams, the chariots | Passed after the scribes' desks were moved out of the view of the throne and the meadow was made greener |
+| Scene 2: the first, fourth and seventh years, the famine, the open storehouses | Passed after a gap between the stair and the roof was closed |
+| Scene 3: the brothers bow, the sacks, the money, the inn, Jacob's camp | Passed after the storeroom doors were kept open from one scene to the next |
+| Scene 4: water, provender, three tables, seating by age (and trying one out of order) | Passed after the asses and the player's place were moved |
+| Scene 5: the cup, the road, the search from eldest to youngest, Judah's words | Passed |
+| Scene 6: the shut door, "I am Joseph", wagons, changes of raiment, Jacob hears | Passed after the player's place was moved nearer, and wrong lines in Pharaoh's house were replaced |
+| Scene 7: Beer-sheba, the meeting in Goshen, Pharaoh, bread by families, the ledger | Passed after the view was allowed to turn while a verse is open |
+| Scene 8: "God meant it unto good", reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+The new turning view was also looked at in one scene each of episodes 9, 12 and 13, and was right there.
+
+**Not tested:** the turning view in the other scenes of episodes 1-13; feet on the floors of episode 13's house; sounds by ear; phone, gamepad; two players.

@@ -1,5 +1,67 @@
 # Changelog
 
+## Genesis 12-50 (in progress, not published)
+- New: all scripts for episodes 7 to 14 (903 verses, word for word). Long passages are read one verse at a time.
+- New: episode 7, "Get thee out" (Genesis 12:1-13:18). You are a young herder in Abram's household. You strike a goat-hair tent and load the donkeys at Haran, lead the flock over the ford, pitch camp before dark, carry fieldstones for Abram's altar at Moreh, wait your turn at a crowded well, watch Lot go down to the plain of Jordan, and walk the land to the trees of Mamre.
+- New: episode 10, "Water for the camels" (Genesis 24). You are one of the servant's camel drivers. You make the camels kneel and load them, lead a string of ten across the desert by day and by the stars, count Rebekah's trips at the well, unload in Laban's yard, and lead her camel home to Isaac.
+- New: camels (bare, loaded, kneeling, ridden) that follow you in single file; the city of Nahor with its well and Bethuel's house.
+- New: episode 11, "The ladder" (Genesis 25:27-34, 27:1-45, 28:10-22). You keep Isaac's flocks: you see the pottage sold, come home from the far pasture to find two kids gone and Jacob in Esau's clothes, and see him leave by night. Then you are Jacob, alone: the road, the stone pillow, the ladder with the angels going up and down, and the pillar in the morning.
+- New: episode 12, "Wrestling until dawn" (Genesis 29:1-33:17). You are a young shepherd who goes with Jacob. You water your flock at the well with the great stone, work through lambing, shearing and a night of wolves, find the speckled and spotted lambs, leave Laban quietly over the river, help gather the heap of stones, part the camp into two bands, send five droves to Esau, and bring the family over the Jabbok by night. Then you see two shapes wrestling, the limp at sunrise, and Esau running to meet his brother.
+- New: sheep after shearing, brown sheep, spotted goats and wolves that run from fire; people who bow and who limp; a valley with Galeed, Mahanaim, the Jabbok and Succoth; Esau's four hundred men.
+- New: things made of light (the ladder, and the angels as tall shapes with no face and no wings), and the hill of Beth-el.
+- New: episode 13, "The coat and the pit" (Genesis 37, 39, 40). You are Joseph. You carry bread to your brothers at Hebron, bind sheaves in a dream and see them bow, search for the flocks at Shechem and Dothan, look up from the bottom of an empty pit, and walk to Egypt behind a caravan. In Potiphar's house you go from carrying water to having the keys. You flee, are falsely accused, and serve in the prison, where the butler and the baker tell you their dreams.
+- New: the coat of many colours, Egyptian linen, wigs and collars; Dothan with its pit; a dream plain that episode 14 can use again; an Egyptian house with garden, storehouses, fields and prison.
+- New: episode 14, "Bread for the world" (Genesis 41-47 and 50). You are a young scribe. You write down Pharaoh's dreams, see Joseph brought from the prison, and keep his count through seven good years and into the famine. You fill his brothers' sacks, seat them at table by age, help search for the silver cup, and wait outside a closed door while Joseph weeps. You load the wagons, go to Goshen where Jacob and Joseph meet, and bring bread to each family. Years later you hear "God meant it unto good".
+- New: Pharaoh's hall, the granary city with Joseph's house, and Goshen; chariots, wagons, horses, fat and lean cattle.
+- Better: when a verse is open, the view can now turn to what the verse tells. Before, it stayed still in first-person play. People also stand on floors and carpets now, with their feet showing, in episodes 13 and 14.
+- New: episode 9, "The mountain of the LORD" (Genesis 21:1-7, 22:1-19). You are one of Abraham's two young men. You set out the feast when Isaac is born, show him a new lamb as he grows, and lead the donkey with the split wood for three days. Then you wait below the mountain and see two small figures climb, and later smoke, and later two figures coming back.
+- New: the camp kit (tents, ropes, wells, troughs, altars, great trees), donkeys, two households with their own colours, and a small map that marks only places the verses name.
+
+## Genesis 4-11 (in progress, not published)
+- New: episode 4, "Two brothers" (Genesis 4:1-16). You keep the flock as Abel, find a stray lamb and bring an offering. Then you are Cain: the warning, the question, the dry ground, and the walk east to the land of Nod. The killing is never shown or played.
+- New: episode 5, "The ark" (Genesis 6:5-9:17). You are Japheth. You help build the ark at its full size, pitch it within and without, fill the stores and lead the animals in. The door shuts by itself. You live through the flood from inside, keep the daily round on three decks, see the raven and the dove sent out, lead the animals onto the mountain, and stand under the bow.
+- New: when a part ends, you are set before the story stone and told which part comes next.
+- Fixed: scenes that opened on a verse stayed dark; people kept their old places after time had passed; the light for God's words stayed on into the next task.
+- New: episode 6, "The tower" (Genesis 11:1-9). You make and burn bricks in the plain of Shinar, carry slime and bricks up a growing tower by ramp, ladder and great blocks, and then nobody understands you. You find your family by their cloth, their goats and their blue door, and leave the city together.
+- New: people who walk, flocks that follow you, carrying and hand work, rain, and scenery that changes as the story goes on.
+- New: play with a gamepad, or by touch on a phone or tablet. Help, signs and buttons show what you are holding. (The game is still set to computers only; opening it to phones is a setting on Roblox's site.)
+- Changed: smoother in the garden and round the ark. Birds, crowds, rain and wind can be heard now, and the sea and the deep are softer.
+- Fixed: you could walk about while choosing how you look.
+
+## Phase 7 (in progress, not in the game yet)
+- A practice ground with straw posts, a wolf, a boar, a bear and a lion, tall grass, a pool, a rock to climb, ledges, dangers of the land and a companion. Switched off (PracticeGround.ON), and never built or played in Studio so far.
+- Rules for strength, staff blows, guarding, rolling, wild animals, hiding, climbing, swimming, dangers of the land, a companion, four levels of difficulty and accessibility choices.
+
+## Roblox 0.2.0 (in progress), Phase 2: Core gameplay systems
+- New: press E to draw water at the well or look at the olive trees, with short messages.
+- New: a placeholder villager you can talk to, with answers to choose from.
+- New: a short list of goals on screen that ticks off as you play.
+- New: carry a skin of water to the villager; checkpoints by the well and on the high platform bring you back after a fall.
+- New: a style sample in the test area: a villager in clothing of the time, a house and an olive tree.
+- New: a walking staff from the villager; R holds it or puts it away.
+- New: lift and carry clay jars, and a first puzzle: set each jar on the stone that fits.
+- New: progress is saved and comes back the next time you play.
+- New: the sample villager breathes, blinks, looks at you and waves; leaves and dry grass move in the breeze; quiet birdsong.
+- Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
+- New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
+- Fixed after looking on screen: tall Roblox grass no longer hides the flowers; you wait, held still, until the garden has loaded; you arrive facing the garden; the goals panel always appears; the watering stones are easier to reach; reeds stand clear of the water.
+- Fixed: a long verse could lose its last line on screen (seen at Genesis 1:11). Windows now measure their own words.
+- New: sounds for the story: the deep, waves, wind, birds, whales, Adam's first breath, digging, and dusk. In Genesis 1 nothing living is heard before the fifth day.
+- New: episode 1, "Let there be light" (Genesis 1:1-2:3). You watch the seven days as an unseen witness. Each change in the world comes only after its verse.
+- New: episode 3, "The fall" (Genesis 3). You watch the serpent and the woman through Adam's eyes, gather fig leaves, hide, are called, and answer in Adam's own words. It goes on through the coats of skins to the ground east of the garden, where you clear thorns and till until sunset. It ends with the reflection.
+- New: the story engine, and episode 2, "The garden" (Genesis 2:4-25). A story stone in the test area begins it and keeps your place. You hear each verse, do the work of the garden, name twelve kinds of animal, and meet the woman. It ends with the reflection.
+- New: a watering puzzle in the garden (Genesis 2:15): lead the river to three beds of young plants. Willows and poplars grow along the banks.
+- New: 36 animals in the garden, of 12 kinds. They wander, graze, and turn their heads to you. None hunts.
+- New: the Garden of Eden, first version: ground, one river parting into four, the two trees in the midst, seven kinds of fruit tree, and stones that open the verses. A standing stone in the test area leads there and back. See docs/EDEN.md.
+- New: players can write their own short note under any verse in the journal. Roblox's text filter checks it, and only they see it.
+- New: the Scripture engine. A scroll in the test area opens Genesis 1:1-5, and a journal (J) keeps every verse you meet, with its reference. People can quote a verse word for word.
+- Fixed: the clothing now fits every player, whatever their Roblox avatar's shape. A story that casts a brand-new player no longer saves a look they did not choose.
+- Better: in the long tunic you take shorter steps, so the leg stays inside the cloth. New: soft dust when you run or land on sand.
+- New: a character maker. Choose man or woman, beard, skin tone and the colours of your tunic, mantle and woven bands. It opens the first time you play, and again with C. Your choice is saved.
+- Better: the whole test area has the new look: shaped olive trees, a stone-ringed well, a detailed villager who waves, textured stone and brick, more grass.
+- Better: cleaner leaves and fuller grass; movement and shadows cost less.
+- Better: the "E" sign sits above people and things; the help panel fits small windows and folds away by itself; the villager looks more like a person.
+
 ## 0.1.1 (2026-12-18), Phase 1: cleaner look (J's feedback)
 - One shared palette of flat colours; no shine; softer, even daylight; lighter shadows; linear haze.
 - Thin warm-brown outlines on shapes and the character; smoother round shapes.

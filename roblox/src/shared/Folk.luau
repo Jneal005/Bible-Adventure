@@ -1,0 +1,370 @@
+--!strict
+-- The people a story brings on, who can walk. One drawing with different faces,
+-- ages and clothes. How anyone looked is Creative reconstruction; the text does
+-- not describe them. Metres, facing +Z, between the feet. Legs, arms and head
+-- move the way an animal's do (Creature), so one walk serves all.
+
+local Folk = {}
+
+export type Person = {
+	tunic: string,
+	mantle: string?,
+	skin: string?,
+	hair: string?,
+	beard: string?, -- its colour; nothing means none
+	woman: boolean?,
+	scale: number?, -- children are smaller, with a larger head
+	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back), "firepot" or "pitcher" (on the shoulder)
+	vail: boolean?, -- GEN 24:65
+	limp: boolean?, -- "he halted upon his thigh" (GEN 32:31)
+	dark: boolean?, -- only a shape at night (GEN 32:24)
+	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
+	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
+	scarf: string?,
+	wig: boolean?, -- an Egyptian cut of black hair, with no scarf or shawl
+	nemes: boolean?, -- the striped head-cloth of a king of Egypt
+	shaven: boolean?, -- a bare head, as Egyptian priests had
+	collar: { string }?, -- rows of beads round the neck
+	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
+}
+
+Folk.STRIDE = 0.75
+Folk.PACE = 1.5 -- metres a second, an easy walk
+Folk.WHO = {
+	-- Genesis 4. The family wears skins, as GEN 3:21 left them.
+	Adam = { tunic = "coat", skins = true, skin = "skin3", hair = "hair", beard = "hairLight", holds = "stick" },
+	EveWalking = { tunic = "coat", skins = true, skin = "skin3", woman = true },
+	BoyCain = { tunic = "coat", skins = true, skin = "skin4", scale = 0.6 },
+	BoyAbel = { tunic = "coatLight", skins = true, skin = "skin3", scale = 0.52 },
+	YouthCain = { tunic = "coat", skins = true, skin = "skin4", scale = 0.82, holds = "stick" },
+	YouthAbel = { tunic = "coatLight", skins = true, skin = "skin3", scale = 0.76, holds = "staff" },
+	Cain = { tunic = "coat", skins = true, skin = "skin4", beard = "hair" },
+	CainWithFruit = { tunic = "coat", skins = true, skin = "skin4", beard = "hair", holds = "basket" },
+	Abel = { tunic = "coatLight", skins = true, skin = "skin3", holds = "staff" },
+	-- Genesis 6-9. Eight went in; the player is Japheth (GEN 7:13).
+	Noah = { tunic = "cloth", mantle = "wool", skin = "skin4", hair = "dove", beard = "white", holds = "staff" },
+	NoahsWife = { tunic = "woolTan", mantle = "redPale", skin = "skin4", hair = "doveDark", woman = true },
+	Shem = { tunic = "woolTan", mantle = "indigo", skin = "skin4", beard = "hair" },
+	Ham = { tunic = "woolLight", mantle = "red", skin = "skin5", beard = "hair" },
+	ShemsWife = { tunic = "cloth", mantle = "bluePale", skin = "skin5", woman = true },
+	HamsWife = { tunic = "redPale", mantle = "wool", skin = "skin6", woman = true },
+	JaphethsWife = { tunic = "cloth", mantle = "yellow", skin = "skin3", woman = true },
+	-- Genesis 11. All added; none is named and none is told anything by God.
+	Parent = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", woman = true },
+	Sibling = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", scale = 0.6 },
+	Builder1 = { tunic = "woolTan", skin = "skin5", beard = "hair", scarf = "cloth" },
+	Builder2 = { tunic = "cloth", skin = "skin4", scarf = "red" },
+	Builder3 = { tunic = "wool", skin = "skin6", beard = "hair" },
+	Builder4 = { tunic = "bluePale", skin = "skin3", scarf = "cloth" },
+	Builder5 = { tunic = "redPale", skin = "skin5", beard = "hairLight" },
+	Trader = { tunic = "yellow", mantle = "indigo", skin = "skin4", beard = "hair", scarf = "indigo", holds = "basket" },
+	Weaver = { tunic = "indigo", mantle = "cloth", skin = "skin5", woman = true },
+	Potter = { tunic = "wool", mantle = "redPale", skin = "skin6", woman = true },
+	Child1 = { tunic = "yellow", skin = "skin5", scale = 0.58 },
+	Child2 = { tunic = "bluePale", skin = "skin4", scale = 0.62 },
+	-- Genesis 12 onward. The named say only their KJV words. The rest are added:
+	-- herdmen and "the souls that they had gotten in Haran" (GEN 12:5).
+	Abram = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "dove", beard = "doveDark", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "cloth" },
+	Sarai = { tunic = "redPale", mantle = "bluePale", skin = "skin3", woman = true, bands = { "cloth", "red", "yellow" } },
+	Lot = { tunic = "woolTan", mantle = "indigo", skin = "skin4", beard = "hair", bands = { "indigo", "cloth", "indigo" }, scarf = "yellow" },
+	HerdA1 = { tunic = "wool", mantle = "red", skin = "skin5", beard = "hair", holds = "staff", bands = { "cloth", "red" }, scarf = "cloth" },
+	HerdA2 = { tunic = "woolLight", skin = "skin6", scarf = "red", holds = "staff", bands = { "red", "cloth" } },
+	HerdL1 = { tunic = "woolTan", mantle = "indigo", skin = "skin4", beard = "hairLight", holds = "staff", bands = { "indigo", "yellow" }, scarf = "indigo" },
+	HerdL2 = { tunic = "wool", skin = "skin5", beard = "hair", scarf = "yellow", holds = "staff", bands = { "yellow", "indigo" } },
+	HerdL3 = { tunic = "woolDark", mantle = "yellow", skin = "skin6", beard = "hair", scarf = "indigo", bands = { "yellow", "indigo" } },
+	CampWoman = { tunic = "yellow", mantle = "redPale", skin = "skin5", woman = true, bands = { "red", "cloth", "indigo" } },
+	CampWoman2 = { tunic = "bluePale", mantle = "cloth", skin = "skin6", woman = true, bands = { "indigo", "yellow", "indigo" } },
+	CampGirl = { tunic = "redPale", skin = "skin5", scale = 0.6, bands = { "yellow", "red" } },
+	-- Genesis 21-22. Nothing says how old Isaac was on the mountain; "the lad" is
+	-- drawn as a youth, smaller than his father.
+	Abraham = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "cloth" },
+	AbrahamFire = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "white", beard = "white", holds = "firepot", bands = { "red", "indigo", "red" }, scarf = "cloth" },
+	Sarah = { tunic = "redPale", mantle = "bluePale", skin = "skin3", hair = "dove", woman = true, bands = { "cloth", "red", "yellow" } },
+	SarahBaby = { tunic = "redPale", mantle = "bluePale", skin = "skin3", hair = "dove", woman = true, holds = "baby", bands = { "cloth", "red", "yellow" } },
+	IsaacSmall = { tunic = "bluePale", skin = "skin3", scale = 0.48, bands = { "red" } },
+	IsaacBoy = { tunic = "bluePale", skin = "skin3", scale = 0.64, bands = { "red", "cloth" } },
+	Isaac = { tunic = "bluePale", mantle = "cloth", skin = "skin3", scale = 0.86, bands = { "red", "cloth" } },
+	IsaacWood = { tunic = "bluePale", skin = "skin3", scale = 0.86, holds = "wood", bands = { "red", "cloth" } },
+	YoungMan = { tunic = "woolLight", mantle = "yellow", skin = "skin5", hair = "hairLight", holds = "staff", bands = { "indigo", "cloth" } },
+	-- Genesis 24. The servant has no name in the chapter, so he has none here.
+	Servant = { tunic = "woolTan", mantle = "indigo", skin = "skin5", hair = "dove", beard = "dove", holds = "staff", bands = { "red", "cloth", "red" }, scarf = "woolLight" },
+	IsaacMan = { tunic = "bluePale", mantle = "cloth", skin = "skin3", beard = "hair", bands = { "red", "cloth" }, scarf = "cloth" },
+	Rebekah = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", woman = true, bands = { "red", "cloth", "red" } },
+	RebekahPitcher = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", woman = true, holds = "pitcher", bands = { "red", "cloth", "red" } },
+	RebekahVail = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", woman = true, vail = true, bands = { "red", "cloth", "red" } },
+	Laban = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", beard = "hair", bands = { "yellow", "red", "yellow" }, scarf = "red" },
+	Bethuel = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "white", beard = "dove", holds = "staff", bands = { "indigo", "red" } },
+	HerMother = { tunic = "bluePale", mantle = "woolTan", skin = "skin4", hair = "dove", woman = true, bands = { "red", "yellow" } },
+	-- Genesis 25 to 28.
+	IsaacOld = { tunic = "bluePale", mantle = "cloth", skin = "skin3", hair = "white", beard = "white", bands = { "red", "cloth" } },
+	RebekahOlder = { tunic = "yellow", mantle = "doorBlue", skin = "skin3", hair = "dove", woman = true, bands = { "red", "cloth", "red" } },
+	Esau = { tunic = "red", mantle = "woolDark", skin = "skin4", hair = "hairRed", beard = "hairRed", holds = "stick", bands = { "yellow", "indigo" } },
+	EsauVenison = { tunic = "red", mantle = "woolDark", skin = "skin4", hair = "hairRed", beard = "hairRed", holds = "basket", bands = { "yellow", "indigo" } },
+	Jacob = { tunic = "cloth", mantle = "indigo", skin = "skin3", bands = { "indigo", "red" } },
+	JacobEsau = { tunic = "red", mantle = "woolDark", skin = "skin3", fleece = true, holds = "basket", bands = { "yellow", "indigo" } },
+	JacobGoing = { tunic = "cloth", mantle = "indigo", skin = "skin3", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth" },
+	-- Genesis 29 to 33.
+	JacobMan = { tunic = "cloth", mantle = "indigo", skin = "skin3", beard = "hair", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth" },
+	JacobLimp = { tunic = "cloth", mantle = "indigo", skin = "skin3", beard = "hair", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth", limp = true },
+	Rachel = { tunic = "bluePale", mantle = "red", skin = "skin3", woman = true, holds = "staff", bands = { "yellow", "cloth" } },
+	Leah = { tunic = "woolTan", mantle = "indigo", skin = "skin4", woman = true, bands = { "cloth", "yellow", "cloth" } },
+	Handmaid1 = { tunic = "cloth", mantle = "redPale", skin = "skin5", woman = true, bands = { "indigo" } }, -- Zilpah
+	Handmaid2 = { tunic = "yellow", mantle = "woolTan", skin = "skin6", woman = true, bands = { "red" } }, -- Bilhah
+	LabanSon1 = { tunic = "cloth", mantle = "red", skin = "skin4", beard = "hair", holds = "staff", bands = { "yellow", "red" }, scarf = "red" },
+	LabanSon2 = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", holds = "staff", bands = { "red", "yellow" }, scarf = "doorBlue" },
+	Son1 = { tunic = "woolTan", skin = "skin4", scale = 0.74, bands = { "indigo", "red" } },
+	Son2 = { tunic = "cloth", mantle = "bluePale", skin = "skin3", scale = 0.68, bands = { "red" } },
+	Son3 = { tunic = "woolLight", skin = "skin5", scale = 0.62, bands = { "cloth", "yellow" } },
+	Son4 = { tunic = "redPale", skin = "skin4", scale = 0.56, bands = { "indigo" } },
+	JosephSmall = { tunic = "yellow", skin = "skin3", scale = 0.5, bands = { "red", "indigo" } },
+	EsauMan1 = { tunic = "woolDark", mantle = "red", skin = "skin5", beard = "hair", holds = "staff", bands = { "yellow" }, scarf = "red" },
+	EsauMan2 = { tunic = "red", mantle = "wool", skin = "skin4", beard = "hairRed", holds = "staff", bands = { "cloth" }, scarf = "woolTan" },
+	NightShape = { tunic = "abyss", mantle = "abyss", skin = "abyss", dark = true },
+	Nurse = { tunic = "woolTan", mantle = "wool", skin = "skin5", hair = "doveDark", woman = true, bands = { "cloth" } },
+	Damsel = { tunic = "redPale", mantle = "cloth", skin = "skin4", woman = true, bands = { "indigo", "yellow" } },
+	Damsel2 = { tunic = "cloth", mantle = "yellow", skin = "skin6", woman = true, holds = "pitcher", bands = { "red", "indigo" } },
+	Driver = { tunic = "wool", skin = "skin6", beard = "hair", scarf = "yellow", holds = "stick", bands = { "red", "cloth" } },
+	Driver2 = { tunic = "woolLight", mantle = "woolTan", skin = "skin5", scarf = "cloth", holds = "stick", bands = { "cloth", "red" } },
+	CampBoy = { tunic = "woolLight", skin = "skin4", scale = 0.66, holds = "stick", bands = { "red", "cloth" } },
+	-- Genesis 37 to 40. The player is Joseph, seen only in others' dreams of him.
+	JacobOld = { tunic = "cloth", mantle = "indigo", skin = "skin3", hair = "white", beard = "white", holds = "staff", bands = { "indigo", "red" }, scarf = "cloth", limp = true },
+	Reuben = { tunic = "woolTan", mantle = "red", skin = "skin4", beard = "hair", holds = "staff", bands = { "red", "indigo" }, scarf = "red" },
+	Judah = { tunic = "cloth", mantle = "yellow", skin = "skin4", beard = "hair", holds = "staff", bands = { "yellow", "red" }, scarf = "indigo" },
+	Brother1 = { tunic = "red", skin = "skin4", beard = "hair", bands = { "red", "cloth" }, scarf = "woolLight" },
+	Brother2 = { tunic = "woolTan", mantle = "indigo", skin = "skin5", beard = "hair", bands = { "cloth", "red" }, scarf = "cloth" },
+	Brother3 = { tunic = "wool", mantle = "yellow", skin = "skin4", beard = "hairLight", holds = "staff", bands = { "indigo", "yellow" }, scarf = "red" },
+	Brother4 = { tunic = "cloth", mantle = "woolDark", skin = "skin5", beard = "hair", bands = { "red", "cloth" }, scarf = "indigo" },
+	Brother5 = { tunic = "bluePale", mantle = "woolTan", skin = "skin3", bands = { "cloth", "red" } },
+	Brother6 = { tunic = "woolLight", mantle = "red", skin = "skin6", beard = "hair", holds = "staff", bands = { "indigo", "yellow" }, scarf = "yellow" },
+	Brother7 = { tunic = "yellow", mantle = "wool", skin = "skin4", bands = { "red", "cloth" }, scarf = "cloth" },
+	Brother8 = { tunic = "redPale", mantle = "indigo", skin = "skin5", beard = "hairLight", bands = { "cloth", "red" } },
+	BrotherCoat = { tunic = "wool", mantle = "yellow", skin = "skin4", beard = "hairLight", holds = "coat", bands = { "cloth", "red" }, scarf = "red" },
+	Benjamin = { tunic = "bluePale", skin = "skin3", scale = 0.55, bands = { "red" } },
+	CertainMan = { tunic = "woolLight", mantle = "bluePale", skin = "skin5", hair = "dove", beard = "dove", holds = "stick", bands = { "cloth", "indigo" }, scarf = "woolTan" },
+	Ishmeelite1 = { tunic = "indigo", mantle = "woolTan", skin = "skin5", beard = "hair", holds = "stick", bands = { "yellow", "cloth", "yellow" }, scarf = "cloth" },
+	Ishmeelite2 = { tunic = "yellow", mantle = "woolDark", skin = "skin6", beard = "hair", holds = "stick", bands = { "red", "indigo" }, scarf = "red" },
+	Midianite1 = { tunic = "redPale", mantle = "indigo", skin = "skin5", beard = "hair", bands = { "cloth", "yellow" }, scarf = "yellow" },
+	Midianite2 = { tunic = "woolLight", mantle = "red", skin = "skin4", beard = "hairLight", holds = "staff", bands = { "indigo", "cloth" }, scarf = "indigo" },
+	-- Egypt: white linen, and wigs for people of rank.
+	Potiphar = { tunic = "linen", skin = "skin5", wig = true, collar = { "turquoise", "gold", "indigo" }, holds = "stick", bands = { "gold" } },
+	PotipharsWife = { tunic = "linen", skin = "skin4", wig = true, woman = true, collar = { "red", "turquoise", "gold" } },
+	EgServant1 = { tunic = "linen", skin = "skin5", wig = true },
+	EgServant2 = { tunic = "linenShade", skin = "skin6", wig = true, holds = "basket" },
+	EgServant3 = { tunic = "linen", skin = "skin4", wig = true, holds = "pitcher" },
+	EgMaid1 = { tunic = "linen", skin = "skin5", wig = true, woman = true, collar = { "turquoise" } },
+	EgMaid2 = { tunic = "linenShade", skin = "skin6", wig = true, woman = true, holds = "basket" },
+	EgGuard = { tunic = "linenShade", skin = "skin6", wig = true, holds = "staff", collar = { "leather" } },
+	EgGuard2 = { tunic = "linen", skin = "skin5", wig = true, holds = "staff", collar = { "leather" } },
+	EgReaper1 = { tunic = "linenShade", skin = "skin6", wig = true, holds = "stick" },
+	EgReaper2 = { tunic = "linen", skin = "skin5", wig = true, holds = "basket" },
+	PrisonKeeper = { tunic = "linen", skin = "skin6", wig = true, beard = "wig", holds = "stick", collar = { "indigo", "leather" } },
+	Butler = { tunic = "linen", skin = "skin5", wig = true, collar = { "gold", "red", "gold" }, bands = { "red" } },
+	Baker = { tunic = "linen", skin = "skin4", wig = true, collar = { "gold", "indigo" }, bands = { "yellow" } },
+	Prisoner1 = { tunic = "woolLight", skin = "skin5", beard = "hair" },
+	Prisoner2 = { tunic = "woolTan", skin = "skin6" },
+	Prisoner4 = { tunic = "woolDark", skin = "skin5", beard = "hairLight" },
+	Prisoner5 = { tunic = "linenShade", skin = "skin6", wig = true },
+	Prisoner3 = { tunic = "wool", skin = "skin4", hair = "dove", beard = "dove" },
+	-- Genesis 41 to 50. The player is an added scribe, and Joseph is seen from outside.
+	Pharaoh = { tunic = "linen", skin = "skin5", nemes = true, collar = { "gold", "indigo", "red", "gold" }, holds = "stick", bands = { "gold", "turquoise" } },
+	JosephCalled = { tunic = "linen", skin = "skin3" }, -- "he shaved himself, and changed his raiment" (GEN 41:14)
+	JosephLord = { tunic = "linen", skin = "skin3", wig = true, collar = { "gold", "gold", "turquoise", "gold" }, bands = { "gold", "turquoise" } }, -- GEN 41:42
+	Asenath = { tunic = "linen", skin = "skin4", wig = true, woman = true, collar = { "turquoise", "gold", "red" }, bands = { "turquoise" } },
+	JosephsSon1 = { tunic = "linen", skin = "skin4", scale = 0.56, wig = true },
+	JosephsSon2 = { tunic = "linenShade", skin = "skin4", scale = 0.46, wig = true },
+	Magician1 = { tunic = "linen", skin = "skin5", shaven = true, collar = { "turquoise" } },
+	Magician2 = { tunic = "linenShade", skin = "skin4", shaven = true, holds = "stick", collar = { "indigo" } },
+	Steward = { tunic = "linen", skin = "skin6", wig = true, holds = "stick", collar = { "turquoise", "red", "turquoise" }, bands = { "turquoise" } },
+	Interpreter = { tunic = "linenShade", skin = "skin4", wig = true, collar = { "indigo", "cloth" } },
+	EgScribe = { tunic = "linen", skin = "skin5", wig = true, collar = { "red" } },
+	EgFarmer1 = { tunic = "linenShade", skin = "skin6", shaven = true },
+	EgFarmer2 = { tunic = "linen", skin = "skin5", wig = true, holds = "stick" },
+	EgFarmer3 = { tunic = "linenShade", skin = "skin5", wig = true, holds = "basket" },
+	EgBoy = { tunic = "linen", skin = "skin6", shaven = true, scale = 0.6 },
+	BenjaminLad = { tunic = "bluePale", mantle = "cloth", skin = "skin3", scale = 0.9, bands = { "red", "cloth" } }, -- Benjamin, grown: "the lad" (GEN 44:30)
+	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
+} :: { [string]: Person }
+
+function Folk.draw(kit: any, who: string)
+	local it = Folk.WHO[who]
+	local first = #kit.specs + 1
+	local add, ball, rod, turned = kit.add, kit.ball, kit.rod, kit.turned
+	local skin, hair = it.skin or "skin4", it.hair or "hair"
+	local child = (it.scale or 1) < 0.7
+	local function part(move: string, pivot: { number }?)
+		kit.move, kit.pivot = move, pivot or { 0, 0, 0 }
+	end
+
+	for i, side in { -1, 1 } do
+		part(if i == 1 then "legA" else "legB", { side * 0.1, 0.78, 0 })
+		rod({ side * 0.1, 0.1, 0 }, { side * 0.1, 0.78, 0 }, 0.055, skin, true)
+		ball({ 0.12, 0.1, 0.25 }, { side * 0.1, 0.06, 0.05 }, skin)
+		add("Block", { 0.13, 0.025, 0.27 }, { side * 0.1, 0.0125, 0.05 }, "leather")
+	end
+
+	part("body")
+	local hem = if it.woman then 0.2 else 0.46
+	turned({ { hem, 0.275 }, { 0.96, 0.19 }, { 1.22, 0.2 } }, it.tunic, 0.085)
+	turned({ { 1.22, 0.2 }, { 1.32, 0.17 }, { 1.4, 0.08 } }, it.tunic, 0.03)
+	turned({ { 0.95, 0.202 }, { 1.0, 0.202 } }, "leather", 0.05)
+	for i, color in it.bands or {} do
+		local low = hem + 0.03 + i * 0.075
+		local r = 0.279 - 0.085 * (low - hem) / (0.96 - hem)
+		turned({ { low, r }, { low + 0.05, r } }, color, 0.06)
+	end
+	ball({ 0.5, 0.19, 0.29 }, { 0, 1.285, 0 }, it.tunic)
+	for k, color in it.collar or {} do
+		turned({ { 1.32 + k * 0.022, 0.2 - k * 0.028 }, { 1.348 + k * 0.022, 0.185 - k * 0.028 } }, color, 0.05)
+	end
+	if it.skins then
+		for k = 0, 9 do
+			local a = math.pi * 2 * k / 10
+			ball({ 0.2, 0.14, 0.11 }, { math.sin(a) * 0.27, hem + 0.02, math.cos(a) * 0.27 }, if it.tunic == "coat" then "coatLight" else "cloth")
+		end
+	elseif it.mantle then -- over one shoulder and down the back
+		kit.chain({ { -0.22, 1.32, 0.1 }, { -0.1, 1.23, 0.19 }, { 0.06, 1.1, 0.2 }, { 0.19, 0.99, 0.08 } }, 0.055, { it.mantle })
+		ball({ 0.25, 0.17, 0.32 }, { -0.19, 1.325, -0.02 }, it.mantle)
+		ball({ 0.48, 0.86, 0.17 }, { -0.01, 0.94, -0.155 }, it.mantle)
+	end
+	rod({ 0, 1.33, 0 }, { 0, 1.46, 0 }, 0.058, skin, true)
+
+	for i, side in { -1, 1 } do
+		-- An arm swings with the leg on the other side.
+		part(if i == 1 then "legB" else "legA", { side * 0.25, 1.28, 0 })
+		ball({ 0.17, 0.18, 0.18 }, { side * 0.25, 1.26, 0 }, it.tunic)
+		rod({ side * 0.25, 1.28, 0 }, { side * 0.31, 1.06, 0.02 }, 0.07, it.tunic, true)
+		rod({ side * 0.31, 1.06, 0.02 }, { side * 0.3, 0.84, 0.1 }, 0.044, skin)
+		ball({ 0.095, 0.12, 0.1 }, { side * 0.3, 0.8, 0.12 }, skin)
+		if side == 1 and it.holds == "staff" then
+			rod({ 0.3, 0.02, 0.16 }, { 0.3, 1.62, 0.12 }, 0.024, "wood", true)
+		elseif side == 1 and it.holds == "stick" then
+			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
+		end
+	end
+	if it.fleece then
+		part("body")
+		ball({ 0.3, 0.2, 0.28 }, { 0, 1.4, -0.03 }, "woolDark")
+		for i, side in { -1, 1 } do
+			part(if i == 1 then "legB" else "legA", { side * 0.25, 1.28, 0 })
+			ball({ 0.15, 0.2, 0.16 }, { side * 0.3, 0.83, 0.1 }, "woolDark")
+		end
+	end
+	if it.holds == "firepot" then
+		part("legA", { 0.25, 1.28, 0 })
+		ball({ 0.24, 0.22, 0.24 }, { 0.3, 0.66, 0.16 }, "brickDark")
+		ball({ 0.13, 0.2, 0.13 }, { 0.3, 0.83, 0.16 }, "flame")
+		ball({ 0.07, 0.13, 0.07 }, { 0.3, 0.86, 0.16 }, "flameLight")
+	elseif it.holds == "pitcher" then
+		part("body")
+		ball({ 0.32, 0.4, 0.32 }, { 0.3, 1.5, -0.02 }, "brick")
+		add("Cylinder", { 0.16, 0.14, 0.16 }, { 0.3, 1.74, -0.02 }, "brickDark")
+		rod({ 0.3, 1.2, 0.06 }, { 0.42, 1.44, 0.12 }, 0.045, skin)
+	elseif it.holds == "baby" then
+		part("body")
+		rod({ -0.16, 1.02, 0.27 }, { 0.14, 1.08, 0.27 }, 0.11, "white")
+		rod({ -0.1, 0.96, 0.28 }, { -0.06, 1.16, 0.28 }, 0.118, "yellow", true)
+		ball({ 0.17, 0.18, 0.16 }, { 0.21, 1.13, 0.28 }, skin)
+	elseif it.holds == "wood" then
+		part("body")
+		for k = 0, 5 do
+			rod({ -0.5, 1.02 + k // 3 * 0.13, -0.24 - k % 3 * 0.11 }, { 0.5, 1.02 + k // 3 * 0.13, -0.24 - k % 3 * 0.11 }, 0.058, if k % 2 == 0 then "timber" else "bark", true)
+		end
+		rod({ -0.16, 1.3, 0.12 }, { -0.16, 1.0, -0.4 }, 0.02, "straw", true)
+		rod({ 0.16, 1.3, 0.12 }, { 0.16, 1.0, -0.4 }, 0.02, "straw", true)
+	end
+	if it.holds == "coat" then -- "his coat of many colours" (GEN 37:23), carried over the arms
+		part("body")
+		for k = 0, 5 do
+			kit.add("Block", { 0.12, 0.62, 0.1 }, { -0.3 + k * 0.12, 0.82, 0.36 }, ({ "red", "yellow", "indigo", "cloth", "redPale", "turquoise" })[k + 1])
+		end
+	elseif it.holds == "basket" then
+		part("body")
+		kit.add("Cylinder", { 0.42, 0.17, 0.42 }, { 0, 0.93, 0.36 }, "straw")
+		for k = 0, 5 do
+			local a = k * 1.05
+			ball({ 0.13, 0.12, 0.13 }, { math.sin(a) * 0.12, 1.03, 0.36 + math.cos(a) * 0.12 }, ({ "figFruit", "barley", "pomegranateFruit" })[k % 3 + 1])
+		end
+	end
+
+	part("head", { 0, 1.42, 0 })
+	local big = if child then 1.14 else 1
+	ball({ 0.33 * big, 0.36 * big, 0.32 * big }, { 0, 1.58, 0 }, skin)
+	for _, side in { -1, 1 } do
+		ball({ 0.074, 0.09, 0.03 }, { side * 0.065, 1.59, 0.147 * big }, "white")
+		ball({ 0.046, 0.064, 0.026 }, { side * 0.062, 1.587, 0.16 * big }, "hair")
+		rod({ side * 0.036, 1.662, 0.152 * big }, { side * 0.108, 1.655, 0.134 * big }, 0.009, hair, true)
+	end
+	ball({ 0.05, 0.07, 0.06 }, { 0, 1.545, 0.163 * big }, skin)
+	if it.nemes then
+		ball({ 0.4, 0.3, 0.39 }, { 0, 1.7, -0.03 }, "gold")
+		for k = 0, 2 do
+			ball({ 0.41, 0.05, 0.4 }, { 0, 1.66 + k * 0.07, -0.03 }, "indigo")
+		end
+		for _, side in { -1, 1 } do
+			ball({ 0.14, 0.5, 0.2 }, { side * 0.2, 1.46, 0.02 }, "gold")
+			for k = 0, 2 do
+				ball({ 0.15, 0.05, 0.2 }, { side * 0.2, 1.34 + k * 0.1, 0.03 }, "indigo")
+			end
+		end
+		rod({ 0, 1.74, 0.16 }, { 0, 1.86, 0.2 }, 0.02, "gold", true)
+		rod({ 0, 1.4, 0.15 }, { 0, 1.26, 0.18 }, 0.028, "wig", true) -- a king's false beard
+	elseif it.shaven then
+		ball({ 0.335 * big, 0.2 * big, 0.33 * big }, { 0, 1.69, -0.02 }, skin)
+	elseif it.wig then
+		ball({ 0.385 * big, 0.25 * big, 0.375 * big }, { 0, 1.715, -0.03 }, "wig")
+		ball({ 0.35, 0.36, 0.2 }, { 0, 1.55, -0.1 }, "wig")
+		for _, side in { -1, 1 } do
+			ball({ 0.1, if it.woman then 0.42 else 0.28, 0.2 }, { side * 0.175, if it.woman then 1.5 else 1.56, -0.02 }, "wig")
+		end
+		rod({ -0.12, 1.69, 0.145 }, { 0.12, 1.69, 0.145 }, 0.03, "wig")
+	elseif it.woman then
+		local shawl = it.mantle or hair
+		ball({ 0.31, 0.15, 0.22 }, { 0, 1.71, 0.065 }, hair)
+		ball({ 0.41, 0.43, 0.37 }, { 0, 1.62, -0.055 }, shawl)
+		ball({ 0.38, 0.5, 0.2 }, { 0, 1.42, -0.13 }, shawl)
+		for _, side in { -1, 1 } do
+			ball({ 0.1, 0.36, 0.2 }, { side * 0.165, 1.47, -0.01 }, shawl)
+		end
+	else
+		ball({ 0.385 * big, 0.27 * big, 0.375 * big }, { 0, 1.7, -0.035 }, it.scarf or hair)
+		ball({ 0.34, 0.36, 0.18 }, { 0, 1.55, -0.11 }, it.scarf or hair)
+	end
+	if it.vail then
+		ball({ 0.3, 0.26, 0.1 }, { 0, 1.5, 0.15 }, "cloth")
+		ball({ 0.36, 0.3, 0.14 }, { 0, 1.36, 0.14 }, "cloth")
+	end
+	if it.beard then
+		ball({ 0.28, 0.19, 0.24 }, { 0, 1.445, 0.045 }, it.beard)
+		ball({ 0.16, if it.beard == "white" then 0.22 else 0.11, 0.08 }, { 0, if it.beard == "white" then 1.37 else 1.42, 0.14 }, it.beard)
+	end
+	rod({ -0.032, 1.482, 0.168 }, { 0.032, 1.482, 0.168 }, 0.009, "lip", true)
+	kit.move, kit.pivot = nil, nil
+
+	if it.dark then
+		for i = first, #kit.specs do
+			kit.specs[i].color = "abyss"
+		end
+	end
+	local scale = it.scale or 1
+	if scale ~= 1 then -- drawn at 0, 0, so everything shrinks toward the feet
+		for i = first, #kit.specs do
+			local spec = kit.specs[i]
+			for axis = 1, 3 do
+				spec.size[axis] *= scale
+				spec.position[axis] *= scale
+			end
+		end
+		local moved = {}
+		for i = first, #kit.specs do
+			local pivot = kit.specs[i].pivot
+			if pivot and not moved[pivot] then -- shared by every shape of one limb
+				moved[pivot] = true
+				for axis = 1, 3 do
+					pivot[axis] *= scale
+				end
+			end
+		end
+	end
+end
+
+return Folk

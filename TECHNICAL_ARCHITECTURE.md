@@ -1,5 +1,33 @@
 # Technical architecture
 
+The game is built on **Roblox** (J's decision, 2026-12-18). The browser version is kept as an untouched backup, described further down.
+
+## Roblox stack
+| Part | Choice | Why |
+| --- | --- | --- |
+| Engine and hosting | Roblox Studio | Character, camera, collisions, multiplayer and hosting are built in |
+| Language | Luau (`--!strict`) | Roblox's language, with type checking |
+| Studio access | Roblox Studio MCP | Claude builds, playtests and reads errors in Studio |
+| Tests | Plain Luau files in `roblox/tests` | Rules and data run without the game |
+
+## Roblox layout
+```
+roblox/
+  src/shared/   data (words, items, goals) and pure rules; no Roblox services
+  src/server/   decides results, keeps each player's progress
+  src/client/   input and panels only
+  tests/        tests for src/shared
+```
+
+## Roblox principles
+- **World from code:** the area is built at game start from data in metres (1 stud = 0.28 m), so the whole world lives in git.
+- **Data apart from rules:** words live in data modules. Scripture lines hold only a reference; the verse text comes from per-translation data (Phase 4).
+- **Server decides:** the client sends requests, such as a choice number, and the server checks them.
+- **Outlines:** one Highlight per object, with a budget of 31. Bigger areas need another method.
+- **Saves:** behind an interface. Roblox DataStores need a published place, so real saving waits for J's approval to publish.
+
+# Browser backup (not in development)
+
 ## Stack
 | Part | Choice | Why |
 | --- | --- | --- |

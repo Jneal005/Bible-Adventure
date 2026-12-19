@@ -2,7 +2,7 @@
   "name": "bible-adventure",
   "private": true,
   "version": "0.1.0",
-  "description": "By Instruction Brings Life Eternally: a 3D browser game through the Bible (KJV).",
+  "description": "Bible: The Game: a 3D browser game through the Bible (KJV).",
   "type": "module",
   "scripts": {
     "dev": "vite",
