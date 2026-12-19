@@ -211,3 +211,11 @@
 | 2026-12-19 | Episode 18: at midnight the player is inside a shut house. There is silence, then a far cry | EXO 12:22, 12:29-30. The deaths are never shown |
 | 2026-12-19 | Episode 18: EXO 6:14-30 and 12:43-51 are left out | As in the approved script plan; the omission is listed in the content |
 | 2026-12-19 | Episode 18: added: the border stones, the message, the neighbour with cattle | Labelled as added in the game |
+| 2026-12-19 | Episode 19: the player watches the sea open, and has no part in it | EXO 14:21: the LORD caused the sea to go back |
+| 2026-12-19 | Episode 19: the angel of God is shown only as the pillar that moves | EXO 14:19 does not describe him |
+| 2026-12-19 | Episode 19: no soldier is seen to drown. The chariots are out of sight before the waters return, and EXO 14:28 and 14:30 are read as text | All ages |
+| 2026-12-19 | Episode 19: the way through the sea is 98 metres long, 15 wide, with walls 7 metres above the old shore, and bends | The text gives no size; a longer one would be slow to walk. Creative reconstruction |
+| 2026-12-19 | Episode 19: rocks stand north and south of the camp by the sea | EXO 14:3, "the wilderness hath shut them in". Where it was is not known; no place is claimed |
+| 2026-12-19 | Episode 19: clapping and the timbrel can't be failed; pressing on the beat only shines | Fair to every player |
+| 2026-12-19 | Episode 19: added: the old man, the lambs, the fish, the shell, the search for a way out, the father's words | Labelled as added in the game |
+| 2026-12-19 | Episode 19: Joseph's bones travel in a painted chest on an ox cart | EXO 13:19 and GEN 50:26; the cart and colours are added |

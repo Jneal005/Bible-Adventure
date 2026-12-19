@@ -25,6 +25,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep16") :: any, -- 15, the book of Job, is not written yet
 	require("./Episodes/Ep17") :: any,
 	require("./Episodes/Ep18") :: any,
+	require("./Episodes/Ep19") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
 

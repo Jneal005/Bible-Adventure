@@ -30,5 +30,7 @@
 | Episode 17: played with scripted steps on keyboard layout only, not with a real controller, touch or an Xbox | Same shared controls as before, so the risk is small | J to try it |
 | Episode 17: the fire in the bush makes no sound | Small | Look for a free recording |
 | Episode 18: played with scripted steps only, not with a real controller, touch or an Xbox | Same shared controls as before | J to try it |
-| Episode 18: the frogs, flies, locusts and hail make no sound of their own; only thunder is heard | Small | Look for free recordings |
+| Episodes 17 to 19: the new sounds were chosen by name and measured for loudness, but nobody has listened to them in the game | Small | J to listen; say which to change |
+| Episode 19: played with scripted steps only, not with a real controller, touch or an Xbox | Same shared controls as before | J to try it |
+| Episode 19: on the beat, the ring is drawn on the screen but no drum sounds with it | Small | Add a soft drum if J finds it hard |
 | Episode 18: in the night march, people in the crowd can walk very close to the camera | Small | Widen the path if it bothers J |

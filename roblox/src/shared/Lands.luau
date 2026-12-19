@@ -32,6 +32,8 @@ Lands.ALL = {
 	goshen = require("./Goshen") :: any,
 	bondage = require("./Bondage") :: any,
 	midian = require("./Midian") :: any,
+	etham = require("./Etham") :: any,
+	redsea = require("./RedSea") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.

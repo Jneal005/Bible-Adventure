@@ -471,3 +471,22 @@ Played in Studio by a script that jumps to parts of a scene. Not every verse was
 | Episode 17 again: the family on the donkey while Moses stands by | Played by a script | Passed, after the fix |
 
 **Not tested:** real keys, controller or touch; sound; a phone; Xbox; the whole episode in one sitting; the walk to the stones after the hail and after the locusts; the magicians leaving (EXO 9:11); the hearth fire after its last change; the stray goats and the serpent of episode 17 after the fix.
+
+## 2026-12-19, Episode 19 "Through the sea" on Roblox
+
+Played in Studio by a script that moves the player from place to place. Not every verse was shown on screen.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Succoth, the chest, following the pillar of cloud, the lambs (EXO 13:17-22) | Played by a script | Passed. The pillar leads the player; this was never tested before |
+| The camp at Etham, the pillar of fire, the road by night | Played by a script | Passed, after making the pillar stand in its place at once when the scene changes |
+| Pharaoh's court, the chariots on the road (EXO 14:5-9) | Played by a script | Passed, after lengthening the column and moving the dust |
+| Shut in by the sea, Moses speaks, the pillar moves behind (EXO 14:10-20) | Played by a script | Passed, after using proper tents and bringing the player back to the family |
+| The sea opens, the crossing, the old man, the lamb, the fish, the shell (EXO 14:21-22) | Played by a script | Passed; about 34 frames a second on this laptop |
+| The chariots stuck, the far shore, the waters return (EXO 14:23-31) | Played by a script | Passed |
+| The song, clapping, Miriam's dance, the timbrel, the reflection (EXO 15:1-21) | Played by a script, with the controller's signs showing | Passed, after clearing a rock from the dancers' circle |
+| The line at the shore that keeps the player in the camp | Seen while playing | Passed |
+| The edge of the chosen button no longer covers the verse reference | Seen on screen | Passed |
+| All 20 test files, and the scripture check | Script | Passed |
+
+**Not tested:** real keys, controller or touch; the sound of it (the new sounds were only measured for loudness); pressing on the beat by hand; a phone; Xbox; the whole episode in one sitting; the new sounds in episodes 17 and 18.

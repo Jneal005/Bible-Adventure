@@ -18,6 +18,11 @@
 - Changed: the red mountains are broken ridges now. They looked like pyramids.
 - New, for episodes 18 to 22: great crowds with flocks and herds that march, shout and bow; a pillar of cloud and of fire; and lines the player cannot cross.
 - New: episode 18, "Let my people go" (Exodus 5:1-6:13 and 7:1-12:42). You are a young brick-maker of the same family, years later. You gather stubble for bricks whose count cannot be met, dig for water by the red river, chase frogs out of the oven, carry a message to the border where the flies stop, lead a neighbour's cattle under a roof before the hail, and reach the edge of the darkness. You choose the lamb, make the meal, strike the door posts and go in. Then you pack in haste and walk out of Egypt in a torchlit crowd.
+- New: episode 19, "Through the sea" (Exodus 13:17-15:21). You follow the pillar of cloud out of Egypt, turn back lambs that wander, and follow the pillar of fire by night. You are shut in by the sea with Pharaoh's chariots behind. You watch the sea open in the night wind, walk through between walls of water with your family, help an old man and a lost lamb, and see the waters return in the morning. Then you clap to the song and strike a timbrel in Miriam's dance.
+- New: a sea that opens and closes, with fish in its walls; chariots; crowds that sing and dance; a ring that closes on each beat of a song.
+- New: sounds of their own for the frogs, flies, locusts and hail of episode 18, and for the bush of episode 17.
+- New: the old man and the lambs come along once you have helped them.
+- Fixed: with a controller, the edge of the chosen button covered the verse reference above it (every episode).
 - Fixed: people vanished when somebody new joined a scene (this also affected episode 17).
 - Fixed: a pause between two things in a verse did nothing. If the player reads on quickly, the rest now happens at once.
 - New: a Hebrew village with its brick yard, a treasure city half built, the river's reeds, and Midian with red desert mountains, a well and Reuel's camp.

@@ -4,6 +4,8 @@ local Bounds = require("../src/shared/Bounds")
 local Crowd = require("../src/shared/Crowd")
 local Palette = require("../src/shared/Palette")
 local Pillar = require("../src/shared/Pillar")
+local RedSea = require("../src/shared/RedSea")
+local Sea = require("../src/shared/Sea")
 
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
@@ -107,6 +109,38 @@ test("a boundary keeps the player on their side", function()
 	dark.dark, dark.keep = true, "in"
 	assert(Bounds.black(dark, 10, 10) == 0 and Bounds.black(dark, 19.5, 10) == 1 and Bounds.black(dark, 25, 10) == 1)
 	assert(Bounds.validate({ id = "a", land = "b", ring = {}, keep = "in" }))
+end)
+
+test("the sea stands whole, opens from the west, and leaves dry ground between two walls", function()
+	for x = Sea.FROM, Sea.TO, 3 do
+		local shut, level = Sea.section(x, 0)
+		local half, top = Sea.section(x, 1)
+		assert(shut < 0 and level == Sea.LEVEL, "there is no way through it yet")
+		assert(half == Sea.HALF and top == Sea.HIGH)
+		if x > Sea.FROM + 12 and x < Sea.TO - 12 then
+			assert(RedSea.height(x, Sea.mid(x)) < Sea.LEVEL - 2, "deep at " .. x)
+		end
+		for _, at in { 0.2, 0.5, 0.8 } do
+			assert(Sea.share(x, at) >= Sea.share(x + 3, at), "the west opens first")
+		end
+	end
+	for _, at in RedSea.CROSS do
+		assert(at[1] < Sea.FROM or at[1] > Sea.TO or math.abs(at[2] - Sea.mid(at[1])) < 0.01, "the march keeps to the middle")
+	end
+end)
+
+test("the chariots have room, and are light", function()
+	local list = Crowd.members({ who = "chariot", count = 44, wide = 5 })
+	for i, one in list do
+		assert(one.kind == "chariot" and #one.shapes <= 22)
+		for _, it in one.shapes do
+			Palette.rgb(it.color)
+		end
+		for j = i + 1, #list do
+			local other = list[j]
+			assert(math.abs(one.row - other.row) * Crowd.ROW > 3 or math.abs(one.side - other.side) > 1.8, i .. " and " .. j)
+		end
+	end
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))

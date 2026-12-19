@@ -62,6 +62,7 @@ Animals.KINDS = {
 	chariotjoseph = { speed = 2, room = 6, graze = 0, long = 4.6, stride = 1.6 }, -- GEN 41:43, 46:29
 	wagon = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- GEN 45:19
 	wagonload = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 },
+	wagonbones = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "the bones of Joseph" (EXO 13:19)
 	wagonkin = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "their little ones, and their wives" (GEN 46:5)
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
@@ -266,7 +267,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonkin" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonbones", "wagonkin" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -748,6 +749,12 @@ local function cart(kit: Kit, part: (string, At?) -> (), carries: string?)
 			kit.ball({ 0.62, 0.6, 0.62 }, { (k % 2 - 0.5) * 0.7, 1.1 + 0.1 * (k % 3), z - 0.8 + k // 2 * 0.8 }, if k % 2 == 0 then "woolTan" else "cloth")
 		end
 		kit.ball({ 0.7, 0.4, 0.8 }, { 0, 1.6, z }, "redPale")
+	elseif carries == "bones" then -- "he was put in a coffin in Egypt" (GEN 50:26)
+		kit.add("Block", { 0.8, 0.5, 2 }, { 0, 1.12, z }, "straw")
+		kit.add("Block", { 0.88, 0.12, 2.1 }, { 0, 1.42, z }, "timberDark")
+		for k = 0, 3 do
+			kit.add("Block", { 0.83, 0.52, 0.1 }, { 0, 1.12, z - 0.78 + k * 0.52 }, if k % 2 == 0 then "turquoise" else "red")
+		end
 	elseif carries == "kin" then
 		for k, it in { { -0.36, -0.6, "yellow", "redPale", 1 }, { 0.36, -0.3, "bluePale", "cloth", 1 }, { -0.3, 0.3, "redPale", "hair", 0.7 }, { 0.34, 0.5, "yellow", "hair", 0.62 } } do
 			local x, dz, robe, shawl, size = it[1] :: number, z + (it[2] :: number), it[3] :: string, it[4] :: string, it[5] :: number
@@ -762,6 +769,9 @@ function draw.wagon(kit, part)
 end
 function draw.wagonload(kit, part)
 	cart(kit, part, "load")
+end
+function draw.wagonbones(kit, part)
+	cart(kit, part, "bones")
 end
 function draw.wagonkin(kit, part)
 	cart(kit, part, "kin")

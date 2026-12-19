@@ -51,6 +51,9 @@ local function build(member: Crowd.Member, model: Model, torches: { n: number })
 			part.Shape = Enum.PartType.Cylinder
 			part.Size = Vector3.new(size[2], size[1], size[3]) * S * member.tall
 			base *= CFrame.Angles(0, 0, math.pi / 2)
+		elseif it.shape == "Wheel" then -- along X already
+			part.Shape = Enum.PartType.Cylinder
+			part.Size = Vector3.new(size[1], size[2], size[3]) * S
 		else
 			part.Shape = if it.shape == "Ball" then Enum.PartType.Ball else Enum.PartType.Block
 			part.Size = Vector3.new(size[1], size[2], size[3]) * S * member.tall
@@ -121,7 +124,7 @@ local function draw(company: Company, figure: Figure, n: number, now: number, ca
 	local person = member.kind == "person" or member.kind == "child"
 	local swing = if walking then 0.5 * math.sin(figure.stride) else 0.04 * math.sin(now * 1.3 + member.phase)
 	local rise = if walking then 0.03 * math.abs(math.cos(figure.stride)) else 0
-	local lean, lift = 0, 0
+	local lean, lift, roll, clap = 0, 0, 0, false
 	local since = now - company.acted - member.phase * 0.08
 	if person and company.act == "bow" then -- down on the knees, the face to the ground
 		local t = math.clamp(since / 1.4, 0, 1)
@@ -131,7 +134,20 @@ local function draw(company: Company, figure: Figure, n: number, now: number, ca
 		lift = math.clamp(since * 3, 0, 1)
 		rise += 0.1 * lift * math.abs(math.sin(now * 5 + member.phase))
 	end
+	if person and (company.act == "sing" or company.act == "dance") and not walking then
+		clap = true
+		roll = 0.07 * math.sin(now * 3.5 + member.phase * 0.2)
+		if company.act == "dance" then
+			rise += 0.14 * math.abs(math.sin(now * 3.5 + member.phase * 0.2))
+			figure.yaw += gone * 1.2 * (if member.phase > math.pi then 1 else -1)
+		end
+	elseif member.kind == "chariot" and company.act == "halt" then -- EXO 14:25
+		roll = if member.phase > math.pi then 0.24 else -0.24
+	end
 	local root = CFrame.new((at + Vector3.new(it.ORIGIN[1], rise, it.ORIGIN[2])) * S) * CFrame.Angles(0, figure.yaw, 0)
+	if roll ~= 0 then
+		root *= CFrame.Angles(0, 0, roll)
+	end
 	if lean > 0 then
 		root *= CFrame.new(0, 0.4 * S, 0) * CFrame.Angles(lean, 0, 0) * CFrame.new(0, -0.4 * S, 0)
 	end
@@ -139,12 +155,16 @@ local function draw(company: Company, figure: Figure, n: number, now: number, ca
 		local up = high * member.tall * S
 		return root * CFrame.new(0, up, 0) * CFrame.Angles(angle, 0, 0) * CFrame.new(0, -up, 0)
 	end
-	local leg = if person then Crowd.LEG else 0.5
+	local leg = if person then Crowd.LEG elseif member.kind == "chariot" then 0.8 else 0.5
 	local raised = -2.7 * lift + 0.2 * lift * math.sin(now * 9 + member.phase)
 	local where: { [string]: CFrame } = { legA = joint(leg, swing), legB = joint(leg, -swing) }
 	if person then
 		where.armA = joint(Crowd.ARM, if lift > 0 then raised else -swing)
 		where.armB = joint(Crowd.ARM, if lift > 0 then raised else swing)
+		if clap then
+			local beat = 0.3 * math.sin(now * 7 + member.phase * 0.2)
+			where.armA, where.armB = joint(Crowd.ARM, -1.5 + beat), joint(Crowd.ARM, -1.5 - beat)
+		end
 		where.armUp = joint(Crowd.ARM, -2.5 + 0.05 * math.sin(now * 2 + member.phase))
 	end
 	local plain = (root.Position - camera).Magnitude > FAR

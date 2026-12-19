@@ -215,7 +215,7 @@ test("every scene asks only for things that exist", function()
 		assert(type(view.id) == "string", where)
 		assert(not view.count or (Lands.ALL[view.land] and (view.at or view.path)), where)
 		assert(not view.path or #view.path >= 2, where)
-		assert(not view.act or table.find({ "bow", "shout", "stand", "gone" }, view.act), where)
+		assert(not view.act or table.find({ "bow", "shout", "sing", "dance", "halt", "stand", "gone" }, view.act), where)
 	end
 	local function pillar(view: any, where: string)
 		assert(not view.by or Pillar.KINDS[view.by], where)

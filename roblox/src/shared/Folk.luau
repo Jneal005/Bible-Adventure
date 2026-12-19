@@ -210,6 +210,11 @@ Folk.WHO = {
 	Taskmaster2 = { tunic = "linenShade", skin = "skin5", wig = true, holds = "stick", collar = { "leather" } },
 	Shiphrah = { tunic = "cloth", mantle = "indigo", skin = "skin4", hair = "dove", woman = true, bands = { "red", "indigo" } },
 	Puah = { tunic = "yellow", mantle = "woolTan", skin = "skin5", woman = true, holds = "firepot", bands = { "indigo" } },
+	MiriamOld = { tunic = "yellow", mantle = "red", skin = "skin4", woman = true, holds = "timbrel", bands = { "red", "cloth", "red" } }, -- "Miriam the prophetess" (EXO 15:20)
+	Timbrel1 = { tunic = "bluePale", mantle = "cloth", skin = "skin5", woman = true, holds = "timbrel", bands = { "indigo", "cloth" } },
+	Timbrel2 = { tunic = "redPale", mantle = "woolLight", skin = "skin4", woman = true, holds = "timbrel", bands = { "red" } },
+	Timbrel3 = { tunic = "woolLight", mantle = "indigoLight", skin = "skin3", woman = true, holds = "timbrel", bands = { "yellow", "indigo" } },
+	HebOld = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "cloth", "red" }, scarf = "cloth" },
 	Miriam = { tunic = "yellow", skin = "skin4", scale = 0.66, bands = { "red", "cloth", "red" } }, -- "his sister" (EXO 2:4)
 	MosesMother = { tunic = "woolTan", mantle = "red", skin = "skin4", woman = true, bands = { "yellow", "cloth" } },
 	MosesMotherArk = { tunic = "woolTan", mantle = "red", skin = "skin4", woman = true, holds = "ark", bands = { "yellow", "cloth" } },
@@ -315,6 +320,13 @@ function Folk.draw(kit: any, who: string)
 		ball({ 0.32, 0.4, 0.32 }, { 0.3, 1.5, -0.02 }, "brick")
 		add("Cylinder", { 0.16, 0.14, 0.16 }, { 0.3, 1.74, -0.02 }, "brickDark")
 		rod({ 0.3, 1.2, 0.06 }, { 0.42, 1.44, 0.12 }, 0.045, skin)
+	elseif it.holds == "timbrel" then -- EXO 15:20: a hoop with a skin, struck by hand
+		part("legA", { 0.25, 1.28, 0 })
+		add("Cylinder", { 0.36, 0.07, 0.36 }, { 0.32, 0.8, 0.22 }, "woolLight", { axis = { 0, 0, 1 } })
+		add("Cylinder", { 0.4, 0.05, 0.4 }, { 0.32, 0.8, 0.2 }, "timber", { axis = { 0, 0, 1 } })
+		for k = 0, 4 do
+			ball({ 0.06, 0.06, 0.04 }, { 0.32 + math.cos(k * 1.26) * 0.19, 0.8 + math.sin(k * 1.26) * 0.19, 0.22 }, "gold")
+		end
 	elseif it.holds == "ark" then -- "an ark of bulrushes" (EXO 2:3)
 		part("body")
 		for k = 0, 2 do

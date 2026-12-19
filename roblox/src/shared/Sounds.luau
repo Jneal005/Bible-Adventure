@@ -22,6 +22,12 @@ Sounds.LOOPS = {
 	dry = { id = 9114057128, level = 3.4 }, -- desert wind
 	flock = { id = 9112859961, level = 73, alive = true }, -- many sheep
 	rain = { id = 9112853287, level = 10 }, -- heavy rain, heard from inside
+	frogs = { id = 9112809252, level = 6, alive = true }, -- EXO 8:6
+	flies = { id = 9114871370, level = 1.2, alive = true }, -- EXO 8:24
+	surge = { id = 9117143192, level = 145 }, -- great surf
+	rush = { id = 9114492638, level = 88 }, -- a flood of water
+	fire = { id = 9112780193, level = 5.6 },
+	wheels = { id = 9112892135, level = 9.5 }, -- a wagon
 	crowd = { id = 9114012278, level = 1.7, alive = true }, -- many voices, no words
 } :: { [string]: Heard }
 -- Heard once at a time. "tops" are the loudest moments of each recording.
@@ -36,6 +42,8 @@ Sounds.ONCE = {
 	groan = { ids = { 9126282474 }, tops = { 214 }, volume = 0.5 }, -- heavy timber under strain
 	thunder = { ids = { 9120018411 }, tops = { 44 }, volume = 0.6 },
 	wings = { ids = { 9112907273 }, tops = { 21 }, volume = 0.35 },
+	clap = { ids = { 9114771792, 9114771714, 9114771834 }, tops = { 194, 129, 189 }, volume = 0.4 },
+	timbrel = { ids = { 9119034605, 9119034593, 9119034592 }, tops = { 118, 99, 88 }, volume = 0.5 }, -- a shaker of seeds
 	whale = { ids = { 9113906939, 9113907420, 9113907180 }, tops = { 79, 73, 211 }, volume = 0.35 },
 } :: { [string]: { ids: { number }, tops: { number }, volume: number } }
 
@@ -62,6 +70,17 @@ Sounds.AROUND = {
 	city = { crowd = 0.22, dry = 0.08 },
 	hush = { dry = 0.1 },
 	camp = { dusk = 0.2, dry = 0.06 }, -- night among the tents
+	frogs = { frogs = 0.26, dry = 0.06 },
+	swarm = { flies = 0.2, dry = 0.08 },
+	locusts = { flies = 0.16, rush = 0.06, dry = 0.2 },
+	hail = { rain = 0.3, rush = 0.14, fire = 0.06 },
+	bush = { fire = 0.22, dry = 0.08 },
+	wayside = { crowd = 0.14, flock = 0.05, wheels = 0.06, dry = 0.08 }, -- a great people on the move
+	chase = { wheels = 0.3, crowd = 0.14, dry = 0.08 },
+	shore = { waves = 0.18, dry = 0.06, crowd = 0.06 },
+	gale = { dry = 0.34, surge = 0.16, rush = 0.2 }, -- EXO 14:21
+	between = { rush = 0.1, under = 0.12, crowd = 0.1 }, -- the waters on either hand
+	song = { crowd = 0.24, waves = 0.1 },
 	none = {},
 } :: { [string]: { [string]: number } }
 

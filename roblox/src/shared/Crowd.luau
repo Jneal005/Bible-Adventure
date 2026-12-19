@@ -80,6 +80,30 @@ local function beast(kind: string, i: number): { Shape }
 	return list
 end
 
+-- "All the horses and chariots of Pharaoh" (EXO 14:9): a pair, a light car and a driver.
+local function chariot(i: number): { Shape }
+	local coat = pick({ "coat", "coatLight", "woolDark", "oxDark" }, i * 3)
+	local list: { Shape } = {
+		{ shape = "Block", size = { 1, 0.1, 0.8 }, at = { 0, 0.5, -1 }, color = "timber" },
+		{ shape = "Block", size = { 1, 0.62, 0.08 }, at = { 0, 0.85, -0.6 }, color = if i % 2 == 0 then "red" else "gold" },
+		{ shape = "Block", size = { 0.07, 0.07, 2.2 }, at = { 0, 0.72, 0.4 }, color = "timberDark" },
+		{ shape = "Cylinder", size = { 0.42, 0.85, 0.42 }, at = { 0, 1, -1 }, color = "linen" },
+		{ shape = "Ball", size = { 0.32, 0.32, 0.32 }, at = { 0, 1.6, -0.98 }, color = "skin5" },
+		{ shape = "Ball", size = { 0.37, 0.37, 0.37 }, at = { 0, 1.66, -1.04 }, color = "hair" },
+	}
+	for _, side in { -1, 1 } do
+		table.insert(list, { shape = "Wheel", size = { 0.1, 1, 1 }, at = { side * 0.6, 0.5, -1.1 }, color = "timberDark" })
+		local x = side * 0.36
+		table.insert(list, { shape = "Ball", size = { 0.6, 0.6, 0.6 }, at = { x, 1, 1.5 }, color = coat })
+		table.insert(list, { shape = "Block", size = { 0.46, 0.5, 1 }, at = { x, 1, 1.1 }, color = coat })
+		table.insert(list, { shape = "Block", size = { 0.2, 0.7, 0.26 }, at = { x, 1.4, 1.72 }, color = coat })
+		table.insert(list, { shape = "Block", size = { 0.2, 0.22, 0.5 }, at = { x, 1.72, 1.92 }, color = coat })
+		table.insert(list, { shape = "Block", size = { 0.3, 0.8, 0.12 }, at = { x, 0.4, 1.5 }, color = coat, joint = "legA" })
+		table.insert(list, { shape = "Block", size = { 0.3, 0.8, 0.12 }, at = { x, 0.4, 0.7 }, color = coat, joint = "legB" })
+	end
+	return list
+end
+
 -- Who is in a company. "herds" is the share of it that is animals, who come last;
 -- "wide" is how many metres across it walks; "torches" is for a night march.
 function Crowd.members(spec: any): { Member }
@@ -90,6 +114,16 @@ function Crowd.members(spec: any): { Member }
 	local list: { Member } = {}
 	for i = 1, count do
 		local n = seed * 1000 + i
+		if spec.who == "chariot" then -- they need far more room
+			local a, reach = i * 2.399963, 3 * math.sqrt(i - 0.5)
+			list[i] = {
+				kind = "chariot", tall = 1, shapes = chariot(n),
+				row = math.floor((i - 1) / across) * 3.6 + uneven(n * 4.3),
+				side = ((i - 1) % across - (across - 1) / 2) * 3 + (uneven(n * 6.1) - 0.5),
+				spot = { math.cos(a) * reach, math.sin(a) * reach * (spec.long or 1) }, phase = uneven(n * 8.8) * math.pi * 2,
+			}
+			continue
+		end
 		local beastly = i > count - herds
 		local child = not beastly and uneven(n * 1.7) > 0.78
 		local kind = if beastly then pick({ "sheep", "sheep", "goat", "sheep", "ox", "donkey" }, n) elseif child then "child" else "person"

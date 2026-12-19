@@ -18,6 +18,7 @@ local Crowds = require(script.Parent:WaitForChild("Crowds"))
 local MapCard = require(script.Parent:WaitForChild("MapCard"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Pillar = require(script.Parent:WaitForChild("Pillar"))
+local Sea = require(script.Parent:WaitForChild("Sea"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
 local Troupe = require(script.Parent:WaitForChild("Troupe"))
 local Weather = require(script.Parent:WaitForChild("Weather"))
@@ -44,6 +45,7 @@ end
 act.map = MapCard.show
 act.crowd = Crowds.tell
 act.pillar = Pillar.set
+act.sea = Sea.set
 function act.ahead(view) -- GEN 19:17: no looking back
 	Ahead.watch(if view.on == false then nil else view)
 end
@@ -199,6 +201,8 @@ function Act.scene(view: any)
 	Crowds.set(view.crowds or {})
 	Pillar.set(nil)
 	Pillar.set(view.pillar)
+	Sea.set(nil)
+	Sea.set(view.sea)
 	Bounds(view.bound)
 	Weather.set(view.weather)
 	close(view.close == true)
@@ -214,6 +218,7 @@ function Act.over()
 	Troupe.clear()
 	Crowds.set({})
 	Pillar.set(nil)
+	Sea.set(nil)
 	Bounds(nil)
 	Weather.set(nil)
 	close(false)

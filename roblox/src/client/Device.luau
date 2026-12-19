@@ -230,10 +230,9 @@ end)
 local edge = Instance.new("Frame")
 edge.Name = "Chosen"
 edge.BackgroundTransparency = 1
-edge.Position = UDim2.fromOffset(-5, -5)
-edge.Size = UDim2.new(1, 10, 1, 10)
+edge.Size = UDim2.fromScale(1, 1) -- flush, so that it never covers the line above
 local round = Instance.new("UICorner")
-round.CornerRadius = UDim.new(0, 12)
+round.CornerRadius = UDim.new(0, 10)
 round.Parent = edge
 local line = Instance.new("UIStroke")
 line.Thickness = 5

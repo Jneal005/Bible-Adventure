@@ -14,6 +14,7 @@ export type Spot = {
 	action: string,
 	hold: number?, -- seconds to hold E
 	strokes: number?,
+	beat: number?, -- seconds from one beat of a song to the next
 	tires: boolean?, -- costs strength (Effort)
 	gives: string?, -- puts this in the player's arms, again and again
 	takes: string?, -- needs this in the player's arms

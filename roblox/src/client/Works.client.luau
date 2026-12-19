@@ -11,6 +11,7 @@ local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Rules = require(Shared:WaitForChild("WorkRules"))
 local Act = require(script.Parent:WaitForChild("Act"))
+local Beat = require(script.Parent:WaitForChild("Beat"))
 local Bar = require(script.Parent:WaitForChild("StrengthBar"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
 local hear = require(script.Parent:WaitForChild("Hear"))
@@ -163,16 +164,21 @@ remote.OnClientEvent:Connect(function(view: any)
 		state = Rules.new(view.groups)
 		reset(view.groups, false)
 		carry(nil)
-		local hard = false
+		local hard, beat = false, nil :: number?
 		for _, spot in spots do
+			if spot.beat and table.find(view.groups, spot.group) then
+				beat = spot.beat
+			end
 			hard = hard or (spot.tires == true and table.find(view.groups, spot.group) ~= nil)
 		end
 		Bar.show(hard)
+		Beat.begin(beat)
 		signs()
 	elseif view.kind == "end" then
 		state = nil
 		carry(nil)
 		Bar.show(false)
+		Beat.begin(nil)
 		signs()
 	elseif state then
 		local spot = spots[view.id]
@@ -183,7 +189,11 @@ remote.OnClientEvent:Connect(function(view: any)
 			state.carry = view.carry
 			carry(view.carry)
 		end
-		bentAt = os.clock()
+		if spot.beat then
+			Beat.hit()
+		else
+			bentAt = os.clock()
+		end
 		hear(spot.sound or (if spot.gives or spot.takes then "rustle" else "tap"))
 		if view.kind == "done" then
 			state.done[view.id] = true

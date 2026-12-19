@@ -20,6 +20,8 @@ local GLOWS = { Fire = 14, Lamp = 12, Kiln = 16 } -- how far each throws light, 
 local FROM_AIR = {
 	Swarm = { rate = 260, size = 0.34, life = 2.4, speed = 9, spread = 180 },
 	Locusts = { rate = 500, size = 1.1, life = 4, speed = 14, spread = 180 },
+	Dust = { rate = 14, size = 8, life = 3.5, speed = 3, spread = 180, clear = 0.72 },
+	Spray = { rate = 110, size = 0.45, life = 1.5, speed = 60, spread = 8, clear = 0.3, side = Enum.NormalId.Left },
 	Hailfall = { rate = 420, size = 0.55, life = 1.1, speed = 70, spread = 4, bright = 0.4 },
 	Firefall = { rate = 150, size = 2.4, life = 1.1, speed = 70, spread = 6, bright = 1 },
 }
@@ -34,9 +36,9 @@ local function finish(model: Instance)
 				emitter.Texture = "rbxasset://textures/particles/smoke_main.dds"
 				emitter.Color = ColorSequence.new(part.Color)
 				emitter.Rate, emitter.Speed, emitter.Lifetime = air.rate, NumberRange.new(air.speed * 0.6, air.speed), NumberRange.new(air.life)
-				emitter.Size, emitter.Transparency = NumberSequence.new(air.size), NumberSequence.new(0)
+				emitter.Size, emitter.Transparency = NumberSequence.new(air.size), NumberSequence.new(air.clear or 0)
 				emitter.SpreadAngle = Vector2.new(air.spread, air.spread)
-				emitter.EmissionDirection = Enum.NormalId.Bottom
+				emitter.EmissionDirection = air.side or Enum.NormalId.Bottom
 				emitter.LightEmission, emitter.LightInfluence = air.bright or 0, if air.bright then 0 else 1
 				emitter.Parent = part
 			elseif glow then

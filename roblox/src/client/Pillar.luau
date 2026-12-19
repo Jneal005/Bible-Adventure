@@ -112,7 +112,7 @@ function Pillar.set(view: any?)
 	local old = told or {}
 	local same = told ~= nil and (view.land == nil or view.land == old.land)
 	told = { land = view.land or old.land, by = view.by or old.by or "cloud", toward = view.toward or old.toward or { 1, 0 }, path = view.path, ahead = view.ahead, pace = view.pace, leaving = view.leaving }
-	if view.at and same then -- it goes there; it does not jump
+	if view.at and same and view.fade ~= 0 then -- it goes there; it does not jump
 		told.path, way = { { x, z }, view.at }, 0
 	elseif view.at then
 		x, z = view.at[1], view.at[2]
@@ -124,6 +124,9 @@ function Pillar.set(view: any?)
 	if not model then
 		strength = if view.fade == 0 then 1 else 0
 		raise()
+	end
+	if view.fade == 0 then
+		strength = 1
 	end
 	dress(told.by)
 end

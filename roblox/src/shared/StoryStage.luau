@@ -56,6 +56,7 @@ export type Scene = {
 	close: boolean?, -- a lower, nearer view
 	crowds: { any }?, -- great companies (Crowd, client Crowds)
 	pillar: any, -- of cloud or of fire (Pillar)
+	sea: any, -- how far open it stands (Sea)
 	bound: any, -- a line the player cannot cross (Bounds)
 	lurk: any, -- the dark shape of GEN 4:7
 	plain: boolean?, -- no light when God speaks: the player does not hear it
@@ -68,7 +69,7 @@ local Stage = {}
 -- Everything a cue can do: Story.client, then the newer ones in Act.
 Stage.CUES = {}
 for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
-	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar great around hear wither move change map ahead tally", "%a+") do
+	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar sea great around hear wither move change map ahead tally", "%a+") do
 	Stage.CUES[name] = true
 end
 
@@ -513,6 +514,7 @@ Stage.SCENES = {
 	ep16_bricks_without_straw = require("./Stages/Ep16") :: any,
 	ep17_the_burning_bush = require("./Stages/Ep17") :: any,
 	ep18_let_my_people_go = require("./Stages/Ep18") :: any,
+	ep19_through_the_sea = require("./Stages/Ep19") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

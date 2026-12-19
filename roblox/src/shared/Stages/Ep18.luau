@@ -251,9 +251,9 @@ return {
 			["EXO 7:23"] = { go("pharaoh", { { 48, -18 } }, 1.2, { gone = true }), go("court", { { 47, -19 } }, 1.2, { group = true, gone = true }) },
 			["EXO 7:24"] = { look(B, 52, 6, 0.6, 12, 2) },
 			["EXO 8:1"] = { MOSES },
-			["EXO 8:6"] = { show("bondage_frogs", 2), cue("people", { cast = FROGS, add = true }), look(B, 2, 20, 0.2, 10, 2) },
+			["EXO 8:6"] = { cue("around", { around = "frogs" }), show("bondage_frogs", 2), cue("people", { cast = FROGS, add = true }), look(B, 2, 20, 0.2, 10, 2) },
 			["EXO 8:12"] = { MOSES },
-			["EXO 8:13"] = { hide("bondage_frogs", 2), go("frog", { { -8, 20 } }, 1, { group = true, gone = true }), show("bondage_heaps", 1) },
+			["EXO 8:13"] = { cue("around", { around = "flock" }), hide("bondage_frogs", 2), go("frog", { { -8, 20 } }, 1, { group = true, gone = true }), show("bondage_heaps", 1) },
 			["EXO 8:16"] = { MOSES },
 			["EXO 8:17"] = { look(B, 2, 20, 0.1, 10, 2) },
 		},
@@ -320,7 +320,7 @@ return {
 		when = {
 			["EXO 8:20"] = { MOSES },
 			["EXO 8:24"] = { show("bondage_flies", 1), look(B, -50, 14, 3, 0, 3) },
-			["EXO 8:31"] = { hide("bondage_flies") },
+			["EXO 8:31"] = { cue("around", { around = "flock" }), hide("bondage_flies") },
 			["EXO 9:1"] = { MOSES },
 			["EXO 9:6"] = { look(B, 30, 41, 0.8, 12, 3) },
 			["EXO 9:8"] = { MOSES },
@@ -332,11 +332,12 @@ return {
 			["EXO 9:24"] = { cue("hear", { sound = "thunder" }) },
 			["EXO 9:26"] = { look(B, -12, 20, 1.2, 0, 4) },
 			["EXO 9:28"] = { look(B, -56, 10, 5, 0, 3), cue("hear", { sound = "thunder" }) },
-			["EXO 9:33"] = { hide("bondage_hail", 2), hide("bondage_barley"), show("bondage_smitten"), cue("light", { light = nil, fade = 5 }) },
+			["EXO 9:33"] = { cue("around", { around = "after" }), hide("bondage_hail", 2), hide("bondage_barley"), show("bondage_smitten"), cue("light", { light = nil, fade = 5 }) },
 		},
 		before = {
 			["EXO 8:25"] = steps(
 				keep("swarms", "Past the stones the air is black with flies. On this side there is not one."),
+				cue("around", { around = "swarm" }),
 				cue("people", { cast = with(ACROSS), add = true }),
 				goal("A message to the border", { "errand" }, { part("Go west along the lane to the border stones, and give your father's message to the servant there", "do:pgerrand") }),
 				goal("Home", nil, { walkTo("Go back to your own door", "flieshome", B, { -11, 18 }, 3) }),
@@ -357,7 +358,7 @@ return {
 				pause(4)
 			),
 			["EXO 9:23"] = steps(
-				cut(FAMILY, "border", true, "storm", "hush", { show("bondage_hail") }),
+				cut(FAMILY, "border", true, "storm", "hail", { show("bondage_hail") }),
 				keep("hail", "One step farther and it would fall on you. Here the ground is dry.")
 			),
 		},
@@ -389,9 +390,9 @@ return {
 			["EXO 10:8"] = { go("moses", { { 16.4, -0.9 } }, 1.9, { face = { 25.6, 0 } }), go("aaron", { { 16.2, 0.9 } }, 1.9, { face = { 25.6, 0 } }), PHARAOH },
 			["EXO 10:11"] = { go("moses", { { -8, -1 } }, 1.9, { gone = true }), go("aaron", { { -8, 1 } }, 1.9, { gone = true }) },
 			["EXO 10:13"] = { cue("light", { light = "storm", fade = 4 }), look(B, -56, 10, 4, 0, 3) },
-			["EXO 10:14"] = { show("bondage_locusts", 2) },
+			["EXO 10:14"] = { cue("around", { around = "locusts" }), show("bondage_locusts", 2) },
 			["EXO 10:15"] = { hide("bondage_smitten"), show("bondage_bare"), look(B, -50, 14, 1, 0, 3) },
-			["EXO 10:19"] = { hide("bondage_locusts", 3), cue("light", { light = nil, fade = 5 }), look(B, 50, 10, 6, 0, 4) },
+			["EXO 10:19"] = { cue("around", { around = "after" }), hide("bondage_locusts", 3), cue("light", { light = nil, fade = 5 }), look(B, 50, 10, 6, 0, 4) },
 			["EXO 10:21"] = { MOSES },
 			["EXO 10:22"] = { cue("light", { light = "night", fade = 5 }), show("bondage_darkness", 4), look(B, -50, 14, 3, 0, 4) },
 			["EXO 10:23"] = { show("bondage_lamps", 2), look(B, 4, 20, 1.4, 12, 3) },
@@ -522,7 +523,7 @@ return {
 				"none"
 			),
 			["EXO 12:33"] = cut(with(HUSHED, EGYPT), "homefront", true, "night", "camp", { show("bondage_passover") }),
-			["EXO 12:37"] = cut(HUSHED, "marchstart", true, "night", "city", {
+			["EXO 12:37"] = cut(HUSHED, "marchstart", true, "night", "wayside", {
 				cue("crowd", { id = "israel", land = B, count = 130, herds = 0.28, wide = 4, torches = true, loop = true, begun = 70, pace = 1.3, path = { { -33, 20.4 }, { -5, 20.4 }, { -1, 24 }, { -1, 44 }, { -2, 54 }, { -2, 65 } } }),
 			}),
 		},

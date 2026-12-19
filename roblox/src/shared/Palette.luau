@@ -120,6 +120,7 @@ local Palette = {
 	flame = "#ff9b3c",
 	flameLight = "#ffd772",
 	pitch = "#040406",
+	sand = "#dcbf8c",
 	bloodRed = "#8e2a22",
 	flameDeep = "#e8560f", -- for fire that shines by itself, which looks paler on the screen
 	flameGlow = "#f08a1c",
