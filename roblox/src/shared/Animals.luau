@@ -31,6 +31,7 @@ Animals.KINDS = {
 	doveleaf = { speed = 6, room = 26, graze = 0, long = 0.4, stride = 1 },
 	donkey = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 }, -- from GEN 12 on
 	donkeyload = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
+	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -234,7 +235,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -311,6 +312,20 @@ function draw.donkey(kit, part)
 		kit.rod({ side * 0.14, 1.36, 0.82 }, { side * 0.12, 1.42, 0.98 }, 0.014, "red", true)
 	end
 	kit.rod({ -0.13, 1.34, 0.98 }, { 0.13, 1.34, 0.98 }, 0.014, "red", true)
+end
+function draw.donkeywood(kit, part) -- split wood on both sides, and a water skin (GEN 22:3)
+	draw.donkey(kit, part)
+	part("body")
+	kit.ball({ 0.64, 0.5, 0.8 }, { 0, 1.02, 0 }, "redPale")
+	for _, side in { -1, 1 } do
+		for k = 0, 4 do
+			kit.rod({ side * (0.38 + k % 2 * 0.1), 0.92 + k * 0.1, -0.5 }, { side * (0.38 + k % 2 * 0.1), 0.92 + k * 0.1, 0.5 }, 0.065, if k % 2 == 0 then "timber" else "bark", true)
+		end
+	end
+	for _, z in { -0.28, 0.28 } do
+		kit.rod({ -0.5, 1.4, z }, { 0.5, 1.4, z }, 0.03, "straw", true)
+	end
+	kit.ball({ 0.34, 0.26, 0.5 }, { 0, 1.4, 0 }, "leather")
 end
 function draw.donkeyload(kit, part) -- with a striped pack cloth, rolls and jars
 	draw.donkey(kit, part)

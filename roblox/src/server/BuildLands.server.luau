@@ -72,7 +72,7 @@ for _, it in Lands.built() do
 	if land.GROUND then
 		fillGround(land.ORIGIN, land.GROUND, land.height, function(x, z, height)
 			return (Enum.Material :: any)[land.kind(x, z, height)]
-		end, land.WATER == true)
+		end, land.WATER == true, nil, land.BLOCKS)
 	end
 	local area, barriers = Instance.new("Model"), Instance.new("Model")
 	area.Name, barriers.Name = land.NAME, land.NAME .. "Barriers"

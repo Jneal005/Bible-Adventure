@@ -179,6 +179,20 @@ function Camp.greatTree(kit: any, s: number, seed: number)
 	kit.ball({ 2.6 * s, 1.5 * s, 2.6 * s }, { 0.4 * s, 5.8 * s, 0.2 * s }, "leafLight")
 end
 
+-- A tamarisk: several stems and feathery, grey-green branches (GEN 21:33 says only
+-- "a grove"; the Hebrew word names this tree).
+function Camp.tamarisk(kit: any, s: number, seed: number)
+	for k = 0, 3 do
+		local a = k * 1.57 + seed
+		local x, z = math.cos(a) * 0.9 * s, math.sin(a) * 0.9 * s
+		kit.rod({ x * 0.15, 0, z * 0.15 }, { x, 2.3 * s, z }, 0.1 * s, if k % 2 == 0 then "barkDark" else "bark", true)
+		kit.ball({ 1.7 * s, 1.9 * s, 1.7 * s }, { x * 1.2, 2.8 * s, z * 1.2 }, if k % 2 == 0 then "leafDark" else "grass")
+		kit.ball({ 0.9 * s, 1.5 * s, 0.9 * s }, { x * 2, 2.2 * s, z * 2 }, "grass")
+	end
+	kit.ball({ 1.9 * s, 1.8 * s, 1.9 * s }, { 0, 3.5 * s, 0 }, "leaf")
+	kit.add("Cylinder", { 0.6 * s, 2 * s, 0.6 * s }, { 0, s, 0 }, "bark", { hidden = true, collide = true })
+end
+
 -- A ring of heaped thorn branches, open to the north, "r" metres across half.
 function Camp.fold(kit: any, r: number)
 	local count = math.ceil(r * 3.3)

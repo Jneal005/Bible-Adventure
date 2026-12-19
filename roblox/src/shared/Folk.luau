@@ -14,7 +14,7 @@ export type Person = {
 	beard: string?, -- its colour; nothing means none
 	woman: boolean?,
 	scale: number?, -- children are smaller, with a larger head
-	holds: string?, -- "staff", "stick" or "basket"
+	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back) or "firepot"
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
 	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
@@ -67,6 +67,17 @@ Folk.WHO = {
 	CampWoman = { tunic = "yellow", mantle = "redPale", skin = "skin5", woman = true, bands = { "red", "cloth", "indigo" } },
 	CampWoman2 = { tunic = "bluePale", mantle = "cloth", skin = "skin6", woman = true, bands = { "indigo", "yellow", "indigo" } },
 	CampGirl = { tunic = "redPale", skin = "skin5", scale = 0.6, bands = { "yellow", "red" } },
+	-- Genesis 21-22. Nothing says how old Isaac was on the mountain; "the lad" is
+	-- drawn as a youth, smaller than his father.
+	Abraham = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "cloth" },
+	AbrahamFire = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "white", beard = "white", holds = "firepot", bands = { "red", "indigo", "red" }, scarf = "cloth" },
+	Sarah = { tunic = "redPale", mantle = "bluePale", skin = "skin3", hair = "dove", woman = true, bands = { "cloth", "red", "yellow" } },
+	SarahBaby = { tunic = "redPale", mantle = "bluePale", skin = "skin3", hair = "dove", woman = true, holds = "baby", bands = { "cloth", "red", "yellow" } },
+	IsaacSmall = { tunic = "bluePale", skin = "skin3", scale = 0.48, bands = { "red" } },
+	IsaacBoy = { tunic = "bluePale", skin = "skin3", scale = 0.64, bands = { "red", "cloth" } },
+	Isaac = { tunic = "bluePale", mantle = "cloth", skin = "skin3", scale = 0.86, bands = { "red", "cloth" } },
+	IsaacWood = { tunic = "bluePale", skin = "skin3", scale = 0.86, holds = "wood", bands = { "red", "cloth" } },
+	YoungMan = { tunic = "woolLight", mantle = "yellow", skin = "skin5", hair = "hairLight", holds = "staff", bands = { "indigo", "cloth" } },
 	CampBoy = { tunic = "woolLight", skin = "skin4", scale = 0.66, holds = "stick", bands = { "red", "cloth" } },
 } :: { [string]: Person }
 
@@ -122,6 +133,24 @@ function Folk.draw(kit: any, who: string)
 		elseif side == 1 and it.holds == "stick" then
 			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
 		end
+	end
+	if it.holds == "firepot" then
+		part("legA", { 0.25, 1.28, 0 })
+		ball({ 0.24, 0.22, 0.24 }, { 0.3, 0.66, 0.16 }, "brickDark")
+		ball({ 0.13, 0.2, 0.13 }, { 0.3, 0.83, 0.16 }, "flame")
+		ball({ 0.07, 0.13, 0.07 }, { 0.3, 0.86, 0.16 }, "flameLight")
+	elseif it.holds == "baby" then
+		part("body")
+		rod({ -0.16, 1.02, 0.27 }, { 0.14, 1.08, 0.27 }, 0.11, "white")
+		rod({ -0.1, 0.96, 0.28 }, { -0.06, 1.16, 0.28 }, 0.118, "yellow", true)
+		ball({ 0.17, 0.18, 0.16 }, { 0.21, 1.13, 0.28 }, skin)
+	elseif it.holds == "wood" then
+		part("body")
+		for k = 0, 5 do
+			rod({ -0.5, 1.02 + k // 3 * 0.13, -0.24 - k % 3 * 0.11 }, { 0.5, 1.02 + k // 3 * 0.13, -0.24 - k % 3 * 0.11 }, 0.058, if k % 2 == 0 then "timber" else "bark", true)
+		end
+		rod({ -0.16, 1.3, 0.12 }, { -0.16, 1.0, -0.4 }, 0.02, "straw", true)
+		rod({ 0.16, 1.3, 0.12 }, { 0.16, 1.0, -0.4 }, 0.02, "straw", true)
 	end
 	if it.holds == "basket" then
 		part("body")

@@ -3,6 +3,7 @@
 ## Genesis 12-50 (in progress, not published)
 - New: all scripts for episodes 7 to 14 (903 verses, word for word). Long passages are read one verse at a time.
 - New: episode 7, "Get thee out" (Genesis 12:1-13:18). You are a young herder in Abram's household. You strike a goat-hair tent and load the donkeys at Haran, lead the flock over the ford, pitch camp before dark, carry fieldstones for Abram's altar at Moreh, wait your turn at a crowded well, watch Lot go down to the plain of Jordan, and walk the land to the trees of Mamre.
+- New: episode 9, "The mountain of the LORD" (Genesis 21:1-7, 22:1-19). You are one of Abraham's two young men. You set out the feast when Isaac is born, show him a new lamb as he grows, and lead the donkey with the split wood for three days. Then you wait below the mountain and see two small figures climb, and later smoke, and later two figures coming back.
 - New: the camp kit (tents, ropes, wells, troughs, altars, great trees), donkeys, two households with their own colours, and a small map that marks only places the verses name.
 
 ## Genesis 4-11 (in progress, not published)

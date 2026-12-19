@@ -15,6 +15,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep05") :: any,
 	require("./Episodes/Ep06") :: any,
 	require("./Episodes/Ep07") :: any,
+	require("./Episodes/Ep09") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, reflection = true }
 
@@ -231,11 +232,11 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 		end
 		for i, beat in scene.beats do
 			local acted = staged.beats[i] ~= nil or (staged.later ~= nil and staged.later[i] ~= nil)
-			if beat.type == "scripture" or beat.type == "note" then
+			if beat.type == "scripture" then
 				if acted then
-					problem("beat " .. i .. " is a " .. beat.type .. " and needs no staging")
+					problem("beat " .. i .. " is a scripture and needs no staging")
 				end
-			elseif not acted then
+			elseif not acted and beat.type ~= "note" then -- a note says how to show things, and may need a step
 				problem("beat " .. i .. " is not acted out")
 			end
 		end

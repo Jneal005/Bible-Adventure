@@ -98,7 +98,7 @@ test("each land can be drawn, is not too heavy, and its ground fits", function()
 			for x = -land.GROUND, land.GROUND, 6 do
 				for z = -land.GROUND, land.GROUND, 6 do
 					local h = land.height(x, z)
-					assert(h > -4 and h < 13, it.name .. " is " .. h .. " high at " .. x .. "," .. z)
+					assert(h > -4 and h < (land.BLOCKS or 12) * 4 * 0.28, it.name .. " is " .. h .. " high at " .. x .. "," .. z)
 					assert(type(land.kind(x, z, h)) == "string")
 				end
 			end

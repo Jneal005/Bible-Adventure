@@ -273,3 +273,17 @@ Played from beginning to end in Studio on J's PC with real keys. Long walks were
 | All 18 logic test files; 903 verses against the KJV text | Passed |
 
 **Not tested:** what happens on screen after pushing in (the rule is tested), the start place on the height after it was moved nearer the edge, sounds by ear, phone and gamepad in this episode, two players, a real gamepad or phone.
+
+## 2026-12-19, Episode 9 (Genesis 21:1-7, 22:1-19)
+
+Played from beginning to end in Studio on J's PC with real keys. Long walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: the feast, the lamb, water with Isaac | Passed; the lamb was then moved outside the fold, where it can be seen |
+| Scene 2: the night, loading, three days with two camps, stones on the path | Passed |
+| Scene 3: waiting, two figures climbing, verses over the mountain, smoke | Passed after moving two signs that lay on each other |
+| Scene 4: the return, the way home, reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** Abraham and Isaac walking up to their places at GEN 22:5 after the last fix; the lamb's new place; sounds by ear; phone, gamepad; two players.

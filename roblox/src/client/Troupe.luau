@@ -388,7 +388,9 @@ function Troupe.change(id: string, who: string)
 	mover.model:Destroy()
 	movers[id] = nil
 	Troupe.bring(one)
-	movers[id].yaw, movers[id].want = yaw, yaw
+	local now = movers[id]
+	now.yaw, now.want = yaw, yaw
+	now.path, now.leg, now.began, now.loop, now.gone = mover.path, mover.leg, mover.began, mover.loop, mover.gone -- still on the way
 end
 
 -- Joins the flock behind the player; with "group", all whose id begins so.

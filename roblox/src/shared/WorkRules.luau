@@ -41,6 +41,10 @@ Rules.BURDENS = {
 	pole = "the tent poles",
 	tent = "a rolled tent",
 	stone = "a stone",
+	bread = "a basket of bread",
+	milk = "a jar of milk",
+	skin = "a full water skin",
+	wood = "split wood",
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State

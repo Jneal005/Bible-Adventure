@@ -63,6 +63,24 @@ Burdens.draw = {
 			kit.add("Cylinder", { 0.46, 0.06, 0.46 }, { side * 0.4, 0, 0 }, "straw", { axis = { 1, 0, 0 } })
 		end
 	end,
+	bread = function(kit)
+		kit.add("Cylinder", { 0.5, 0.14, 0.5 }, { 0, -0.05, 0 }, "straw")
+		for k = 0, 2 do
+			kit.ball({ 0.38, 0.07, 0.38 }, { 0.03 * k, 0.05 + k * 0.05, 0 }, "barley")
+		end
+	end,
+	milk = function(kit)
+		jar(kit, "brick", "white")
+	end,
+	skin = function(kit)
+		kit.ball({ 0.6, 0.28, 0.3 }, { 0, 0, 0 }, "leather")
+		kit.ball({ 0.16, 0.13, 0.13 }, { 0.34, 0.06, 0 }, "leather")
+	end,
+	wood = function(kit)
+		for k = 0, 5 do
+			kit.rod({ -0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, { 0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, 0.06, if k % 2 == 0 then "timber" else "bark", true)
+		end
+	end,
 	stone = function(kit)
 		kit.ball({ 0.46, 0.34, 0.38 }, { 0, 0, 0 }, "rock")
 		kit.ball({ 0.3, 0.24, 0.3 }, { 0.1, 0.08, 0.03 }, "rockDark")

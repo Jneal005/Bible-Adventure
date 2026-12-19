@@ -110,6 +110,10 @@
 | 2026-12-19 | Episode 7: the map marks only places the verses name, with a note that the text gives no road or distances. Great trees are drawn at Moreh and Mamre, where the KJV says "plain" | Nothing is claimed that the text does not say. J to say if the trees should go |
 | 2026-12-19 | Two citations were added to the new scripts (GEN 12:1; GEN 24:32 and 24:54). Not in the game on purpose: GEN 14:13, 19:4-11 and 46:8-27 | Every quote needs its verse; 19:4-11 is not for all ages, the others are told shortly |
 | 2026-12-19 | Episodes are built in the order 7, 9, 10, 11, 12, 13, 14, then 8 | Episode 8 has the first combat and needs the most care |
+| 2026-12-19 | Episode 9: nothing of the altar, the knife or the binding is drawn. GEN 22:9-13 is read while you look at the mountain from below, and no angel is drawn because the text gives only a voice | All ages; and the young men were told to stay below (GEN 22:5) |
+| 2026-12-19 | Episode 9: Isaac is drawn as a youth on the mountain, and says only his KJV words | The text says "the lad" and gives no age |
+| 2026-12-19 | Episode 9: Isaac is seen coming back with Abraham. GEN 22:19 names only Abraham; GEN 22:5 says "come again to you". Labelled as added | J to say if it should show only Abraham |
+| 2026-12-19 | Episode 9: the game does not say which mountain this was | The text says only "one of the mountains" in "the land of Moriah" |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.
