@@ -8,7 +8,7 @@ _Last updated: 2026-12-19_
 ## Release
 - J published Genesis 1-3 on 2026-12-19. One player per server is set.
 - **Not public yet** when last checked (2026-12-19, 05:18 UTC): Roblox listed it as private and unrated. Left for J: Roblox's content questions, then File > Manage Audience > Release publicly.
-- New features are paused until J says to go on.
+- J asked for the next part on 2026-12-19, to review later. Nothing from Genesis 4-11 is published until J has reviewed it.
 
 ## Completed
 - Phase 0: design, story outline (67 episodes), approval package; J approved.
@@ -34,6 +34,9 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 - Episode 2, The garden (Genesis 2:4-25), and episode 3, The fall (Genesis 3): built. Claude played both in Studio on 2026-12-19, skipping the long walks and some of the digging by script.
 - Episode 1 (Genesis 1:1-2:3), Let there be light: built. Claude played all seven days in Studio on 2026-12-19 with real keys. The three openings in the clouds and following the flock were passed by script. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
 - Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
+
+## Genesis 4-11 (Phase 8, started)
+- Episode 4, Two brothers: built, tested and played in Studio. Episodes 5 (Noah) and 6 (the tower): written and checked against the KJV; being built.
 
 ## Remaining (next phases)
 Phases 3-10 (DEVELOPMENT_ROADMAP.md).

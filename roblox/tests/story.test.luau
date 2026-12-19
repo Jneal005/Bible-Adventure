@@ -13,6 +13,8 @@ local Animals = require("../src/shared/Animals")
 local Eden = require("../src/shared/Eden")
 local EdenPlants = require("../src/shared/EdenPlants")
 local Field = require("../src/shared/Field")
+local Folk = require("../src/shared/Folk")
+local Lands = require("../src/shared/Lands")
 local NewLand = require("../src/shared/NewLand")
 local Sounds = require("../src/shared/Sounds")
 local Effort = require("../src/shared/Effort")
@@ -48,6 +50,14 @@ for event in NewLand.EVENTS do
 end
 for i in Field.SPOTS do
 	EVENTS["field:" .. i] = true
+end
+for name in Lands.places() do
+	PLACES[name] = true
+end
+for _, it in Lands.built() do
+	for _, spot in it.land.SPOTS do
+		EVENTS["do:" .. spot.id] = true
+	end
 end
 
 test("every beat of every staged episode is acted out, and every goal can be done", function()
@@ -275,7 +285,7 @@ test("everyone a scene names has been drawn, and every outfit exists", function(
 		for name, scene in scenes do
 			assert(not scene.wear or Costume.OUTFITS[scene.wear], name)
 			for _, one in scene.cast or {} do
-				assert(one == "pairs" or drawn[one.who], name)
+				assert(one == "pairs" or drawn[one.who] or Folk.WHO[one.who] or (one.land and Animals.KINDS[one.who]), name)
 			end
 		end
 	end
@@ -429,7 +439,7 @@ test("nothing living is heard in Genesis 1 before the fifth day", function()
 			assert(Sounds.LOOPS[name], name)
 		end
 	end
-	for _, episode in Rules.EPISODES do
+	for _, episode in Rules.playable() do
 		for _, step in Rules.start(episode, nil).steps do
 			assert(not step.sound or Sounds.ONCE[step.sound], tostring(step.sound))
 		end

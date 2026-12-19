@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Eden = require(Shared:WaitForChild("Eden"))
 local Field = require(Shared:WaitForChild("Field"))
+local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local NewLand = require(Shared:WaitForChild("NewLand"))
@@ -43,6 +44,12 @@ Travel.PLACES = {
 	},
 	home = { at = Vector3.new(Layout.EDEN_WAY[1], 0, Layout.EDEN_WAY[2] - 1.6) * S, facing = Vector3.new(0, 0, 20) * S, ownEyes = false },
 } :: { [string]: Place }
+-- The newer lands list their own.
+for name, place in Lands.places() do
+	local ax, ay, az = Lands.point(place.land, place.at)
+	local fx, fy, fz = Lands.point(place.land, place.face)
+	Travel.PLACES[name] = { at = Vector3.new(ax, ay, az) * S, facing = Vector3.new(fx, fy, fz) * S, ownEyes = place.own == true }
+end
 
 -- Through their own eyes, or from behind. Roblox keeps the last distance, so
 -- coming out of their eyes needs a push back.

@@ -16,6 +16,7 @@ local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Naming = require(Shared:WaitForChild("Naming"))
 local Rules = require(Shared:WaitForChild("StoryRules"))
 local Verses = require(Shared:WaitForChild("Verses"))
+local Act = require(script.Parent:WaitForChild("Act"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
@@ -180,12 +181,32 @@ UserInputService.InputBegan:Connect(function(input, processed)
 end)
 
 local show: { [string]: (any) -> () } = {}
+local scenes = 0 -- goes up with every new scene, and when the story is left
+
+-- A verse in two parts: what comes before the player's own words, and those.
+local function parted(text: string, from: number): (string, string)
+	local at, count = 1, 1
+	while count < from do
+		at = (string.find(text, " ", at, true) :: number) + 1
+		count += 1
+	end
+	return string.sub(text, 1, at - 2), string.sub(text, at)
+end
 
 function show.verse(view)
 	local speaker = view.speaker
 	shine(speaker ~= nil and not World.dark() and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
 	local text = Verses.find(view.ref) :: string
-	if view.after then -- what the verse tells follows once it is on the screen
+	if view.after and view.after[1] then -- a list of things to see, each in its time
+		local here = scenes
+		for _, one in view.after do
+			task.delay(one.wait or 1.2, function()
+				if scenes == here then -- the story has not gone on to another scene
+					show.cue(one)
+				end
+			end)
+		end
+	elseif view.after then -- what the verse tells follows once it is on the screen
 		task.delay(1.2, function()
 			if not World.running() then
 				return -- the player has left the story
@@ -202,8 +223,9 @@ function show.verse(view)
 		shut()
 		remote:FireServer("next", view.n)
 	end
-	if speaker == "Adam" then -- his own words, as the one thing to say
-		open("You, as Adam", "", citation, { text }, go)
+	if view.own then -- the player's own words, as the one thing to say
+		local before, said = parted(text, view.own.from)
+		open(if before == "" then "You, as " .. (view.as or "Adam") else speaker, before, citation, { said }, go)
 	else
 		open(speaker or view.title, text, citation, { "E   Go on" }, go)
 	end
@@ -241,6 +263,7 @@ local function look(at: Vector3, seconds: number)
 end
 
 function show.scene(view)
+	scenes += 1
 	shine(false)
 	darken(view.dark, if view.dark then 0.5 else 0.8)
 	if view.witness then
@@ -255,8 +278,9 @@ function show.scene(view)
 		task.wait(0.6) -- change the scene once it is dark
 	end
 	Cast.set(view.cast)
+	Act.scene(view)
 	if view.see then
-		look(Cast.point(view.see, 1), 1.5)
+		look(Cast.point(view.see, 1, view.land), 1.5)
 	end
 end
 
@@ -340,10 +364,21 @@ function cue.alone()
 	shine(false)
 end
 function show.cue(view)
-	if view.sound then
-		hear(view.sound)
+	if view.dark then -- it changes behind a moment of darkness
+		darken(true, 0.6)
+		task.wait(0.8)
 	end
-	cue[view.cue](view.seconds, view)
+	if cue[view.cue] then
+		if view.sound then
+			hear(view.sound)
+		end
+		cue[view.cue](view.seconds, view)
+	else
+		Act.cue(view)
+	end
+	if view.dark then
+		darken(false, 0.9)
+	end
 end
 
 -- Naming: each animal comes, waits for its name, and goes to its mate.
@@ -412,6 +447,7 @@ function show.unnamed(view)
 end
 
 function show.over()
+	scenes += 1
 	if waiting then
 		task.cancel(waiting)
 		waiting = nil
@@ -423,6 +459,7 @@ function show.over()
 	Mood.set(nil, 1)
 	upper.Size, lower.Size = UDim2.fromScale(1, 0), UDim2.fromScale(1, 0)
 	task.delay(0.5, Cast.clear)
+	Act.over()
 end
 
 remote.OnClientEvent:Connect(function(view: any)

@@ -1,0 +1,60 @@
+--!strict
+-- What is carried in the arms during a story's work (WorkRules.BURDENS). Drawn
+-- round its own middle, in metres; +X is across the body.
+
+local Burdens = {}
+
+local function jar(kit: any, color: string, inside: string)
+	kit.ball({ 0.3, 0.36, 0.3 }, { 0, 0, 0 }, color)
+	kit.add("Cylinder", { 0.15, 0.12, 0.15 }, { 0, 0.2, 0 }, color)
+	kit.add("Cylinder", { 0.13, 0.02, 0.13 }, { 0, 0.265, 0 }, inside)
+end
+local function bundle(kit: any, color: string, light: string)
+	for k = -3, 3 do
+		kit.rod({ -0.42, k % 2 * 0.07, k * 0.045 }, { 0.42, k % 2 * 0.07 + 0.02, k * 0.045 }, 0.045, if k % 2 == 0 then color else light, true)
+	end
+	kit.add("Block", { 0.05, 0.22, 0.38 }, { 0, 0.04, 0 }, "leather")
+end
+
+Burdens.draw = {
+	beam = function(kit)
+		kit.add("Block", { 1.9, 0.2, 0.22 }, { 0, 0, 0 }, "timber")
+	end,
+	peg = function(kit)
+		for k = -2, 2 do
+			kit.rod({ k * 0.06, -0.14, 0 }, { k * 0.065, 0.16, 0 }, 0.022, "timber", true)
+		end
+	end,
+	pitch = function(kit)
+		jar(kit, "brickWet", "pitch")
+	end,
+	grain = function(kit)
+		kit.ball({ 0.5, 0.36, 0.34 }, { 0, 0, 0 }, "woolTan")
+		kit.ball({ 0.14, 0.14, 0.14 }, { 0.26, 0.05, 0 }, "woolTan")
+	end,
+	fruit = function(kit)
+		jar(kit, "brick", "figFruit")
+	end,
+	fodder = function(kit)
+		bundle(kit, "barley", "grassLight")
+	end,
+	water = function(kit)
+		jar(kit, "brick", "water")
+	end,
+	clay = function(kit)
+		kit.ball({ 0.42, 0.3, 0.34 }, { 0, 0, 0 }, "brickWet")
+	end,
+	straw = function(kit)
+		bundle(kit, "straw", "barley")
+	end,
+	brick = function(kit)
+		for k = 0, 2 do
+			kit.add("Block", { 0.34, 0.09, 0.34 }, { 0.01 * k, -0.1 + k * 0.1, 0 }, "brickFired")
+		end
+	end,
+	slime = function(kit)
+		jar(kit, "woolDark", "pitch")
+	end,
+} :: { [string]: (any) -> () }
+
+return Burdens

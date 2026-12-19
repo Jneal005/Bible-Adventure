@@ -39,10 +39,28 @@ export type Scene = {
 	found: { string }?, -- verses read out in the world during a goal, not in the story window
 	beats: { [number]: { Step } }, -- by the beat's place in the scene
 	later: { [number]: string }?, -- beats not acted out yet, and why
+	-- For Genesis 4 onward (client Act, Troupe and Sets; server Works):
+	as: string?, -- who the player is; nothing means Adam
+	replies: { [string]: number }?, -- the word of a verse from which the player speaks
+	land: string?, -- what "see" is measured in
+	show: { string }?, -- scenery that is there, by land and name
+	done: { string }?, -- groups of work already finished; everything else is not
+	weather: string?, -- "rain" or "heavy"
+	around: string?, -- what is heard all round (Sounds.AROUND)
+	close: boolean?, -- a lower, nearer view
+	lurk: any, -- the dark shape of GEN 4:7
+	confused: boolean?, -- nobody but your own is understood (GEN 11:7)
 }
 
 local ADDED = "Gameplay addition"
 local Stage = {}
+
+-- Everything a cue can do: Story.client, then the newer ones in Act.
+Stage.CUES = {}
+for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
+	.. "walk go follow settle face people confuse show hide swap light weather shake around hear wither move", "%a+") do
+	Stage.CUES[name] = true
+end
 
 -- Beside the tree of knowledge, where GEN 3:1-7 is watched from.
 Stage.WATCH = { 4.2, -4.2 }
@@ -471,6 +489,7 @@ Stage.SCENES = {
 			},
 		},
 	},
+	ep04_two_brothers = require("./Stages/Ep04") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

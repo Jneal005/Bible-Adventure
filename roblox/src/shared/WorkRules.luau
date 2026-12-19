@@ -1,0 +1,108 @@
+--!strict
+-- Work done by hand in a story: digging, carrying, pegging, feeding. Each land
+-- lists its spots (SPOTS); a goal opens some groups of them at a time. Pure, so
+-- it can be tested outside Studio. All of it is Gameplay addition.
+
+local Rules = {}
+
+export type Line = { text: string, label: string }
+export type Spot = {
+	id: string, -- finishing it sends "do:<id>"
+	group: string,
+	at: { number }, -- metres in its land; a third number is a height
+	object: string,
+	action: string,
+	hold: number?, -- seconds to hold E
+	strokes: number?,
+	tires: boolean?, -- costs strength (Effort)
+	gives: string?, -- puts this in the player's arms, again and again
+	takes: string?, -- needs this in the player's arms
+	after: string?, -- only once that spot is done
+	says: Line?,
+	sound: string?,
+	sends: { [string]: any }?, -- something their screen shows when it is done (a Story cue)
+	reach: number?,
+}
+export type State = { groups: { [string]: boolean }, strokes: { [string]: number }, done: { [string]: boolean }, carry: string? }
+
+-- What can be carried, and how it is named.
+Rules.BURDENS = {
+	beam = "a beam",
+	peg = "wooden pegs",
+	pitch = "a pot of pitch",
+	grain = "a sack of grain",
+	fruit = "a jar of dried fruit",
+	fodder = "a bundle of fodder",
+	water = "a jar of water",
+	clay = "a load of clay",
+	straw = "an armful of straw",
+	brick = "a stack of bricks",
+	slime = "a jar of slime",
+} :: { [string]: string }
+
+function Rules.new(groups: { string }): State
+	local open = {}
+	for _, group in groups do
+		open[group] = true
+	end
+	return { groups = open, strokes = {}, done = {}, carry = nil }
+end
+
+function Rules.open(state: State?, spot: Spot): boolean
+	return state ~= nil and state.groups[spot.group] == true and not state.done[spot.id] and (spot.after == nil or state.done[spot.after] == true)
+end
+
+-- What comes of using a spot: "closed", "empty" (it needs something else in the
+-- arms), "full" (the arms already hold something), "took", "stroke" or "done".
+function Rules.use(state: State, spot: Spot): string
+	if not Rules.open(state, spot) then
+		return "closed"
+	elseif spot.gives then
+		if state.carry == spot.gives then
+			return "full"
+		end
+		state.carry = spot.gives -- what was held is set down where it came from
+		return "took"
+	elseif spot.takes and state.carry ~= spot.takes then
+		return "empty"
+	end
+	state.strokes[spot.id] = (state.strokes[spot.id] or 0) + 1
+	if state.strokes[spot.id] < (spot.strokes or 1) then
+		return "stroke"
+	end
+	state.done[spot.id] = true
+	if spot.takes then
+		state.carry = nil
+	end
+	return "done"
+end
+
+-- Returns a list of problems with a land's spots; empty means they are good.
+function Rules.validate(spots: { Spot }): { string }
+	local problems, seen, given = {}, {}, {}
+	for _, spot in spots do
+		if seen[spot.id] then
+			table.insert(problems, spot.id .. " is there twice")
+		end
+		seen[spot.id] = spot
+		if spot.gives then
+			given[spot.group .. "/" .. spot.gives] = true
+		end
+	end
+	for _, spot in spots do
+		if spot.after and not seen[spot.after] then
+			table.insert(problems, spot.id .. " waits for " .. spot.after .. ", which is not there")
+		end
+		for _, item in { spot.gives or spot.takes } do
+			if not Rules.BURDENS[item] then
+				table.insert(problems, spot.id .. ": no such thing as " .. item)
+			end
+		end
+		if spot.takes and not given[spot.group .. "/" .. spot.takes] then
+			table.insert(problems, spot.id .. " needs " .. spot.takes .. ", which nothing in its group gives")
+		end
+	end
+	return problems
+end
+
+return Rules

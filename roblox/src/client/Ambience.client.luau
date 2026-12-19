@@ -37,6 +37,7 @@ RunService.Heartbeat:Connect(function(dt)
 			world = player:GetAttribute("World") :: string?,
 			high = player:GetAttribute("High") :: number?,
 			mood = player:GetAttribute("Mood") :: string?,
+			around = player:GetAttribute("Around") :: string?,
 			field = root ~= nil and ((root.Position - middle) * Vector3.new(1, 0, 1)).Magnitude < 120 * S,
 		})
 	end

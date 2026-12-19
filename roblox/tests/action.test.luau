@@ -280,7 +280,7 @@ end)
 
 test("no step of Genesis 1-3 uses any of this", function()
 	local words = { "strike", "sweep", "roll", "guard", "health", "beast", "fight", "enemy" }
-	for _, episode in StoryRules.EPISODES do
+	for _, episode in StoryRules.playable() do
 		for _, step in StoryRules.start(episode, nil).steps do
 			for key, value in step do
 				if key == "cue" or key == "kind" or key == "tool" then

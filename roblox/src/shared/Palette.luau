@@ -119,6 +119,28 @@ local Palette = {
 	glory = "#fff1c4", -- light too bright to see into
 	flame = "#ff9b3c",
 	flameLight = "#ffd772",
+	-- Genesis 4-11
+	timber = "#b58353",
+	timberDark = "#93663c",
+	pitch = "#3a3231", -- natural tar
+	snow = "#f3f7fa",
+	rock = "#a39a8d",
+	rockDark = "#857c71",
+	smoke = "#b3aca3",
+	barley = "#d3b457",
+	barleyGreen = "#9db552",
+	withered = "#a38d62",
+	brickWet = "#94704f",
+	brickFired = "#bd6a45",
+	lurk = "#1d171f", -- the dark shape of GEN 4:7
+	storm = "#66727e",
+	doorBlue = "#3f7fa6",
+	bow1 = "#e0574b",
+	bow2 = "#ef9a45",
+	bow3 = "#f4d75a",
+	bow4 = "#7fbf63",
+	bow5 = "#5aa6d6",
+	bow6 = "#8a74c4",
 }
 
 export type PaletteKey = string

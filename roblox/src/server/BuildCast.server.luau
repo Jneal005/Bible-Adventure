@@ -7,6 +7,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Animals = require(Shared:WaitForChild("Animals"))
+local Burdens = require(Shared:WaitForChild("Burdens"))
+local Folk = require(Shared:WaitForChild("Folk"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local NewLand = require(Shared:WaitForChild("NewLand"))
 local Serpent = require(Shared:WaitForChild("Serpent"))
@@ -58,4 +60,16 @@ end
 make("flying", function(kit)
 	Animals.drawOne(kit, "flying", 0, 0, 0, 1)
 end)
+for who in Folk.WHO do
+	make(who, function(kit)
+		kit.start(who, 0, 0)
+		Folk.draw(kit, who)
+	end)
+end
+for item, draw in Burdens.draw do
+	make("Carry_" .. item, function(kit)
+		kit.start(item, 0, 0)
+		draw(kit)
+	end)
+end
 cast.Parent = ReplicatedStorage

@@ -170,3 +170,18 @@ Browser tests: 8/8 passed locally. The first CI run failed 4 tests because the s
 - Mouse-drag camera orbit and wheel zoom (built in, not covered by automated tests).
 - Firefox and Safari.
 - Accessibility review (Phase 8).
+
+## 2026-12-19, Episode 4: Two brothers (Genesis 4:1-16)
+
+Played by Claude in Studio on J's PC, in a play session that was thrown away afterwards. J's place and the published game were not changed.
+
+| Test | Result |
+| --- | --- |
+| Lands, people and hand-work tests (new) | 10/10 passed |
+| Story tests, with episode 4 staged | 19/19 passed |
+| All six scenes, from GEN 4:1 to the reflection, every verse in order | Passed |
+| The flock follows; pasture, spring, stray lamb, fold, choosing a first-born lamb, the open place | Passed |
+| GEN 4:9 stops before Cain's answer and offers only his own words | Passed |
+| Barley withers when touched; travel to the plain and the walk east | Passed |
+
+By script, not by hand: the long walks, and breaking the hard ground (its "hold E" was not pressed). After this playthrough the far view of GEN 4:8, the fold, the shape at the door and the withered field were changed; those changes pass the tests but have not been seen. Not done: listening to the sounds, two players, touch, gamepad.

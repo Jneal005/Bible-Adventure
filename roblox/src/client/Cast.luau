@@ -7,13 +7,13 @@ local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Animals = require(Shared:WaitForChild("Animals"))
-local Eden = require(Shared:WaitForChild("Eden"))
-local Field = require(Shared:WaitForChild("Field"))
+local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local MotionRules = require(Shared:WaitForChild("MotionRules"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local Serpent = require(Shared:WaitForChild("Serpent"))
 local Creature = require(script.Parent:WaitForChild("Creature"))
+local Troupe = require(script.Parent:WaitForChild("Troupe"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 
 local S = Layout.STUDS_PER_METRE
@@ -58,10 +58,7 @@ local function onStage(): Model
 end
 
 local function ground(at: At, land: string?): Vector3
-	if land == "field" then
-		return Vector3.new(Field.ORIGIN[1] + at[1], Field.height(at[1], at[2]), Field.ORIGIN[2] + at[2]) * S
-	end
-	return Vector3.new(Eden.ORIGIN[1] + at[1], Eden.height(at[1], at[2]), Eden.ORIGIN[2] + at[2]) * S
+	return Vector3.new(Lands.point(land, at)) * S
 end
 local function yawTo(from: At, to: At): number
 	return math.atan2(to[1] - from[1], to[2] - from[2])
@@ -240,8 +237,15 @@ function Cast.bring(one: any)
 	begin()
 end
 
--- Who is here for a scene: those named stay or come, and the rest go.
-function Cast.set(list: { any })
+-- Who is here for a scene: those named stay or come, and the rest go. Those
+-- who can walk belong to the Troupe.
+function Cast.set(all: { any })
+	local list = {}
+	for _, one in all do
+		if not Troupe.walks(one) then
+			table.insert(list, one)
+		end
+	end
 	local wanted = {}
 	for _, one in list do
 		if type(one) == "table" then

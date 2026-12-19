@@ -7,6 +7,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Interactions = require(Shared:WaitForChild("Interactions"))
+local Lands = require(Shared:WaitForChild("Lands"))
 local Rules = require(Shared:WaitForChild("InteractionRules"))
 local Scrolls = require(Shared:WaitForChild("Scrolls"))
 local Verses = require(Shared:WaitForChild("Verses"))
@@ -64,8 +65,12 @@ local function addPrompt(part: BasePart, interaction: Interactions.Interaction)
 	prompt.Parent = part
 end
 
-for _, place in { "TestArea", "Eden", "Field" } do
-	for _, part in workspace:WaitForChild(place, 60):GetDescendants() do
+local places = { "TestArea", "Eden", "Field" }
+for _, it in Lands.built() do
+	table.insert(places, it.land.NAME)
+end
+for _, place in places do
+	for _, part in workspace:WaitForChild(place, 120):GetDescendants() do
 		if part:IsA("BasePart") then
 			for _, interaction in Interactions do
 				if string.find(part.Name, interaction.part) then

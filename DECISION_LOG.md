@@ -83,6 +83,12 @@
 | 2026-12-19 | Before GEN 2:17 is heard, the tree of knowledge shows GEN 2:9, not the command | The command has not been given yet at that point in the story |
 | 2026-12-18 | The garden's grass is an even painted green, not Roblox's tall blades | The blades hid the flowers and small animals |
 | 2026-12-18 | While you read or talk in first person, the view holds still and the mouse is freed | First person locks the mouse, so buttons could not be clicked |
+| 2026-12-19 | Genesis 4-11 is built in new lands far from the old ones, each described by one file (`Lands.luau`) | One builder and one set of tests serve every later episode |
+| 2026-12-19 | What changes in a story (the ark, the tower, a withered field) is shown on each player's own screen | Players at different places in the story can share a server |
+| 2026-12-19 | Episode 4: the player is Abel, then Cain from GEN 4:5. GEN 4:8 is read while two small figures walk away far off; then black and silence | The killing is never played or shown |
+| 2026-12-19 | Episode 4: no altar, no fire from heaven, no mark drawn on Cain | The text describes none of them |
+| 2026-12-19 | Episode 4: "And he said, I know not..." is split, so the player chooses Cain's own words; the words still come from the verse data | One fixed choice, as in Genesis 3 |
+| 2026-12-19 | New work is tested by loading it into a play session that is thrown away, not by changing J's open place | J's place and the published game stay as J left them until J reviews |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

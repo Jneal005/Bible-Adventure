@@ -9,7 +9,7 @@ local TextService = game:GetService("TextService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Eden = require(Shared:WaitForChild("Eden"))
-local Field = require(Shared:WaitForChild("Field"))
+local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Looks = require(Shared:WaitForChild("Looks"))
 local Naming = require(Shared:WaitForChild("Naming"))
@@ -54,23 +54,32 @@ local function hold(player: Player, still: boolean)
 	end
 end
 
--- Adam: the player's own face and colouring, in what the story gives him. Until
--- the aprons are made he is not drawn, and the player looks through his eyes.
-local function wear(player: Player, outfit: string?, witness: boolean?)
+-- The person the story has made the player (a scene's "as", or Adam): the
+-- player's own face and colouring, in what the story gives them. "own" is their
+-- own clothing. While nothing is worn nobody is drawn, and the player looks
+-- through their own eyes. A named man is a man; someone added may be either.
+local function wear(player: Player, as: string?, outfit: string?, witness: boolean?)
 	local look = table.clone(Session.get(player).look or Looks.DEFAULT)
-	look.figure = "man"
-	Appearance.cast(player, "Adam", look, outfit or "unseen")
+	if as ~= "the brick-maker" then
+		look.figure = "man"
+	end
+	local worn: string? = outfit or "unseen"
+	if worn == "own" then
+		worn = nil
+	end
+	Appearance.cast(player, as or "Adam", look, worn)
 	Travel.view(player, not witness and (outfit == nil or outfit == "unseen"))
 end
 
--- Where the player is, in metres from the middle of the garden or the field.
-local function whereIs(player: Player, land: string?): (number, number)
+-- Where the player is, in metres from the middle of a land (the garden, when
+-- none is named), and how high their feet are.
+local function whereIs(player: Player, land: string?): (number, number, number)
 	local root = player.Character and player.Character:FindFirstChild("HumanoidRootPart")
 	if not root or not root:IsA("BasePart") then
-		return math.huge, math.huge
+		return math.huge, math.huge, 0
 	end
-	local origin = if land == "field" then Field.ORIGIN else Eden.ORIGIN
-	return root.Position.X / Layout.STUDS_PER_METRE - origin[1], root.Position.Z / Layout.STUDS_PER_METRE - origin[2]
+	local origin, at = Lands.ALL[land or "eden"].ORIGIN, root.Position / Layout.STUDS_PER_METRE
+	return at.X - origin[1], at.Z - origin[2], at.Y - 0.85
 end
 
 -- Notices when the player has come somewhere a goal asks for, or has stood a
@@ -80,14 +89,15 @@ local function watchPlace(player: Player, live: Live, step: any, hiding: { tree:
 	for _, part in step.parts do
 		local near = part.near
 		if near then
-			local x, z = whereIs(player, near.land)
-			if (x - near.x) ^ 2 + (z - near.z) ^ 2 < near.r ^ 2 then
+			local x, z, y = whereIs(player, near.land)
+			if (x - near.x) ^ 2 + (z - near.z) ^ 2 < near.r ^ 2 and (near.y == nil or math.abs(y - near.y) < 1.6) then
 				Rules.saw(live.run, part.events[1])
 			end
 		end
 	end
 	if step.hide then
-		local tree = Eden.cover(whereIs(player))
+		local x, z = whereIs(player)
+		local tree = Eden.cover(x, z)
 		if tree ~= hiding.tree then
 			hiding.tree, hiding.since = tree, os.clock()
 		elseif tree and os.clock() - hiding.since > HIDDEN_SECONDS then
@@ -106,7 +116,7 @@ local act: { [string]: (Player, Live, any) -> () } = {}
 function act.verse(player, live, step)
 	local n = live.run.at
 	Session.met(player, { step.ref })
-	remote:FireClient(player, { kind = "verse", n = n, ref = step.ref, speaker = step.speaker, title = step.title, after = Rules.after(live.run) })
+	remote:FireClient(player, { kind = "verse", n = n, ref = step.ref, speaker = step.speaker, title = step.title, after = Rules.after(live.run), own = Rules.own(live.run), as = Rules.scene(live.run.episode.id, step.scene).as })
 	wait(player, live, function()
 		return live.acked == n
 	end)
@@ -115,6 +125,9 @@ end
 function act.goal(player, live, step)
 	if step.fresh and not Rules.goalDone(live.run, step) then
 		Signals.fire("fresh:" .. step.fresh, player)
+	end
+	if step.work then
+		Signals.fire("work", player, step.work)
 	end
 	local seen = -1
 	local hiding = { tree = nil :: number?, since = 0 }
@@ -130,14 +143,27 @@ function act.goal(player, live, step)
 		end
 		return Rules.goalDone(live.run, step)
 	end)
+	if step.work then
+		Signals.fire("work", player, nil)
+	end
 	if finished and pause(player, live, 2.5) then -- time to see it ticked
 		quiet(player, live)
 	end
 end
 
 function act.cue(player, live, step)
-	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds, who = step.who, at = step.at, to = step.to, face = step.face, high = step.high, land = step.land, state = step.state, sound = step.sound })
-	pause(player, live, step.seconds)
+	remote:FireClient(player, step) -- its kind is "cue"
+	pause(player, live, step.seconds or 0)
+end
+
+-- On to another place in the same scene.
+function act.travel(player, live, step)
+	hold(player, false)
+	Travel.go(player, step.place)
+	live.place = step.place
+	if going(player, live) then
+		hold(player, live.hold)
+	end
 end
 
 function act.choice(player, live, step)
@@ -148,8 +174,8 @@ function act.choice(player, live, step)
 	end)
 end
 
-function act.wear(player, _, step)
-	wear(player, step.wear)
+function act.wear(player, live, step)
+	wear(player, Rules.scene(live.run.episode.id, step.scene).as, step.wear)
 end
 
 function act.message(player, _, step)
@@ -193,7 +219,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local episode = live.run.episode
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
-	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see, witness = scene.witness, world = scene.world })
+	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around })
 	player:SetAttribute("Tool", scene.tool or "none")
 	if scene.place and (first or (scene.place ~= live.place and not scene.stay)) then
 		hold(player, false)
@@ -204,7 +230,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	end
 	live.place = scene.place
 	if going(player, live) then
-		wear(player, scene.wear, scene.witness ~= nil)
+		wear(player, scene.as, scene.wear, scene.witness ~= nil)
 	end
 	live.hold = scene.hold == true
 	if going(player, live) then
@@ -216,6 +242,7 @@ local function finish(player: Player, live: Live)
 	lives[player] = nil
 	live.ended = true
 	hold(player, false)
+	Signals.fire("work", player, nil)
 	player:SetAttribute("Tool", nil)
 	Appearance.cast(player, nil)
 	remote:FireClient(player, { kind = "over" })

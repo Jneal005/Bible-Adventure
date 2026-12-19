@@ -14,6 +14,12 @@ local MOODS = {
 	cool = { clock = DAY, tint = Color3.fromRGB(218, 230, 255), strength = -0.14, gust = 1.7 },
 	evening = { clock = 17.1, tint = Color3.fromRGB(255, 232, 206), strength = -0.08, gust = 2.1 },
 	sunset = { clock = 17.75, tint = Color3.fromRGB(255, 208, 168), strength = 0.05, gust = 1.3 },
+	dim = { clock = DAY, tint = Color3.fromRGB(206, 208, 218), strength = -0.42, gust = 1.2 }, -- Cain's anger (GEN 4:5)
+	dawn = { clock = 6.7, tint = Color3.fromRGB(255, 226, 208), strength = -0.04, gust = 0.8 },
+	night = { clock = 20.5, tint = Color3.fromRGB(190, 205, 255), strength = -0.2, gust = 0.6 },
+	storm = { clock = 16.9, tint = Color3.fromRGB(176, 190, 206), strength = -0.5, gust = 2.6 },
+	inside = { clock = 12, tint = Color3.fromRGB(255, 228, 196), strength = -0.06, gust = 0.2 }, -- lamplight in the ark
+	shadow = { clock = DAY, tint = Color3.fromRGB(202, 212, 228), strength = -0.2, gust = 0.2 }, -- over the city (GEN 11:5)
 } :: { [string]: { clock: number, tint: Color3, strength: number, gust: number? } }
 
 local colours = Instance.new("ColorCorrectionEffect")

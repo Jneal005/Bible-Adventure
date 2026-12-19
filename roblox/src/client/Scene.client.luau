@@ -8,6 +8,7 @@ local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
+local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Rules = require(Shared:WaitForChild("MotionRules"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
@@ -66,7 +67,11 @@ local function keep(thing: Instance)
 		table.insert(outlines, thing)
 	end
 end
-for _, place in { "TestArea", "Eden", "Field" } do
+local places = { "TestArea", "Eden", "Field" }
+for _, it in Lands.built() do
+	table.insert(places, it.land.NAME)
+end
+for _, place in places do
 	task.spawn(function()
 		local area = workspace:WaitForChild(place, 120) :: Instance -- the garden takes a few seconds to build
 		for _, thing in area:GetDescendants() do

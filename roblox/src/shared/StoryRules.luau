@@ -11,8 +11,11 @@ Rules.EPISODES = {
 	require("./Episodes/Ep01") :: any,
 	require("./Episodes/Ep02") :: any,
 	require("./Episodes/Ep03") :: any,
+	require("./Episodes/Ep04") :: any,
+	require("./Episodes/Ep05") :: any,
+	require("./Episodes/Ep06") :: any,
 }
-Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, reflection = true }
+Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, reflection = true }
 
 export type Run = { episode: any, steps: { any }, at: number, seen: { [string]: boolean } }
 
@@ -146,6 +149,19 @@ function Rules.after(run: Run): any
 	local step = Rules.current(run)
 	local scene = Rules.scene(run.episode.id, step.scene)
 	return scene.when and scene.when[step.ref]
+end
+
+-- Words that are the player's own to say: all of a verse spoken by the person
+-- they are, or the part of it from where that person begins (a scene's
+-- "replies"). The words themselves always come from the verse.
+function Rules.own(run: Run): any
+	local step = Rules.current(run)
+	local scene = Rules.scene(run.episode.id, step.scene)
+	local from = scene.replies and scene.replies[step.ref]
+	if from then
+		return { from = from }
+	end
+	return if step.speaker and step.speaker == (scene.as or "Adam") then { from = 1 } else nil
 end
 
 -- What a thing says in place of its usual words, while a goal asks for it.

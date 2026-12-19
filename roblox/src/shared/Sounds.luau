@@ -17,19 +17,45 @@ Sounds.LOOPS = {
 	waves = { id = 9119677305 },
 	under = { id = 9112889917 },
 	dry = { id = 9114057128 }, -- desert wind
+	flock = { id = 9112859961, alive = true }, -- many sheep
+	rain = { id = 9112853287 }, -- heavy rain, heard from inside
+	crowd = { id = 9114012278, alive = true }, -- many voices, no words
 } :: { [string]: Heard }
 -- Heard once at a time.
 Sounds.ONCE = {
 	dig = { ids = { 9114109300, 9114109952 }, volume = 0.45 }, -- wood striking earth
 	breath = { ids = { 9113586144 }, volume = 0.35 },
+	tap = { ids = { 9126267639, 9126267413, 9126267607 }, volume = 0.4 }, -- wood against a wooden beam
+	hammer = { ids = { 9114753510 }, volume = 0.4 },
+	rustle = { ids = { 9113837381, 9113837692, 9113837728 }, volume = 0.4 },
+	bleat = { ids = { 9119065374, 9119066777, 9119066036 }, volume = 0.35 },
+	shut = { ids = { 9120885468 }, volume = 0.9 }, -- a great door
+	groan = { ids = { 9126282474 }, volume = 0.5 }, -- heavy timber under strain
+	thunder = { ids = { 9120018411 }, volume = 0.5 },
+	wings = { ids = { 9112907273 }, volume = 0.3 },
 	whale = { ids = { 9113906939, 9113907420, 9113907180 }, volume = 0.3 },
 } :: { [string]: { ids: { number }, volume: number } }
 
 -- world: how far GEN 1 has come, if it is being watched; high: metres above the
--- sea; mood: the colour of the day (Mood); field: on the ground outside Eden.
-export type Where = { world: string?, high: number?, mood: string?, field: boolean? }
+-- sea; mood: the colour of the day (Mood); field: on the ground outside Eden;
+-- around: what a newer land sounds like (a scene's "around").
+export type Where = { world: string?, high: number?, mood: string?, field: boolean?, around: string? }
+Sounds.AROUND = {
+	flock = { dry = 0.14, flock = 0.1, birds = 0.1 },
+	work = { dry = 0.16, birds = 0.16 },
+	rain = { rain = 0.5 },
+	inside = { rain = 0.34, under = 0.06 },
+	afloat = { waves = 0.16, under = 0.14 },
+	after = { dry = 0.2, waves = 0.05 },
+	city = { crowd = 0.22, dry = 0.08 },
+	hush = { dry = 0.1 },
+	none = {},
+} :: { [string]: { [string]: number } }
+
 function Sounds.mix(at: Where): { [string]: number }
-	if at.world then
+	if at.around then
+		return Sounds.AROUND[at.around]
+	elseif at.world then
 		local made, high = NewLand.order(at.world), at.high or 0
 		if high < 0 then
 			return { under = 0.35 }

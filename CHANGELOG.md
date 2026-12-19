@@ -1,5 +1,9 @@
 # Changelog
 
+## Genesis 4-11 (in progress, not published)
+- New: episode 4, "Two brothers" (Genesis 4:1-16). You keep the flock as Abel, find a stray lamb and bring an offering. Then you are Cain: the warning, the question, the dry ground, and the walk east to the land of Nod. The killing is never shown or played.
+- New: people who walk, flocks that follow you, carrying and hand work, rain, and scenery that changes as the story goes on.
+
 ## Phase 7 (in progress, not in the game yet)
 - A practice ground with straw posts, a wolf, a boar, a bear and a lion, tall grass, a pool, a rock to climb, ledges, dangers of the land and a companion. Switched off (PracticeGround.ON), and never built or played in Studio so far.
 - Rules for strength, staff blows, guarding, rolling, wild animals, hiding, climbing, swimming, dangers of the land, a companion, four levels of difficulty and accessibility choices.

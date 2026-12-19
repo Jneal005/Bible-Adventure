@@ -18,8 +18,9 @@ type Point = { number }
 export type Piece = { limb: string, shape: string, size: Point, at: Point, axis: Point?, color: string }
 
 -- What a story puts on the player instead of the villager's clothes. "unseen"
--- draws nobody: before GEN 3:7 the player looks through Adam's own eyes.
-Costume.OUTFITS = { unseen = true, apron = true, coat = true }
+-- draws nobody: before GEN 3:7 the player looks through Adam's own eyes. "own"
+-- is the clothing the player chose, for the families of GEN 6 onward.
+Costume.OUTFITS = { unseen = true, apron = true, coat = true, own = true }
 
 function Costume.build(look: Looks.Look, outfit: string?): { Piece }
 	if outfit == "unseen" then

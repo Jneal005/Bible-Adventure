@@ -1,0 +1,165 @@
+--!strict
+-- The people a story brings on, who can walk. One drawing with different faces,
+-- ages and clothes. How anyone looked is Creative reconstruction; the text does
+-- not describe them. Metres, facing +Z, between the feet. Legs, arms and head
+-- move the way an animal's do (Creature), so one walk serves all.
+
+local Folk = {}
+
+export type Person = {
+	tunic: string,
+	mantle: string?,
+	skin: string?,
+	hair: string?,
+	beard: string?, -- its colour; nothing means none
+	woman: boolean?,
+	scale: number?, -- children are smaller, with a larger head
+	holds: string?, -- "staff", "stick" or "basket"
+	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
+	scarf: string?,
+}
+
+Folk.STRIDE = 0.75
+Folk.PACE = 1.5 -- metres a second, an easy walk
+Folk.WHO = {
+	-- Genesis 4. The family wears skins, as GEN 3:21 left them.
+	Adam = { tunic = "coat", skins = true, skin = "skin3", hair = "hair", beard = "hairLight", holds = "stick" },
+	EveWalking = { tunic = "coat", skins = true, skin = "skin3", woman = true },
+	BoyCain = { tunic = "coat", skins = true, skin = "skin4", scale = 0.6 },
+	BoyAbel = { tunic = "coatLight", skins = true, skin = "skin3", scale = 0.52 },
+	YouthCain = { tunic = "coat", skins = true, skin = "skin4", scale = 0.82, holds = "stick" },
+	YouthAbel = { tunic = "coatLight", skins = true, skin = "skin3", scale = 0.76, holds = "staff" },
+	Cain = { tunic = "coat", skins = true, skin = "skin4", beard = "hair" },
+	CainWithFruit = { tunic = "coat", skins = true, skin = "skin4", beard = "hair", holds = "basket" },
+	Abel = { tunic = "coatLight", skins = true, skin = "skin3", holds = "staff" },
+	-- Genesis 6-9. Eight went in; the player is Japheth (GEN 7:13).
+	Noah = { tunic = "cloth", mantle = "wool", skin = "skin4", hair = "dove", beard = "white", holds = "staff" },
+	NoahsWife = { tunic = "woolTan", mantle = "redPale", skin = "skin4", hair = "doveDark", woman = true },
+	Shem = { tunic = "woolTan", mantle = "indigo", skin = "skin4", beard = "hair" },
+	Ham = { tunic = "woolLight", mantle = "red", skin = "skin5", beard = "hair" },
+	ShemsWife = { tunic = "cloth", mantle = "bluePale", skin = "skin5", woman = true },
+	HamsWife = { tunic = "redPale", mantle = "wool", skin = "skin6", woman = true },
+	JaphethsWife = { tunic = "cloth", mantle = "yellow", skin = "skin3", woman = true },
+	-- Genesis 11. All added; none is named and none is told anything by God.
+	Parent = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", woman = true },
+	Sibling = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", scale = 0.6 },
+	Builder1 = { tunic = "woolTan", skin = "skin5", beard = "hair", scarf = "cloth" },
+	Builder2 = { tunic = "cloth", skin = "skin4", scarf = "red" },
+	Builder3 = { tunic = "wool", skin = "skin6", beard = "hair" },
+	Builder4 = { tunic = "bluePale", skin = "skin3", scarf = "cloth" },
+	Builder5 = { tunic = "redPale", skin = "skin5", beard = "hairLight" },
+	Trader = { tunic = "yellow", mantle = "indigo", skin = "skin4", beard = "hair", scarf = "indigo", holds = "basket" },
+	Weaver = { tunic = "indigo", mantle = "cloth", skin = "skin5", woman = true },
+	Potter = { tunic = "wool", mantle = "redPale", skin = "skin6", woman = true },
+	Child1 = { tunic = "yellow", skin = "skin5", scale = 0.58 },
+	Child2 = { tunic = "bluePale", skin = "skin4", scale = 0.62 },
+} :: { [string]: Person }
+
+function Folk.draw(kit: any, who: string)
+	local it = Folk.WHO[who]
+	local first = #kit.specs + 1
+	local add, ball, rod, turned = kit.add, kit.ball, kit.rod, kit.turned
+	local skin, hair = it.skin or "skin4", it.hair or "hair"
+	local child = (it.scale or 1) < 0.7
+	local function part(move: string, pivot: { number }?)
+		kit.move, kit.pivot = move, pivot or { 0, 0, 0 }
+	end
+
+	for i, side in { -1, 1 } do
+		part(if i == 1 then "legA" else "legB", { side * 0.1, 0.78, 0 })
+		rod({ side * 0.1, 0.1, 0 }, { side * 0.1, 0.78, 0 }, 0.055, skin, true)
+		ball({ 0.12, 0.1, 0.25 }, { side * 0.1, 0.06, 0.05 }, skin)
+		add("Block", { 0.13, 0.025, 0.27 }, { side * 0.1, 0.0125, 0.05 }, "leather")
+	end
+
+	part("body")
+	local hem = if it.woman then 0.2 else 0.46
+	turned({ { hem, 0.275 }, { 0.96, 0.19 }, { 1.22, 0.2 } }, it.tunic, 0.085)
+	turned({ { 1.22, 0.2 }, { 1.32, 0.17 }, { 1.4, 0.08 } }, it.tunic, 0.03)
+	turned({ { 0.95, 0.202 }, { 1.0, 0.202 } }, "leather", 0.05)
+	ball({ 0.5, 0.19, 0.29 }, { 0, 1.285, 0 }, it.tunic)
+	if it.skins then
+		for k = 0, 9 do
+			local a = math.pi * 2 * k / 10
+			ball({ 0.2, 0.14, 0.11 }, { math.sin(a) * 0.27, hem + 0.02, math.cos(a) * 0.27 }, if it.tunic == "coat" then "coatLight" else "cloth")
+		end
+	elseif it.mantle then -- over one shoulder and down the back
+		kit.chain({ { -0.22, 1.32, 0.1 }, { -0.1, 1.23, 0.19 }, { 0.06, 1.1, 0.2 }, { 0.19, 0.99, 0.08 } }, 0.055, { it.mantle })
+		ball({ 0.25, 0.17, 0.32 }, { -0.19, 1.325, -0.02 }, it.mantle)
+		ball({ 0.48, 0.86, 0.17 }, { -0.01, 0.94, -0.155 }, it.mantle)
+	end
+	rod({ 0, 1.33, 0 }, { 0, 1.46, 0 }, 0.058, skin, true)
+
+	for i, side in { -1, 1 } do
+		-- An arm swings with the leg on the other side.
+		part(if i == 1 then "legB" else "legA", { side * 0.25, 1.28, 0 })
+		ball({ 0.17, 0.18, 0.18 }, { side * 0.25, 1.26, 0 }, it.tunic)
+		rod({ side * 0.25, 1.28, 0 }, { side * 0.31, 1.06, 0.02 }, 0.07, it.tunic, true)
+		rod({ side * 0.31, 1.06, 0.02 }, { side * 0.3, 0.84, 0.1 }, 0.044, skin)
+		ball({ 0.095, 0.12, 0.1 }, { side * 0.3, 0.8, 0.12 }, skin)
+		if side == 1 and it.holds == "staff" then
+			rod({ 0.3, 0.02, 0.16 }, { 0.3, 1.62, 0.12 }, 0.024, "wood", true)
+		elseif side == 1 and it.holds == "stick" then
+			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
+		end
+	end
+	if it.holds == "basket" then
+		part("body")
+		kit.add("Cylinder", { 0.42, 0.17, 0.42 }, { 0, 0.93, 0.36 }, "straw")
+		for k = 0, 5 do
+			local a = k * 1.05
+			ball({ 0.13, 0.12, 0.13 }, { math.sin(a) * 0.12, 1.03, 0.36 + math.cos(a) * 0.12 }, ({ "figFruit", "barley", "pomegranateFruit" })[k % 3 + 1])
+		end
+	end
+
+	part("head", { 0, 1.42, 0 })
+	local big = if child then 1.14 else 1
+	ball({ 0.33 * big, 0.36 * big, 0.32 * big }, { 0, 1.58, 0 }, skin)
+	for _, side in { -1, 1 } do
+		ball({ 0.074, 0.09, 0.03 }, { side * 0.065, 1.59, 0.147 * big }, "white")
+		ball({ 0.046, 0.064, 0.026 }, { side * 0.062, 1.587, 0.16 * big }, "hair")
+		rod({ side * 0.036, 1.662, 0.152 * big }, { side * 0.108, 1.655, 0.134 * big }, 0.009, hair, true)
+	end
+	ball({ 0.05, 0.07, 0.06 }, { 0, 1.545, 0.163 * big }, skin)
+	if it.woman then
+		local shawl = it.mantle or hair
+		ball({ 0.31, 0.15, 0.22 }, { 0, 1.71, 0.065 }, hair)
+		ball({ 0.41, 0.43, 0.37 }, { 0, 1.62, -0.055 }, shawl)
+		ball({ 0.38, 0.5, 0.2 }, { 0, 1.42, -0.13 }, shawl)
+		for _, side in { -1, 1 } do
+			ball({ 0.1, 0.36, 0.2 }, { side * 0.165, 1.47, -0.01 }, shawl)
+		end
+	else
+		ball({ 0.385 * big, 0.27 * big, 0.375 * big }, { 0, 1.7, -0.035 }, it.scarf or hair)
+		ball({ 0.34, 0.36, 0.18 }, { 0, 1.55, -0.11 }, it.scarf or hair)
+	end
+	if it.beard then
+		ball({ 0.28, 0.19, 0.24 }, { 0, 1.445, 0.045 }, it.beard)
+		ball({ 0.16, if it.beard == "white" then 0.22 else 0.11, 0.08 }, { 0, if it.beard == "white" then 1.37 else 1.42, 0.14 }, it.beard)
+	end
+	rod({ -0.032, 1.482, 0.168 }, { 0.032, 1.482, 0.168 }, 0.009, "lip", true)
+	kit.move, kit.pivot = nil, nil
+
+	local scale = it.scale or 1
+	if scale ~= 1 then -- drawn at 0, 0, so everything shrinks toward the feet
+		for i = first, #kit.specs do
+			local spec = kit.specs[i]
+			for axis = 1, 3 do
+				spec.size[axis] *= scale
+				spec.position[axis] *= scale
+			end
+		end
+		local moved = {}
+		for i = first, #kit.specs do
+			local pivot = kit.specs[i].pivot
+			if pivot and not moved[pivot] then -- shared by every shape of one limb
+				moved[pivot] = true
+				for axis = 1, 3 do
+					pivot[axis] *= scale
+				end
+			end
+		end
+	end
+end
+
+return Folk

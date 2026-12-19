@@ -89,7 +89,7 @@ local Interactions: { Interaction } = {
 	-- and how they taste, are ours.
 	{
 		id = "fromField",
-		part = "^FieldReturn$",
+		part = "^[FL]%a+Return$",
 		object = "The yard",
 		action = "Leave the story for now",
 		range = 2.5,
