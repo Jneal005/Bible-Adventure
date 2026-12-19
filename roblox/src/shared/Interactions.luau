@@ -77,7 +77,7 @@ local Interactions: { Interaction } = {
 	{
 		id = "fromEden",
 		part = "^EdenReturn$",
-		object = "Test area",
+		object = "The yard",
 		action = "Go back",
 		range = 3,
 		goes = "home",
@@ -90,7 +90,7 @@ local Interactions: { Interaction } = {
 	{
 		id = "fromField",
 		part = "^FieldReturn$",
-		object = "Test area",
+		object = "The yard",
 		action = "Leave the story for now",
 		range = 2.5,
 		goes = "home",
