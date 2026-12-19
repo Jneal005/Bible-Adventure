@@ -1,0 +1,73 @@
+{
+  "episode": 10,
+  "id": "ep10_water_for_the_camels",
+  "title": "Water for the camels",
+  "range": "GEN 24:1-67",
+  "scriptDoc": "genesis-12-50-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is an added camel driver, one of 'the men that were with him' who travel with Abraham's servant (GEN 24:32, 24:54). Unnamed, never receives revelation. The player never draws the water for the camels: that is Rebekah's act and the sign the servant prayed for (GEN 24:14, 24:19-20), so the player watches it happen.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "Never shown or heard directly. The episode is about God guiding through ordinary events: the servant's prayer is KJV text, and the answer comes as Rebekah arrives 'before he had done speaking' (GEN 24:15).",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_oath",
+      "title": "Thou shalt go unto my country",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 24:1-9" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Load ten camels with gifts (GEN 24:10): saddle bags, water skins, cloth bundles, a small chest of jewellery. Camels need to kneel to be loaded; each has its own temper." }
+      ]
+    },
+    {
+      "id": "s2_well",
+      "title": "Send me good speed this day",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 24:10" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Long desert journey to the city of Nahor: keep the string of camels together, ration water, find shade in the heat, travel by the stars at night." },
+        { "type": "scripture", "ref": "GEN 24:11" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Make the camels kneel outside the city by the well, at evening, as women come out to draw water." },
+        { "type": "scripture", "refs": "GEN 24:12-14", "speaker": "Abraham's servant" },
+        { "type": "scripture", "refs": "GEN 24:15-21" },
+        { "type": "note", "label": "Gameplay addition", "text": "Rebekah runs back and forth with her pitcher until all ten camels have drunk. A small counter shows how many trips she makes; the player can only watch, hold the camels steady and wonder, like the servant (GEN 24:21)." },
+        { "type": "scripture", "refs": "GEN 24:22-27" }
+      ]
+    },
+    {
+      "id": "s3_house",
+      "title": "The thing proceedeth from the LORD",
+      "beats": [
+        { "type": "scripture", "refs": "GEN 24:28-33" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Unload and feed the camels in Laban's yard, fetch water for the men's feet (GEN 24:32)." },
+        { "type": "scripture", "refs": "GEN 24:34-49", "speaker": "Abraham's servant" },
+        { "type": "scripture", "refs": "GEN 24:50-51", "speaker": "Laban and Bethuel" },
+        { "type": "scripture", "refs": "GEN 24:52-54" },
+        { "type": "scripture", "refs": "GEN 24:55-58" },
+        { "type": "scripture", "refs": "GEN 24:59-61" }
+      ]
+    },
+    {
+      "id": "s4_isaac",
+      "title": "At the eventide",
+      "beats": [
+        { "type": "objective", "label": "Gameplay addition", "text": "The return journey, with Rebekah, her nurse and her damsels riding (GEN 24:59, 24:61). The player leads Rebekah's camel." },
+        { "type": "scripture", "refs": "GEN 24:62-67" },
+        { "type": "action", "label": "Gameplay addition", "text": "The player sees a man walking alone in a field at evening and points him out. The episode ends at Sarah's tent as the camels are unloaded." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["GEN 24:12", "GEN 24:15", "GEN 24:27"],
+    "text": "Abraham's servant had a hard task and did not know what to do, so he prayed (Genesis 24:12-14). Before he had finished, Rebekah came (Genesis 24:15), and he said, 'I being in the way, the LORD led me' (Genesis 24:27). Rebekah's kindness, giving water to a stranger and all his camels, was part of how God answered. Think about it: who could you pray for today, and whose day could your kindness change?"
+  },
+  "addedDetail": [
+    "Camel driver, loading and journey tasks, the trip counter, the return journey and pointing out Isaac: Creative reconstruction and Gameplay addition.",
+    "Camels follow the text (GEN 24:10); see the period guide on the dating debate."
+  ]
+}

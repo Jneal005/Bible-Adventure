@@ -1,0 +1,113 @@
+{
+  "episode": 3,
+  "id": "ep03_the_fall",
+  "title": "The fall",
+  "range": "GEN 3:1-3:24",
+  "scriptDoc": "genesis-1-3-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is Adam, in first-person view until the fig-leaf aprons are made (GEN 3:7); after that the view moves to third person. The player cannot stop or change what happens: the temptation and the eating play as a scene the player watches through Adam's eyes ('her husband with her', GEN 3:6). The player never presses a button to eat. In the questioning (GEN 3:9-13) Adam's replies appear as a single fixed choice holding his KJV words.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "Never drawn. 'The voice of the LORD God walking in the garden in the cool of the day' (GEN 3:8) is shown by evening light, wind moving through the trees toward the player, and his words as KJV text.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_serpent",
+      "title": "Yea, hath God said?",
+      "beats": [
+        { "type": "setting", "label": "Gameplay addition", "text": "A bright afternoon near the midst of the garden. The woman stands by the tree of knowledge; the player (Adam) is with her. Player movement is locked; the player can look around." },
+        { "type": "scripture", "ref": "GEN 3:1", "speaker": "The serpent" },
+        { "type": "scripture", "ref": "GEN 3:2", "speaker": "The woman" },
+        { "type": "scripture", "ref": "GEN 3:3", "speaker": "The woman" },
+        { "type": "scripture", "ref": "GEN 3:4", "speaker": "The serpent" },
+        { "type": "scripture", "ref": "GEN 3:5", "speaker": "The serpent" },
+        { "type": "note", "label": "Gameplay addition", "text": "The serpent is an original creature design, mostly hidden in the branches so its body is not shown in full. GEN 3:1 calls it only 'the serpent'; the game does not label it with any other name. Readers differ on how it looked before GEN 3:14, so the design avoids settling that." }
+      ]
+    },
+    {
+      "id": "s2_eat",
+      "title": "She took of the fruit",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:6" },
+        { "type": "action", "label": "Gameplay addition", "text": "Shown as a short scene: the woman takes the fruit, eats, and holds some out toward the camera; the camera lowers. No eating is shown in close-up." }
+      ]
+    },
+    {
+      "id": "s3_aprons",
+      "title": "Their eyes were opened",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:7" },
+        { "type": "action", "label": "Gameplay addition", "text": "The colours of the garden turn a little cooler and the wind picks up. Animals keep their distance." },
+        { "type": "objective", "label": "Gameplay addition", "text": "Gather fig leaves and sew aprons (press E at fig trees, then use the journal). When the apron is made, the view moves to third person." }
+      ]
+    },
+    {
+      "id": "s4_hiding",
+      "title": "Where art thou?",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:8" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Hide among the trees. Any hiding place works, but none works for long: the wind and light keep moving toward the player wherever they go." },
+        { "type": "scripture", "ref": "GEN 3:9", "speaker": "The LORD God" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The only prompt is 'Come out'. The player walks into the open." },
+        { "type": "scripture", "ref": "GEN 3:10", "speaker": "Adam" }
+      ]
+    },
+    {
+      "id": "s5_questions",
+      "title": "What is this that thou hast done?",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:11", "speaker": "The LORD God" },
+        { "type": "scripture", "ref": "GEN 3:12", "speaker": "Adam" },
+        { "type": "scripture", "ref": "GEN 3:13", "speaker": ["The LORD God", "The woman"] }
+      ]
+    },
+    {
+      "id": "s6_words",
+      "title": "The words to the serpent, the woman and the man",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:14", "speaker": "The LORD God" },
+        { "type": "action", "label": "Gameplay addition", "text": "The serpent goes down onto its belly and slides away into the dust." },
+        { "type": "scripture", "ref": "GEN 3:15", "speaker": "The LORD God" },
+        { "type": "scripture", "ref": "GEN 3:16", "speaker": "The LORD God" },
+        { "type": "scripture", "ref": "GEN 3:17", "speaker": "The LORD God" },
+        { "type": "scripture", "ref": "GEN 3:18", "speaker": "The LORD God" },
+        { "type": "scripture", "ref": "GEN 3:19", "speaker": "The LORD God" },
+        { "type": "note", "label": "Gameplay addition", "text": "No gameplay during these words. GEN 3:15 is shown plainly with no added explanation; the journal page simply keeps it as 'A promise to remember'." }
+      ]
+    },
+    {
+      "id": "s7_clothed",
+      "title": "Coats of skins",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:20" },
+        { "type": "scripture", "ref": "GEN 3:21" },
+        { "type": "action", "label": "Gameplay addition", "text": "Fade, then Adam and Eve are seen wearing simple coats of skins in place of the leaf aprons. How the coats were made is not shown." }
+      ]
+    },
+    {
+      "id": "s8_east",
+      "title": "East of the garden",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 3:22", "speaker": "The LORD God" },
+        { "type": "scripture", "ref": "GEN 3:23" },
+        { "type": "scripture", "ref": "GEN 3:24" },
+        { "type": "action", "label": "Gameplay addition", "text": "The player walks out east with Eve. Looking back, the way is kept by cherubims, shown as tall shapes mostly hidden in bright light, and a flaming sword that turns every way. They are not enemies and cannot be fought or approached." },
+        { "type": "objective", "label": "Gameplay addition", "text": "Till the ground outside the garden. Clear thorns and thistles (GEN 3:18) and break hard soil with a simple digging stick. The work is slow and tiring on purpose: the stamina bar drains and the player must pause to rest. The episode ends at sunset over the first tilled row." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["GEN 3:1", "GEN 3:8", "GEN 3:9", "GEN 3:15", "GEN 3:21"],
+    "text": "It began with a question about what God had said (Genesis 3:1). Disobeying God brought shame, hiding and blame, and it broke what had been very good. But the LORD God came looking: 'Where art thou?' (Genesis 3:9). He spoke a promise about the woman's seed (Genesis 3:15), and he clothed Adam and his wife before they left (Genesis 3:21). The story is not over. Think about it: when you have done wrong, do you hide, or do you come out?"
+  },
+  "addedDetail": [
+    "Locked movement in the temptation scene, cooler colours after eating, fig-leaf gathering, hide-and-come-out sequence, fixed reply choices, serpent design, cherubim design, tilling task with stamina: Gameplay addition.",
+    "Digging stick for tilling: Historical context (simple hand tools for breaking ground are among the oldest farming tools; see docs/research/genesis-period-guide.md)."
+  ]
+}

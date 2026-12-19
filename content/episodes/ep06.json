@@ -1,0 +1,87 @@
+{
+  "episode": 6,
+  "id": "ep06_the_tower",
+  "title": "The tower",
+  "range": "GEN 11:1-11:9",
+  "scriptDoc": "genesis-4-11-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is an unnamed young brick-maker in the plain of Shinar, one of 'the children of men' who built the city (GEN 11:5). This person is added (Creative reconstruction): not a named figure, never receives a word from God, and does not change anything the text records. The player's family (a parent and a younger sibling) are added too.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "Never drawn. When 'the LORD came down to see the city' (GEN 11:5), the busy noise of the building site falls silent for a moment and a slow shadow of cloud passes over the tower. GEN 11:6-7 is shown as text only; the builders do not hear it.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_plain",
+      "title": "A plain in the land of Shinar",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 11:1" },
+        { "type": "scripture", "ref": "GEN 11:2" },
+        { "type": "setting", "label": "Historical context", "text": "A flat river plain with no stone and few trees: reed beds, date palms, clay banks and tar pits. Reed and mud-brick huts, ovens and drying yards. (Southern Mesopotamia has almost no building stone, which is why its peoples built in brick; see the period guide.)" },
+        { "type": "action", "label": "Gameplay addition", "text": "Every person the player meets can be talked to, and every line is understood. Children shout across the yards, traders call out prices: one language and one speech." }
+      ]
+    },
+    {
+      "id": "s2_brick",
+      "title": "Brick for stone, slime for morter",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 11:3", "speaker": "The builders" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Brick yard. Dig clay, mix it with water and chopped straw, press it into a wooden mould, set the bricks out to dry, then stack them in the kiln and keep the fire high to 'burn them throughly'. Badly fired bricks crack when tested. Fetch slime (tar) from the pits in jars for mortar." },
+        { "type": "note", "label": "Historical context", "text": "'Slime' in the KJV is bitumen, natural tar, which seeps from the ground in Mesopotamia and was used as mortar and waterproofing. Fired brick set in bitumen is found in Mesopotamian buildings." }
+      ]
+    },
+    {
+      "id": "s3_tower",
+      "title": "A tower whose top may reach unto heaven",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 11:4", "speaker": "The builders" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Build higher. Carry bricks and tar up the ramps and scaffolds of the rising tower, place them on marked courses, and climb the outside ledges and ladders to reach each new level. This is the episode's main climbing challenge. Builders around the player boast about the name they are making." },
+        { "type": "note", "label": "Creative reconstruction", "text": "The tower is drawn as a huge stepped brick tower with ramps, in the style of Mesopotamian temple towers (ziggurats). The text does not describe its shape; this is a period-style choice, not a claim about which building it was. Builders' boasting lines are added and must stay close to GEN 11:4 (a name, a city, not being scattered); they never mock God or speak for him." }
+      ]
+    },
+    {
+      "id": "s4_came_down",
+      "title": "The LORD came down to see",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 11:5" },
+        { "type": "action", "label": "Gameplay addition", "text": "All work stops for a breath. The noise of the site falls silent and a slow cloud shadow passes over the tower, then the work goes on as if nothing happened." },
+        { "type": "scripture", "ref": "GEN 11:6", "speaker": "The LORD" },
+        { "type": "scripture", "ref": "GEN 11:7", "speaker": "The LORD" }
+      ]
+    },
+    {
+      "id": "s5_confounded",
+      "title": "That they may not understand",
+      "beats": [
+        { "type": "action", "label": "Gameplay addition", "text": "Mid-sentence, the builder beside the player stops making sense. Every NPC line now shows as unreadable invented symbols with made-up sounds (original, not any real language). People shout, point and argue; bricks pile up where no one asked for them; a ladder is pulled away while the player is on it." },
+        { "type": "note", "label": "Gameplay addition", "text": "The new languages must be invented and never imitate or mock any real language or people. Confusion is shown with humour and frustration, never with violence." },
+        { "type": "objective", "label": "Gameplay addition", "text": "Find your family. Get down from the tower and cross the noisy city. People cannot tell you the way, so the player reads signs instead: a familiar cloth, the sound of the family's goats, the colour of the home's doorway. When the player finds the parent and sibling, they can understand each other again." },
+        { "type": "note", "label": "Gameplay addition", "text": "Genesis 10 says the nations were divided 'every one after his tongue, after their families' (Genesis 10:5, 10:20, 10:31). Families understanding each other follows that wording; it is a game choice and does not claim how the languages were split." }
+      ]
+    },
+    {
+      "id": "s6_scattered",
+      "title": "Scattered abroad",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 11:8" },
+        { "type": "scripture", "ref": "GEN 11:9" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Leave the city with your family and the goats. Groups head off in every direction, each speaking its own way. From a ridge, look back at the half-built tower with no one working on it. The episode ends as the family's road turns away over the plain." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["GEN 11:4", "GEN 11:5", "GEN 11:8"],
+    "text": "The builders said, 'let us make us a name' (Genesis 11:4). Their great plan was about their own greatness. Yet the tower they meant to reach heaven was something the LORD 'came down to see' (Genesis 11:5), and he confounded their language and scattered them, so that they left off building (Genesis 11:7-8). People could not make themselves great by their own work, and God, not people, rules over the nations. Think about it: is there something you want mostly so that others will think you are great?"
+  },
+  "addedDetail": [
+    "The brick-maker, the family, all city people and their non-scripture lines: Creative reconstruction (unnamed, never revelation, never change the outcome).",
+    "Brick making, tar gathering, building and climbing tasks, invented unreadable languages, finding the family: Gameplay addition.",
+    "Mud brick, fired brick, bitumen, reed and palm landscape, stepped temple-tower style: Historical context (see the period guide)."
+  ]
+}

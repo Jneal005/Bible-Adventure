@@ -1,0 +1,97 @@
+{
+  "episode": 4,
+  "id": "ep04_two_brothers",
+  "title": "Two brothers",
+  "range": "GEN 4:1-4:16",
+  "scriptDoc": "genesis-4-11-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "Two parts. Part one: the player is Abel, keeper of sheep (GEN 4:2-4). Part two, from GEN 4:5: the player is Cain, tiller of the ground, through the warning, the questioning and the going out to Nod. The killing itself (GEN 4:8) is never played and never shown. The story outline suggested an added younger member of the family instead; this draft does not use one, because the text records no other child before Seth (GEN 4:25) and adding one would take a side on a question readers argue about.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "As in episodes 2-3: never drawn; speaker name \"The LORD\" (as in Genesis 4); his words as KJV text, with warm light at the edge of the screen. His respect for Abel's offering is shown only by the verse text, not by fire from heaven or any other sign the text does not give.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_family",
+      "title": "I have gotten a man from the LORD",
+      "beats": [
+        { "type": "setting", "label": "Creative reconstruction", "text": "Outside the garden, on the tilled ground from the end of episode 3: a simple shelter of branches and skins, a fire, a small field. Short scenes show two boys growing up, one with the flock, one in the field." },
+        { "type": "scripture", "ref": "GEN 4:1", "speaker": "Eve" },
+        { "type": "scripture", "ref": "GEN 4:2" }
+      ]
+    },
+    {
+      "id": "s2_abel",
+      "title": "A keeper of sheep",
+      "beats": [
+        { "type": "action", "label": "Gameplay addition", "text": "The player is now Abel, a young man with a staff." },
+        { "type": "objective", "label": "Gameplay addition", "text": "Shepherd the flock: lead the sheep to grass and water, bring back a stray lamb from the rocks, and count them into the fold at evening." },
+        { "type": "scripture", "ref": "GEN 4:3" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Choose from the firstlings of the flock: the journal shows the words 'the firstlings of his flock' (GEN 4:4), and the player picks one of the first-born lambs, which are marked." },
+        { "type": "scripture", "ref": "GEN 4:4" },
+        { "type": "note", "label": "Gameplay addition", "text": "The offering is shown at a distance: Abel and Cain each stand in an open place with what they brought, and the screen moves on. No animal is shown being killed. The text does not say how the LORD showed his respect, so nothing more is shown." }
+      ]
+    },
+    {
+      "id": "s3_cain",
+      "title": "Sin lieth at the door",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 4:5" },
+        { "type": "action", "label": "Gameplay addition", "text": "The player is now Cain. The colours of the field dim and the camera sits lower and closer. A dark shape the player cannot quite see waits by the doorway of the shelter." },
+        { "type": "scripture", "ref": "GEN 4:6", "speaker": "The LORD" },
+        { "type": "scripture", "ref": "GEN 4:7", "speaker": "The LORD" },
+        { "type": "note", "label": "Gameplay addition", "text": "The dark shape at the door is a picture of the words 'sin lieth at the door', not a creature or a character. It cannot be fought. The player can only walk away from it or past it." },
+        { "type": "objective", "label": "Gameplay addition", "text": "Work the field. The task is the same as at the end of episode 3, but it is hard to keep going: each time the player looks across to Abel's flock, the shape at the door grows. There is no way to win this; the scene ends when GEN 4:8 is shown." }
+      ]
+    },
+    {
+      "id": "s4_field",
+      "title": "When they were in the field",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 4:8" },
+        { "type": "action", "label": "Gameplay addition", "text": "The two brothers walk out into the field together, seen from far away. The screen fades to black before anything happens and stays black for a moment in silence. Nothing of the killing is shown or played." }
+      ]
+    },
+    {
+      "id": "s5_question",
+      "title": "Am I my brother's keeper?",
+      "beats": [
+        { "type": "setting", "label": "Gameplay addition", "text": "Cain alone in the empty field. Abel's sheep stand without a shepherd." },
+        { "type": "scripture", "ref": "GEN 4:9", "speaker": ["The LORD", "Cain"] },
+        { "type": "note", "label": "Gameplay addition", "text": "As in episode 3, Cain's reply is one fixed choice holding his KJV words. The player cannot answer differently." },
+        { "type": "scripture", "ref": "GEN 4:10", "speaker": "The LORD" },
+        { "type": "scripture", "ref": "GEN 4:11", "speaker": "The LORD" },
+        { "type": "scripture", "ref": "GEN 4:12", "speaker": "The LORD" },
+        { "type": "action", "label": "Gameplay addition", "text": "The field around Cain turns dry. Plants he touches wither." }
+      ]
+    },
+    {
+      "id": "s6_mark",
+      "title": "The mark and the land of Nod",
+      "beats": [
+        { "type": "scripture", "ref": "GEN 4:13", "speaker": "Cain" },
+        { "type": "scripture", "ref": "GEN 4:14", "speaker": "Cain" },
+        { "type": "scripture", "ref": "GEN 4:15", "speaker": "The LORD" },
+        { "type": "note", "label": "Gameplay addition", "text": "The text does not say what the mark was. The game shows only a faint glow on the screen edge and a journal page with GEN 4:15; it never draws a mark on Cain's body." },
+        { "type": "scripture", "ref": "GEN 4:16" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Walk east, away from the home and away from the garden, across empty land. The episode ends as Cain reaches the edge of an unknown land." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["GEN 4:7", "GEN 4:9", "GEN 4:10", "GEN 4:15"],
+    "text": "Before anything happened, the LORD warned Cain: sin was waiting at the door, and Cain was to rule over it (Genesis 4:7). Cain let his anger grow instead, and it led him to kill his brother. Then he tried to say his brother was not his concern: 'Am I my brother's keeper?' (Genesis 4:9). But the LORD saw everything (Genesis 4:10), and even while punishing Cain he set a mark to protect his life (Genesis 4:15). Think about it: when you feel anger or envy, what can you do before it gets through the door?"
+  },
+  "addedDetail": [
+    "The family's shelter, the boys growing up, the shepherding and field tasks, the stray lamb, the marked first-born lambs: Creative reconstruction and Gameplay addition.",
+    "Switching from Abel to Cain at GEN 4:5: Gameplay addition, so the player is never the one who does the killing.",
+    "The dark shape at the door: Gameplay addition, a picture of GEN 4:7, never a creature.",
+    "No altar is drawn for these offerings: the text says only that each 'brought' an offering, and names no altar until GEN 8:20."
+  ]
+}
