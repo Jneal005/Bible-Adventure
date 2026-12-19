@@ -19,6 +19,7 @@ local MOODS = {
 	night = { clock = 20.5, tint = Color3.fromRGB(190, 205, 255), strength = -0.2, gust = 0.6 },
 	storm = { clock = 16.9, tint = Color3.fromRGB(176, 190, 206), strength = -0.5, gust = 2.6 },
 	inside = { clock = 12, tint = Color3.fromRGB(246, 232, 214), strength = -0.22, gust = 0.2 }, -- lamplight in the ark
+	bright = { clock = 12.6, tint = Color3.fromRGB(255, 247, 222), strength = 0.1, gust = 0.4 }, -- GEN 12:7, from far off
 	shadow = { clock = DAY, tint = Color3.fromRGB(202, 212, 228), strength = -0.2, gust = 0.2 }, -- over the city (GEN 11:5)
 } :: { [string]: { clock: number, tint: Color3, strength: number, gust: number? } }
 

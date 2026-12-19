@@ -57,10 +57,11 @@ end
 -- The person the story has made the player (a scene's "as", or Adam): the
 -- player's own face and colouring, in what the story gives them. "own" is their
 -- own clothing. While nothing is worn nobody is drawn, and the player looks
--- through their own eyes. A named man is a man; someone added may be either.
+-- through their own eyes. A named man is a man; someone added, whose "as" begins
+-- with "the", may be either.
 local function wear(player: Player, as: string?, outfit: string?, witness: boolean?)
 	local look = table.clone(Session.get(player).look or Looks.DEFAULT)
-	if as ~= "the brick-maker" then
+	if not as or not string.find(as, "^the ") then
 		look.figure = "man"
 	end
 	local worn: string? = outfit or "unseen"
@@ -106,6 +107,30 @@ local function watchPlace(player: Player, live: Live, step: any, hiding: { tree:
 	end
 end
 
+-- A turn to wait for, as at a crowded well: the goal's parts are ticked while the
+-- player stands in the waiting place. Pushing in makes it begin again.
+type Waiting = { waited: number, last: number, scolded: boolean }
+local function keepTurn(player: Player, live: Live, turn: any, state: Waiting)
+	local x, z = whereIs(player, turn.land)
+	local now, seen = os.clock(), live.run.seen
+	if seen[turn.spoil] and not state.scolded then
+		state.scolded, state.waited = true, 0
+		for n = 1, turn.need do
+			seen[turn.event .. n] = nil
+		end
+		showMessage:FireClient(player, turn.title, turn.text)
+		remote:FireClient(player, { kind = "cue", cue = "face", at = turn.at })
+	elseif (x - turn.x) ^ 2 + (z - turn.z) ^ 2 < turn.r ^ 2 then
+		state.waited += now - state.last
+	end
+	state.last = now
+	for n = 1, turn.need do
+		if state.waited >= n * turn.every then
+			Rules.saw(live.run, turn.event .. n)
+		end
+	end
+end
+
 -- With no goal, the panel shows only which episode this is.
 local function quiet(player: Player, live: Live)
 	Session.showGoals(player, { title = live.run.episode.title, steps = {}, allDone = false })
@@ -131,8 +156,12 @@ function act.goal(player, live, step)
 	end
 	local seen = -1
 	local hiding = { tree = nil :: number?, since = 0 }
+	local waiting: Waiting = { waited = 0, last = os.clock(), scolded = false }
 	local finished = wait(player, live, function()
 		watchPlace(player, live, step, hiding)
+		if step.turn then
+			keepTurn(player, live, step.turn, waiting)
+		end
 		local count = 0
 		for _ in live.run.seen do
 			count += 1

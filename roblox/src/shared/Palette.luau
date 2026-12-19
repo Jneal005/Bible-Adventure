@@ -122,6 +122,10 @@ local Palette = {
 	-- Genesis 4-11
 	timber = "#b58353",
 	timberDark = "#93663c",
+	tent = "#463c35", -- black goat hair, as it looks in the sun
+	tentLight = "#5b4d42",
+	donkey = "#8f8580",
+	donkeyLight = "#d3c9bd",
 	pitch = "#3a3231", -- natural tar
 	snow = "#f3f7fa",
 	snowShade = "#cfdbe8",

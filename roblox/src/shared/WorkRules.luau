@@ -38,6 +38,9 @@ Rules.BURDENS = {
 	straw = "an armful of straw",
 	brick = "a stack of bricks",
 	slime = "a jar of slime",
+	pole = "the tent poles",
+	tent = "a rolled tent",
+	stone = "a stone",
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State

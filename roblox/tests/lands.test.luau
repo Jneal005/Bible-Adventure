@@ -14,6 +14,7 @@ local Shapes = require("../src/shared/Shapes")
 local Sounds = require("../src/shared/Sounds")
 local Costume = require("../src/shared/Costume")
 local Verses = require("../src/shared/Verses")
+local KJV = require("../src/shared/Scripture/KJV")
 
 local passed, failed = 0, 0
 local function test(name: string, fn: () -> ())
@@ -162,6 +163,13 @@ test("hand work: carrying, strokes, order and finishing", function()
 			Palette.rgb(s.color)
 		end
 	end
+	local whose = {}
+	for _, it in Lands.built() do
+		for _, spot in it.land.SPOTS do
+			assert(not whose[spot.id], spot.id .. " is in " .. it.name .. " and " .. tostring(whose[spot.id]))
+			whose[spot.id] = it.name
+		end
+	end
 	local pile = { id = "pile", group = "g", at = { 0, 0 }, object = "", action = "", gives = "beam" }
 	local rib = { id = "rib", group = "g", at = { 0, 0 }, object = "", action = "", takes = "beam", strokes = 2 }
 	local last = { id = "last", group = "g", at = { 0, 0 }, object = "", action = "", after = "rib" }
@@ -232,6 +240,58 @@ test("every scene asks only for things that exist", function()
 			end
 		end
 	end)
+end)
+
+test("what changes looks, waits a turn or fills the map makes sense", function()
+	local function says(text: string, label: string, where: string)
+		local problem = Content.line({ text = text, label = label })
+		assert(not problem, where .. ": " .. tostring(problem))
+	end
+	local named = {}
+	for _, text in KJV do
+		for word in string.gmatch(text, "%u[%w%-]+") do
+			named[word] = true
+		end
+	end
+	local maps, turns = 0, 0
+	local function cue(step: any, where: string)
+		if step.cue == "change" then
+			assert(Folk.WHO[step.who] or Animals.KINDS[step.who], where)
+		elseif step.cue == "map" then
+			maps += 1
+			for _, mark in step.marks do
+				assert(named[mark[1]], where .. ": no verse names " .. mark[1])
+				assert(mark[2] >= 0 and mark[2] <= 1 and mark[3] >= 0 and mark[3] <= 0.88, mark[1])
+			end
+		end
+	end
+	each(function(step, where)
+		cue(step, where)
+		if step.kind == "goal" and step.turn then
+			turns += 1
+			says(step.turn.title, step.turn.label, where)
+			says(step.turn.text, step.turn.label, where)
+			local opened = false
+			for _, it in Lands.built() do
+				for _, spot in it.land.SPOTS do
+					opened = opened or ("do:" .. spot.id == step.turn.spoil and table.find(step.work, spot.group) ~= nil)
+				end
+			end
+			assert(opened, where .. ": nothing can spoil the turn")
+		end
+	end)
+	for _, it in Lands.built() do
+		for _, spot in it.land.SPOTS do
+			if spot.sends then
+				cue(spot.sends, spot.id)
+				assert(Stage.CUES[spot.sends.cue], spot.id)
+				for _, key in { "set", "from" } do
+					assert(not spot.sends[key] or SETS[spot.sends[key]], spot.id .. ": " .. tostring(spot.sends[key]))
+				end
+			end
+		end
+	end
+	assert(maps >= 4 and turns >= 1)
 end)
 
 test("no scene stays in the dark", function()

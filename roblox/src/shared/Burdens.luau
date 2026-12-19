@@ -52,6 +52,21 @@ Burdens.draw = {
 			kit.add("Block", { 0.34, 0.09, 0.34 }, { 0.01 * k, -0.1 + k * 0.1, 0 }, "brickFired")
 		end
 	end,
+	pole = function(kit)
+		for k = -1, 1 do
+			kit.rod({ -1.15, k * 0.07, k % 2 * 0.08 }, { 1.15, k * 0.07, k % 2 * 0.08 }, 0.045, "wood", true)
+		end
+	end,
+	tent = function(kit)
+		kit.rod({ -0.7, 0, 0 }, { 0.7, 0, 0 }, 0.21, "tent")
+		for _, side in { -1, 1 } do
+			kit.add("Cylinder", { 0.46, 0.06, 0.46 }, { side * 0.4, 0, 0 }, "straw", { axis = { 1, 0, 0 } })
+		end
+	end,
+	stone = function(kit)
+		kit.ball({ 0.46, 0.34, 0.38 }, { 0, 0, 0 }, "rock")
+		kit.ball({ 0.3, 0.24, 0.3 }, { 0.1, 0.08, 0.03 }, "rockDark")
+	end,
 	slime = function(kit)
 		jar(kit, "woolDark", "pitch")
 	end,

@@ -17,6 +17,7 @@ export type Person = {
 	holds: string?, -- "staff", "stick" or "basket"
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
+	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
 }
 
 Folk.STRIDE = 0.75
@@ -53,6 +54,20 @@ Folk.WHO = {
 	Potter = { tunic = "wool", mantle = "redPale", skin = "skin6", woman = true },
 	Child1 = { tunic = "yellow", skin = "skin5", scale = 0.58 },
 	Child2 = { tunic = "bluePale", skin = "skin4", scale = 0.62 },
+	-- Genesis 12 onward. The named say only their KJV words. The rest are added:
+	-- herdmen and "the souls that they had gotten in Haran" (GEN 12:5).
+	Abram = { tunic = "cloth", mantle = "red", skin = "skin4", hair = "dove", beard = "doveDark", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "cloth" },
+	Sarai = { tunic = "redPale", mantle = "bluePale", skin = "skin3", woman = true, bands = { "cloth", "red", "yellow" } },
+	Lot = { tunic = "woolTan", mantle = "indigo", skin = "skin4", beard = "hair", bands = { "indigo", "cloth", "indigo" }, scarf = "yellow" },
+	HerdA1 = { tunic = "wool", mantle = "red", skin = "skin5", beard = "hair", holds = "staff", bands = { "cloth", "red" }, scarf = "cloth" },
+	HerdA2 = { tunic = "woolLight", skin = "skin6", scarf = "red", holds = "staff", bands = { "red", "cloth" } },
+	HerdL1 = { tunic = "woolTan", mantle = "indigo", skin = "skin4", beard = "hairLight", holds = "staff", bands = { "indigo", "yellow" }, scarf = "indigo" },
+	HerdL2 = { tunic = "wool", skin = "skin5", beard = "hair", scarf = "yellow", holds = "staff", bands = { "yellow", "indigo" } },
+	HerdL3 = { tunic = "woolDark", mantle = "yellow", skin = "skin6", beard = "hair", scarf = "indigo", bands = { "yellow", "indigo" } },
+	CampWoman = { tunic = "yellow", mantle = "redPale", skin = "skin5", woman = true, bands = { "red", "cloth", "indigo" } },
+	CampWoman2 = { tunic = "bluePale", mantle = "cloth", skin = "skin6", woman = true, bands = { "indigo", "yellow", "indigo" } },
+	CampGirl = { tunic = "redPale", skin = "skin5", scale = 0.6, bands = { "yellow", "red" } },
+	CampBoy = { tunic = "woolLight", skin = "skin4", scale = 0.66, holds = "stick", bands = { "red", "cloth" } },
 } :: { [string]: Person }
 
 function Folk.draw(kit: any, who: string)
@@ -77,6 +92,11 @@ function Folk.draw(kit: any, who: string)
 	turned({ { hem, 0.275 }, { 0.96, 0.19 }, { 1.22, 0.2 } }, it.tunic, 0.085)
 	turned({ { 1.22, 0.2 }, { 1.32, 0.17 }, { 1.4, 0.08 } }, it.tunic, 0.03)
 	turned({ { 0.95, 0.202 }, { 1.0, 0.202 } }, "leather", 0.05)
+	for i, color in it.bands or {} do
+		local low = hem + 0.03 + i * 0.075
+		local r = 0.279 - 0.085 * (low - hem) / (0.96 - hem)
+		turned({ { low, r }, { low + 0.05, r } }, color, 0.06)
+	end
 	ball({ 0.5, 0.19, 0.29 }, { 0, 1.285, 0 }, it.tunic)
 	if it.skins then
 		for k = 0, 9 do

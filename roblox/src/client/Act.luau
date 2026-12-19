@@ -12,6 +12,7 @@ local TweenService = game:GetService("TweenService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+local MapCard = require(script.Parent:WaitForChild("MapCard"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
 local Troupe = require(script.Parent:WaitForChild("Troupe"))
@@ -31,16 +32,20 @@ function act.still(view) -- everyone stops for a breath
 	Troupe.still = view.on == true
 end
 function act.follow(view)
-	Troupe.follow(view.id)
+	Troupe.follow(view.id, view.group)
 end
+function act.change(view) -- the same one, looking different: a donkey with its load on
+	Troupe.change(view.id, view.who)
+end
+act.map = MapCard.show
 function act.settle(view)
 	Troupe.settle(view.at, view.room)
 end
 function act.face(view)
 	Troupe.face(view.at)
 end
-function act.people(view)
-	Troupe.set(view.cast)
+function act.people(view) -- "afresh": time has passed, and all are at their own places
+	Troupe.set(view.cast, view.afresh)
 end
 function act.confuse()
 	Troupe.confused = true
@@ -166,6 +171,7 @@ end
 function Act.scene(view: any)
 	lurk(nil)
 	Sets.only(view.show or {})
+	MapCard.hide()
 	Troupe.confused = view.confused == true
 	Troupe.still = false
 	Troupe.set(view.cast, view.dark)
@@ -177,6 +183,7 @@ end
 
 function Act.over()
 	lurk(nil)
+	MapCard.hide()
 	Sets.only({})
 	Troupe.clear()
 	Weather.set(nil)

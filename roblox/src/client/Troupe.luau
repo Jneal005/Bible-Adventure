@@ -300,7 +300,7 @@ function Troupe.bring(one: any)
 	local id = idOf(one)
 	local land = one.land or "eden"
 	local mover = movers[id]
-	if mover and mover.land ~= land then -- the story has moved to another place
+	if mover and (mover.land ~= land or mover.kind ~= one.who) then -- another place, or grown, or unloaded
 		mover.model:Destroy()
 		movers[id] = nil
 		mover = nil :: any
@@ -377,8 +377,35 @@ function Troupe.go(view: any)
 	end
 end
 
--- Joins the flock behind the player.
-function Troupe.follow(id: string)
+-- Draws someone anew where they stand.
+function Troupe.change(id: string, who: string)
+	local mover = movers[id]
+	if not mover then
+		return
+	end
+	local one = { id = id, who = who, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, graze = mover.graze, says = mover.says, pace = mover.pace }
+	local yaw = mover.yaw
+	mover.model:Destroy()
+	movers[id] = nil
+	Troupe.bring(one)
+	movers[id].yaw, movers[id].want = yaw, yaw
+end
+
+-- Joins the flock behind the player; with "group", all whose id begins so.
+function Troupe.follow(id: string, group: boolean?)
+	if group then
+		local ids = {}
+		for other, mover in movers do
+			if string.sub(other, 1, #id) == id and not mover.follow then
+				table.insert(ids, other)
+			end
+		end
+		table.sort(ids)
+		for _, other in ids do
+			Troupe.follow(other)
+		end
+		return
+	end
 	local last = 0
 	for _, mover in movers do
 		last = math.max(last, mover.follow or 0)

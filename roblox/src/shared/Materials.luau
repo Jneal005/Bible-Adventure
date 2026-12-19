@@ -32,6 +32,8 @@ local Materials: { [string]: string } = {
 	hull = "Wood",
 	brickWet = "Ground",
 	brickFired = "Sandstone",
+	tent = "Fabric",
+	tentLight = "Fabric",
 	brickDark = "Sandstone",
 	roofTan = "Ground",
 }

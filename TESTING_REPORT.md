@@ -259,3 +259,17 @@ Still not seen: the fold with the flock settled in it, the last climb of the tow
 
 **Not tested:** a real phone, tablet or gamepad; tapping signs over things; the sticks of a gamepad; writing notes on a phone; naming the animals by touch.
 All 18 logic test files pass, including a new one for keys.
+
+## 2026-12-19, Episode 7 (Genesis 12:1-13:18)
+
+Played from beginning to end in Studio on J's PC with real keys. Long walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: strike the tent, roll it, load the donkeys, call the three parts of the flock | Passed after moving two signs nearer the tent's open side |
+| Scene 2: strays, river, ford, first camp, stones, the altar, the camp by Beth-el | Passed after changing the ground (tall grass hid everything) and where people stand after a journey |
+| Scene 3: wait your turn at the well, calm the animals, push in, draw water, Abram and Lot on the height, Lot goes | Passed |
+| Scene 4: walk the land in four directions, the map fills, Mamre, the fire at night, reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+**Not tested:** what happens on screen after pushing in (the rule is tested), the start place on the height after it was moved nearer the edge, sounds by ear, phone and gamepad in this episode, two players, a real gamepad or phone.

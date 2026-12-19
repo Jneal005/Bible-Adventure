@@ -25,7 +25,7 @@ return function(specs: { any }, area: Model, barriers: Model)
 			group.Name = groupName
 			group.Parent = area
 			groups[groupName] = group
-			if groupName == StyleSample.SOFT then
+			if groupName == StyleSample.SOFT or groupName == "Plain" then -- far ground would show its cut edge
 				return group
 			end
 			local outline = Instance.new("Highlight")

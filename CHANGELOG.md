@@ -1,5 +1,10 @@
 # Changelog
 
+## Genesis 12-50 (in progress, not published)
+- New: all scripts for episodes 7 to 14 (903 verses, word for word). Long passages are read one verse at a time.
+- New: episode 7, "Get thee out" (Genesis 12:1-13:18). You are a young herder in Abram's household. You strike a goat-hair tent and load the donkeys at Haran, lead the flock over the ford, pitch camp before dark, carry fieldstones for Abram's altar at Moreh, wait your turn at a crowded well, watch Lot go down to the plain of Jordan, and walk the land to the trees of Mamre.
+- New: the camp kit (tents, ropes, wells, troughs, altars, great trees), donkeys, two households with their own colours, and a small map that marks only places the verses name.
+
 ## Genesis 4-11 (in progress, not published)
 - New: episode 4, "Two brothers" (Genesis 4:1-16). You keep the flock as Abel, find a stray lamb and bring an offering. Then you are Cain: the warning, the question, the dry ground, and the walk east to the land of Nod. The killing is never shown or played.
 - New: episode 5, "The ark" (Genesis 6:5-9:17). You are Japheth. You help build the ark at its full size, pitch it within and without, fill the stores and lead the animals in. The door shuts by itself. You live through the flood from inside, keep the daily round on three decks, see the raven and the dove sent out, lead the animals onto the mountain, and stand under the bow.

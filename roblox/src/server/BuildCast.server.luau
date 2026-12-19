@@ -64,7 +64,9 @@ for name, draw in {
 		draw(kit)
 	end)
 end
-for _, kind in { "flying", "raven", "dovewing", "doveleaf" } do
+local others = table.clone(Animals.STORY)
+table.insert(others, "flying")
+for _, kind in others do
 	make(kind, function(kit)
 		Animals.drawOne(kit, kind, 0, 0, 0, 1)
 	end)

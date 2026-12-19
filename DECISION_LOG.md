@@ -105,6 +105,11 @@
 | 2026-12-19 | Every sound's own loudness was measured in Studio and is taken out before a volume is set | Recordings differed by up to 80 times, so birds and crowds were all but silent |
 | 2026-12-19 | One list of keys, gamepad buttons and touch buttons (Keys.luau); added text says {use} or {journal} and each player reads their own button | Nothing has to be written three times |
 | 2026-12-19 | On touch, Run stays on until tapped again | Both thumbs are busy already |
+| 2026-12-19 | Episode 7: the player is a herder with no name and does not hear God. GEN 12:7 and 13:14-17 are read with no light, and only Abram builds the altars; the player carries stones | Keeps to who is spoken to in the text |
+| 2026-12-19 | Episode 7: pushing in at the well is allowed, but starts your wait again | GEN 13:7 is felt, and peace is the way through, without a fight |
+| 2026-12-19 | Episode 7: the map marks only places the verses name, with a note that the text gives no road or distances. Great trees are drawn at Moreh and Mamre, where the KJV says "plain" | Nothing is claimed that the text does not say. J to say if the trees should go |
+| 2026-12-19 | Two citations were added to the new scripts (GEN 12:1; GEN 24:32 and 24:54). Not in the game on purpose: GEN 14:13, 19:4-11 and 46:8-27 | Every quote needs its verse; 19:4-11 is not for all ages, the others are told shortly |
+| 2026-12-19 | Episodes are built in the order 7, 9, 10, 11, 12, 13, 14, then 8 | Episode 8 has the first combat and needs the most care |
 
 ## Assumptions (to confirm)
 - KJV 1769 standard text; 66-book canon.

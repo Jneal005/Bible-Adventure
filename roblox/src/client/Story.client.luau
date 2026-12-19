@@ -261,8 +261,9 @@ function show.reflection(view)
 	end)
 end
 
--- Turns the eyes gently toward something.
-local function look(at: Vector3, seconds: number)
+-- Turns the eyes gently toward something; "aside" looks so many degrees past it,
+-- so the player's own back does not hide it.
+local function look(at: Vector3, seconds: number, aside: number?)
 	local camera = workspace.CurrentCamera
 	local from = camera.CFrame.LookVector
 	local began = os.clock()
@@ -270,7 +271,7 @@ local function look(at: Vector3, seconds: number)
 	turning = RunService.PreRender:Connect(function()
 		local t = math.min(1, (os.clock() - began) / seconds)
 		local eye = camera.CFrame.Position
-		local to = (at - eye).Unit
+		local to = CFrame.Angles(0, math.rad(aside or 0), 0) * (at - eye).Unit
 		camera.CFrame = CFrame.lookAlong(eye, from:Lerp(to, t * t * (3 - 2 * t)))
 		if t >= 1 then
 			turning:Disconnect()
@@ -338,7 +339,7 @@ function cue.bring(_, view)
 	Cast.bring(view)
 end
 function cue.look(seconds, view)
-	look(Cast.point(view.at, view.high, view.land), math.min(seconds, 2.5))
+	look(Cast.point(view.at, view.high, view.land), math.min(seconds, 2.5), view.aside)
 end
 -- The fruit is held out; then Adam's eyes go down, and it is dark. Nothing is
 -- shown of the eating, and the player presses nothing (GEN 3:6).

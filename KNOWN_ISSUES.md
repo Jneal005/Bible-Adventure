@@ -19,3 +19,4 @@
 | Practice ground: difficulty and accessibility choices are not saved between visits | Chosen again each time | Add to the save once J likes them |
 | Practice ground: players move their own characters, as Roblox does, so the server does not yet check for impossible speed | A cheater could outrun animals; health, strength and blows stay with the server | Before it is used in an episode |
 | Genesis 4-11: sounds not listened to; never played by two people | May need changes | J to review; test with a second player |
+| Episode 7: donkeys make no sound, and drawing water uses the splash already in the game | Small | Look for free recordings |

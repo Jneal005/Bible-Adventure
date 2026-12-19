@@ -61,6 +61,7 @@ Sounds.AROUND = {
 	far = { crowd = 0.07, dry = 0.14 }, -- the towns of GEN 6:11, with no words
 	city = { crowd = 0.22, dry = 0.08 },
 	hush = { dry = 0.1 },
+	camp = { dusk = 0.2, dry = 0.06 }, -- night among the tents
 	none = {},
 } :: { [string]: { [string]: number } }
 

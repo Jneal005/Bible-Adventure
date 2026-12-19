@@ -29,6 +29,8 @@ Animals.KINDS = {
 	raven = { speed = 6, room = 26, graze = 0, long = 0.5, stride = 1 }, -- these three only in GEN 8
 	dovewing = { speed = 6, room = 26, graze = 0, long = 0.4, stride = 1 },
 	doveleaf = { speed = 6, room = 26, graze = 0, long = 0.4, stride = 1 },
+	donkey = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 }, -- from GEN 12 on
+	donkeyload = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -231,6 +233,9 @@ end
 type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
+-- Beasts of burden and others that only a story brings on; none is in the garden.
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload" }
+
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
 	local hip = o.leg + o.h * 0.35
@@ -285,6 +290,40 @@ function draw.goat(kit, part)
 	for _, side in { -1, 1 } do
 		kit.chain({ { side * 0.05, 1.1, 0.54 }, { side * 0.08, 1.26, 0.46 }, { side * 0.13, 1.3, 0.32 } }, 0.028, { "horn" })
 	end
+end
+
+function draw.donkey(kit, part)
+	legs(kit, part, { leg = 0.5, w = 0.5, h = 0.5, l = 1.15, r = 0.055, color = "donkey" })
+	part("body")
+	kit.ball({ 0.56, 0.62, 1.35 }, { 0, 0.92, 0 }, "donkey")
+	kit.ball({ 0.5, 0.36, 1.1 }, { 0, 0.76, 0 }, "donkeyLight")
+	kit.rod({ 0, 1.2, -0.45 }, { 0, 1.21, 0.4 }, 0.03, "woolDark", true) -- the dark line down its back
+	kit.rod({ 0, 1.05, -0.64 }, { 0, 0.55, -0.74 }, 0.03, "donkey", true)
+	kit.ball({ 0.1, 0.2, 0.1 }, { 0, 0.48, -0.74 }, "woolDark")
+	part("head", { 0, 1.1, 0.5 })
+	kit.rod({ 0, 1.05, 0.5 }, { 0, 1.42, 0.76 }, 0.15, "donkey")
+	kit.rod({ 0, 1.24, 0.5 }, { 0, 1.56, 0.7 }, 0.05, "woolDark", true)
+	kit.ball({ 0.27, 0.3, 0.4 }, { 0, 1.46, 0.84 }, "donkey")
+	kit.ball({ 0.2, 0.21, 0.3 }, { 0, 1.36, 1.04 }, "donkeyLight")
+	eyes(kit, 0.12, 1.5, 0.94, 0.05)
+	for _, side in { -1, 1 } do
+		kit.add("Ball", { 0.1, 0.4, 0.07 }, { side * 0.11, 1.74, 0.72 }, "donkey", { axis = { side * 0.25, 0.95, -0.1 } })
+		kit.rod({ side * 0.14, 1.36, 0.82 }, { side * 0.12, 1.42, 0.98 }, 0.014, "red", true)
+	end
+	kit.rod({ -0.13, 1.34, 0.98 }, { 0.13, 1.34, 0.98 }, 0.014, "red", true)
+end
+function draw.donkeyload(kit, part) -- with a striped pack cloth, rolls and jars
+	draw.donkey(kit, part)
+	part("body")
+	kit.ball({ 0.66, 0.5, 0.8 }, { 0, 1.02, 0 }, "redPale")
+	kit.ball({ 0.67, 0.46, 0.3 }, { 0, 1.03, 0 }, "yellow")
+	kit.rod({ 0, 1.42, -0.42 }, { 0, 1.42, 0.42 }, 0.2, "tent")
+	for _, side in { -1, 1 } do
+		kit.ball({ 0.34, 0.5, 0.62 }, { side * 0.42, 1.0, 0 }, "woolTan")
+		kit.rod({ side * 0.2, 1.36, -0.5 }, { side * 0.22, 1.36, 0.5 }, 0.04, "wood", true)
+	end
+	kit.add("Cylinder", { 0.46, 0.06, 0.46 }, { 0, 1.42, 0.2 }, "straw", { axis = { 0, 0, 1 } })
+	kit.add("Cylinder", { 0.46, 0.06, 0.46 }, { 0, 1.42, -0.2 }, "straw", { axis = { 0, 0, 1 } })
 end
 
 function draw.ox(kit, part)
