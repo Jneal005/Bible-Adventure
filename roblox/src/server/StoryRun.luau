@@ -219,7 +219,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local episode = live.run.episode
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
-	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, plain = scene.plain })
+	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, plain = scene.plain })
 	player:SetAttribute("Tool", scene.tool or "none")
 	local away = scene.place ~= live.place or scene.rise -- a new morning finds the player back at their place
 	if scene.place and (first or (away and not scene.stay)) then
@@ -239,6 +239,9 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	live.hold = scene.hold == true
 	if going(player, live) then
 		hold(player, live.hold)
+		if scene.see then -- only once they have arrived, or it would be reckoned from the old place
+			remote:FireClient(player, { kind = "cue", cue = "look", at = scene.see, high = 1, land = scene.land, seconds = if scene.dark then 0.1 else 1.5 })
+		end
 		if scene.rise then
 			remote:FireClient(player, { kind = "cue", cue = "wake", seconds = 2 })
 		end

@@ -180,7 +180,8 @@ return {
 		lurk = { set = "homestead_lurk", land = LAND, door = Home.DOOR, flock = Home.PASTURE },
 		cast = with(flock(7, false, Home.PASTURE), { who = "Abel", id = "abel", land = LAND, at = { 33, -20 }, face = { 30, -28 } }),
 		when = {
-			["GEN 4:7"] = { { cue = "look", at = Home.DOOR, high = 0.7, land = LAND, seconds = 2.5 } },
+			["GEN 4:7"] = { { cue = "look", at = { Home.DOOR[1], Home.DOOR[2] - 4 }, -- past the door, or Cain would stand before it
+				 high = 0.7, land = LAND, seconds = 2.5 } },
 		},
 		beats = {
 			[2] = {

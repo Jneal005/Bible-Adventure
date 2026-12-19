@@ -289,9 +289,6 @@ function show.scene(view)
 	end
 	Cast.set(view.cast)
 	Act.scene(view)
-	if view.see then
-		look(Cast.point(view.see, 1, view.land), 1.5)
-	end
 end
 
 -- One thing to say or do.

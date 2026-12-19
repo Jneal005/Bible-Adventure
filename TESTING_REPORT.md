@@ -220,3 +220,15 @@ Played by Claude in Studio on J's PC, in play sessions that were thrown away aft
 Found and fixed while playing: five scenes stayed dark; the player was left on another deck between scenes; the family stayed behind in the ark; the raven took the dove's place; stepped mountains; lamps far too orange; work places set on stall walls; birds flying with folded wings.
 
 Changed after it was last seen: the dove being sent out a second time (GEN 8:10) and the new places of the pitch jar, leak, water and sheep. Not done: listening to the sounds, two players, touch, gamepad, phones.
+
+## 2026-12-19, Episodes 4 and 6 looked at again
+
+| Test | Result |
+| --- | --- |
+| All 17 logic test files, after the last change | All passed |
+| Far view of GEN 4:8: two small figures far off, then black and silence | Passed after a fix: the view was turned before the player had arrived, so the shelter hid them |
+| Darkness at the door (GEN 4:7) | Passed after a fix: Cain stood in front of it |
+| Withered field (GEN 4:12) | Passed |
+| Standing on the ledge at GEN 11:7; strange speech; families leaving; leading the family away | Passed |
+
+Still not seen: the fold with the flock settled in it, the last climb of the tower. `GenesisReview.rbxlx` (a local copy for J, not in git) was written but not opened.
