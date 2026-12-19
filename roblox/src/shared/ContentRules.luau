@@ -51,13 +51,15 @@ function Rules.episode(episode: any): { string }
 		for i, beat in scene.beats do
 			local where = scene.id .. " beat " .. i
 			if beat.type == "scripture" then
-				local problem = Rules.line({ label = "Scripture", ref = beat.ref, text = beat.text })
-				check(where, problem)
-				if not problem then
-					if last and not Verses.before(last, beat.ref) then
-						check(where, beat.ref .. " is out of order")
+				for _, ref in beat.verses or { beat.ref or false } do -- one verse, or a passage
+					local problem = Rules.line({ label = "Scripture", ref = ref, text = beat.text })
+					check(where, problem)
+					if not problem then
+						if last and not Verses.before(last, ref) then
+							check(where, ref .. " is out of order")
+						end
+						last = ref
 					end
-					last = beat.ref
 				end
 			else
 				check(where, Rules.line(beat))

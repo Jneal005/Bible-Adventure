@@ -13,9 +13,35 @@ source = json.loads((ROOT / "content/scripture/kjv/GEN.json").read_text(encoding
 luau = (ROOT / "roblox/src/shared/Scripture/KJV.luau").read_text(encoding="utf-8")
 game = {ref: json.loads('"' + text + '"') for ref, text in re.findall(r'\["(GEN \d+:\d+)"\] = "((?:[^"\\]|\\.)*)"', luau)}
 problems = [f"{ref} differs" for ref, text in game.items() if source.get(ref) != text]
+order = list(source)
+
+
+def expand(ref):
+    """Every verse of "GEN 1:1", "GEN 1:1-5" or "GEN 1:1-2:3"."""
+    m = re.fullmatch(r"(GEN) (\d+):(\d+)(?:-(?:(\d+):)?(\d+))?", ref)
+    if not m:
+        return [ref]
+    first, last = f"GEN {m[2]}:{m[3]}", f"GEN {m[4] or m[2]}:{m[5] or m[3]}"
+    if first not in source or last not in source:
+        return [ref]
+    return order[order.index(first): order.index(last) + 1]
+
+
+def refs_in(node, key=None):
+    if isinstance(node, dict):
+        for k, v in node.items():
+            if k != "omitted":  # left out on purpose, with a reason
+                yield from refs_in(v, k)
+    elif isinstance(node, list):
+        for v in node:
+            yield from refs_in(v, key)
+    elif key in ("ref", "refs", "range"):
+        yield from expand(node)
+
+
 cited = set()
 for path in sorted((ROOT / "content/episodes").glob("ep*.json")):
-    cited |= set(re.findall(r'"(GEN \d+:\d+)"', path.read_text(encoding="utf-8")))
+    cited |= set(refs_in(json.loads(path.read_text(encoding="utf-8"))))
 problems += [f"{ref} is cited but not in the game" for ref in sorted(cited - set(game))]
 if len(game) != len(re.findall(r'\["GEN ', luau)):
     problems.append("some verses could not be read")

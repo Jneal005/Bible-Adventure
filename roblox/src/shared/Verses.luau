@@ -71,8 +71,9 @@ end
 
 -- Checks verse data: real references, no gaps between the first and last verse
 -- of a chapter that is here, and clean text. (The data holds only what the
--- episodes use, so a chapter may begin late.) Returns a list of problems.
-function Verses.problems(texts: { [string]: string }): { string }
+-- episodes use, so a chapter may begin late. "leftOut" names verses left out on
+-- purpose.) Returns a list of problems.
+function Verses.problems(texts: { [string]: string }, leftOut: { [string]: boolean }?): { string }
 	local problems, lowest, highest = {}, {}, {}
 	for ref, text in texts do
 		local at = parse(ref)
@@ -89,7 +90,7 @@ function Verses.problems(texts: { [string]: string }): { string }
 	end
 	for chapter, last in highest do
 		for verse = lowest[chapter], last do
-			if not texts[chapter .. ":" .. verse] then
+			if not texts[chapter .. ":" .. verse] and not (leftOut and leftOut[chapter .. ":" .. verse]) then
 				table.insert(problems, "missing " .. chapter .. ":" .. verse)
 			end
 		end

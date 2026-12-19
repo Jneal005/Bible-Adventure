@@ -13,6 +13,17 @@ local episodes = {
 	require("../src/shared/Episodes/Ep01"),
 	require("../src/shared/Episodes/Ep02"),
 	require("../src/shared/Episodes/Ep03"),
+	require("../src/shared/Episodes/Ep04"),
+	require("../src/shared/Episodes/Ep05"),
+	require("../src/shared/Episodes/Ep06"),
+	require("../src/shared/Episodes/Ep07"),
+	require("../src/shared/Episodes/Ep08"),
+	require("../src/shared/Episodes/Ep09"),
+	require("../src/shared/Episodes/Ep10"),
+	require("../src/shared/Episodes/Ep11"),
+	require("../src/shared/Episodes/Ep12"),
+	require("../src/shared/Episodes/Ep13"),
+	require("../src/shared/Episodes/Ep14"),
 }
 
 local passed, failed = 0, 0
@@ -27,8 +38,17 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
+-- Left out on purpose; each episode's file says why ("omitted" and its notes).
+local LEFT_OUT = { ["GEN 14:13"] = true }
+for verse = 4, 11 do
+	LEFT_OUT["GEN 19:" .. verse] = true
+end
+for verse = 8, 27 do
+	LEFT_OUT["GEN 46:" .. verse] = true
+end
+
 test("the verse data is whole: every verse the episodes cover, no gaps, clean text", function()
-	local problems = Verses.problems(KJV)
+	local problems = Verses.problems(KJV, LEFT_OUT)
 	assert(#problems == 0, table.concat(problems, "; "))
 	local count = {}
 	for ref in KJV do
@@ -37,6 +57,9 @@ test("the verse data is whole: every verse the episodes cover, no gaps, clean te
 	end
 	-- Genesis 1:1-3:24, 4:1-16, 6:5-9:17 and 11:1-9.
 	local want = { 31, 25, 24, 16, nil, 18, 24, 22, 17, nil, 9 }
+	for ref in LEFT_OUT do
+		assert(not KJV[ref], ref .. " is here after all")
+	end
 	for chapter = 1, 11 do
 		assert(count[chapter] == want[chapter], "chapter " .. chapter .. ": " .. tostring(count[chapter]))
 	end
@@ -47,7 +70,7 @@ test("damaged verse data is noticed", function()
 	local function broken(ref, text)
 		local copy = table.clone(KJV)
 		copy[ref] = text
-		return #Verses.problems(copy)
+		return #Verses.problems(copy, LEFT_OUT)
 	end
 	assert(broken("GEN 1:7", nil) == 1, "gap")
 	assert(broken("GEN 1:7", "") == 1, "blank")
@@ -161,6 +184,10 @@ test("a broken episode is refused", function()
 	end
 	local one, two = { type = "scripture", ref = "GEN 1:1" }, { type = "scripture", ref = "GEN 1:2" }
 	assert(#Content.episode(episode({ one, two })) == 0)
+	local passage = { type = "scripture", refs = "GEN 1:1-2", verses = { "GEN 1:1", "GEN 1:2" } }
+	assert(#Content.episode(episode({ passage, { type = "scripture", ref = "GEN 1:3" } })) == 0, "a passage")
+	assert(#Content.episode(episode({ passage, two })) == 1, "a verse read twice")
+	assert(#Content.episode(episode({ { type = "scripture", verses = { "GEN 1:1", "GEN 1:99" } } })) == 1, "no such verse")
 	assert(#Content.episode(episode({ two, one })) == 1, "order")
 	assert(#Content.episode(episode({ { type = "scripture", ref = "GEN 1:1", text = "x" } })) == 1, "typed")
 	assert(#Content.episode(episode({ { type = "action", text = "Walk." } })) == 1, "label")

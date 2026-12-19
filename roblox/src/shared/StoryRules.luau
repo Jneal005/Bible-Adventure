@@ -14,6 +14,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep04") :: any,
 	require("./Episodes/Ep05") :: any,
 	require("./Episodes/Ep06") :: any,
+	require("./Episodes/Ep07") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, reflection = true }
 
@@ -44,15 +45,30 @@ function Rules.scene(episodeId: any, sceneId: any): any
 	return if scenes and type(sceneId) == "string" then scenes[sceneId] else nil
 end
 
+-- The verses of a scripture beat: one, or a passage read one verse at a time.
+function Rules.verses(beat: any): { string }
+	return beat.verses or { beat.ref }
+end
+local function holds(scene: any, ref: string): boolean
+	for _, beat in scene.beats do
+		if beat.type == "scripture" and table.find(Rules.verses(beat), ref) then
+			return true
+		end
+	end
+	return false
+end
+
 function Rules.steps(episode: any): { any }
 	local steps = {}
 	for _, scene in episode.scenes do
 		local staged = Stage.SCENES[episode.id][scene.id]
 		for i, beat in scene.beats do
 			if beat.type == "scripture" then
-				if not (staged.found and table.find(staged.found, beat.ref)) then
-					local speaker = if type(beat.speaker) == "table" then table.concat(beat.speaker, " / ") else beat.speaker
-					table.insert(steps, { kind = "verse", scene = scene.id, title = scene.title, ref = beat.ref, speaker = speaker })
+				local speaker = if type(beat.speaker) == "table" then table.concat(beat.speaker, " / ") else beat.speaker
+				for _, ref in Rules.verses(beat) do
+					if not (staged.found and table.find(staged.found, ref)) then
+						table.insert(steps, { kind = "verse", scene = scene.id, title = scene.title, ref = ref, speaker = speaker })
+					end
 				end
 			else
 				for _, step in staged.beats[i] or {} do
@@ -253,20 +269,12 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 			end
 		end
 		for ref in staged.when or {} do
-			local here = false
-			for _, beat in scene.beats do
-				here = here or beat.ref == ref
-			end
-			if not here then
+			if not holds(scene, ref) then
 				problem(ref .. " has something after it but is not in this scene")
 			end
 		end
 		for _, ref in staged.found or {} do
-			local here = false
-			for _, beat in scene.beats do
-				here = here or beat.ref == ref
-			end
-			if not here then
+			if not holds(scene, ref) then
 				problem(ref .. " is not in this scene")
 			end
 		end

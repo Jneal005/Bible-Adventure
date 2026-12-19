@@ -107,13 +107,38 @@ test("each verse is shown once, in order, or read out in the world", function()
 		for _, scene in episode.scenes do
 			for _, beat in scene.beats do
 				if beat.type == "scripture" then
-					count += 1
-					assert(table.find(shown, beat.ref), beat.ref .. " is missing")
+					for _, ref in Rules.verses(beat) do
+						count += 1
+						assert(table.find(shown, ref), ref .. " is missing")
+					end
 				end
 			end
 		end
 		assert(count == #shown)
 	end
+end)
+
+test("a passage is read one verse at a time, by the same speaker", function()
+	local episode: any = { id = "test", scenes = { { id = "s", title = "T", beats = {
+		{ type = "scripture", refs = "GEN 12:1-3", verses = { "GEN 12:1", "GEN 12:2", "GEN 12:3" }, speaker = "The LORD" },
+		{ type = "action", label = "Gameplay addition", text = "Walk." },
+		{ type = "scripture", ref = "GEN 12:4" },
+	} } } }
+	local staged: any = { beats = { [2] = { { kind = "pause", seconds = 1 } } }, when = { ["GEN 12:2"] = { kind = "cue", cue = "hear" } }, found = {} }
+	Stage.SCENES.test = { s = staged }
+	local said = {}
+	for _, step in Rules.steps(episode) do
+		table.insert(said, (step.ref or step.kind) .. (if step.speaker then "/" .. step.speaker else ""))
+	end
+	local problems = Rules.validate(episode, PLACES, EVENTS)
+	staged.found = { "GEN 12:2" }
+	local fewer = #Rules.steps(episode)
+	staged.when = { ["GEN 12:9"] = {} }
+	local wrong = Rules.validate(episode, PLACES, EVENTS)
+	Stage.SCENES.test = nil
+	assert(table.concat(said, " ") == "GEN 12:1/The LORD GEN 12:2/The LORD GEN 12:3/The LORD pause GEN 12:4 reflection", table.concat(said, " "))
+	assert(#problems == 0 and #wrong == 1, table.concat(problems, "; "))
+	assert(fewer == #said - 1, "one verse of a passage can be read out in the world")
 end)
 
 test("every word the staging adds has a label and quotes no verse", function()

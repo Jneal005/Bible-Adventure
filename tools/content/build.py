@@ -37,7 +37,23 @@ def parse_ref(ref):
     return m.group(1), int(m.group(2)), int(m.group(3))
 
 
+def normalise_range(rng):
+    """Accept 'GEN 1:1-2:3', 'GEN 41:1-7' (same chapter) or a single verse 'GEN 4:1'."""
+    m = re.match(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)-(\d+)$", rng)
+    if m:
+        return f"{m.group(1)} {m.group(2)}:{m.group(3)}-{m.group(2)}:{m.group(4)}"
+    m = REF_RE.match(rng)
+    if m:
+        return f"{rng}-{m.group(2)}:{m.group(3)}"
+    return rng
+
+
+def ranges_of(value):
+    return value if isinstance(value, list) else [value]
+
+
 def verses_in_range(rng, verses):
+    rng = normalise_range(rng)
     m = RANGE_RE.match(rng)
     if not m:
         raise ValueError(f"bad range {rng!r}")
@@ -70,24 +86,40 @@ def validate(episode, verses, errors):
                 errors.append(f"{where}: unknown beat type {t!r}")
                 continue
             if t == "scripture":
-                ref = beat.get("ref", "")
-                if ref not in verses:
-                    errors.append(f"{where}: ref {ref!r} not in scripture data")
                 if "text" in beat:
                     errors.append(f"{where}: scripture beats must not carry text (words come from the data)")
-                seen.append(ref)
+                if ("ref" in beat) == ("refs" in beat):
+                    errors.append(f"{where}: give exactly one of ref (one verse) or refs (a range)")
+                    continue
+                if "ref" in beat:
+                    ref = beat["ref"]
+                    if ref not in verses:
+                        errors.append(f"{where}: ref {ref!r} not in scripture data")
+                    seen.append(ref)
+                else:
+                    try:
+                        keys = verses_in_range(beat["refs"], verses)
+                    except ValueError as e:
+                        errors.append(f"{where}: {e}")
+                        continue
+                    if not keys:
+                        errors.append(f"{where}: range {beat['refs']!r} matches no verses")
+                    seen.extend(keys)
             else:
                 if beat.get("label") not in LABELS - {"Scripture"}:
                     errors.append(f"{where}: needs a non-scripture label, got {beat.get('label')!r}")
                 if not beat.get("text"):
                     errors.append(f"{where}: missing text")
-    expected = verses_in_range(episode["range"], verses)
+    expected = [k for r in ranges_of(episode["range"]) for k in verses_in_range(r, verses)]
+    for item in episode.get("omitted", []):
+        if not item.get("refs") or not item.get("reason"):
+            errors.append(f"{name}: each omitted entry needs refs and a reason")
     if seen != expected:
         missing = [k for k in expected if k not in seen]
         extra = [k for k in seen if k not in expected]
         dupes = sorted({k for k in seen if seen.count(k) > 1})
         errors.append(
-            f"{name}: verses must cover {episode['range']} once each, in order."
+            f"{name}: verses must cover {ranges_of(episode['range'])} once each, in order."
             f" missing={missing} extra={extra} duplicated={dupes}"
             + (" order differs" if not (missing or extra or dupes) else "")
         )
@@ -97,6 +129,20 @@ def validate(episode, verses, errors):
     for ref in refl.get("refs", []):
         if ref not in verses:
             errors.append(f"{name}: reflection ref {ref!r} not in scripture data")
+
+
+def beat_verses(beat, verses):
+    return [beat["ref"]] if "ref" in beat else verses_in_range(beat["refs"], verses)
+
+
+def expand_for_roblox(ep, verses):
+    """Copy of the episode where every range beat also lists its verse keys, so the game can step through them."""
+    ep = json.loads(json.dumps(ep))
+    for scene in ep["scenes"]:
+        for beat in scene["beats"]:
+            if beat["type"] == "scripture" and "refs" in beat:
+                beat["verses"] = verses_in_range(beat["refs"], verses)
+    return ep
 
 
 def luau_str(s):
@@ -150,7 +196,9 @@ def speaker_text(sp):
 
 def gen_markdown(episodes, verses, data):
     first, last = episodes[0], episodes[-1]
-    span = f"{first['range'].split('-')[0]}-{last['range'].split('-')[1]}".replace("GEN ", "Genesis ")
+    lo = normalise_range(ranges_of(first["range"])[0]).split("-")[0]
+    hi = normalise_range(ranges_of(last["range"])[-1]).split("-")[1]
+    span = f"{lo}-{hi}".replace("GEN ", "Genesis ")
     out = [
         f"# Episodes {first['episode']}–{last['episode']} script, {span} (DRAFT for J's review)",
         "",
@@ -165,7 +213,10 @@ def gen_markdown(episodes, verses, data):
         "",
     ]
     for ep in episodes:
-        out += [f"## Episode {ep['episode']}: {ep['title']}", "", f"Covers {ep['range'].replace('GEN', 'Genesis')}. Status: {ep['status']}.", ""]
+        covers = "; ".join(ranges_of(ep["range"])).replace("GEN", "Genesis")
+        out += [f"## Episode {ep['episode']}: {ep['title']}", "", f"Covers {covers}. Status: {ep['status']}.", ""]
+        for item in ep.get("omitted", []):
+            out += [f"**Left out on purpose** **GUESS**: {item['refs'].replace('GEN', 'Genesis')}. {item['reason']}", ""]
         for field, heading in (("playerRole", "Player's role"), ("howGodIsShown", "How God is shown")):
             item = ep[field]
             guess = " **GUESS**" if item.get("guess") else ""
@@ -176,7 +227,8 @@ def gen_markdown(episodes, verses, data):
                 if beat["type"] == "scripture":
                     sp = speaker_text(beat.get("speaker"))
                     who = f" — speaking: {sp}" if sp else ""
-                    out += [f"> {verses[beat['ref']]}", f"> — *{human_ref(beat['ref'])}*{who}", ""]
+                    for k in beat_verses(beat, verses):
+                        out += [f"> {verses[k]}", f"> — *{human_ref(k)}*{who}", ""]
                 else:
                     out += [f"- **{beat['type'].capitalize()}** (*{beat['label']}*): {beat['text']}", ""]
         refl = ep["reflection"]
@@ -194,7 +246,7 @@ def main():
     errors = []
     for ep in episodes:
         validate(ep, verses, errors)
-    used = {b["ref"] for ep in episodes for s in ep["scenes"] for b in s["beats"] if b["type"] == "scripture"}
+    used = {k for ep in episodes for s in ep["scenes"] for b in s["beats"] if b["type"] == "scripture" for k in beat_verses(b, verses)}
     for ep in episodes:
         if not ep.get("scriptDoc"):
             errors.append(f"{ep.get('id')}: missing scriptDoc (which readable script it belongs in)")
@@ -213,7 +265,7 @@ def main():
     for name, group in docs.items():
         outputs[OUT_MD_DIR / name] = gen_markdown(group, verses, data)
     for p, ep in zip(EPISODES, episodes):
-        outputs[OUT_LUAU_EPISODES / f"Ep{ep['episode']:02d}.luau"] = gen_episode_luau(ep, f"content/episodes/{p.name}")
+        outputs[OUT_LUAU_EPISODES / f"Ep{ep['episode']:02d}.luau"] = gen_episode_luau(expand_for_roblox(ep, verses), f"content/episodes/{p.name}")
 
     stale = []
     for path, text in outputs.items():
@@ -226,7 +278,7 @@ def main():
     if stale:
         print("Generated files are out of date; run python3 tools/content/build.py:", *stale, sep="\n  ")
         return 1
-    n = sum(1 for ep in episodes for s in ep["scenes"] for b in s["beats"])
+    n = sum(1 for ep in episodes for sc in ep["scenes"] for b in sc["beats"])
     print(f"Content check passed: {len(episodes)} episodes, {n} beats, {len(used)} verses used, every range covered, all labelled.")
     if not check_only:
         print("Wrote", len(outputs), "generated files.")

@@ -8,13 +8,21 @@ local episodes = {
 	require("../src/shared/Episodes/Ep04"),
 	require("../src/shared/Episodes/Ep05"),
 	require("../src/shared/Episodes/Ep06"),
+	require("../src/shared/Episodes/Ep07"),
+	require("../src/shared/Episodes/Ep08"),
+	require("../src/shared/Episodes/Ep09"),
+	require("../src/shared/Episodes/Ep10"),
+	require("../src/shared/Episodes/Ep11"),
+	require("../src/shared/Episodes/Ep12"),
+	require("../src/shared/Episodes/Ep13"),
+	require("../src/shared/Episodes/Ep14"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 186, "expected the 186 verses episodes 1-6 use, got " .. count)
+assert(count == 903, "expected the 903 verses episodes 1-14 use, got " .. count)
 assert(KJV["GEN 1:1"] == "In the beginning God created the heaven and the earth.", "GEN 1:1 text")
 assert(KJV["GEN 11:3"] == "And they said one to another, Go to, let us make brick, and burn them throughly. And they had brick for stone, and slime had they for morter.", "GEN 11:3 keeps the KJV spelling throughly")
 assert(KJV["GEN 3:9"] == "And the LORD God called unto Adam, and said unto him, Where art thou?", "GEN 3:9 text")
@@ -25,9 +33,13 @@ for _, ep in episodes do
 	for _, scene in ep.scenes do
 		for _, beat in scene.beats do
 			if beat.type == "scripture" then
-				assert(KJV[beat.ref], ep.id .. ": unknown ref " .. tostring(beat.ref))
 				assert(beat.text == nil, ep.id .. ": scripture beat carries its own text")
-				used[beat.ref] = true
+				local keys = if beat.ref then { beat.ref } else beat.verses
+				assert(keys and #keys > 0, ep.id .. ": scripture beat with no verses")
+				for _, key in keys do
+					assert(KJV[key], ep.id .. ": unknown ref " .. tostring(key))
+					used[key] = true
+				end
 			else
 				assert(beat.label, ep.id .. "/" .. scene.id .. ": beat without a label")
 			end

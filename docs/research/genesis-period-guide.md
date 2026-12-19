@@ -78,7 +78,9 @@ For artists and builders of "Bible: The Game". It covers what the world of the G
 ### Homes
 - **Tents** for Abraham, Isaac and Jacob: "pitched his tent" (Gen 12:8), "sat in the tent door" (Gen 18:1). Model them on the traditional **black goat-hair tent** of the region: woven black strips of goat or sheep hair sewn together for the roof, held up by rows of thin poles and long guy ropes; side walls are hanging curtains that roll up; a woven curtain splits the guest side from the family side. Pegs and cords appear in the text (Judges 4:21; Isaiah 54:2). (Penn Museum, *Expedition* 1968.) *Note:* this tent form is documented from later times and is used here as the closest model.
 - **Ur of the Chaldees** (Gen 11:31, episode 7): a large walled city of **mud-brick houses** built around open courtyards, with narrow lanes, shops, ovens, family burial vaults under or beside the house, and clay tablets. A recently excavated Old Babylonian house had 16 rooms on the ground floor, a pantry and large ovens (LMU Munich, 2024; Woolley's excavations at Ur, Penn Museum).
-- **Egypt** (episodes 13-14): stone temples, painted walls, mud-brick houses and granaries; dress and buildings can draw on Middle Kingdom tomb paintings.
+- **Egypt** (episodes 13-14): stone temples, painted walls, mud-brick houses and granaries; dress and buildings can draw on Middle Kingdom tomb paintings and models.
+- **Granaries** (episode 14): the model granary from the tomb of Meketre (about 1981-1975 BC) shows a walled yard with storage rooms, men carrying sacks, men measuring grain, and scribes recording it on papyrus and wooden writing boards (Met Museum 20.3.11). Use this as the model for Joseph's storehouses and the clerk's job.
+- **Chariot** (Gen 41:43; 46:29): the text says Joseph rode in Pharaoh's "second chariot". Show a light two-wheeled chariot, as the text says. Historians date the spread of chariots in Egypt differently; the game follows the text and takes no side.
 
 ### Clothing
 - Best single picture source: the **"Procession of the Aamu"** in the tomb of Khnumhotep II at Beni Hasan, Egypt (about 1890 BC). It shows a group of people from western Asia arriving in Egypt: men with beards and thick hair, men and women in **brightly coloured patterned wool garments**, some with sandals or boots, carrying bows, spears and throw-sticks, with donkeys carrying children and goods, and one man playing a lyre. (Met Museum facsimiles 33.8.17 and related; Madain Project.) Great match for the art style: bold colours and patterns.
@@ -113,6 +115,7 @@ For artists and builders of "Bible: The Game". It covers what the world of the G
 - Joshua J. Mark, "Ziggurat", World History Encyclopedia (2026): https://www.worldhistory.org/ziggurat
 - British Museum 1825,0503.26, stamped brick of Nebuchadnezzar II, on Google Arts and Culture: https://artsandculture.google.com/asset/a-building-block-from-babel/_gFkFrguFowmiQ
 - Wikipedia, "Cubit" (summary of known cubit lengths): https://en.wikipedia.org/wiki/Cubit
+- Metropolitan Museum of Art, *Model of a Granary with Scribes*, tomb of Meketre, 20.3.11: https://www.metmuseum.org/art/collection/search/545281
 - General background for later episodes (not yet checked page by page): Philip J. King and Lawrence E. Stager, *Life in Biblical Israel* (2001); Oded Borowski, *Daily Life in Biblical Times* (2003).
 
 *Not yet verified page by page:* the plant and animal lists in Part 1 come from general knowledge of the region's native species and the two plant books above. They are good enough for concept art; a closer check is planned before final art.
