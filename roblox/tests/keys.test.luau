@@ -48,6 +48,24 @@ test("help and labels have words for every device", function()
 	assert(Keys.label("use", "Go on", "touch") == "Go on")
 	assert(Keys.words("{Journal} now.", "touch") == "Tap Journal now.")
 end)
+test("a PlayStation names its buttons its own way", function()
+	Keys.sony = true
+	local go, run = Keys.label("use", "Go on", "pad"), Keys.help("pad")[2][2]
+	local note, look = Keys.words("{Journal} now.", "pad"), Keys.label("look", "Look", "pad")
+	Keys.sony = false
+	assert(go == "Square   Go on", go)
+	assert(run == "Hold L2", run)
+	assert(note == "Press Triangle now.", note)
+	assert(look == "D-pad left   Look", look)
+end)
+test("the last answer in every talk takes leave, so B can choose it", function()
+	for name, talk in Dialogues :: any do
+		for id, node in talk.nodes do
+			local last = node.choices[#node.choices]
+			assert(last.next == nil and last.gives == nil and last.takes == nil, name .. " " .. id)
+		end
+	end
+end)
 test("every {word} in the story and in talks is known", function()
 	local function look(thing: any, where: string)
 		if type(thing) == "string" then

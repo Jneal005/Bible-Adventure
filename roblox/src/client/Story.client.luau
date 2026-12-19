@@ -88,6 +88,7 @@ gui.ResetOnSpawn = false
 gui.DisplayOrder = 12
 gui.Parent = playerGui
 local window = Ui.bottomPanel(gui)
+Ui.safe(gui)
 window.Name = "Window";
 (window:FindFirstChildOfClass("UISizeConstraint") :: UISizeConstraint).MaxSize = Vector2.new(680, math.huge)
 local heading = Ui.text(window, 1, 16, true, "red")
@@ -110,12 +111,12 @@ local function addButton(n: number, text: string, alone: boolean)
 	button.TextWrapped = true
 	button.TextXAlignment = Enum.TextXAlignment.Left
 	button.TextColor3 = Ui.color("outline")
+	Ui.style(button, 8)
 	if alone then
 		Device.name(button, "use", text)
 	else
 		button.Text = text
 	end
-	Ui.style(button, 8)
 	button.Activated:Connect(function()
 		if answer and os.clock() - openedAt >= MOMENT then
 			answer(n)
@@ -398,6 +399,7 @@ end
 
 -- Naming: each animal comes, waits for its name, and goes to its mate.
 local waiting: thread? = nil
+local TYPED = 20 -- the button under the line to type on
 local function askName(i: number, refused: boolean)
 	local creature = Naming.CREATURES[i]
 	local buttons = {}
@@ -431,8 +433,16 @@ local function askName(i: number, refused: boolean)
 		end
 	end)
 	open("What will you call it?", if refused then "That name cannot be used. Please choose another." else "", nil, buttons, function(n)
-		give(creature.names[n])
+		local name = if n == TYPED then Naming.clean(box.Text) else creature.names[n]
+		if name then
+			give(name)
+		else
+			box.PlaceholderText = "First type a name here"
+		end
 	end, box)
+	if box.Parent and Device.kind() ~= "keys" then -- a screen keyboard may have no Enter
+		addButton(TYPED, "Use the name I typed", false)
+	end
 end
 
 local function nextAnimal(i: number)

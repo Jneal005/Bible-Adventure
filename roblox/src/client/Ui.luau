@@ -1,6 +1,9 @@
 --!strict
 -- Small helpers so every panel shares one look: cloth, brown edge, flat colour.
 
+local GuiService = game:GetService("GuiService")
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 local TextService = game:GetService("TextService")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local TweenService = game:GetService("TweenService")
@@ -14,10 +17,38 @@ function Ui.color(key: string): Color3
 	return Color3.fromRGB(r, g, b)
 end
 
+-- A television, seen from a sofa: everything is bigger, and nothing important is
+-- near the edge, which some televisions cut off.
+local EDGE = 0.05
+function Ui.tv(): boolean
+	if RunService:IsStudio() and Players.LocalPlayer:GetAttribute("PretendTV") then
+		return true
+	end
+	return GuiService:IsTenFootInterface()
+end
+function Ui.grow(): number
+	local tall = workspace.CurrentCamera.ViewportSize.Y
+	return if Ui.tv() then math.clamp(tall / 720, 1, 3) else math.clamp(tall / 1200, 1, 2)
+end
+function Ui.size(size: number): number
+	return if Ui.tv() then math.max(size, 16) else size
+end
+function Ui.safe(gui: ScreenGui)
+	if Ui.tv() then
+		local inside = Instance.new("UIPadding")
+		inside.PaddingTop, inside.PaddingBottom = UDim.new(EDGE * 0.5, 0), UDim.new(EDGE, 0) -- Roblox keeps a strip free at the top
+		inside.PaddingLeft, inside.PaddingRight = UDim.new(EDGE, 0), UDim.new(EDGE, 0)
+		inside.Parent = gui
+	end
+end
+
 -- Rounded, outlined look for any frame or button.
 function Ui.style(target: GuiObject, padding: number)
 	target.BackgroundColor3 = Ui.color("cloth")
 	target.BackgroundTransparency = 0.05
+	if Ui.tv() and target:IsA("GuiButton") then
+		target.AutoButtonColor = false -- the chosen one has a thick edge instead of turning grey
+	end
 	local corner = Instance.new("UICorner")
 	corner.CornerRadius = UDim.new(0, 10)
 	corner.Parent = target
@@ -78,14 +109,16 @@ function Ui.fade(target: GuiObject, show: boolean, seconds: number?, after: (() 
 	end)
 end
 
--- Shrinks a corner panel on small windows so it does not cover the world.
-function Ui.fit(target: GuiObject)
+-- Shrinks a corner panel on small windows so it does not cover the world, and
+-- makes it bigger on a television. "whole": never smaller than drawn.
+function Ui.fit(target: GuiObject, whole: boolean?)
 	local scale = Instance.new("UIScale")
 	scale.Parent = target
 	local camera = workspace.CurrentCamera
 	local function update()
 		local view = camera.ViewportSize
-		scale.Scale = math.clamp(math.min(view.X / 900, view.Y / 600), if UserInputService.TouchEnabled then 0.8 else 0.6, 1) -- a finger needs room
+		local small = math.clamp(math.min(view.X / 900, view.Y / 600), if UserInputService.TouchEnabled then 0.8 else 0.6, 1) -- a finger needs room
+		scale.Scale = if small < 1 and not whole then small else Ui.grow()
 	end
 	camera:GetPropertyChangedSignal("ViewportSize"):Connect(update)
 	update()
@@ -108,19 +141,35 @@ function Ui.bottomPanel(parent: Instance): Frame
 	list.SortOrder = Enum.SortOrder.LayoutOrder
 	list.Parent = panel
 	panel.Parent = parent
+	Ui.fit(panel, true)
 	return panel
 end
 
 -- Keeps a label or button at least as tall as its words. Roblox's own automatic
 -- size now and then stays a line short, and a verse must never be cut off.
+local function scaleOf(thing: Instance): number
+	local scale = 1
+	local at: Instance? = thing
+	while at and not at:IsA("PlayerGui") do
+		local one = at:FindFirstChildOfClass("UIScale")
+		scale *= if one then one.Scale else 1
+		at = at.Parent
+	end
+	return math.max(scale, 0.1)
+end
 function Ui.whole(label: TextLabel | TextButton)
 	local function measure()
 		local pad = label:FindFirstChildOfClass("UIPadding")
 		local across = if pad then pad.PaddingLeft.Offset + pad.PaddingRight.Offset else 0
 		local down = if pad then pad.PaddingTop.Offset + pad.PaddingBottom.Offset else 0
-		local wide = label.AbsoluteSize.X - across
+		-- Measured at the size it is drawn, as letters don't grow evenly.
+		local scale = scaleOf(label)
+		local wide = label.AbsoluteSize.X - across * scale
 		if wide > 20 then
-			local tall = if label.Text == "" then 0 else TextService:GetTextSize(label.Text, label.TextSize, label.Font, Vector2.new(wide, 5000)).Y + down
+			local room = Vector2.new(math.ceil(wide) + 1, 5000)
+			local tall = if label.Text == ""
+				then 0
+				else math.ceil(TextService:GetTextSize(label.Text, math.round(label.TextSize * scale), label.Font, room).Y / scale) + down
 			label.Size = UDim2.new(label.Size.X, UDim.new(0, tall))
 		end
 	end
@@ -135,9 +184,10 @@ function Ui.text(parent: Instance, order: number, size: number, bold: boolean, k
 	label.Size = UDim2.new(1, 0, 0, 0)
 	label.AutomaticSize = Enum.AutomaticSize.Y
 	label.Font = if bold then Enum.Font.GothamBold else Enum.Font.GothamMedium
-	label.TextSize = size
+	label.TextSize = Ui.size(size)
 	label.TextWrapped = true
 	label.TextXAlignment = Enum.TextXAlignment.Left
+	label.TextYAlignment = Enum.TextYAlignment.Top
 	label.TextColor3 = Ui.color(key)
 	label.LayoutOrder = order
 	label.Text = ""

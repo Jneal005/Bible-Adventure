@@ -19,6 +19,13 @@ gui.Name = "Hud"
 gui.ResetOnSpawn = false
 gui.Parent = playerGui
 
+Ui.safe(gui)
+-- Signs stand over things in the world, so they have the whole screen.
+local signs = Instance.new("ScreenGui")
+signs.Name = "Signs"
+signs.ResetOnSpawn = false
+signs.Parent = playerGui
+
 local message = Ui.bottomPanel(gui)
 message.Name = "Message"
 local heading = Ui.text(message, 1, 16, true, "red")
@@ -65,14 +72,45 @@ ProximityPromptService.PromptShown:Connect(function(prompt, inputType)
 	button.Size = UDim2.fromOffset(0, 36)
 	button.AutomaticSize = Enum.AutomaticSize.X
 	button.Font = Enum.Font.GothamBold
-	button.TextSize = 16
+	button.TextSize = Ui.size(16)
 	button.TextColor3 = Ui.color("outline")
 	local key = if inputType == Enum.ProximityPromptInputType.Keyboard
 		then "E"
 		elseif inputType == Enum.ProximityPromptInputType.Gamepad then "X"
 		else "Tap"
-	button.Text = key .. "   " .. prompt.ActionText
+	local long = prompt.HoldDuration > 0
 	Ui.style(button, 6)
+	Ui.fit(button, true)
+	if Device.picture(button, "use") then
+		button.Text = (if long then "Hold:  " else "") .. prompt.ActionText
+	else
+		button.Text = (if long and key ~= "Tap" then "Hold " .. key elseif long then "Hold" else key) .. "   " .. prompt.ActionText
+	end
+	if long then -- a line along the foot fills while the button is held
+		local fill = Instance.new("Frame")
+		fill.Name = "Fill"
+		fill.AnchorPoint = Vector2.new(0, 1)
+		fill.Position = UDim2.new(0, 0, 1, 4)
+		fill.Size = UDim2.new(0, 0, 0, 4)
+		fill.BorderSizePixel = 0
+		fill.BackgroundColor3 = Ui.color("leaf")
+		fill.Parent = button
+		local going: Tween? = nil
+		local began = prompt.PromptButtonHoldBegan:Connect(function()
+			going = TweenService:Create(fill, TweenInfo.new(prompt.HoldDuration, Enum.EasingStyle.Linear), { Size = UDim2.new(1, 0, 0, 4) })
+			going:Play()
+		end)
+		local ended = prompt.PromptButtonHoldEnded:Connect(function()
+			if going then
+				going:Cancel()
+			end
+			fill.Size = UDim2.new(0, 0, 0, 4)
+		end)
+		button.Destroying:Once(function()
+			began:Disconnect()
+			ended:Disconnect()
+		end)
+	end
 	button.InputBegan:Connect(function(input)
 		if input.UserInputType == Enum.UserInputType.Touch or input.UserInputType == Enum.UserInputType.MouseButton1 then
 			prompt:InputHoldBegin()
@@ -98,10 +136,12 @@ ProximityPromptService.PromptShown:Connect(function(prompt, inputType)
 		local point = camera:WorldToScreenPoint(target)
 		holder.Visible = point.Z > 0
 		-- Keep it on the screen even when the thing's top is above the view.
-		holder.Position = UDim2.fromOffset(point.X, math.max(point.Y, 50))
+		local edge = if Ui.tv() then camera.ViewportSize.X * 0.05 else 0
+		local half = button.AbsoluteSize.X / 2 + edge
+		holder.Position = UDim2.fromOffset(if edge > 0 then math.clamp(point.X, half, math.max(half, camera.ViewportSize.X - half)) else point.X, math.max(point.Y, 50 * Ui.grow() + edge / 2))
 	end
 	place()
-	holder.Parent = gui
+	holder.Parent = signs
 	Ui.fade(button, true, 0.2)
 	TweenService:Create(button, TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.Out), { Position = UDim2.fromOffset(0, 0) }):Play()
 	local moving = RunService.RenderStepped:Connect(place)

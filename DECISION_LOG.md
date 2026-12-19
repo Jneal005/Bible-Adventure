@@ -164,3 +164,8 @@
 | 2026-12-19 | Episode 14: added lines about Jacob's burial cite GEN 49:33 and 50:13, because the script goes from 47:12 to 50:15 | The player needs to know the years have passed |
 | 2026-12-19 | Episode 14: story people stand on floors by a list of floors in each land | Their feet were sinking 13-19 cm into stone floors |
 | 2026-12-19 | Episode 14: while a verse is open in first person, the story may still turn the view | The held view was cancelling every planned look |
+| 2026-12-19 | Make everything work on Xbox, before episode 8 | J: "Could you make it o everything is compatible so I can pla it on xbox and if you have to pause what you're doing" |
+| 2026-12-19 | TV layout: sizes follow the screen's height, small words are at least 16, and a 5% edge is kept clear | Roblox asks for TV-safe edges but gives no number; 5% is a common choice |
+| 2026-12-19 | The chosen button is marked blue-green, not red | In the character maker red already marks what is picked |
+| 2026-12-19 | The update for players holds Genesis 1-3 only, made by `tools/release.py` | J has not yet reviewed episodes 4-14 |
+| 2026-12-19 | The update was put in J's open Studio place, not published | J asked to play it on Xbox, and a second Studio would not start here ("Studio is unable to connect"). The place held exactly commit 633c998, so it can be put back |

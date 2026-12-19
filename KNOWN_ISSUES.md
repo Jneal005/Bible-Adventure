@@ -12,7 +12,9 @@
 | Placeholder art (simple shapes) | Not the final look | Phase 3 |
 | In the garden you see through your own eyes, which locks the mouse. Opening the journal there should free it. The game reports it free, but Windows kept the pointer pinned for Claude's simulated mouse | Close and the note boxes may not be clickable there. J (the key) still closes the journal | J to try it with a real mouse |
 | The dust was not caught in a still picture. Walking and running look right on screen | The dust may need softening | Look again while someone else runs |
-| Gamepad and touch work in Studio's simulator only | Never tried on a real phone, tablet or gamepad | J or a friend to try once phones are allowed |
+| Gamepad and touch work in Studio's simulator only | Never tried on a real Xbox, phone, tablet or gamepad | J to try on Xbox after publishing; phones once they are allowed |
+| Xbox: typing with the console's own on-screen keyboard is untested (Studio has none) | Notes or a typed animal name could misbehave | J to try one note and one name; ready names always work |
+| A newly opened Studio on J's PC could not connect ("Studio is unable to connect"); the one already open works. AVG checks secure connections, and Studio refused its certificate | Closing Studio may make it hard to open again | Publish before closing it. Antivirus settings are J's to decide |
 | Camera can clip into large trees' leaves | Minor visual | Revisit with real models in Phase 3 |
 | In Studio on J's PC the garden runs at about 37 fps and the ark valley with all the animals at 39 (was 29 for both); an empty sky gives 59 | Below 60 fps there | Measure the published game by itself |
 | The river sounds load but have not been listened to | Volume may need changing | Listen |

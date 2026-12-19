@@ -10,6 +10,7 @@ local StarterPlayer = game:GetService("StarterPlayer")
 local UserInputService = game:GetService("UserInputService")
 
 local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
+local Palette = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Palette"))
 local player = Players.LocalPlayer
 
 local Device = {}
@@ -40,10 +41,54 @@ end
 UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(tell)
 player:GetAttributeChangedSignal("Pretend"):Connect(tell)
 
+-- A PlayStation names its buttons differently.
+pcall(function()
+	Keys.sony = UserInputService:GetStringForKeyCode(Enum.KeyCode.ButtonX) == "ButtonSquare"
+end)
+
+-- On a gamepad a button shows the picture of what to press, as that controller
+-- has it, in the space left of its words.
+local PICTURE = 26
+function Device.picture(button: TextLabel | TextButton, action: string?): boolean
+	local old = button:FindFirstChild("Picture")
+	local inside = button:FindFirstChildOfClass("UIPadding")
+	if old and inside then
+		old:Destroy()
+		inside.PaddingLeft -= UDim.new(0, PICTURE + 8)
+	end
+	local key = action and (Keys.ACTIONS[action] or Keys.WITNESS[action])
+	if not key or not inside or Device.kind() ~= "pad" then
+		return false
+	end
+	local ok, image = pcall(function()
+		return UserInputService:GetImageForKeyCode((Enum.KeyCode :: any)[key.pad])
+	end)
+	if not ok or image == "" then
+		return false
+	end
+	inside.PaddingLeft += UDim.new(0, PICTURE + 8)
+	local picture = Instance.new("ImageLabel")
+	picture.Name = "Picture"
+	picture.BackgroundColor3 = Color3.fromRGB(Palette.rgb("outline")) -- the pictures are white
+	local round = Instance.new("UICorner")
+	round.CornerRadius = UDim.new(0, 8)
+	round.Parent = picture
+	picture.AnchorPoint = Vector2.new(0, 0.5)
+	picture.Position = UDim2.new(0, -PICTURE - 8, 0.5, 0)
+	picture.Size = UDim2.fromOffset(PICTURE, PICTURE)
+	picture.Image = image
+	picture.ImageTransparency = button.TextTransparency
+	button:GetPropertyChangedSignal("TextTransparency"):Connect(function() -- fades with the words
+		picture.ImageTransparency = button.TextTransparency
+	end)
+	picture.Parent = button
+	return true
+end
+
 -- Keeps a button's words right for the device, until it is destroyed.
 function Device.name(button: TextLabel | TextButton, action: string, words: string)
 	local function write()
-		button.Text = Keys.label(action, words, Device.kind())
+		button.Text = if Device.picture(button, action) then words else Keys.label(action, words, Device.kind())
 	end
 	write()
 	local a = UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(write)
@@ -147,12 +192,65 @@ function Device.stick(code: Enum.KeyCode): Vector2
 end
 
 -- With a gamepad one button is always chosen while a window is open; A presses
--- it, and the sticks move to the others.
+-- it, and the sticks and the D-pad move to the others. The choice never leaves
+-- the window and is never lost, even when a controller is picked up midway.
+local home: GuiObject? = nil -- where the choice returns to
+local function windowOf(thing: Instance): Instance
+	local at = thing
+	while at.Parent and not at.Parent:IsA("ScreenGui") do
+		at = at.Parent
+	end
+	return at
+end
 function Device.focus(button: GuiObject?)
+	home = button
 	if button == nil then
 		GuiService.SelectedObject = nil
 	elseif Device.kind() == "pad" then
 		GuiService.SelectedObject = button
+	end
+end
+RunService.Heartbeat:Connect(function()
+	if not home or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() then
+		return
+	end
+	local at = GuiService.SelectedObject
+	if not home.Parent then
+		home = nil
+	elseif Device.kind() ~= "pad" then
+		if at then
+			GuiService.SelectedObject = nil
+		end
+	elseif not at or not at:IsDescendantOf(windowOf(home)) then
+		GuiService.SelectedObject = home
+	end
+end)
+
+-- A thick edge round the chosen button, easy to see from across a room.
+local edge = Instance.new("Frame")
+edge.Name = "Chosen"
+edge.BackgroundTransparency = 1
+edge.Position = UDim2.fromOffset(-5, -5)
+edge.Size = UDim2.new(1, 10, 1, 10)
+local round = Instance.new("UICorner")
+round.CornerRadius = UDim.new(0, 12)
+round.Parent = edge
+local line = Instance.new("UIStroke")
+line.Thickness = 5
+line.Color = Color3.fromRGB(Palette.rgb("turquoise")) -- red already marks what is picked
+line.Parent = edge;
+(player:WaitForChild("PlayerGui") :: PlayerGui).SelectionImageObject = edge
+
+-- A light touch in the hands, for something finished.
+function Device.buzz()
+	if Device.kind() == "pad" then
+		pcall(function()
+			local touch = Instance.new("HapticEffect")
+			touch.Type = Enum.HapticEffectType.UINotification
+			touch.Parent = workspace
+			touch:Play()
+			task.delay(1, touch.Destroy, touch)
+		end)
 	end
 end
 

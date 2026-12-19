@@ -62,6 +62,16 @@ if player.Character then
 	task.spawn(onSpawn, player.Character)
 end
 
+-- Nobody types on a console, so its chat window only covers the world.
+if Ui.tv() then
+	pcall(function()
+		local chat = game:GetService("TextChatService")
+		for _, name in { "ChatWindowConfiguration", "ChatInputBarConfiguration" } do
+			(chat:WaitForChild(name, 10) :: any).Enabled = false
+		end
+	end)
+end
+
 -- Help panel
 local HELP_SECONDS = 15 -- then it folds away by itself
 
@@ -76,6 +86,7 @@ panel.AutomaticSize = Enum.AutomaticSize.Y
 panel.BackgroundColor3 = color("cloth")
 panel.BackgroundTransparency = 0.1
 panel.Parent = gui
+Ui.safe(gui)
 local corner = Instance.new("UICorner")
 corner.CornerRadius = UDim.new(0, 10)
 corner.Parent = panel
@@ -95,7 +106,7 @@ local title = Instance.new("TextLabel")
 title.BackgroundTransparency = 1
 title.Size = UDim2.new(1, 0, 0, 24)
 title.Font = Enum.Font.GothamBold
-title.TextSize = 18
+title.TextSize = Ui.size(18)
 title.TextXAlignment = Enum.TextXAlignment.Left
 title.TextColor3 = color("red")
 title.Text = "Bible: The Game"
@@ -107,7 +118,7 @@ for i in Keys.HELP do
 	label.BackgroundTransparency = 1
 	label.Size = UDim2.new(1, 0, 0, 20)
 	label.Font = Enum.Font.GothamMedium
-	label.TextSize = 15
+	label.TextSize = Ui.size(15)
 	label.TextXAlignment = Enum.TextXAlignment.Left
 	label.TextColor3 = color("outline")
 	label.Parent = panel
@@ -121,11 +132,11 @@ hint.Name = "Hint"
 hint.Position = panel.Position
 hint.AutomaticSize = Enum.AutomaticSize.XY
 hint.Font = Enum.Font.GothamMedium
-hint.TextSize = 15
+hint.TextSize = Ui.size(15)
 hint.TextColor3 = color("outline")
-Device.name(hint, "help", "Help")
 hint.Visible = false
 Ui.style(hint, 6)
+Device.name(hint, "help", "Help")
 Ui.fit(hint)
 hint.Parent = gui
 

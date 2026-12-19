@@ -11,3 +11,6 @@ playwright-report/
 *.rbxl.lock
 *.rbxlx.lock
 playtest-screenshots/
+
+# Made by tools/release.py
+roblox/release/

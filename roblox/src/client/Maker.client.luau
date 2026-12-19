@@ -26,13 +26,14 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "Maker"
 gui.ResetOnSpawn = false
 gui.DisplayOrder = 5
+Ui.safe(gui)
 
 local function button(parent: Instance, text: string, width: number, height: number): TextButton
 	local made = Instance.new("TextButton")
 	made.Size = UDim2.fromOffset(width, height)
 	made.AutoButtonColor = true
 	made.Font = Enum.Font.GothamBold
-	made.TextSize = 16
+	made.TextSize = Ui.size(16)
 	made.TextColor3 = Ui.color("outline")
 	made.Text = text
 	made.BackgroundColor3 = Ui.color("cloth")
@@ -49,7 +50,6 @@ local function button(parent: Instance, text: string, width: number, height: num
 end
 
 local reopen = button(gui, "", 0, 32)
-Device.name(reopen, "look", "Change your look")
 reopen.Name = "Reopen"
 reopen.AutomaticSize = Enum.AutomaticSize.X
 Device.watch(function(kind)
@@ -57,11 +57,12 @@ Device.watch(function(kind)
 	reopen.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
 	reopen.Position = if touch then UDim2.new(0, 16, 0, 92) else UDim2.new(0, 16, 1, -16)
 end)
-reopen.TextSize = 15
+reopen.TextSize = Ui.size(15)
 reopen.Visible = false
 local pad = Instance.new("UIPadding")
 pad.PaddingLeft, pad.PaddingRight = UDim.new(0, 10), UDim.new(0, 10)
 pad.Parent = reopen
+Device.name(reopen, "look", "Change your look")
 Ui.fit(reopen)
 
 local panel = Instance.new("Frame")
@@ -79,7 +80,7 @@ local function fit()
 	local tall = panel.AbsoluteSize.Y / size.Scale
 	local view = gui.AbsoluteSize
 	if tall > 0 and view.Y > 0 then
-		size.Scale = math.clamp(math.min((view.Y - 12) / tall, view.X / 900), 0.45, 1)
+		size.Scale = math.clamp(math.min((view.Y * (if Ui.tv() then 0.92 else 1) - 12) / tall, view.X / 900), 0.45, Ui.grow())
 	end
 end
 panel:GetPropertyChangedSignal("AbsoluteSize"):Connect(fit)
@@ -109,6 +110,42 @@ end
 
 -- One line of choices for each row: words for figures, squares for colours.
 local lines: { { row: Looks.Row, label: TextLabel, holder: Frame, buttons: { [string]: TextButton } } } = {}
+local bottom: Frame
+-- With a controller, up and down go row by row and never skip one that shows.
+local function link(bottomRow: Frame)
+	local rows: { Frame } = {}
+	for _, line in lines do
+		if line.holder.Visible then
+			table.insert(rows, line.holder)
+		end
+	end
+	table.insert(rows, bottomRow)
+	local function choices(row: Frame): { GuiButton }
+		local found = {}
+		for _, child in row:GetChildren() do
+			if child:IsA("GuiButton") then
+				table.insert(found, child)
+			end
+		end
+		table.sort(found, function(a, b)
+			return a.LayoutOrder < b.LayoutOrder
+		end)
+		return found
+	end
+	local function near(row: Frame?, n: number): GuiButton?
+		local all = if row then choices(row) else {}
+		return all[math.min(n, #all)]
+	end
+	for at, row in rows do
+		local all = choices(row)
+		for n, choice in all do
+			choice.NextSelectionUp = near(rows[at - 1], n) or choice
+			choice.NextSelectionDown = near(rows[at + 1], n) or choice
+			choice.NextSelectionLeft = all[n - 1] or choice
+			choice.NextSelectionRight = all[n + 1] or choice
+		end
+	end
+end
 local function show()
 	for _, line in lines do
 		local row = line.row
@@ -123,6 +160,7 @@ local function show()
 			edge.Color = Ui.color(if on then "red" else "outline")
 		end
 	end
+	link(bottom)
 end
 for i, row in Looks.ROWS do
 	local label = Ui.text(panel, i * 2 + 1, 15, true, "outline")
@@ -145,13 +183,14 @@ for i, row in Looks.ROWS do
 	end
 	lines[i] = { row = row, label = label, holder = holder, buttons = buttons }
 end
-local bottom = strip(100, 42)
+bottom = strip(100, 42)
 local left = button(bottom, "Turn left", 92, 34)
 local right = button(bottom, "Turn right", 92, 34)
 bottom.Name, left.Name, right.Name = "Bottom", "TurnLeft", "TurnRight"
 local done = button(bottom, "Done", 108, 34)
 done.Name = "Done"
 done.BackgroundColor3 = Ui.color("leaf")
+left.LayoutOrder, right.LayoutOrder, done.LayoutOrder = 1, 2, 3
 
 -- While choosing, the view swings round to the character's face, and walking,
 -- signs and the other panels wait.
@@ -165,7 +204,7 @@ end)
 
 local function quiet(on: boolean)
 	ProximityPromptService.Enabled = not on
-	for _, name in { "Goals", "Help", "Hud", "Journal", "Touch" } do
+	for _, name in { "Goals", "Help", "Hud", "Signs", "Journal", "Touch" } do
 		local other = playerGui:FindFirstChild(name)
 		if other and other:IsA("ScreenGui") then
 			other.Enabled = not on

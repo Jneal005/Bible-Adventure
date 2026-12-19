@@ -23,6 +23,7 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "Journal"
 gui.ResetOnSpawn = false
 gui.DisplayOrder = 3 -- above talk and short messages
+Ui.safe(gui)
 
 local function button(parent: Instance, name: string, text: string): TextButton
 	local made = Instance.new("TextButton")
@@ -30,7 +31,7 @@ local function button(parent: Instance, name: string, text: string): TextButton
 	made.Size = UDim2.fromOffset(0, 32)
 	made.AutomaticSize = Enum.AutomaticSize.X
 	made.Font = Enum.Font.GothamBold
-	made.TextSize = 15
+	made.TextSize = Ui.size(15)
 	made.TextColor3 = Ui.color("outline")
 	made.Text = text
 	Ui.style(made, 6)
@@ -43,7 +44,7 @@ Device.name(opener, "journal", "Journal")
 Device.watch(function(kind)
 	local touch = kind == "touch" -- the bottom of the screen is for the thumbs
 	opener.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
-	opener.Position = if touch then UDim2.new(0, 16, 0, 54) else UDim2.new(0, 16, 1, -58) -- above "Change your look"
+	opener.Position = if touch then UDim2.new(0, 16, 0, 54) else UDim2.new(0, 16, 1, -16 - 42 * Ui.grow()) -- above "Change your look"
 end)
 Ui.fit(opener)
 
@@ -57,6 +58,7 @@ local limit = Instance.new("UISizeConstraint")
 limit.MaxSize = Vector2.new(620, 560)
 limit.Parent = panel
 Ui.style(panel, 14)
+Ui.fit(panel, true)
 panel.Parent = gui
 
 local title = Ui.text(panel, 0, 22, true, "red")
@@ -111,7 +113,7 @@ local function writeNote(ref: string)
 	box.BorderSizePixel = 0
 	box.ClearTextOnFocus = false
 	box.Font = Enum.Font.GothamMedium
-	box.TextSize = 15
+	box.TextSize = Ui.size(15)
 	box.TextWrapped = true
 	box.TextXAlignment = Enum.TextXAlignment.Left
 	box.TextColor3 = Ui.color("indigo")
@@ -229,6 +231,9 @@ end)
 RunService.Heartbeat:Connect(function(dt)
 	if showing and Device.kind() == "pad" then
 		local by = Device.stick(Enum.KeyCode.Thumbstick2).Y
+		if Scrolls[showing] then -- nothing to choose on a scroll, so the D-pad turns it too
+			by += (if UserInputService:IsGamepadButtonDown(Enum.UserInputType.Gamepad1, Enum.KeyCode.DPadUp) then 1 else 0) - (if UserInputService:IsGamepadButtonDown(Enum.UserInputType.Gamepad1, Enum.KeyCode.DPadDown) then 1 else 0)
+		end
 		page.CanvasPosition = Vector2.new(0, math.max(0, page.CanvasPosition.Y - by * 700 * dt))
 	end
 end)

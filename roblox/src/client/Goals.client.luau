@@ -13,6 +13,7 @@ local gui = Instance.new("ScreenGui")
 gui.Name = "Goals"
 gui.ResetOnSpawn = false
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+Ui.safe(gui)
 
 local panel = Instance.new("Frame")
 panel.AnchorPoint = Vector2.new(1, 0)
@@ -46,6 +47,7 @@ progress.OnClientEvent:Connect(function(view: any)
 	end
 	table.clear(rows)
 	title.Text = view.goals.title .. (if view.goals.allDone then ": all done" else "")
+	local newly = false
 	for i, step in view.goals.steps do
 		local row = Instance.new("Frame")
 		row.Name = "Step" .. i
@@ -69,6 +71,7 @@ progress.OnClientEvent:Connect(function(view: any)
 		label.TextTransparency = if step.done then 0.4 else 0
 		label.Text = step.text
 		if step.done and known[i] == false then -- just finished: fill the box gently
+			newly = true
 			box.BackgroundColor3 = Ui.color("cloth")
 			label.TextTransparency = 0
 			local grow = Instance.new("UIScale")
@@ -81,6 +84,9 @@ progress.OnClientEvent:Connect(function(view: any)
 		known[i] = step.done
 		row.Parent = panel
 		rows[i] = row
+	end
+	if newly then
+		Device.buzz()
 	end
 	local names = {}
 	for i, item in view.items do

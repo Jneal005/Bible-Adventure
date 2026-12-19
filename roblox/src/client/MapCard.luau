@@ -12,6 +12,7 @@ gui.Name = "MapCard"
 gui.ResetOnSpawn = false
 gui.DisplayOrder = 4
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+Ui.safe(gui)
 local card = Instance.new("Frame")
 card.Name = "Card"
 card.AnchorPoint = Vector2.new(0.5, 0)
@@ -74,7 +75,7 @@ function Map.show(view: any)
 		name.Position = UDim2.fromOffset(at.X, at.Y + 8)
 		name.Size = UDim2.fromOffset(110, 18)
 		name.TextXAlignment = if mark[2] > 0.75 then Enum.TextXAlignment.Right elseif mark[2] < 0.25 then Enum.TextXAlignment.Left else Enum.TextXAlignment.Center
-		name.Font, name.TextSize, name.TextColor3 = Enum.Font.GothamBold, 14, Ui.color("outline")
+		name.Font, name.TextSize, name.TextColor3 = Enum.Font.GothamBold, Ui.size(14), Ui.color("outline")
 		name.Text = mark[1]
 		name.Parent = sheet
 		last = at

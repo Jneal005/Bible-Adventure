@@ -8,6 +8,7 @@ _Last updated: 2026-12-19_
 ## Release
 - J published Genesis 1-3 on 2026-12-19. One player per server is set.
 - **Not public yet** when last checked (2026-12-19, 05:18 UTC): Roblox listed it as private and unrated. Left for J: Roblox's content questions, then File > Manage Audience > Release publicly.
+- Xbox support is ready (2026-12-19), with Genesis 1-3 only, in J's open Studio place. J still has to publish it and turn on Console for the game.
 - J asked for the next part on 2026-12-19, to review later. Nothing from Genesis 4-11 is published until J has reviewed it.
 
 ## Completed

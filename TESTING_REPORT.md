@@ -367,3 +367,24 @@ Played from beginning to end in Studio on J's PC with real keys, in parts. Some 
 The new turning view was also looked at in one scene each of episodes 9, 12 and 13, and was right there.
 
 **Not tested:** the turning view in the other scenes of episodes 1-13; feet on the floors of episode 13's house; sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Xbox and TV
+
+In Studio on J's PC, with the device simulator set to Xbox One (1920 x 1080, ten-foot screen). "Controller" means Studio's virtual Xbox controller, which sends real gamepad input.
+
+| Test | How | Result |
+| --- | --- | --- |
+| The game changes to Xbox buttons when a controller joins | Controller | Passed |
+| Character maker: open, move between rows, choose, B to close | Controller | Passed; it could skip the beard row, now fixed (links checked by script) |
+| Journal: open, move through the notes, scroll, A opens a note box | Controller | Passed |
+| Talk to the villager: X, D-pad and left stick choose, A answers, B leaves | Controller | Passed |
+| Walk with the left stick, look with the right stick | Controller | Passed |
+| Staff in hand and away with D-pad right | Controller | Passed |
+| Story window: A or X goes on | Script; the button is chosen and shows X | Passed |
+| Naming: ready names, or a typed name with its own button | Script | Passed |
+| Hold sign: "Hold" and the line filling up | Script | Passed |
+| PC view: sizes, keys, maker, story | Script | Passed |
+| The Genesis 1-3 update in the place itself: yard, Genesis 1:9, no errors | Script | Passed |
+| All 18 test files | Script | Passed (903 verses, 14 episodes) |
+
+**Not tested:** a real Xbox or a real controller; the console's on-screen keyboard; rising and sinking in Genesis 1 with the controller; the buzz; the ark's strength bar and map on a TV; the phone view after these changes; PlayStation controllers; a whole episode from start to end with only a controller.

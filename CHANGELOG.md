@@ -1,5 +1,15 @@
 # Changelog
 
+## Xbox and TV (ready for J to publish, with Genesis 1-3 only)
+- New: the whole game can be played with an Xbox controller: walking, looking, talking, signs, the journal and its notes, the character maker, and naming the animals (a ready name, or one you type).
+- New: on a TV the words and buttons are bigger, stay inside the edges a TV may cut off, and the chat window is hidden.
+- New: buttons show a picture of the controller button. PlayStation controllers show their own names.
+- New: the chosen button has a thick blue-green edge, and the choice is never lost while a window is open. B goes back or closes.
+- New: signs you must hold say "Hold" and show a line filling up. A light buzz when a step is done.
+- Changed: in the character maker, up and down go row by row and skip none.
+- Fixed: a goal line with empty space under it.
+- New: `tools/release.py` makes the version for players, with only the episodes J has approved.
+
 ## Genesis 12-50 (in progress, not published)
 - New: all scripts for episodes 7 to 14 (903 verses, word for word). Long passages are read one verse at a time.
 - New: episode 7, "Get thee out" (Genesis 12:1-13:18). You are a young herder in Abram's household. You strike a goat-hair tent and load the donkeys at Haran, lead the flock over the ford, pitch camp before dark, carry fieldstones for Abram's altar at Moreh, wait your turn at a crowded well, watch Lot go down to the plain of Jordan, and walk the land to the trees of Mamre.

@@ -74,6 +74,8 @@ panel.Position = UDim2.new(0.5, 0, 0, 14)
 panel.Size = UDim2.fromOffset(240, 48)
 panel.Visible = false
 Ui.style(panel, 6)
+Ui.fit(panel)
+Ui.safe(gui)
 panel.Parent = gui
 Ui.text(panel, 1, 14, true, "outline").Text = "Strength"
 local track0 = Instance.new("Frame")

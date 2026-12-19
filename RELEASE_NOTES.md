@@ -41,7 +41,7 @@ In `release-pictures/`, taken from the game itself, with all art our own:
 ## Know before going public
 
 - **J has not yet said they have played Genesis 1-3.** Claude played all three episodes in Studio, skipping some long walks and repeated tasks by script.
-- **Computer only.** Genesis 1 is steered with the keyboard and mouse, so a player on a phone, tablet or console would get stuck. Allow only computers for now.
+- **Computer and console.** Since the Xbox update the whole of Genesis 1-3 can be played with a controller. Before that update is published, allow only computers. Phones wait until someone has tried one.
 - **Never tested with two or more players at once.** One player per server avoids surprises, and suits a story where each player is Adam.
 - The sounds have not been listened to, and looking round with the mouse in Genesis 1 has not been tried with a real mouse.
 - About 25 to 30 pictures a second in the garden on J's PC while it was busy.

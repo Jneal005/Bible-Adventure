@@ -8,7 +8,7 @@ export type Kind = "keys" | "pad" | "touch"
 export type Key = { keys: { string }, pad: string, name: string, padName: string }
 Keys.ACTIONS = {
 	use = { keys = { "E" }, pad = "ButtonX", name = "E", padName = "X" },
-	run = { keys = { "LeftShift", "RightShift" }, pad = "ButtonL2", name = "Shift", padName = "L2" },
+	run = { keys = { "LeftShift", "RightShift" }, pad = "ButtonL2", name = "Shift", padName = "LT" },
 	journal = { keys = { "J" }, pad = "ButtonY", name = "J", padName = "Y" },
 	look = { keys = { "C" }, pad = "DPadLeft", name = "C", padName = "D-pad left" },
 	help = { keys = { "H" }, pad = "DPadUp", name = "H", padName = "D-pad up" },
@@ -21,10 +21,18 @@ Keys.WITNESS = {
 } :: { [string]: Key }
 Keys.BACK = "ButtonB" -- shuts the journal and the character maker
 
+-- Gamepad buttons are named as on an Xbox controller. On a PlayStation the same
+-- buttons have other names; Device sets this when it finds one.
+Keys.sony = false
+local SONY = { A = "Cross", B = "Circle", X = "Square", Y = "Triangle", LT = "L2" }
+local function pad(words: string): string
+	return if Keys.sony then (string.gsub(words, "%f[%w]%u+%f[%W]", SONY)) else words
+end
+
 -- The rows of the help panel.
 Keys.HELP = {
 	{ "Move", "W A S D", "Left stick", "Left thumb" },
-	{ "Run", "Hold Shift", "Hold L2", "Run button" },
+	{ "Run", "Hold Shift", "Hold LT", "Run button" },
 	{ "Jump", "Space", "A", "Jump button" },
 	{ "Camera", "Right-drag / left, right", "Right stick", "Drag with right thumb" },
 	{ "Zoom", "Mouse wheel", "Press right stick", "Pinch" },
@@ -38,7 +46,7 @@ local COLUMN = { keys = 2, pad = 3, touch = 4 }
 function Keys.help(kind: Kind): { { string } }
 	local rows = {}
 	for i, row in Keys.HELP do
-		rows[i] = { row[1], row[COLUMN[kind]] }
+		rows[i] = { row[1], if kind == "pad" then pad(row[3]) else row[COLUMN[kind]] }
 	end
 	return rows
 end
@@ -49,7 +57,7 @@ function Keys.label(action: string, words: string, kind: Kind): string
 	if kind == "touch" then
 		return words
 	end
-	return (if kind == "pad" then key.padName else key.name) .. "   " .. words
+	return (if kind == "pad" then pad(key.padName) else key.name) .. "   " .. words
 end
 
 -- Added text names what to press in braces, such as "{journal}", and each player
@@ -63,11 +71,12 @@ Keys.WORDS = {
 	rise = { keys = "Space", pad = "A", touch = "Rise" },
 	sink = { keys = "Q", pad = "B", touch = "Sink" },
 	move = { keys = "W, A, S and D", pad = "the left stick", touch = "your left thumb" },
-	run = { keys = "Shift", pad = "L2", touch = "Run" },
+	run = { keys = "Shift", pad = "LT", touch = "Run" },
 } :: { [string]: { [string]: string } }
 function Keys.words(text: string, kind: Kind): string
 	return (string.gsub(text, "{(%a+)}", function(name)
-		return Keys.WORDS[name] and Keys.WORDS[name][kind]
+		local word = Keys.WORDS[name] and Keys.WORDS[name][kind]
+		return if word and kind == "pad" then pad(word) else word
 	end))
 end
 

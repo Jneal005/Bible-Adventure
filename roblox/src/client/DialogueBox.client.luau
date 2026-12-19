@@ -18,6 +18,7 @@ gui.DisplayOrder = 2 -- above short messages
 gui.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
 
 local panel = Ui.bottomPanel(gui)
+Ui.safe(gui)
 local speaker = Ui.text(panel, 1, 16, true, "red")
 local words = Ui.text(panel, 2, 19, false, "outline")
 local citation = Ui.text(panel, 3, 14, true, "indigo")
@@ -59,7 +60,7 @@ remote.OnClientEvent:Connect(function(view: any)
 		button.LayoutOrder = 10 + i
 		button.Size = UDim2.new(1, 0, 0, 36)
 		button.Font = Enum.Font.GothamMedium
-		button.TextSize = 16
+		button.TextSize = Ui.size(16)
 		button.TextXAlignment = Enum.TextXAlignment.Left
 		button.TextColor3 = Ui.color("outline")
 		button.Text = if Device.kind() == "keys" then i .. "   " .. text else text
@@ -76,6 +77,10 @@ remote.OnClientEvent:Connect(function(view: any)
 	Device.focus(buttons[1])
 end)
 
+-- B goes back: the last answer is always the one that takes leave.
+Device.on("back", function()
+	choose(#buttons)
+end)
 Device.on("use", function()
 	if Device.kind() == "pad" then
 		choose(1)
