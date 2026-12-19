@@ -11,6 +11,7 @@
 local Eden = require("./Eden")
 local Field = require("./Field")
 local Naming = require("./Naming")
+local NewLand = require("./NewLand")
 
 export type Part = {
 	text: string,
@@ -29,6 +30,9 @@ export type Scene = {
 	stay: boolean?, -- goes on from where the player is; "place" is only for coming back later
 	wear: string?, -- a Costume outfit; nothing means "unseen", through Adam's own eyes
 	tool: string?, -- in the player's hand
+	witness: string?, -- GEN 1: "still" or "free"; nobody is there, only a view
+	world: string?, -- what has been made when the scene begins (NewLand.STATES)
+	when: { [string]: any }?, -- what follows a verse: a new state of the world, or somewhere to look
 	see: { number }?, -- where the eyes turn when it begins
 	light: string?, -- the colour of the day (see Mood)
 	cast: { string | Actor }?, -- who is there from the start (see Cast)
@@ -65,7 +69,145 @@ Stage.UNTIL = {
 	ep02_the_garden = { edenKnowledge = { ref = "GEN 2:17", reads = "life" } },
 } :: { [string]: { [string]: { ref: string, reads: string } } }
 
+local function finds(text: string, event: string): Part
+	return { text = text, label = ADDED, events = { event } }
+end
+
 Stage.SCENES = {
+	ep01_let_there_be_light = {
+		s0_beginning = { place = "newland", hold = true, dark = true, witness = "still", world = "deep", beats = { [1] = { { kind = "pause", seconds = 2.5 } } } },
+		s1_day1 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "deep",
+			beats = {
+				[2] = { { kind = "cue", cue = "world", state = "light", seconds = 5 } },
+				[5] = {
+					{ kind = "message", title = "You are only watching", text = "Move with W, A, S and D, rise with Space and go down with Q. Look round with the mouse.", label = ADDED },
+					{ kind = "cue", cue = "day", seconds = 18 },
+				},
+			},
+		},
+		s2_day2 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "light",
+			when = { ["GEN 1:7"] = { state = "firmament", seconds = 7 } },
+			beats = {
+				[4] = {
+					{
+						kind = "goal",
+						title = "The second day",
+						label = ADDED,
+						parts = { { text = "Rise to the clouds and find three openings to the sky", label = ADDED, need = 3, events = { "see:opening1", "see:opening2", "see:opening3" } } },
+					},
+					{ kind = "cue", cue = "day", seconds = 10 },
+				},
+			},
+		},
+		s3_day3 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "firmament",
+			when = { ["GEN 1:12"] = { state = "green", seconds = 9 } },
+			beats = {
+				[2] = { { kind = "cue", cue = "world", state = "land", seconds = 13 } },
+				[7] = {
+					{
+						kind = "goal",
+						title = "The third day",
+						label = ADDED,
+						parts = {
+							finds("Find the grass", "see:grass"),
+							finds("Find the herb yielding seed", "see:herb"),
+							finds("Find the fruit tree", "see:tree"),
+							finds("Look closely at a fallen fruit, to see its seed", "see:seed"),
+						},
+					},
+				},
+			},
+		},
+		s4_day4 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "green",
+			when = { ["GEN 1:16"] = { state = "lights", seconds = 6 } },
+			beats = {
+				[7] = {
+					{ kind = "cue", cue = "days", seconds = 0 }, -- the days go round until all is seen
+					{
+						kind = "goal",
+						title = "The fourth day",
+						label = ADDED,
+						parts = {
+							finds("Go up to the top of the high hill", "see:hill"),
+							finds("Look up at the greater light by day", "see:sun"),
+							finds("Look up at the lesser light by night", "see:moon"),
+							finds("Look up at the stars", "see:stars"),
+						},
+					},
+				},
+			},
+		},
+		s5_day5 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "lights",
+			when = { ["GEN 1:21"] = { state = "life", seconds = 5 } },
+			beats = {
+				[5] = {
+					{
+						kind = "goal",
+						title = "The fifth day",
+						label = ADDED,
+						parts = {
+							finds("Keep close to the flock along the coast", "see:flock"),
+							finds("Go down under the waves to the great whales", "see:whale"),
+						},
+					},
+				},
+			},
+		},
+		s6_day6 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "life",
+			when = { ["GEN 1:25"] = { state = "beasts", seconds = 5 }, ["GEN 1:26"] = { look = { 52, -22 } } },
+			beats = {
+				[3] = {
+					{
+						kind = "goal",
+						title = "The sixth day",
+						label = ADDED,
+						parts = {
+							finds("Find cattle", "see:cattle"),
+							finds("Find creeping things", "see:creeping"),
+							finds("Find beasts of the earth", "see:beasts"),
+						},
+					},
+				},
+			},
+		},
+		s7_day7 = {
+			place = "newland",
+			hold = true,
+			witness = "free",
+			world = "beasts",
+			beats = {
+				[4] = {
+					{ kind = "pause", seconds = 4 },
+					{ kind = "choice", text = "Rest", label = ADDED },
+					{ kind = "pause", seconds = 8 },
+				},
+			},
+		},
+	},
 	ep02_the_garden = {
 		s1_mist = {
 			place = "eden",

@@ -10,6 +10,7 @@ local Eden = require(Shared:WaitForChild("Eden"))
 local Field = require(Shared:WaitForChild("Field"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Naming = require(Shared:WaitForChild("Naming"))
+local NewLand = require(Shared:WaitForChild("NewLand"))
 local Stage = require(Shared:WaitForChild("StoryStage"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
 
@@ -34,6 +35,12 @@ Travel.PLACES = {
 	tree = { at = inEden(Stage.WATCH[1], Stage.WATCH[2]), facing = inEden(Eden.KNOWLEDGE[1], Eden.KNOWLEDGE[2]), ownEyes = true },
 	open = { at = inEden(Stage.OPEN[1], Stage.OPEN[2]), facing = inEden(Naming.FACE[1], Naming.FACE[2]), ownEyes = false },
 	field = { at = inField(Field.SPAWN), facing = inField(Field.ROW), ownEyes = false },
+	-- GEN 1 is watched from here; nobody is seen (Witness.client side).
+	newland = {
+		at = Vector3.new(NewLand.ORIGIN[1] + NewLand.TREE[1] - 12, NewLand.height(NewLand.TREE[1] - 12, NewLand.TREE[2]), NewLand.ORIGIN[2] + NewLand.TREE[2]) * S,
+		facing = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2] - 60) * S,
+		ownEyes = false,
+	},
 	home = { at = Vector3.new(Layout.EDEN_WAY[1], 0, Layout.EDEN_WAY[2] - 1.6) * S, facing = Vector3.new(0, 0, 20) * S, ownEyes = false },
 } :: { [string]: Place }
 

@@ -102,6 +102,12 @@ local Palette = {
 	thorn = "#84864f",
 	thornLight = "#a9a566",
 	thistle = "#9468a8",
+	-- Genesis 1
+	abyss = "#0d1622", -- "darkness was upon the face of the deep"
+	sea = "#3f93b5",
+	whale = "#4d6f8f",
+	whaleLight = "#c3d3dc",
+	fish = "#e08a4f",
 	glory = "#fff1c4", -- light too bright to see into
 	flame = "#ff9b3c",
 	flameLight = "#ffd772",

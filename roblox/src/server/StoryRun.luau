@@ -13,6 +13,7 @@ local Field = require(Shared:WaitForChild("Field"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Looks = require(Shared:WaitForChild("Looks"))
 local Naming = require(Shared:WaitForChild("Naming"))
+local NewLand = require(Shared:WaitForChild("NewLand"))
 local Rules = require(Shared:WaitForChild("StoryRules"))
 local Appearance = require(script.Parent:WaitForChild("Appearance"))
 local Remotes = require(script.Parent:WaitForChild("Remotes"))
@@ -55,11 +56,11 @@ end
 
 -- Adam: the player's own face and colouring, in what the story gives him. Until
 -- the aprons are made he is not drawn, and the player looks through his eyes.
-local function wear(player: Player, outfit: string?)
+local function wear(player: Player, outfit: string?, witness: boolean?)
 	local look = table.clone(Session.get(player).look or Looks.DEFAULT)
 	look.figure = "man"
 	Appearance.cast(player, "Adam", look, outfit or "unseen")
-	Travel.view(player, outfit == nil or outfit == "unseen")
+	Travel.view(player, not witness and (outfit == nil or outfit == "unseen"))
 end
 
 -- Where the player is, in metres from the middle of the garden or the field.
@@ -105,7 +106,7 @@ local act: { [string]: (Player, Live, any) -> () } = {}
 function act.verse(player, live, step)
 	local n = live.run.at
 	Session.met(player, { step.ref })
-	remote:FireClient(player, { kind = "verse", n = n, ref = step.ref, speaker = step.speaker, title = step.title })
+	remote:FireClient(player, { kind = "verse", n = n, ref = step.ref, speaker = step.speaker, title = step.title, after = Rules.after(live.run) })
 	wait(player, live, function()
 		return live.acked == n
 	end)
@@ -135,7 +136,7 @@ function act.goal(player, live, step)
 end
 
 function act.cue(player, live, step)
-	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds, who = step.who, at = step.at, to = step.to, face = step.face, high = step.high, land = step.land })
+	remote:FireClient(player, { kind = "cue", cue = step.cue, seconds = step.seconds, who = step.who, at = step.at, to = step.to, face = step.face, high = step.high, land = step.land, state = step.state })
 	pause(player, live, step.seconds)
 end
 
@@ -192,7 +193,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local episode = live.run.episode
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
-	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see })
+	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, see = scene.see, witness = scene.witness, world = scene.world })
 	player:SetAttribute("Tool", scene.tool or "none")
 	if scene.place and (first or (scene.place ~= live.place and not scene.stay)) then
 		hold(player, false)
@@ -203,7 +204,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	end
 	live.place = scene.place
 	if going(player, live) then
-		wear(player, scene.wear)
+		wear(player, scene.wear, scene.witness ~= nil)
 	end
 	live.hold = scene.hold == true
 	if going(player, live) then
@@ -293,6 +294,12 @@ remote.OnServerEvent:Connect(function(player, kind, a, b)
 		return
 	elseif kind == "next" and a == live.run.at then
 		live.acked = a
+	elseif kind == "found" and type(a) == "string" and NewLand.EVENTS[a] then
+		-- The witness's place is only on their own screen. It touches nothing but
+		-- their own story, so their word is enough.
+		if live.run.episode.id == Rules.EPISODES[1].id then
+			Rules.saw(live.run, a)
+		end
 	elseif kind == "name" and a == live.animal and Naming.CREATURES[a] and not live.busy then
 		local animal = Naming.CREATURES[a].kind
 		local name = Naming.clean(b)

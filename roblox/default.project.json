@@ -26,7 +26,14 @@
 			"$className": "MaterialService",
 			"$properties": {
 				"LeafyGrassName": "Lawn",
-				"MudName": "DryGround"
+				"MudName": "DryGround",
+				"SlateName": "FirstEarth"
+			},
+			"FirstEarth": {
+				"$className": "MaterialVariant",
+				"$properties": {
+					"BaseMaterial": "Slate"
+				}
 			},
 			"DryGround": {
 				"$className": "MaterialVariant",

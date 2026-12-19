@@ -19,6 +19,8 @@ local Verses = require(Shared:WaitForChild("Verses"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
+local Witness = require(script.Parent:WaitForChild("Witness"))
+local World = require(script.Parent:WaitForChild("World"))
 
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Story") :: RemoteEvent
 local playerGui = Players.LocalPlayer:WaitForChild("PlayerGui")
@@ -181,6 +183,18 @@ function show.verse(view)
 	local speaker = view.speaker
 	shine(speaker ~= nil and (string.find(speaker, "God") ~= nil or string.find(speaker, "LORD") ~= nil))
 	local text = Verses.find(view.ref) :: string
+	if view.after then -- what the verse tells follows once it is on the screen
+		task.delay(1.2, function()
+			if not World.running() then
+				return -- the player has left the story
+			end
+			if view.after.state then
+				World.set(view.after.state, view.after.seconds)
+			else
+				Witness.turn(Vector3.new(view.after.look[1], 2, view.after.look[2]), 3)
+			end
+		end)
+	end
 	local citation = Verses.cite(view.ref) .. ", " .. Verses.translation
 	local function go()
 		shut()
@@ -200,6 +214,7 @@ function show.reflection(view)
 	for i, ref in closing.refs do
 		refs[i] = Verses.cite(ref)
 	end
+	darken(false, 1)
 	open("Reflection", closing.text, "Read again: " .. table.concat(refs, ", "), { "E   Finish" }, function()
 		shut()
 		remote:FireServer("next", view.n)
@@ -226,7 +241,14 @@ end
 function show.scene(view)
 	shine(false)
 	darken(view.dark, if view.dark then 0.5 else 0.8)
-	Mood.set(view.light, if view.dark then 0.5 else 4)
+	if view.witness then
+		World.midday()
+		World.set(view.world, 0)
+		Witness.free = view.witness == "free"
+	else
+		World.stop()
+		Mood.set(view.light, if view.dark then 0.5 else 4)
+	end
 	if view.dark then
 		task.wait(0.6) -- change the scene once it is dark
 	end
@@ -287,6 +309,18 @@ function cue.offer(seconds, view)
 	local camera = workspace.CurrentCamera
 	look(camera.CFrame.Position + camera.CFrame.LookVector * 3 - Vector3.new(0, 4.5, 0), seconds * 0.3)
 	darken(true, seconds * 0.35)
+end
+function cue.world(seconds, view)
+	shine(false)
+	darken(false, 2)
+	World.set(view.state, seconds)
+end
+function cue.day(seconds)
+	shine(false)
+	World.day(seconds)
+end
+function cue.days()
+	World.day(nil)
 end
 function cue.near()
 	shine(true)
@@ -379,6 +413,7 @@ function show.over()
 	end
 	shut()
 	shine(false)
+	World.stop()
 	darken(false, 1)
 	Mood.set(nil, 1)
 	upper.Size, lower.Size = UDim2.fromScale(1, 0), UDim2.fromScale(1, 0)

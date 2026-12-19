@@ -141,6 +141,13 @@ function Rules.reads(run: Run?, id: string, usual: string): string
 	return usual
 end
 
+-- What follows the verse being shown now (StoryStage "when").
+function Rules.after(run: Run): any
+	local step = Rules.current(run)
+	local scene = Rules.scene(run.episode.id, step.scene)
+	return scene.when and scene.when[step.ref]
+end
+
 -- What a thing says in place of its usual words, while a goal asks for it.
 function Rules.says(run: Run?, id: string): any
 	local step = run and Rules.current(run)
@@ -217,6 +224,15 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 						end
 					end
 				end
+			end
+		end
+		for ref in staged.when or {} do
+			local here = false
+			for _, beat in scene.beats do
+				here = here or beat.ref == ref
+			end
+			if not here then
+				problem(ref .. " has something after it but is not in this scene")
 			end
 		end
 		for _, ref in staged.found or {} do

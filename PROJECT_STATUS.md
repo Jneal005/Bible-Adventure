@@ -21,7 +21,7 @@ Land, rivers, trees, verses, fruit, animals and a watering puzzle are built and 
 
 ## Genesis 1-3 story (Phase 6)
 - Episode 2, The garden (Genesis 2:4-25), and episode 3, The fall (Genesis 3): built. Claude played both in Studio on 2026-12-19, skipping the long walks and some of the digging by script.
-- Episode 1 (Genesis 1:1-2:3): next. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
+- Episode 1 (Genesis 1:1-2:3): written on 2026-12-19, but not yet built, tested or played in Studio, so that J can first publish episodes 2 and 3. Until then the misty ground of Genesis 2:5-6 is read on a black screen.
 - Four choices still wait for J: the player as Adam, the view through his own eyes, the modest framing, and how God is shown.
 
 ## Remaining (next phases)

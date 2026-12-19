@@ -8,6 +8,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Animals = require(Shared:WaitForChild("Animals"))
 local Naming = require(Shared:WaitForChild("Naming"))
+local NewLand = require(Shared:WaitForChild("NewLand"))
 local Serpent = require(Shared:WaitForChild("Serpent"))
 local Shapes = require(Shared:WaitForChild("Shapes"))
 local Woman = require(Shared:WaitForChild("Woman"))
@@ -16,7 +17,7 @@ local assemble = require(script.Parent:WaitForChild("Assemble"))
 local cast = Instance.new("Folder")
 cast.Name = "Cast"
 
-local function make(name: string, draw: (any) -> ())
+local function make(name: string, draw: (any) -> (), where: Instance?): Model
 	local kit = Shapes()
 	draw(kit)
 	local built, model = Instance.new("Model"), Instance.new("Model")
@@ -29,7 +30,8 @@ local function make(name: string, draw: (any) -> ())
 		end
 	end
 	built:Destroy()
-	model.Parent = cast
+	model.Parent = where or cast
+	return model
 end
 
 for i, creature in Naming.CREATURES do
@@ -44,10 +46,16 @@ for name, draw in {
 	SerpentTree = Serpent.tree,
 	SerpentBush = Serpent.bush,
 	SerpentBelly = Serpent.belly,
+	Whale = NewLand.drawWhale,
+	Fish = NewLand.drawFish,
+	Lizard = NewLand.drawLizard,
 } do
 	make(name, function(kit)
 		kit.start(name, 0, 0)
 		draw(kit)
 	end)
 end
+make("flying", function(kit)
+	Animals.drawOne(kit, "flying", 0, 0, 0, 1)
+end)
 cast.Parent = ReplicatedStorage

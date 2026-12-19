@@ -9,12 +9,13 @@ local Layout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Te
 local S = Layout.STUDS_PER_METRE
 local CELL = 4 -- studs; the size of Roblox's terrain blocks
 local RISE = 2 -- Roblox draws sloping ground this many studs above what it is given (measured)
-local LOW, HIGH = -4, 12 -- cells below and above height 0
+local HIGH = 12 -- cells above height 0
 local STRIP = 16
 
 type Kind = (x: number, z: number, height: number) -> Enum.Material
 
-return function(origin: { number }, size: number, heightAt: (number, number) -> number, kindAt: Kind, river: boolean)
+return function(origin: { number }, size: number, heightAt: (number, number) -> number, kindAt: Kind, river: boolean, low: number?)
+	local LOW = low or -4 -- cells below height 0
 	-- The middle, on the edge between two blocks.
 	local midX = math.round(origin[1] * S / CELL) * CELL
 	local midZ = math.round(origin[2] * S / CELL) * CELL

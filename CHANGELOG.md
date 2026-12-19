@@ -13,6 +13,7 @@
 - Better: warm light, haze and painted-looking surfaces on the style sample; signs, messages, talks and goals fade instead of popping; the world fades in.
 - New: the player's character wears clothing of the time: wool tunic, belt, head scarf, mantle and sandals.
 - Fixed after looking on screen: tall Roblox grass no longer hides the flowers; you wait, held still, until the garden has loaded; you arrive facing the garden; the goals panel always appears; the watering stones are easier to reach; reeds stand clear of the water.
+- New (written, not yet built, tested or played in Studio): episode 1, "Let there be light" (Genesis 1:1-2:3). You watch the seven days as an unseen witness. Each change in the world comes only after its verse.
 - New: episode 3, "The fall" (Genesis 3). You watch the serpent and the woman through Adam's eyes, gather fig leaves, hide, are called, and answer in Adam's own words. It goes on through the coats of skins to the ground east of the garden, where you clear thorns and till until sunset. It ends with the reflection.
 - New: the story engine, and episode 2, "The garden" (Genesis 2:4-25). A story stone in the test area begins it and keeps your place. You hear each verse, do the work of the garden, name twelve kinds of animal, and meet the woman. It ends with the reflection.
 - New: a watering puzzle in the garden (Genesis 2:15): lead the river to three beds of young plants. Willows and poplars grow along the banks.

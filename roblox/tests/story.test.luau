@@ -13,6 +13,7 @@ local Animals = require("../src/shared/Animals")
 local Eden = require("../src/shared/Eden")
 local EdenPlants = require("../src/shared/EdenPlants")
 local Field = require("../src/shared/Field")
+local NewLand = require("../src/shared/NewLand")
 local Effort = require("../src/shared/Effort")
 local Costume = require("../src/shared/Costume")
 local Serpent = require("../src/shared/Serpent")
@@ -32,7 +33,7 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
-local PLACES = { eden = true, lawn = true, tree = true, open = true, field = true }
+local PLACES = { eden = true, lawn = true, tree = true, open = true, field = true, newland = true }
 local EVENTS = { ["puzzle:water"] = true }
 for _, it in Interactions do
 	EVENTS["use:" .. it.id] = true
@@ -40,6 +41,9 @@ end
 for i, plant in Eden.plants() do
 	EVENTS["hide:" .. i] = true
 	EVENTS["at:" .. EdenPlants.trunkName(plant.kind, i)] = true
+end
+for event in NewLand.EVENTS do
+	EVENTS[event] = true
 end
 for i in Field.SPOTS do
 	EVENTS["field:" .. i] = true
@@ -316,6 +320,91 @@ test("the field has level work, a way in, and what keeps the way out of reach", 
 		end
 	end
 	assert(#specs < 1600 and count.Before > 20 and count.After == 15 and count.Sword > 0 and count.Cherub > 0, tostring(#specs))
+end)
+
+test("in Genesis 1 nothing changes before the verse that tells it", function()
+	local TOLD = { light = "GEN 1:3", firmament = "GEN 1:7", land = "GEN 1:9", green = "GEN 1:12", lights = "GEN 1:16", life = "GEN 1:21", beasts = "GEN 1:25" }
+	local run = Rules.start(Rules.episode("ep01_let_there_be_light"), nil)
+	local world, last, came = "deep", nil, 0
+	local function to(state: string)
+		assert(NewLand.order(state) == NewLand.order(world) + 1, state)
+		assert(last == TOLD[state], state .. " after " .. tostring(last))
+		world = state
+		came += 1
+	end
+	for _, step in run.steps do
+		assert(Rules.scene(run.episode.id, step.scene).witness, step.scene)
+		if step.ref then
+			last = step.ref
+			local after = Rules.after(run)
+			if after and after.state then
+				to(after.state)
+			end
+		elseif step.cue == "world" then
+			to(step.state)
+		end
+		run.at += 1
+		local coming = Rules.current(run)
+		if coming and coming.scene ~= step.scene then
+			assert(Rules.scene(run.episode.id, coming.scene).world == world, coming.scene .. " begins as " .. world)
+		end
+	end
+	assert(came == #NewLand.STATES - 1 and last == "GEN 2:3")
+end)
+
+test("the new land lies under the first sea, and stands above the second", function()
+	for x = -80, 80, 8 do
+		for z = -80, 80, 8 do
+			local h = NewLand.height(x, z)
+			assert(h >= NewLand.DEEP - 0.01 and h < NewLand.FIRST_SEA - 10, x .. "," .. z)
+		end
+	end
+	for _, at in { NewLand.GRASS, NewLand.HERB, NewLand.TREE, NewLand.SEED, NewLand.CATTLE, NewLand.CREEPING, NewLand.BEASTS } do
+		assert(NewLand.height(at[1], at[2]) > 0.4, at[1] .. "," .. at[2])
+	end
+	assert(NewLand.height(NewLand.LOOKOUT[1], NewLand.LOOKOUT[2]) > 6)
+	for _, sight in NewLand.SIGHTS do
+		assert(NewLand.order(sight.after) > 0 and math.sqrt(sight.at[1] ^ 2 + sight.at[2] ^ 2) < NewLand.REACH)
+	end
+	for t = 0, 120, 3 do
+		for i = 1, 2 do
+			local x, y, z = NewLand.whale(i, t)
+			assert(y - 1 > NewLand.height(x, z) and y + 1.1 < 0, "whale " .. i .. " at " .. t)
+		end
+		for i = 0, 17 do
+			local x, y, z = NewLand.fish(i, t)
+			assert(y > NewLand.height(x, z) + 0.2, "fish " .. i .. " at " .. t)
+		end
+	end
+end)
+
+test("what grows is light enough, and each creature can be drawn", function()
+	local total, kinds = 0, {}
+	for _, plant in NewLand.growth() do
+		local kit = Shapes()
+		kit.start("X", 0, 0)
+		plant.draw(kit)
+		total += #kit.specs
+		kinds[plant.kind] = (kinds[plant.kind] or 0) + 1
+		for _, s in kit.specs do
+			Palette.rgb(s.color)
+		end
+	end
+	assert(total > 400 and total < 2600, tostring(total))
+	assert(kinds.Grass > 10 and kinds.Herb > 8 and kinds.Tree > 8 and kinds.Seed == 1)
+	assert(#NewLand.clouds() > 80)
+	for _, draw in { NewLand.drawWhale, NewLand.drawFish, NewLand.drawLizard } do
+		local kit = Shapes()
+		kit.start("X", 0, 0)
+		draw(kit)
+		for _, s in kit.specs do
+			Palette.rgb(s.color)
+			assert(s.move and s.pivot)
+		end
+	end
+	for _, beast in NewLand.HERD do
+		assert(Animals.KINDS[beast.kind] or beast.kind == "Lizard")
+	end
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))
