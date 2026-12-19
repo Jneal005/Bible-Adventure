@@ -3,6 +3,7 @@
   "id": "ep02_the_garden",
   "title": "The garden",
   "range": "GEN 2:4-2:25",
+  "scriptDoc": "genesis-1-3-script.md",
   "status": "DRAFT, needs J's approval (biblical content)",
   "playerRole": {
     "text": "The player is Adam from GEN 2:7 on, played in first-person view (the player sees through Adam's eyes and never sees his own body). Before GEN 2:7 the witness view from episode 1 is used for the short opening. Adam speaks only KJV words; when the text gives him none he acts without speaking.",

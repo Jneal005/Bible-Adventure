@@ -49,7 +49,31 @@ For artists and builders of "Bible: The Game". It covers what the world of the G
 
 ---
 
-## Part 2: Later Genesis (episodes 4-14)
+## Part 1b: Genesis 4-11 (episodes 4-6)
+
+### Episode 4: Cain and Abel (*Scripture* + *Historical context*)
+- Text: Abel "a keeper of sheep", Cain "a tiller of the ground" (Gen 4:2); offerings of "the fruit of the ground" and "the firstlings of his flock and of the fat thereof" (Gen 4:3-4). No altar, tent or house is named, so the home is a simple shelter (*Creative reconstruction*).
+- The oldest farming kit: digging sticks, wooden hoes, flint-bladed sickles, grinding stones; crops like wild-type wheat, barley, lentils and flax. Sheep and goats are the first herd animals of the region. Shepherds carry a staff and a sling (*Historical context*).
+- No metal tools yet: metalwork is first named with Tubal-cain (Gen 4:22).
+
+### Episode 5: The ark (*Scripture* + *Historical context*)
+- Text: gopher wood (unidentified), rooms, pitch within and without, 300 x 50 x 30 cubits, a window finished "in a cubit" above, a door in the side, three stories (Gen 6:14-16). Food "of all food that is eaten" (Gen 6:21).
+- **Cubit**: about 45 cm (elbow to fingertip). The Egyptian royal cubit was longer, about 52 cm. Using 45 cm the ark is about 135 x 22 x 13 m. The game uses 45 cm and says "about" (Wikipedia, "Cubit", for the common figures).
+- "Pitch": tar or bitumen, used in the ancient Near East to waterproof boats and baskets (compare Exodus 2:3, "slime and with pitch").
+- Builders' tools: stone and (later) copper adzes, axes, wooden mallets, pegs and cords. Keep tools simple and wooden/stone-looking; the text says nothing about them.
+- Mountains of Ararat (Gen 8:4): the text names a mountain region, not one peak; the landing place is a generic rugged mountain range with snow on the high tops.
+- Olive tree (Gen 8:11): grey-green narrow leaves, silvery underside; grows on lower slopes, a sign that land below was drying.
+
+### Episode 6: The tower (*Scripture* + *Historical context*)
+- Text: a plain in the land of Shinar; brick "burned throughly"; "brick for stone, and slime had they for morter"; a city and a tower (Gen 11:2-4).
+- Southern Mesopotamia has almost no building stone, so builders used mud brick (sun-dried) and fired brick (kiln-baked), often set in **bitumen** ("slime" in the KJV), which seeps out of the ground in the region.
+- Mesopotamian temple towers (**ziggurats**) were stepped, solid mud-brick cores faced with baked brick, with long stairs or ramps to a shrine on top (World History Encyclopedia, "Ziggurat", 2026). The game borrows this style for the tower. Genesis does not describe the tower's shape and the game does not claim it was any known ziggurat.
+- Stamped baked bricks from Babylon are about 32 cm square (British Museum 1825,0503.26, via Google Arts and Culture), a good size reference for game bricks.
+- Sounds: brick moulds slapping, kiln fires roaring, tar bubbling, crowds, donkeys, work songs; then the noise of many unknown tongues.
+
+---
+
+## Part 2: The patriarchs (episodes 7-14)
 
 ### Homes
 - **Tents** for Abraham, Isaac and Jacob: "pitched his tent" (Gen 12:8), "sat in the tent door" (Gen 18:1). Model them on the traditional **black goat-hair tent** of the region: woven black strips of goat or sheep hair sewn together for the roof, held up by rows of thin poles and long guy ropes; side walls are hanging curtains that roll up; a woven curtain splits the guest side from the family side. Pegs and cords appear in the text (Judges 4:21; Isaiah 54:2). (Penn Museum, *Expedition* 1968.) *Note:* this tent form is documented from later times and is used here as the closest model.
@@ -86,6 +110,9 @@ For artists and builders of "Bible: The Game". It covers what the world of the G
 - Lytton John Musselman, *A Dictionary of Bible Plants* (Cambridge University Press, 2011), and the Old Dominion University Bible plants pages: https://sci.odu.edu/lmusselm/plant/bible/commonfig.php
 - Tel Aviv University, "TAU scientists find Israel's first domesticated camels" (2014): https://english.tau.ac.il/node/1415
 - Biola University, "Is the Bible wrong about camels in Genesis?" (2014): https://biola.edu/blogs/good-book-blog/2014/is-the-bible-wrong-about-camels-in-genesis
+- Joshua J. Mark, "Ziggurat", World History Encyclopedia (2026): https://www.worldhistory.org/ziggurat
+- British Museum 1825,0503.26, stamped brick of Nebuchadnezzar II, on Google Arts and Culture: https://artsandculture.google.com/asset/a-building-block-from-babel/_gFkFrguFowmiQ
+- Wikipedia, "Cubit" (summary of known cubit lengths): https://en.wikipedia.org/wiki/Cubit
 - General background for later episodes (not yet checked page by page): Philip J. King and Lawrence E. Stager, *Life in Biblical Israel* (2001); Oded Borowski, *Daily Life in Biblical Times* (2003).
 
 *Not yet verified page by page:* the plant and animal lists in Part 1 come from general knowledge of the region's native species and the two plant books above. They are good enough for concept art; a closer check is planned before final art.

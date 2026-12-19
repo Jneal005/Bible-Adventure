@@ -5,18 +5,18 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/genesis-1-3.json` | KJV text of Genesis 1:1-3:24, keyed `"GEN 1:1"`, with its sources |
-| `episodes/ep01.json` ... `ep03.json` | Episodes 1-3: scenes, beats, player role, reflection. Scripture beats hold only a ref, never words |
+| `scripture/kjv/GEN.json` | KJV text of all of Genesis (1,533 verses), keyed `"GEN 1:1"`, with its sources |
+| `episodes/ep01.json` ... `ep06.json` | Episodes 1-6: scenes, beats, player role, reflection. Scripture beats hold only a ref, never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
-| `../roblox/src/shared/Scripture/KJV.luau` | Generated: verse text for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
+| `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md` | Generated: readable script with the KJV words filled in, for review |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md` | Generated: readable scripts with the KJV words filled in, for review |
 | `../docs/research/genesis-period-guide.md` | Period-accuracy guide for Genesis, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md` | What the Roblox build needs for episodes 1-3: places, plants, creatures, UI, sound |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
-- Each episode uses every verse in its range exactly once, in order (episodes 1-3 together use all 80 verses).
+- Each episode uses every verse in its range exactly once, in order.
 - Every other beat has text and one label: Historical context, Creative reconstruction or Gameplay addition.
 - Each episode ends with a reflection labelled `Reflection` that cites the verses it rests on.
 
@@ -24,9 +24,12 @@ Run `python3 tools/content/build.py` after editing, and `python3 tools/content/b
 generated files are current. `luau roblox/tests/content.test.luau` checks the generated Luau loads and fits together.
 
 ## How the KJV text was checked
-Taken from one public-domain copy and compared verse by verse with a second, independent copy:
-all 80 verses match after spacing clean-up. A third copy differs only in printing "LORD" as "Lord" and in two
-commas, so it was not used. All three carry the 1769 standard text.
+Three independent public-domain copies of Genesis were compared verse by verse (all carry the 1769 standard text).
+The primary copy and the tie-break copy agree on every verse (ignoring the tie-break's "Lord" for "LORD" and its
+dashes). The third copy differs in 73 verses, where it modernises spelling ("thoroughly" for the KJV's "throughly",
+Gen 11:3), joins hyphenated names ("Bethel" for "Beth-el") or prints LORD where the KJV has "Lord" or "GOD"
+(for example Gen 6:5 "And GOD saw", Gen 15:2 "Lord GOD"). In each of those the two agreeing copies were used.
+Genesis 1-3 is identical in all three.
 
 Licensing note: the KJV is public domain in most of the world. In the United Kingdom the Crown holds rights under
 letters patent, administered by Cambridge University Press; short quotations are commonly allowed, but a full-text
@@ -40,6 +43,11 @@ episode files until J reviews them.
 2. How God is shown: never drawn; his words as KJV text, his presence as light and wind.
 3. KJV edition: 1769 standard text.
 4. Adam and Eve before Genesis 3:7: first-person view and careful framing; no clothing shown.
+
+## Episodes 4-6 working defaults (2026-12-19, for J's review)
+5. Episode 4: the player is Abel for the shepherding and offering, then Cain from Gen 4:5. The killing is never played or shown. (The story outline's "added younger family member" is not used, because the text records no other child before Seth.)
+6. Episode 5: the player is Japheth, one of the eight in the ark, and acts without speaking.
+7. Episode 6: the player is an added, unnamed brick-maker with an added family.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |

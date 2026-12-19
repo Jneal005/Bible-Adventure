@@ -7,6 +7,7 @@ local Episode = {
 	id = "ep03_the_fall",
 	title = "The fall",
 	range = "GEN 3:1-3:24",
+	scriptDoc = "genesis-1-3-script.md",
 	status = "DRAFT, needs J's approval (biblical content)",
 	playerRole = {
 		text = "The player is Adam, in first-person view until the fig-leaf aprons are made (GEN 3:7); after that the view moves to third person. The player cannot stop or change what happens: the temptation and the eating play as a scene the player watches through Adam's eyes ('her husband with her', GEN 3:6). The player never presses a button to eat. In the questioning (GEN 3:9-13) Adam's replies appear as a single fixed choice holding his KJV words.",
