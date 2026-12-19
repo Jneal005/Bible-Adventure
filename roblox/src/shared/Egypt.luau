@@ -43,6 +43,8 @@ end
 local function shore(z: number): number -- the river's eastern edge
 	return -66 + 2.5 * math.sin(z * 0.05)
 end
+-- Where feet stand higher than the ground: the master's house, and its carpet.
+Land.FLOORS = { { 4, 31, -14, 8, 0.16 }, { 11.5, 18.5, -4.3, -1.7, 0.22 } }
 function Land.height(x: number, z: number): number
 	local land = LEVEL
 	local beyond = smooth((-x - 33) / 4) -- the fields lie a little lower

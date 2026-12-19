@@ -40,6 +40,7 @@ type Mover = {
 	began: number, -- when the path may start
 	loop: boolean,
 	gone: boolean, -- leaves the scene at the end of the path
+	turn: At?, -- where to look at the end of the path
 	pace: number,
 	follow: number?, -- its place in the flock
 	file: boolean, -- follows in single file, over the ground the player has walked
@@ -68,7 +69,19 @@ end
 
 -- The height of the ground, or of a floor when the place gives one.
 local function heightOf(land: string, x: number, z: number): number
-	return Lands.ALL[land].height(x, z)
+	local it = Lands.ALL[land]
+	local y = it.height(x, z)
+	local floors = it.FLOORS
+	if floors then
+		local top = 0
+		for _, floor in floors do -- { from x, to x, from z, to z, how high above the ground }
+			if x >= floor[1] and x <= floor[2] and z >= floor[3] and z <= floor[4] then
+				top = math.max(top, floor[5])
+			end
+		end
+		y += top
+	end
+	return y
 end
 local function vector(land: string, at: At): Vector3
 	return Vector3.new(at[1], at[3] or heightOf(land, at[1], at[2]), at[2])
@@ -168,6 +181,9 @@ local function step(mover: Mover, now: number, dt: number)
 					mover.leg = 1
 				else
 					mover.path = nil
+					if mover.turn then
+						mover.want = math.atan2(mover.turn[1] - mover.at.X, mover.turn[2] - mover.at.Z)
+					end
 					if mover.gone then
 						mover.model:Destroy()
 						movers[mover.id] = nil
@@ -402,7 +418,7 @@ function Troupe.bring(one: any)
 	mover.pace = one.pace or (if Animals.KINDS[one.who] then 1.3 else Folk.PACE)
 	mover.path = nil
 	if one.path then
-		Troupe.go({ id = id, path = one.path, loop = one.loop, gone = one.gone, wait = one.wait, pace = one.pace })
+		Troupe.go({ id = id, path = one.path, loop = one.loop, gone = one.gone, wait = one.wait, pace = one.pace, face = one.face })
 	end
 end
 
@@ -422,7 +438,7 @@ function Troupe.go(view: any)
 		mover.path, mover.leg = view.path, 1
 		mover.began = os.clock() + (view.wait or 0) + (i - 1) * (view.apart or 0.9)
 		mover.loop, mover.gone = view.loop == true, view.gone == true
-		mover.follow = nil
+		mover.follow, mover.turn = nil, view.face
 		mover.pace = view.pace or mover.pace
 		if view.fly ~= nil then
 			mover.fly = view.fly
@@ -443,7 +459,7 @@ function Troupe.change(id: string, who: string)
 	Troupe.bring(one)
 	local now = movers[id]
 	now.yaw, now.want = yaw, yaw
-	now.path, now.leg, now.began, now.loop, now.gone = mover.path, mover.leg, mover.began, mover.loop, mover.gone -- still on the way
+	now.path, now.leg, now.began, now.loop, now.gone, now.turn = mover.path, mover.leg, mover.began, mover.loop, mover.gone, mover.turn -- still on the way
 end
 
 -- Joins the flock behind the player; with "group", all whose id begins so.

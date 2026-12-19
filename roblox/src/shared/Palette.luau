@@ -153,6 +153,7 @@ local Palette = {
 	lime = "#f3ead3", -- whitewashed mud brick
 	limeShade = "#ddd0b2",
 	wig = "#2f2624",
+	silver = "#d3d8dc",
 	turquoise = "#4aa79b",
 	bow1 = "#e0574b",
 	bow2 = "#ef9a45",

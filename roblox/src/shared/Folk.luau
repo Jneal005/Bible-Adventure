@@ -22,6 +22,8 @@ export type Person = {
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
 	wig: boolean?, -- an Egyptian cut of black hair, with no scarf or shawl
+	nemes: boolean?, -- the striped head-cloth of a king of Egypt
+	shaven: boolean?, -- a bare head, as Egyptian priests had
 	collar: { string }?, -- rows of beads round the neck
 	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
 }
@@ -163,6 +165,24 @@ Folk.WHO = {
 	Prisoner4 = { tunic = "woolDark", skin = "skin5", beard = "hairLight" },
 	Prisoner5 = { tunic = "linenShade", skin = "skin6", wig = true },
 	Prisoner3 = { tunic = "wool", skin = "skin4", hair = "dove", beard = "dove" },
+	-- Genesis 41 to 50. The player is an added scribe, and Joseph is seen from outside.
+	Pharaoh = { tunic = "linen", skin = "skin5", nemes = true, collar = { "gold", "indigo", "red", "gold" }, holds = "stick", bands = { "gold", "turquoise" } },
+	JosephCalled = { tunic = "linen", skin = "skin3" }, -- "he shaved himself, and changed his raiment" (GEN 41:14)
+	JosephLord = { tunic = "linen", skin = "skin3", wig = true, collar = { "gold", "gold", "turquoise", "gold" }, bands = { "gold", "turquoise" } }, -- GEN 41:42
+	Asenath = { tunic = "linen", skin = "skin4", wig = true, woman = true, collar = { "turquoise", "gold", "red" }, bands = { "turquoise" } },
+	JosephsSon1 = { tunic = "linen", skin = "skin4", scale = 0.56, wig = true },
+	JosephsSon2 = { tunic = "linenShade", skin = "skin4", scale = 0.46, wig = true },
+	Magician1 = { tunic = "linen", skin = "skin5", shaven = true, collar = { "turquoise" } },
+	Magician2 = { tunic = "linenShade", skin = "skin4", shaven = true, holds = "stick", collar = { "indigo" } },
+	Steward = { tunic = "linen", skin = "skin6", wig = true, holds = "stick", collar = { "turquoise", "red", "turquoise" }, bands = { "turquoise" } },
+	Interpreter = { tunic = "linenShade", skin = "skin4", wig = true, collar = { "indigo", "cloth" } },
+	EgScribe = { tunic = "linen", skin = "skin5", wig = true, collar = { "red" } },
+	EgFarmer1 = { tunic = "linenShade", skin = "skin6", shaven = true },
+	EgFarmer2 = { tunic = "linen", skin = "skin5", wig = true, holds = "stick" },
+	EgFarmer3 = { tunic = "linenShade", skin = "skin5", wig = true, holds = "basket" },
+	EgBoy = { tunic = "linen", skin = "skin6", shaven = true, scale = 0.6 },
+	BenjaminLad = { tunic = "bluePale", mantle = "cloth", skin = "skin3", scale = 0.9, bands = { "red", "cloth" } }, -- Benjamin, grown: "the lad" (GEN 44:30)
+	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
 function Folk.draw(kit: any, who: string)
@@ -275,7 +295,22 @@ function Folk.draw(kit: any, who: string)
 		rod({ side * 0.036, 1.662, 0.152 * big }, { side * 0.108, 1.655, 0.134 * big }, 0.009, hair, true)
 	end
 	ball({ 0.05, 0.07, 0.06 }, { 0, 1.545, 0.163 * big }, skin)
-	if it.wig then
+	if it.nemes then
+		ball({ 0.4, 0.3, 0.39 }, { 0, 1.7, -0.03 }, "gold")
+		for k = 0, 2 do
+			ball({ 0.41, 0.05, 0.4 }, { 0, 1.66 + k * 0.07, -0.03 }, "indigo")
+		end
+		for _, side in { -1, 1 } do
+			ball({ 0.14, 0.5, 0.2 }, { side * 0.2, 1.46, 0.02 }, "gold")
+			for k = 0, 2 do
+				ball({ 0.15, 0.05, 0.2 }, { side * 0.2, 1.34 + k * 0.1, 0.03 }, "indigo")
+			end
+		end
+		rod({ 0, 1.74, 0.16 }, { 0, 1.86, 0.2 }, 0.02, "gold", true)
+		rod({ 0, 1.4, 0.15 }, { 0, 1.26, 0.18 }, 0.028, "wig", true) -- a king's false beard
+	elseif it.shaven then
+		ball({ 0.335 * big, 0.2 * big, 0.33 * big }, { 0, 1.69, -0.02 }, skin)
+	elseif it.wig then
 		ball({ 0.385 * big, 0.25 * big, 0.375 * big }, { 0, 1.715, -0.03 }, "wig")
 		ball({ 0.35, 0.36, 0.2 }, { 0, 1.55, -0.1 }, "wig")
 		for _, side in { -1, 1 } do

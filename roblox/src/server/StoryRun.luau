@@ -207,6 +207,11 @@ function act.wear(player, live, step)
 	wear(player, Rules.scene(live.run.episode.id, step.scene).as, step.wear)
 end
 
+function act.hold(player, live, step)
+	live.hold = step.on == true
+	hold(player, live.hold)
+end
+
 function act.message(player, _, step)
 	showMessage:FireClient(player, step.title, step.text)
 end

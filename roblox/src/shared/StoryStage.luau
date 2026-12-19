@@ -4,7 +4,8 @@
 -- shown in order by themselves, so only the other beats need a line here.
 --
 -- Steps: goal (wait for the player), cue (something to see or hear), message,
--- naming, pause, choice (one thing to say or do), wear (what the player has on).
+-- naming, pause, choice (one thing to say or do), wear (what the player has on),
+-- hold (the player stands still and can only look, as in a cutaway).
 -- Every word has a content label. Places are metres from the garden's middle, or
 -- from the field's with land = "field".
 
@@ -501,6 +502,7 @@ Stage.SCENES = {
 	ep11_the_ladder = require("./Stages/Ep11") :: any,
 	ep12_wrestling_until_dawn = require("./Stages/Ep12") :: any,
 	ep13_the_coat_and_the_pit = require("./Stages/Ep13") :: any,
+	ep14_bread_for_the_world = require("./Stages/Ep14") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

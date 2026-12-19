@@ -151,3 +151,16 @@
 | 2026-12-19 | Episode 13: a warm light on the ground marks where the LORD made the work prosper (GEN 39:3, 5) | Marked as added; God is not drawn |
 | 2026-12-19 | Episode 13: the prison stands within the estate | GEN 40:3 puts the ward in the house of the captain of the guard |
 | 2026-12-19 | Episode 13: the baker's end (GEN 40:22) is read only | All ages |
+| 2026-12-19 | Episode 14: the player is an added young scribe in Pharaoh's hall, then in Joseph's service | One pair of eyes can stay with Joseph from Pharaoh's dreams to GEN 50 |
+| 2026-12-19 | Episode 14: Jacob's camp, the inn and Beer-sheba are short watched scenes | The scribe was not there, but the story needs them |
+| 2026-12-19 | Episode 14: the player leaves the room at GEN 45:1 and waits at the shut door; the verses that follow are then shown as a watched scene | "There stood no man with him" |
+| 2026-12-19 | Episode 14: work is placed just before the verse that tells its end: seating before 43:33, the sack search before 44:12, the wagons before 45:24 | The player does what the verse then says was done |
+| 2026-12-19 | Episode 14: the brothers' order by age follows GEN 29:32-30:24 and 35:18 | It decides the seating and the sack search |
+| 2026-12-19 | Episode 14: the lean cattle and thin ears are not shown eating; the view fades and only they are left | Gentler for children; the verse is read whole |
+| 2026-12-19 | Episode 14: God's words to Jacob (GEN 46:2-4) are only read, over the sleeping camp | God is not drawn |
+| 2026-12-19 | Episode 14: the city has no name in the game, and neither has Pharaoh | The text names neither here |
+| 2026-12-19 | Episode 14: the magicians have plain white robes and no tools of magic; the cup is only a silver cup | GEN 44:5, 15 are read as written, with no comment |
+| 2026-12-19 | Episode 14: the fifth part (GEN 41:34) is a small puzzle: one sack in five | Teaches the verse by doing it |
+| 2026-12-19 | Episode 14: added lines about Jacob's burial cite GEN 49:33 and 50:13, because the script goes from 47:12 to 50:15 | The player needs to know the years have passed |
+| 2026-12-19 | Episode 14: story people stand on floors by a list of floors in each land | Their feet were sinking 13-19 cm into stone floors |
+| 2026-12-19 | Episode 14: while a verse is open in first person, the story may still turn the view | The held view was cancelling every planned look |

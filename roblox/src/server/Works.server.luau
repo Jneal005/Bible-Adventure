@@ -47,6 +47,8 @@ local function use(player: Player, spot: Rules.Spot)
 		showMessage:FireClient(player, spot.object, "You need " .. Rules.BURDENS[spot.takes :: string] .. " for this.")
 	elseif what == "full" then
 		showMessage:FireClient(player, spot.object, "Your arms are full already.")
+	elseif what == "early" then
+		showMessage:FireClient(player, spot.object, (spot.early :: any).text)
 	elseif what ~= "closed" then
 		remote:FireClient(player, { kind = what, id = spot.id, carry = work.state.carry, left = if spot.tires then work.effort.left else nil })
 		if what == "done" then

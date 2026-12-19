@@ -17,6 +17,24 @@ local function bundle(kit: any, color: string, light: string)
 end
 
 Burdens.draw = {
+	roll = function(kit)
+		for k = 0, 2 do
+			kit.rod({ -0.24, 0.07 * (k // 2), (k % 2 - 0.5) * 0.12 }, { 0.24, 0.07 * (k // 2), (k % 2 - 0.5) * 0.12 }, 0.05, if k == 1 then "straw" else "cloth", true)
+		end
+	end,
+	money = function(kit)
+		kit.ball({ 0.26, 0.24, 0.24 }, { 0, 0, 0 }, "leather")
+		kit.ball({ 0.1, 0.1, 0.1 }, { 0, 0.15, 0 }, "leather")
+		for k = 0, 2 do
+			kit.add("Cylinder", { 0.13, 0.03, 0.13 }, { -0.12 + k * 0.12, 0.1, 0.1 }, "silver")
+		end
+	end,
+	meat = function(kit)
+		kit.add("Cylinder", { 0.42, 0.16, 0.42 }, { 0, 0, 0 }, "straw")
+		for k = 0, 4 do
+			kit.ball({ 0.16, 0.1, 0.12 }, { 0.12 * math.cos(k * 1.26), 0.1, 0.12 * math.sin(k * 1.26) }, "fox")
+		end
+	end,
 	beam = function(kit)
 		kit.add("Block", { 1.9, 0.2, 0.22 }, { 0, 0, 0 }, "timber")
 	end,

@@ -21,6 +21,7 @@ local function windowOpen(): boolean
 	return false
 end
 
+local left: CFrame? = nil -- as it was left a frame ago
 local held: CFrame? = nil -- the view, measured from the body, while a window is open
 RunService:BindToRenderStep("FreePointer", Enum.RenderPriority.Camera.Value + 1, function()
 	local camera = workspace.CurrentCamera
@@ -28,10 +29,15 @@ RunService:BindToRenderStep("FreePointer", Enum.RenderPriority.Camera.Value + 1,
 	if root and player.CameraMode == Enum.CameraMode.LockFirstPerson and windowOpen() then
 		if not held and camera.CameraType == Enum.CameraType.Custom then
 			held = camera.CFrame - root.Position
+			left = camera.CFrame
 			camera.CameraType = Enum.CameraType.Scriptable
 		end
 		if held then
+			if camera.CFrame ~= left then -- the story has turned the eyes to something
+				held = camera.CFrame - root.Position
+			end
 			camera.CFrame = held + root.Position
+			left = camera.CFrame
 		end
 	elseif held then
 		held = nil

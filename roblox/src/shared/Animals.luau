@@ -51,6 +51,15 @@ Animals.KINDS = {
 	dreamsun = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true },
 	dreammoon = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true },
 	dreamstar = { speed = 1, room = 1, graze = 0, long = 1, stride = 2, light = true },
+	-- Pharaoh's dream (GEN 41:2-4), and what Egypt drives.
+	oxfat = { speed = 0.6, room = 4, graze = 0.85, long = 2.5, stride = 0.95 },
+	oxlean = { speed = 0.6, room = 4, graze = 0.85, long = 2.3, stride = 0.95 },
+	horse = { speed = 1, room = 4, graze = 1, long = 2.2, stride = 1.2 },
+	chariot = { speed = 2, room = 6, graze = 0, long = 4.6, stride = 1.6 },
+	chariotjoseph = { speed = 2, room = 6, graze = 0, long = 4.6, stride = 1.6 }, -- GEN 41:43, 46:29
+	wagon = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- GEN 45:19
+	wagonload = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 },
+	wagonkin = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "their little ones, and their wives" (GEN 46:5)
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -254,7 +263,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonkin" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -530,6 +539,179 @@ function draw.ox(kit, part)
 	for _, side in { -1, 1 } do
 		kit.chain({ { side * 0.14, 1.58, 1.24 }, { side * 0.42, 1.66, 1.28 }, { side * 0.5, 1.82, 1.46 }, { side * 0.42, 1.98, 1.56 } }, 0.05, { "horn" })
 	end
+end
+
+-- "kine, well favoured and fatfleshed", and "ill favoured and leanfleshed".
+function draw.oxfat(kit, part)
+	legs(kit, part, { leg = 0.58, w = 0.95, h = 0.9, l = 1.75, r = 0.11, color = "cloth" })
+	part("body")
+	kit.ball({ 1.12, 1.14, 2.0 }, { 0, 1.18, 0 }, "ox")
+	kit.ball({ 1.02, 0.9, 1.0 }, { 0, 1.32, 0.45 }, "ox")
+	kit.ball({ 0.9, 0.7, 1.3 }, { 0, 0.98, -0.05 }, "cloth")
+	kit.ball({ 0.15, 0.26, 0.15 }, { 0, 0.6, -0.98 }, "oxDark")
+	part("head", { 0, 1.35, 0.75 })
+	kit.ball({ 0.56, 0.64, 0.7 }, { 0, 1.38, 1.0 }, "ox")
+	kit.ball({ 0.42, 0.44, 0.6 }, { 0, 1.42, 1.36 }, "ox")
+	kit.ball({ 0.34, 0.28, 0.24 }, { 0, 1.32, 1.62 }, "cloth")
+	ears(kit, 0.28, 1.46, 1.18, { 0.24, 0.1, 0.12 }, "ox")
+	eyes(kit, 0.18, 1.5, 1.44, 0.08)
+	for _, side in { -1, 1 } do
+		kit.chain({ { side * 0.14, 1.6, 1.24 }, { side * 0.4, 1.74, 1.26 }, { side * 0.42, 2.02, 1.34 } }, 0.05, { "horn" })
+	end
+end
+function draw.oxlean(kit, part)
+	legs(kit, part, { leg = 0.68, w = 0.5, h = 0.55, l = 1.6, r = 0.055, color = "camelDark" })
+	part("body")
+	kit.ball({ 0.4, 0.6, 1.7 }, { 0, 1.16, 0 }, "camelDark")
+	for k = -2, 2 do -- ribs
+		kit.rod({ -0.21, 1.3, k * 0.17 }, { -0.19, 0.98, k * 0.17 + 0.03 }, 0.022, "wool", true)
+		kit.rod({ 0.21, 1.3, k * 0.17 }, { 0.19, 0.98, k * 0.17 + 0.03 }, 0.022, "wool", true)
+	end
+	kit.ball({ 0.46, 0.26, 0.26 }, { 0, 1.36, -0.6 }, "camelDark") -- hip bones
+	kit.rod({ 0, 1.3, -0.8 }, { 0, 0.8, -0.9 }, 0.025, "oxDark")
+	part("head", { 0, 1.25, 0.7 })
+	kit.rod({ 0, 1.2, 0.7 }, { 0, 1.2, 1.1 }, 0.13, "camelDark")
+	kit.ball({ 0.28, 0.32, 0.62 }, { 0, 1.2, 1.34 }, "camelDark")
+	ears(kit, 0.2, 1.28, 1.12, { 0.22, 0.08, 0.1 }, "camelDark")
+	eyes(kit, 0.13, 1.28, 1.36, 0.06)
+	for _, side in { -1, 1 } do
+		kit.chain({ { side * 0.1, 1.36, 1.16 }, { side * 0.3, 1.44, 1.16 }, { side * 0.3, 1.66, 1.26 } }, 0.032, { "horn" })
+	end
+end
+
+function draw.horse(kit, part)
+	legs(kit, part, { leg = 0.8, w = 0.5, h = 0.6, l = 1.4, r = 0.06, color = "ox" })
+	part("body")
+	kit.ball({ 0.56, 0.66, 1.55 }, { 0, 1.2, 0 }, "ox")
+	kit.ball({ 0.54, 0.7, 0.6 }, { 0, 1.24, 0.46 }, "ox")
+	kit.chain({ { 0, 1.36, -0.72 }, { 0, 1.1, -0.92 }, { 0, 0.66, -0.94 } }, 0.07, { "hoof" })
+	kit.ball({ 0.6, 0.2, 0.7 }, { 0, 1.46, 0.1 }, "red") -- a cloth on its back
+	part("head", { 0, 1.4, 0.6 })
+	kit.chain({ { 0, 1.36, 0.6 }, { 0, 1.72, 0.92 }, { 0, 1.92, 1.02 } }, 0.15, { "ox" })
+	kit.ball({ 0.24, 0.28, 0.34 }, { 0, 1.96, 1.08 }, "ox")
+	kit.ball({ 0.18, 0.2, 0.44 }, { 0, 1.84, 1.32 }, "ox")
+	kit.chain({ { 0, 1.6, 0.6 }, { 0, 1.92, 0.82 }, { 0, 2.12, 0.98 } }, 0.06, { "hoof" })
+	ears(kit, 0.08, 2.14, 1.02, { 0.06, 0.14, 0.05 }, "ox")
+	eyes(kit, 0.11, 1.98, 1.16, 0.06)
+	for k = 0, 2 do -- plumes
+		kit.ball({ 0.07, 0.24, 0.07 }, { (k - 1) * 0.06, 2.28, 1.04 }, if k == 1 then "turquoise" else "red")
+	end
+end
+
+-- What draws a car, side by side, moved to its place in front.
+local function team(kit: Kit, part: (string, At?) -> (), who: string, apart: number, ahead: number)
+	for _, side in { -1, 1 } do
+		local first = #kit.specs + 1
+		draw[who](kit, part)
+		local moved = {}
+		for i = first, #kit.specs do
+			local spec = kit.specs[i]
+			spec.position[1] += side * apart
+			spec.position[3] += ahead
+			local pivot = spec.pivot
+			if pivot and not moved[pivot] then
+				moved[pivot] = true
+				pivot[1] += side * apart
+				pivot[3] += ahead
+			end
+		end
+	end
+end
+local function wheels(kit: Kit, wide: number, r: number, z: number, spokes: number, color: string)
+	for _, side in { -1, 1 } do
+		local x = side * wide
+		kit.add("Cylinder", { r * 2, 0.07, r * 2 }, { x, r, z }, color, { axis = { 1, 0, 0 } })
+		kit.add("Cylinder", { r * 1.72, 0.08, r * 1.72 }, { x, r, z }, "timberDark", { axis = { 1, 0, 0 } })
+		for k = 0, spokes - 1 do
+			local a = math.pi * k / spokes
+			local dy, dz = math.cos(a) * r * 0.9, math.sin(a) * r * 0.9
+			kit.rod({ x + side * 0.05, r - dy, z - dz }, { x + side * 0.05, r + dy, z + dz }, 0.03, color, true)
+		end
+		kit.ball({ 0.16, 0.2, 0.2 }, { x + side * 0.05, r, z }, color)
+	end
+end
+-- Somebody standing in it, from the knees up.
+local function rider(kit: Kit, x: number, y: number, z: number, robe: string, skin: string, beads: string)
+	kit.ball({ 0.44, 0.9, 0.36 }, { x, y + 0.75, z }, robe)
+	kit.ball({ 0.5, 0.3, 0.32 }, { x, y + 1.12, z }, robe)
+	kit.add("Cylinder", { 0.34, 0.06, 0.34 }, { x, y + 1.28, z }, beads)
+	kit.ball({ 0.32, 0.35, 0.31 }, { x, y + 1.5, z }, skin)
+	kit.ball({ 0.39, 0.28, 0.38 }, { x, y + 1.62, z - 0.03 }, "wig")
+	kit.ball({ 0.36, 0.36, 0.2 }, { x, y + 1.46, z - 0.1 }, "wig")
+	for _, side in { -1, 1 } do
+		kit.rod({ x + side * 0.24, y + 1.12, z }, { x + side * 0.2, y + 0.86, z + 0.3 }, 0.045, skin)
+		kit.ball({ 0.04, 0.06, 0.03 }, { x + side * 0.062, y + 1.51, z + 0.155 }, "hair")
+	end
+end
+local function car(kit: Kit, part: (string, At?) -> (), lord: boolean)
+	team(kit, part, "horse", 0.42, 1.2)
+	part("body")
+	local z = -1.2
+	wheels(kit, 0.78, 0.5, z - 0.2, 3, "gold")
+	kit.rod({ -0.75, 0.5, z - 0.2 }, { 0.75, 0.5, z - 0.2 }, 0.05, "timber", true)
+	kit.add("Block", { 1.3, 0.08, 1.0 }, { 0, 0.6, z }, "timber")
+	kit.add("Block", { 1.3, 0.7, 0.08 }, { 0, 0.98, z + 0.48 }, "red")
+	for _, side in { -1, 1 } do
+		kit.add("Block", { 0.07, 0.6, 0.9 }, { side * 0.63, 0.92, z + 0.04 }, "red")
+		kit.add("Block", { 0.09, 0.07, 0.96 }, { side * 0.63, 1.25, z + 0.04 }, "gold")
+		kit.ball({ 0.04, 0.3, 0.3 }, { side * 0.67, 0.95, z + 0.1 }, "turquoise")
+	end
+	kit.add("Block", { 1.34, 0.08, 0.1 }, { 0, 1.35, z + 0.48 }, "gold")
+	kit.ball({ 0.4, 0.4, 0.05 }, { 0, 1.0, z + 0.53 }, "turquoise")
+	kit.rod({ 0, 0.62, z + 0.4 }, { 0, 1.1, 1.5 }, 0.045, "timber", true)
+	kit.rod({ -0.6, 1.42, 1.62 }, { 0.6, 1.42, 1.62 }, 0.045, "gold", true)
+	rider(kit, -0.3, 0.6, z + 0.14, "linenShade", "skin6", "leather")
+	for _, side in { -1, 1 } do
+		kit.rod({ -0.3 + side * 0.18, 1.46, z + 0.44 }, { side * 0.42, 1.7, 2.1 }, 0.014, "leather", true)
+	end
+	if lord then
+		rider(kit, 0.3, 0.66, z + 0.1, "linen", "skin3", "gold")
+		kit.add("Cylinder", { 0.42, 0.05, 0.42 }, { 0.3, 1.87, z + 0.1 }, "gold")
+	end
+end
+function draw.chariot(kit, part)
+	car(kit, part, false)
+end
+function draw.chariotjoseph(kit, part)
+	car(kit, part, true)
+end
+
+-- A cart with two solid wheels and a pair of oxen.
+local function cart(kit: Kit, part: (string, At?) -> (), carries: string?)
+	team(kit, part, "ox", 0.52, 1.5)
+	part("body")
+	local z = -1.4
+	wheels(kit, 0.98, 0.56, z, 2, "timber")
+	kit.rod({ -0.95, 0.56, z }, { 0.95, 0.56, z }, 0.07, "timberDark", true)
+	kit.add("Block", { 1.6, 0.12, 2.5 }, { 0, 0.78, z }, "timber")
+	for _, side in { -1, 1 } do
+		kit.add("Block", { 0.08, 0.5, 2.5 }, { side * 0.78, 1.08, z }, "timberDark")
+	end
+	kit.add("Block", { 1.6, 0.5, 0.08 }, { 0, 1.08, z - 1.22 }, "timberDark")
+	kit.rod({ 0, 0.8, z + 1.2 }, { 0, 1.2, 1.7 }, 0.06, "timber", true)
+	kit.rod({ -0.8, 1.66, 2.1 }, { 0.8, 1.66, 2.1 }, 0.07, "timberDark", true)
+	if carries == "load" then
+		for k = 0, 5 do
+			kit.ball({ 0.62, 0.6, 0.62 }, { (k % 2 - 0.5) * 0.7, 1.1 + 0.1 * (k % 3), z - 0.8 + k // 2 * 0.8 }, if k % 2 == 0 then "woolTan" else "cloth")
+		end
+		kit.ball({ 0.7, 0.4, 0.8 }, { 0, 1.6, z }, "redPale")
+	elseif carries == "kin" then
+		for k, it in { { -0.36, -0.6, "yellow", "redPale", 1 }, { 0.36, -0.3, "bluePale", "cloth", 1 }, { -0.3, 0.3, "redPale", "hair", 0.7 }, { 0.34, 0.5, "yellow", "hair", 0.62 } } do
+			local x, dz, robe, shawl, size = it[1] :: number, z + (it[2] :: number), it[3] :: string, it[4] :: string, it[5] :: number
+			kit.ball({ 0.5 * size, 0.66 * size, 0.46 * size }, { x, 0.86 + 0.34 * size, dz }, robe)
+			kit.ball({ 0.31 * size, 0.34 * size, 0.3 * size }, { x, 0.86 + 0.84 * size, dz + 0.02 }, if k % 2 == 0 then "skin4" else "skin3")
+			kit.ball({ 0.4 * size, 0.4 * size, 0.34 * size }, { x, 0.86 + 0.9 * size, dz - 0.06 }, shawl)
+		end
+	end
+end
+function draw.wagon(kit, part)
+	cart(kit, part, nil)
+end
+function draw.wagonload(kit, part)
+	cart(kit, part, "load")
+end
+function draw.wagonkin(kit, part)
+	cart(kit, part, "kin")
 end
 
 function draw.gazelle(kit, part)

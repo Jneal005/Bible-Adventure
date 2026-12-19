@@ -18,6 +18,8 @@ export type Spot = {
 	gives: string?, -- puts this in the player's arms, again and again
 	takes: string?, -- needs this in the player's arms
 	after: string?, -- only once that spot is done
+	needs: string?, -- can be tried at any time, but only works once that spot is done
+	early: Line?, -- what is said when it is tried too soon
 	says: Line?,
 	sound: string?,
 	sends: { [string]: any }?, -- something their screen shows when it is done (a Story cue)
@@ -53,6 +55,9 @@ Rules.BURDENS = {
 	branches = "an armful of green branches",
 	grapes = "a bunch of ripe grapes",
 	sheaf = "an armful of cut barley",
+	roll = "a papyrus roll",
+	money = "a bundle of silver",
+	meat = "a basket of dried meat",
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State
@@ -67,11 +72,13 @@ function Rules.open(state: State?, spot: Spot): boolean
 	return state ~= nil and state.groups[spot.group] == true and not state.done[spot.id] and (spot.after == nil or state.done[spot.after] == true)
 end
 
--- What comes of using a spot: "closed", "empty" (it needs something else in the
+-- What comes of using a spot: "closed", "early" (something else comes first), "empty" (it needs something else in the
 -- arms), "full" (the arms already hold something), "took", "stroke" or "done".
 function Rules.use(state: State, spot: Spot): string
 	if not Rules.open(state, spot) then
 		return "closed"
+	elseif spot.needs and not state.done[spot.needs] then
+		return "early"
 	elseif spot.gives then
 		if state.carry == spot.gives then
 			return "full"
@@ -107,6 +114,9 @@ function Rules.validate(spots: { Spot }): { string }
 	for _, spot in spots do
 		if spot.after and not seen[spot.after] then
 			table.insert(problems, spot.id .. " waits for " .. spot.after .. ", which is not there")
+		end
+		if spot.needs and not (seen[spot.needs] and spot.early) then
+			table.insert(problems, spot.id .. " comes after " .. spot.needs .. ", and must say so")
 		end
 		for _, item in { spot.gives or spot.takes } do
 			if not Rules.BURDENS[item] then

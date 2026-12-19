@@ -25,6 +25,9 @@ Lands.ALL = {
 	dothan = require("./Dothan") :: any,
 	dream = require("./Dream") :: any,
 	egypt = require("./Egypt") :: any,
+	palace = require("./Palace") :: any,
+	city = require("./City") :: any,
+	goshen = require("./Goshen") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.

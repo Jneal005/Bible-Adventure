@@ -347,3 +347,23 @@ Played from beginning to end in Studio on J's PC with real keys, in parts. Some 
 | All 18 logic test files; 903 verses against the KJV text | Passed |
 
 **Not tested:** sounds by ear; phone, gamepad; two players.
+
+## 2026-12-19, Episode 14 (Genesis 41-47, 50)
+
+Played from beginning to end in Studio on J's PC with real keys, in parts. Some walks were shortened by script.
+
+| Test | Result |
+| --- | --- |
+| Scene 1: Pharaoh's hall, both dreams, the chariots | Passed after the scribes' desks were moved out of the view of the throne and the meadow was made greener |
+| Scene 2: the first, fourth and seventh years, the famine, the open storehouses | Passed after a gap between the stair and the roof was closed |
+| Scene 3: the brothers bow, the sacks, the money, the inn, Jacob's camp | Passed after the storeroom doors were kept open from one scene to the next |
+| Scene 4: water, provender, three tables, seating by age (and trying one out of order) | Passed after the asses and the player's place were moved |
+| Scene 5: the cup, the road, the search from eldest to youngest, Judah's words | Passed |
+| Scene 6: the shut door, "I am Joseph", wagons, changes of raiment, Jacob hears | Passed after the player's place was moved nearer, and wrong lines in Pharaoh's house were replaced |
+| Scene 7: Beer-sheba, the meeting in Goshen, Pharaoh, bread by families, the ledger | Passed after the view was allowed to turn while a verse is open |
+| Scene 8: "God meant it unto good", reflection | Passed |
+| All 18 logic test files; 903 verses against the KJV text | Passed |
+
+The new turning view was also looked at in one scene each of episodes 9, 12 and 13, and was right there.
+
+**Not tested:** the turning view in the other scenes of episodes 1-13; feet on the floors of episode 13's house; sounds by ear; phone, gamepad; two players.

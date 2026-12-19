@@ -1,5 +1,5 @@
 --!strict
--- Where dreams are seen (GEN 37:7, 37:9, 40:9-11, 40:16-17): one empty plain
+-- Where dreams are seen (GEN 37:7, 37:9, 40:9-11, 40:16-17, 41:1-7): one empty plain
 -- under a night sky, with a place on it for each dream. Only what a verse names
 -- stands there. Creative reconstruction. Pure, in metres.
 
@@ -13,12 +13,16 @@ Land.SHEAVES = { 0, 0 }
 Land.STARS = { 110, -34 }
 Land.VINE = { -110, -6 }
 Land.BASKETS = { -110, 92 }
+Land.RIVER = { 0, -110 } -- the middle of the near bank, with the water beyond it
+Land.EARS = { 110, 92 }
 local HIGH = 1
 
 Land.PLACES = {
 	sheaffield = { at = { 0, 12 }, face = { 0, 0 } },
 	starplain = { at = { 110, 8 }, face = { 110, -34 } },
 	vineplain = { at = { -110, 6 }, face = { -110, -6 } },
+	riverplain = { at = { 0, -94 }, face = { 0, -112 } },
+	earplain = { at = { 110, 106 }, face = { 110, 92 } },
 	basketplain = { at = { -110, 102 }, face = { -110, 92 } },
 }
 
@@ -75,6 +79,39 @@ local function staged(stage: number): any
 	end }
 end
 
+-- One stalk that parts into seven, as tall as a man and more: it is a dream.
+function Land.stalk(kit: any, x: number, good: boolean)
+	local stem, thick = if good then "barleyGreen" else "straw", if good then 0.1 else 0.045
+	kit.chain({ { x, 0, 0 }, { x + 0.05, 0.9, 0 }, { x, 1.7, 0 } }, thick, { stem })
+	for k = -3, 3 do
+		local lean = k * 0.46
+		local high = 3.5 - 0.1 * k * k
+		local tip = if good then { x + lean * 1.15, high, 0.1 * (k % 2) } else { x + lean * 1.1 + 0.5, high - 0.7, 0.1 * (k % 2) }
+		kit.chain({ { x, 1.65, 0 }, { x + lean * 0.7, 2.4, 0 }, tip }, thick * 0.6, { stem })
+		if good then
+			for row = 0, 5 do
+				for _, side in { -1, 1 } do
+					kit.ball({ 0.2, 0.26, 0.2 }, { tip[1] + side * 0.09, tip[2] + row * 0.15, tip[3] }, if row % 2 == 0 then "barley" else "yellow")
+				end
+			end
+			for j = -1, 1 do
+				kit.rod({ tip[1], tip[2] + 0.8, tip[3] }, { tip[1] + j * 0.16, tip[2] + 1.35, tip[3] }, 0.014, "barley", true)
+			end
+		else -- withered, and bent the way the wind went
+			kit.rod(tip, { tip[1] + 0.4, tip[2] - 0.34, tip[3] }, 0.055, "wool")
+			for j = 0, 2 do
+				kit.rod({ tip[1] + 0.3, tip[2] - 0.26, tip[3] }, { tip[1] + 0.75, tip[2] - 0.5 + j * 0.14, tip[3] }, 0.012, "bark", true)
+			end
+		end
+	end
+	if good then
+		for k = 0, 3 do
+			local side = if k % 2 == 0 then 1 else -1
+			kit.chain({ { x, 0.4 + k * 0.3, 0 }, { x + side * 0.5, 0.9 + k * 0.3, 0.1 }, { x + side * 0.95, 0.6 + k * 0.3, 0.15 } }, 0.05, { "leafLight" })
+		end
+	end
+end
+
 Land.SETS = {
 	vinebare = { at = V, draw = function(kit: any)
 		vine(kit, 1)
@@ -100,6 +137,42 @@ Land.SETS = {
 			local out = if k == 0 then 0 else 0.2
 			kit.ball({ 0.2, 0.14, 0.2 }, { math.sin(k * 1.05) * out, 2.82 + (if k == 0 then 0.06 else 0), math.cos(k * 1.05) * out }, ({ "barley", "brick", "fox" })[k % 3 + 1])
 		end
+	end },
+	-- "by the river" (GEN 41:1-3), with the meadow on this side of it.
+	river = { at = Land.RIVER, draw = function(kit: any)
+		for k = -4, 4 do
+			kit.add("Block", { 12, 0.1, 22 }, { k * 12, 0.02, -19 + 1.5 * kit.uneven(k) }, "river")
+			kit.add("Block", { 12.4, 0.16, 4 }, { k * 12, 0.02, -7.2 + 1.5 * kit.uneven(k) }, "clod")
+			kit.add("Block", { 9, 0.03, 0.2 }, { k * 12 + 2, 0.09, -15 - 2 * (k % 3) }, "sea")
+		end
+		kit.add("Cylinder", { 58, 0.06, 24 }, { 0, 0.03, 2.6 }, "lawn")
+		for i = 0, 70 do -- the meadow
+			local x, z = (i * 0.618 % 1 - 0.5) * 50, -4.6 + (i * 0.382 % 1) * 17
+			for k = 0, 3 do
+				local a = k * 1.6 + i
+				kit.rod({ x, 0, z }, { x + math.cos(a) * 0.26, 0.5, z + math.sin(a) * 0.26 }, 0.03, if i % 2 == 0 then "leafLight" else "grassLight", true)
+			end
+		end
+		for i = 0, 26 do
+			local x = -39 + i * 3 + kit.uneven(i)
+			if math.abs(x) > 12 then
+				for k = 0, 3 do
+					kit.rod({ x + k * 0.3, 0, -8 }, { x + k * 0.42, 2.2 + 0.4 * kit.uneven(i + k), -8 }, 0.035, "reed", true)
+					kit.ball({ 0.5, 0.3, 0.5 }, { x + k * 0.42, 2.3 + 0.4 * kit.uneven(i + k), -8 }, "grassLight")
+				end
+			end
+		end
+	end },
+	-- "seven ears of corn came up upon one stalk, rank and good", then seven thin
+	-- ones, "blasted with the east wind" (GEN 41:5-7).
+	earsgood = { at = Land.EARS, draw = function(kit: any)
+		Land.stalk(kit, 0, true)
+	end },
+	earsthin = { at = Land.EARS, draw = function(kit: any)
+		Land.stalk(kit, 2.6, false)
+	end },
+	earsgone = { at = Land.EARS, draw = function(kit: any) -- the good stalk, with nothing left on it
+		kit.chain({ { 0, 0, 0 }, { 0.06, 1.2, 0 }, { 0.2, 1.9, 0.1 }, { 0.7, 1.6, 0.2 } }, 0.07, { "straw" })
 	end },
 	mine = { at = { 0, 0 }, draw = function(kit: any) -- a soft light on Joseph's sheaf
 		for k = 0, 3 do
