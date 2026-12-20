@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py NUM` |
-| `episodes/ep01.json` ... `ep22.json` | Episodes 1-14 and 16-22 (15, Job, is a side episode not yet written): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JOB.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py JDG`. A verse the three copies can't agree on (only `JOS 19:2` so far) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
+| `episodes/ep01.json` ... `ep27.json` | Episodes 1-27 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md` | Period-accuracy guides, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -61,6 +61,13 @@ episode files until J reviews them.
 13. Left out: Exo 4:24-26 (the inn and Zipporah), genealogies and repeated laws; every gap is listed in the episode files.
 14. Second combat: Amalek at Rephidim (Exo 17), driven by Moses' raised hands, which the player cannot control.
 15. Never shown: the death of the firstborn, drowning soldiers, the Levites' slaughter (Exo 32:27-28), offerings being killed, inside the holy place. Exo 24:10 shows only the sapphire-like pavement.
+
+## Job, Numbers, Deuteronomy, Joshua episodes 15 and 23-27 working defaults (2026-12-20, for J's review)
+16. Players: ep15 Job's oxen servant (the messenger of Job 1:15); ep23 Caleb while scouting, then an added young Israelite of Judah who grows up; ep24 one of Balaam's two servants (from Pethor, not a Moabite as the outline said); ep25-27 that youth's child, who is one of the two spies in ep26 and a grown man of war in ep27.
+17. Left out: Job 3-19:22, 19:28-37, 40:6-41 (behemoth and leviathan, since drawing them would take a side on what they are); Num 15-19, 20:14-21:3, 25 (Peor); Deu 7-30:10, 31:9-33; Josh 1, 5:1-9 (circumcision), 7-9 (Achan's stoning, Ai), 10:16-43 (the kings hanged), 11-14:5, 15-23. Every gap is listed in the episode files.
+18. Job 39:9-10 "unicorn" is drawn as a wild ox (a marked guess).
+19. Third combat: Gibeon and Beth-horon (Josh 10), shield and staff, with a water-carrier option. The sun standing still (Josh 10:12-13) is shown plainly with no explanation of how.
+20. Never shown: the angel of the LORD (ep24, only the ass sees him) or the face of the captain of the LORD's host (Josh 5:13-15); Moses' death or burial; the killing and burning at Jericho (Josh 6:21, 6:24), which are text only.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |

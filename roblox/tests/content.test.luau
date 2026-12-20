@@ -16,6 +16,7 @@ local episodes = {
 	require("../src/shared/Episodes/Ep12"),
 	require("../src/shared/Episodes/Ep13"),
 	require("../src/shared/Episodes/Ep14"),
+	require("../src/shared/Episodes/Ep15"),
 	require("../src/shared/Episodes/Ep16"),
 	require("../src/shared/Episodes/Ep17"),
 	require("../src/shared/Episodes/Ep18"),
@@ -23,13 +24,21 @@ local episodes = {
 	require("../src/shared/Episodes/Ep20"),
 	require("../src/shared/Episodes/Ep21"),
 	require("../src/shared/Episodes/Ep22"),
+	require("../src/shared/Episodes/Ep23"),
+	require("../src/shared/Episodes/Ep24"),
+	require("../src/shared/Episodes/Ep25"),
+	require("../src/shared/Episodes/Ep26"),
+	require("../src/shared/Episodes/Ep27"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 1579, "expected the 1579 verses episodes 1-22 use, got " .. count)
+assert(count == 2116, "expected the 2116 verses episodes 1-27 use, got " .. count)
+assert(KJV["DEU 6:4"] == "Hear, O Israel: The LORD our God is one LORD:", "DEU 6:4 text")
+assert(KJV["JOB 19:25"] and string.find(KJV["JOB 19:25"], "my redeemer liveth", 1, true), "JOB 19:25 text")
+assert(KJV["JOS 19:2"] == nil, "unresolved JOS 19:2 is never shipped")
 assert(KJV["EXO 3:14"] and string.find(KJV["EXO 3:14"], "I AM THAT I AM", 1, true), "EXO 3:14 text")
 assert(KJV["LEV 16:30"], "Leviticus loads")
 assert(KJV["GEN 1:1"] == "In the beginning God created the heaven and the earth.", "GEN 1:1 text")

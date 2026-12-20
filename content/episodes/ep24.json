@@ -1,0 +1,96 @@
+{
+  "episode": 24,
+  "id": "ep24_the_donkey_that_spoke",
+  "title": "The donkey that spoke",
+  "range": ["NUM 22:1-41", "NUM 23:1-30", "NUM 24:1-25"],
+  "scriptDoc": "job-numbers-joshua-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "NUM 25:1-18", "reason": "Israel's sin with the women of Moab at Peor and the plague that follows. Not suitable for an all-ages episode and outside the outline's range." }
+  ],
+  "playerRole": {
+    "text": "The player is one of Balaam's 'two servants' who ride with him (NUM 22:22). Unnamed, never receives revelation. The outline called the servant a Moabite, but Balaam lives at Pethor by the river (NUM 22:5), so the draft makes the servant one of Balaam's own household. Like Balaam at first, the player never sees the angel: only the ass does (NUM 22:23, 22:31).",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God speaks to Balaam at night (NUM 22:9-12, 22:20) and puts words in his mouth (NUM 23:5, 23:16), all as KJV text. The angel of the LORD stands in the way with a drawn sword (NUM 22:23), but because the servant cannot see him, the game shows only the ass's reactions, a faint glint in the air, and then Balaam falling flat on his face when his eyes are opened (NUM 22:31). The game does not settle who the angel of the LORD is.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_balak",
+      "title": "Curse me this people",
+      "beats": [
+        { "type": "scripture", "refs": "NUM 22:1-4" },
+        { "type": "note", "label": "Gameplay addition", "text": "NUM 22:1-4 is a cutaway: Israel's tents fill the plains of Moab, seen from the walls of a Moabite town." },
+        { "type": "scripture", "refs": "NUM 22:5-7" },
+        { "type": "setting", "label": "Creative reconstruction", "text": "Balaam's house at Pethor by the river: a large courtyard house, a stable with Balaam's ass. The player is a servant who looks after the animals." },
+        { "type": "objective", "label": "Gameplay addition", "text": "Princes arrive with 'the rewards of divination' (NUM 22:7). Water their animals and find them places to lodge." },
+        { "type": "scripture", "refs": "NUM 22:8-14" },
+        { "type": "scripture", "refs": "NUM 22:15-21" }
+      ]
+    },
+    {
+      "id": "s2_road",
+      "title": "The angel of the LORD stood in the way",
+      "beats": [
+        { "type": "objective", "label": "Gameplay addition", "text": "Ride out behind Balaam with the other servant, through open fields toward Moab." },
+        { "type": "scripture", "refs": "NUM 22:22-23" },
+        { "type": "action", "label": "Gameplay addition", "text": "The ass swerves into the field for no reason the player can see. Balaam beats her back onto the road (no injury shown)." },
+        { "type": "scripture", "refs": "NUM 22:24-25" },
+        { "type": "objective", "label": "Gameplay addition", "text": "A narrow path between vineyard walls (NUM 22:24). The ass presses against the wall and crushes Balaam's foot. The player must lead the baggage animals single file through the narrow gap." },
+        { "type": "scripture", "refs": "NUM 22:26-27" },
+        { "type": "scripture", "refs": "NUM 22:28-30", "speaker": ["The ass", "Balaam"] },
+        { "type": "note", "label": "Gameplay addition", "text": "The ass speaks with an ordinary animal mouth and a calm voice; it is not made into a joke. The servants freeze." },
+        { "type": "scripture", "refs": "NUM 22:31-35" }
+      ]
+    },
+    {
+      "id": "s3_altars",
+      "title": "How shall I curse, whom God hath not cursed?",
+      "beats": [
+        { "type": "scripture", "refs": "NUM 22:36-41" },
+        { "type": "scripture", "refs": "NUM 23:1-6" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Carry stones to build seven altars on the high place (NUM 23:1). The offerings are smoke from a distance only. From the top, the player sees the edge of Israel's camp spread out below." },
+        { "type": "scripture", "refs": "NUM 23:7-10", "speaker": "Balaam" },
+        { "type": "scripture", "refs": "NUM 23:11-12" }
+      ]
+    },
+    {
+      "id": "s4_pisgah",
+      "title": "God is not a man, that he should lie",
+      "beats": [
+        { "type": "scripture", "refs": "NUM 23:13-17" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Move camp to the top of Pisgah and build seven more altars (NUM 23:14)." },
+        { "type": "scripture", "refs": "NUM 23:18-24", "speaker": "Balaam" },
+        { "type": "scripture", "refs": "NUM 23:25-30" }
+      ]
+    },
+    {
+      "id": "s5_tents",
+      "title": "How goodly are thy tents",
+      "beats": [
+        { "type": "objective", "label": "Gameplay addition", "text": "The top of Peor: build the third set of seven altars (NUM 23:29). From here the whole camp of Israel lies below, tribe by tribe around the tabernacle (NUM 24:2)." },
+        { "type": "scripture", "refs": "NUM 24:1-2" },
+        { "type": "scripture", "refs": "NUM 24:3-9", "speaker": "Balaam" },
+        { "type": "scripture", "refs": "NUM 24:10-14" },
+        { "type": "scripture", "refs": "NUM 24:15-19", "speaker": "Balaam" },
+        { "type": "note", "label": "Gameplay addition", "text": "NUM 24:17 ('there shall come a Star out of Jacob') is shown plainly with no added explanation, and the journal keeps it as 'A star to remember'." },
+        { "type": "scripture", "refs": "NUM 24:20-24", "speaker": "Balaam" },
+        { "type": "scripture", "ref": "NUM 24:25" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Pack up and ride home behind Balaam with no reward. The episode ends looking back at the camp of Israel at sunset." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["NUM 22:38", "NUM 23:8", "NUM 23:19", "NUM 23:20"],
+    "text": "A king paid a famous man to curse God's people, three times, from three mountains. Each time only blessing came out: 'How shall I curse, whom God hath not cursed?' (Numbers 23:8). 'God is not a man, that he should lie' (Numbers 23:19), and what he has blessed no one can reverse (Numbers 23:20). Even a donkey saw what Balaam could not. Think about it: is there anything that can undo what God has promised to his people?"
+  },
+  "addedDetail": [
+    "Balaam's servant, caring for the princes' animals, the riding scenes, leading animals through the vineyard gap, carrying altar stones, the views of Israel's camp: Creative reconstruction and Gameplay addition.",
+    "Pethor by the river, Moabite high places, the plains of Moab across the Jordan from Jericho: Historical context (period guide, Joshua)."
+  ]
+}

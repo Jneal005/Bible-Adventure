@@ -29,7 +29,7 @@ LABELS = {"Scripture", "Historical context", "Creative reconstruction", "Gamepla
 BEAT_TYPES = {"scripture", "setting", "action", "objective", "puzzle", "note"}
 REF_RE = re.compile(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)$")
 RANGE_RE = re.compile(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)-(\d+):(\d+)$")
-BOOK_NAMES = {"GEN": "Genesis", "EXO": "Exodus", "LEV": "Leviticus", "NUM": "Numbers", "DEU": "Deuteronomy"}
+BOOK_NAMES = {"GEN": "Genesis", "EXO": "Exodus", "LEV": "Leviticus", "NUM": "Numbers", "DEU": "Deuteronomy", "JOS": "Joshua", "JDG": "Judges", "RUT": "Ruth", "JOB": "Job"}
 
 
 def book_names(text):
@@ -250,14 +250,19 @@ def main():
     files = sorted(SCRIPTURE_DIR.glob("*.json"))
     data = json.loads(files[0].read_text(encoding="utf-8"))
     verses = {}
+    unresolved = set()
     for f in files:
-        verses.update(json.loads(f.read_text(encoding="utf-8"))["verses"])
+        book = json.loads(f.read_text(encoding="utf-8"))
+        verses.update(book["verses"])
+        unresolved.update(book.get("unresolvedVerses", {}))
     data["verses"] = verses
     episodes = [json.loads(p.read_text(encoding="utf-8")) for p in EPISODES]
     errors = []
     for ep in episodes:
         validate(ep, verses, errors)
     used = {k for ep in episodes for s in ep["scenes"] for b in s["beats"] if b["type"] == "scripture" for k in beat_verses(b, verses)}
+    for k in sorted(used & unresolved):
+        errors.append(f"{k} is used by an episode but its KJV text is unresolved (see unresolvedVerses in its book file)")
     for ep in episodes:
         if not ep.get("scriptDoc"):
             errors.append(f"{ep.get('id')}: missing scriptDoc (which readable script it belongs in)")
