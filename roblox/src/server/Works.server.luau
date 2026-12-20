@@ -37,14 +37,14 @@ local function use(player: Player, spot: Rules.Spot)
 	if not work or not Rules.open(work.state, spot) then
 		return
 	end
-	local ready = spot.takes == nil or work.state.carry == spot.takes
+	local ready = Rules.ready(work.state, spot)
 	if ready and spot.tires and not Effort.spend(work.effort, os.clock()) then
 		showMessage:FireClient(player, "You are worn out", "Stand still and rest a while.")
 		return
 	end
 	local what = Rules.use(work.state, spot)
 	if what == "empty" then
-		showMessage:FireClient(player, spot.object, "You need " .. Rules.BURDENS[spot.takes :: string] .. " for this.")
+		showMessage:FireClient(player, spot.object, "You need " .. (Rules.BURDENS[spot.takes :: string] or "something to give") .. " for this.")
 	elseif what == "full" then
 		showMessage:FireClient(player, spot.object, "Your arms are full already.")
 	elseif what == "early" then

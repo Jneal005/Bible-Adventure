@@ -38,4 +38,7 @@
 | Episode 20: Moses sits low against the stone; there is no real sitting pose yet | Small | Make a sitting pose if J wants it |
 | Episode 21: played with scripted steps only, not with a real controller, touch or an Xbox | Same shared controls as before | J to try it |
 | Episode 21: the trumpet is three recordings of a blown horn, chosen by name and measured, not heard by anybody yet | It may not sound like a ram's horn | J to listen |
+| Episode 22: played with scripted steps only, not with a real controller, touch or an Xbox | Same shared controls as before | J to try it |
+| Episode 22: choosing a board, curtain or pillar of the wrong measure was not tried in play | The message may read oddly | J to try one |
+| Episode 22: family members can stand close to the camera at the court gate | Small | Move them if it bothers J |
 | Episode 18: in the night march, people in the crowd can walk very close to the camera | Small | Widen the path if it bothers J |

@@ -84,7 +84,7 @@ for _, it in Lands.built() do
 	for name, set in it.land.SETS do
 		local x, y, z = Lands.point(it.name, set.at)
 		local kit = Shapes()
-		kit.start(name, x, z, false, y)
+		kit.start(name, x, z, set.turned, y)
 		set.draw(kit)
 		local model = Instance.new("Model")
 		model.Name = it.name .. "_" .. name

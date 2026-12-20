@@ -15,7 +15,9 @@ export type Person = {
 	woman: boolean?,
 	scale: number?, -- children are smaller, with a larger head
 	holds: string?, -- "staff", "stick", "basket", "baby", "wood" (on the back), "firepot" or "pitcher" (on the shoulder)
-	vail: boolean?, -- GEN 24:65
+	vail: any?, -- GEN 24:65; "face" hides all of it (EXO 34:33)
+	shines: boolean?, -- "the skin of his face shone" (EXO 34:30)
+	holy: boolean?, -- the ephod, breastplate and golden plate (EXO 39:2-31)
 	limp: boolean?, -- "he halted upon his thigh" (GEN 32:31)
 	dark: boolean?, -- only a shape at night (GEN 32:24)
 	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
@@ -236,6 +238,17 @@ Folk.WHO = {
 	AmalekMan2 = { tunic = "coat", skin = "skin6", beard = "hair", holds = "spear", bands = { "wool", "flameDeep" }, scarf = "woolDark" },
 	AaronRod = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "yellow", "red" }, scarf = "woolLight" },
 	PharaohExodus = { tunic = "linen", skin = "skin6", nemes = true, collar = { "red", "gold", "turquoise", "gold" }, holds = "stick", bands = { "red", "gold" } }, -- another king than Joseph's (EXO 1:8)
+	-- Exodus 32 to 40, and Leviticus 16.
+	MosesTables = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "dove", beard = "dove", holds = "tables", bands = { "red", "cloth" }, scarf = "cloth" },
+	MosesPlain = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "dove", beard = "dove", bands = { "red", "cloth" }, scarf = "cloth" },
+	MosesShines = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "dove", beard = "dove", holds = "tables", shines = true, bands = { "red", "cloth" }, scarf = "cloth" },
+	MosesVail = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "dove", vail = "face", bands = { "red", "cloth" }, scarf = "cloth" },
+	Bezaleel = { tunic = "cloth", mantle = "red", skin = "skin5", beard = "hair", holds = "stick", bands = { "yellow", "indigo", "yellow" }, scarf = "red" }, -- EXO 31:2; 35:30
+	Aholiab = { tunic = "bluePale", mantle = "grapeFruit", skin = "skin4", beard = "hairLight", bands = { "indigo", "red", "indigo" }, scarf = "yellow" }, -- EXO 35:34
+	AaronHoly = { tunic = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", holy = true, bands = { "gold", "red" }, scarf = "linen" },
+	AaronLinen = { tunic = "linen", skin = "skin4", hair = "dove", beard = "dove", scarf = "white" }, -- "the holy linen coat" (LEV 16:4)
+	AaronCenser = { tunic = "linen", skin = "skin4", hair = "dove", beard = "dove", holds = "firepot", scarf = "white" }, -- LEV 16:12
+	AaronsSon = { tunic = "linen", skin = "skin5", beard = "hair", bands = { "indigo" }, scarf = "linen" },
 	Aaron = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", bands = { "yellow", "red" }, scarf = "woolLight" },
 	Zipporah = { tunic = "redPale", mantle = "indigo", skin = "skin5", woman = true, bands = { "yellow", "indigo", "yellow" } },
 	ZipporahBabe = { tunic = "redPale", mantle = "indigo", skin = "skin5", woman = true, holds = "baby", bands = { "yellow", "indigo", "yellow" } },
@@ -364,6 +377,27 @@ function Folk.draw(kit: any, who: string)
 		rod({ -0.16, 1.3, 0.12 }, { -0.16, 1.0, -0.4 }, 0.02, "straw", true)
 		rod({ 0.16, 1.3, 0.12 }, { 0.16, 1.0, -0.4 }, 0.02, "straw", true)
 	end
+	if it.holy then
+		part("body")
+		turned({ { 0.98, 0.215 }, { 1.2, 0.218 } }, "gold", 0.08) -- the ephod, and over it the breastplate of twelve stones
+		turned({ { 1.03, 0.222 }, { 1.08, 0.222 } }, "red", 0.06)
+		add("Block", { 0.2, 0.2, 0.05 }, { 0, 1.2, 0.21 }, "yellow")
+		for k = 0, 11 do
+			ball({ 0.04, 0.035, 0.03 }, { (k % 3 - 1) * 0.06, 1.265 - k // 3 * 0.044, 0.24 }, ({ "red", "leafDark", "indigo", "turquoise", "grapeFruit" })[k % 5 + 1])
+		end
+		part("head", { 0, 1.42, 0 })
+		add("Block", { 0.2, 0.05, 0.03 }, { 0, 1.715, 0.16 }, "gold")
+	end
+	if it.holds == "tables" then -- "the two tables of the testimony" (EXO 32:15)
+		part("body")
+		for _, side in { -1, 1 } do
+			add("Block", { 0.25, 0.4, 0.06 }, { side * 0.135, 1.08, 0.31 }, "stoneDark")
+			ball({ 0.25, 0.16, 0.06 }, { side * 0.135, 1.28, 0.31 }, "stoneDark")
+			for k = 0, 3 do
+				add("Block", { 0.16, 0.015, 0.02 }, { side * 0.135, 1.22 - k * 0.075, 0.34 }, "rockDark")
+			end
+		end
+	end
 	if it.holds == "coat" then -- "his coat of many colours" (GEN 37:23), carried over the arms
 		part("body")
 		for k = 0, 5 do
@@ -428,7 +462,14 @@ function Folk.draw(kit: any, who: string)
 			ball({ 0.11, 0.44, 0.28 }, { side * 0.18, 1.52, 0.03 }, it.scarf or "cloth")
 		end
 	end
-	if it.vail then
+	if it.shines then
+		ball({ 0.39, 0.42, 0.3 }, { 0, 1.57, 0.03 }, "glory")
+		kit.specs[#kit.specs].name = "Glory"
+	end
+	if it.vail == "face" then
+		ball({ 0.36, 0.42, 0.16 }, { 0, 1.57, 0.12 }, "cloth")
+		ball({ 0.38, 0.4, 0.16 }, { 0, 1.36, 0.13 }, "cloth")
+	elseif it.vail then
 		ball({ 0.3, 0.26, 0.1 }, { 0, 1.5, 0.15 }, "cloth")
 		ball({ 0.36, 0.3, 0.14 }, { 0, 1.36, 0.14 }, "cloth")
 	end

@@ -17,7 +17,7 @@ export type Spot = {
 	beat: number?, -- seconds from one beat of a song to the next
 	tires: boolean?, -- costs strength (Effort)
 	gives: string?, -- puts this in the player's arms, again and again
-	takes: string?, -- needs this in the player's arms
+	takes: string?, -- needs this in the player's arms; "any" is whatever they hold
 	after: string?, -- only once that spot is done
 	needs: string?, -- can be tried at any time, but only works once that spot is done
 	early: Line?, -- what is said when it is tried too soon
@@ -59,6 +59,8 @@ Rules.BURDENS = {
 	roll = "a papyrus roll",
 	money = "a bundle of silver",
 	meat = "a basket of dried meat",
+	bracelets = "gold bracelets",
+	ramskin = "rams' skins dyed red",
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State
@@ -69,6 +71,9 @@ function Rules.new(groups: { string }): State
 	return { groups = open, strokes = {}, done = {}, carry = nil }
 end
 
+function Rules.ready(state: State, spot: Spot): boolean
+	return spot.takes == nil or state.carry == spot.takes or (spot.takes == "any" and state.carry ~= nil)
+end
 function Rules.open(state: State?, spot: Spot): boolean
 	return state ~= nil and state.groups[spot.group] == true and not state.done[spot.id] and (spot.after == nil or state.done[spot.after] == true)
 end
@@ -86,7 +91,7 @@ function Rules.use(state: State, spot: Spot): string
 		end
 		state.carry = spot.gives -- what was held is set down where it came from
 		return "took"
-	elseif spot.takes and state.carry ~= spot.takes then
+	elseif not Rules.ready(state, spot) then
 		return "empty"
 	end
 	state.strokes[spot.id] = (state.strokes[spot.id] or 0) + 1
@@ -120,11 +125,11 @@ function Rules.validate(spots: { Spot }): { string }
 			table.insert(problems, spot.id .. " comes after " .. spot.needs .. ", and must say so")
 		end
 		for _, item in { spot.gives or spot.takes } do
-			if not Rules.BURDENS[item] then
+			if item ~= "any" and not Rules.BURDENS[item] then
 				table.insert(problems, spot.id .. ": no such thing as " .. item)
 			end
 		end
-		if spot.takes and not given[spot.group .. "/" .. spot.takes] then
+		if spot.takes and spot.takes ~= "any" and not given[spot.group .. "/" .. spot.takes] then
 			table.insert(problems, spot.id .. " needs " .. spot.takes .. ", which nothing in its group gives")
 		end
 	end

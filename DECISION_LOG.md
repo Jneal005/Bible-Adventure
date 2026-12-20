@@ -239,3 +239,15 @@
 | 2026-12-19 | Episode 21: "day 1 of 40" is a message at the end, not a counter in the journal | Simpler; episode 22 begins when the forty days are over (EXO 24:18) |
 | 2026-12-19 | Episode 21: eighteen elders, with Moses and Aaron, stand for the seventy; Nadab and Abihu are not pointed out | Fewer figures keep the game quick |
 | 2026-12-19 | Episode 21: added: the tent, the stream, the washing, the last four markers with red cloth, the lambs, the family's words | Labelled as added in the game. EXO 19:10-12 tells of the washing and the bounds |
+| 2026-12-19 | Episode 22: the killing of EXO 32:26-28 is told only in the words, at the camp gate at sunset | All ages |
+| 2026-12-19 | Episode 22: the player never gives gold for the calf and never bows to it. The father says honestly that the family's earrings went into it | EXO 32:3 says all the people; the father's words are added and labelled |
+| 2026-12-19 | Episode 22: one tent stands for "the tabernacle of the congregation" outside the camp | EXO 33:7; what tent it was is debated |
+| 2026-12-19 | Episode 22: when the LORD passes by (EXO 34:5-7) only light on the mountain is drawn | God is never drawn |
+| 2026-12-19 | Episode 22: Moses' shining face is a soft light, and the vail covers it | EXO 34:29-35 |
+| 2026-12-19 | Episode 22: the player counts coloured bands, one for each cubit; a wrong piece is kindly sent back. A cubit is drawn as 0.45 m | EXO 26:2, 26:16, 27:18. The bands are added so the measure can be seen; the length of the cubit is a common estimate |
+| 2026-12-19 | Episode 22: nothing inside the tabernacle is shown once it is furnished. The ark, the table and the candlestick are seen only in the workshop and before they are carried in | Project rule: nothing inside the holy place |
+| 2026-12-19 | Episode 22: the tabernacle has a flat roof, and the pattern of the gate, the ark and the garments is a careful guess | EXO 26-28 gives measures and colours, but not every shape. Scholars differ on the roof |
+| 2026-12-19 | Episode 22: the offerings are only smoke, and the blood in LEV 16 stays in the words | All ages |
+| 2026-12-19 | Episode 22: the goat is led out of sight and no more is shown | LEV 16:21-22. Christians differ on the meaning of the scapegoat, so the game does not explain it |
+| 2026-12-19 | Episode 22: the altar and twelve pillars of episode 21 are not drawn in the calf scenes | Simpler; they would stand behind the crowd |
+| 2026-12-19 | Episode 22: added: the family's gift of red skins, the benches, the measuring, the crier's words, helping to raise the boards and the court, making way for the goat | Labelled as added in the game. EXO 35:20-29, 36:6, 39:42-43 |

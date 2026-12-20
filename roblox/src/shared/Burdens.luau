@@ -116,6 +116,17 @@ Burdens.draw = {
 			kit.add("Block", { 0.62, 0.08, 0.4 }, { 0, k * 0.085 - 0.12, 0 }, ({ "red", "bluePale", "yellow", "white" })[k + 1])
 		end
 	end,
+	bracelets = function(kit)
+		kit.ball({ 0.34, 0.1, 0.3 }, { 0, 0, 0 }, "redPale")
+		for k = 0, 4 do
+			kit.add("Cylinder", { 0.14, 0.04, 0.14 }, { 0.09 * math.cos(k * 1.26), 0.07 + 0.02 * (k % 2), 0.09 * math.sin(k * 1.26) }, "gold")
+		end
+	end,
+	ramskin = function(kit)
+		for k = 0, 2 do
+			kit.ball({ 0.66, 0.12, 0.42 }, { 0.02 * k, k * 0.09 - 0.06, 0 }, if k == 1 then "redPale" else "red")
+		end
+	end,
 	chest = function(kit)
 		kit.add("Block", { 0.5, 0.28, 0.32 }, { 0, 0, 0 }, "timberDark")
 		kit.add("Block", { 0.54, 0.07, 0.36 }, { 0, 0.16, 0 }, "timber")

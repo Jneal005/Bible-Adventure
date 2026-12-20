@@ -21,6 +21,8 @@ Land.HOME = { -14, 20 }
 Land.STREAM = -50 -- how far west it runs
 Land.ALTAR = { 28, -12 }
 Land.MOUNT = { 0, -128 }
+Land.CALF = { 30, 4 }
+Land.BROKEN = { 7, -18 }
 Land.PAVEMENT = { 58, -44 }
 -- "Thou shalt set bounds unto the people round about" (EXO 19:12).
 Land.LINE = { { -86, -18 }, { -44, -23 }, { 0, -26 }, { 44, -23 }, { 86, -18 }, { 86, 66 }, { -86, 66 } }
@@ -32,6 +34,9 @@ Land.PLACES = {
 	mntfoot = { at = { -3, -20 }, face = { 0, -60 } },
 	mntaltar = { at = { 22, -1 }, face = { 28, -12 } },
 	mntpave = { at = { 58, -37 }, face = { 58, -60 } },
+	mntedge = { at = { 11, 10 }, face = { 32, 4 } },
+	mntbroken = { at = { 5, -10 }, face = { 8, -50 } },
+	mntgate = { at = { -24, 14 }, face = { -32, 2 } },
 	mntnight = { at = { -8, 9 }, face = { 0, -60 } },
 }
 
@@ -159,6 +164,60 @@ Land.SETS = {
 			kit.rod({ x, y - FOOT, 22 }, { nx, ny - FOOT, 22 }, 0.7 - k * 0.05, "snow", true)
 			kit.specs[#kit.specs].name = "Flame" .. k
 			x, y = nx, ny
+		end
+	end },
+	calf = { at = Land.CALF, draw = function(kit: any) -- "a molten calf", and Aaron "built an altar before it" (EXO 32:4-5)
+		Camp.altar(kit, 3, 5)
+		kit.add("Block", { 3.4, 1.1, 2.2 }, { 2.6, 0.55, 0 }, "stoneDark", { collide = true })
+		kit.add("Block", { 2.8, 0.8, 1.7 }, { 2.6, 1.5, 0 }, "stone", { collide = true })
+		local x, y, b = 2.6, 1.9, 1.5
+		kit.ball({ 1.5 * b, 0.66 * b, 0.6 * b }, { x, y + 0.95 * b, 0 }, "gold")
+		kit.ball({ 0.6 * b, 0.62 * b, 0.56 * b }, { x - 0.55 * b, y + 1.02 * b, 0 }, "gold")
+		kit.ball({ 0.56 * b, 0.36 * b, 0.34 * b }, { x - 1.05 * b, y + 1.4 * b, 0 }, "gold")
+		kit.ball({ 0.24 * b, 0.22 * b, 0.26 * b }, { x - 1.3 * b, y + 1.34 * b, 0 }, "yellow")
+		kit.rod({ x - 0.65 * b, y + 1.15 * b, 0 }, { x - 0.95 * b, y + 1.36 * b, 0 }, 0.16 * b, "gold")
+		for _, side in { -1, 1 } do
+			kit.rod({ x - 0.5 * b, y + 0.8 * b, side * 0.18 * b }, { x - 0.54 * b, y, side * 0.2 * b }, 0.075 * b, "gold")
+			kit.rod({ x + 0.5 * b, y + 0.8 * b, side * 0.18 * b }, { x + 0.54 * b, y, side * 0.2 * b }, 0.075 * b, "gold")
+			kit.rod({ x - 0.98 * b, y + 1.54 * b, side * 0.1 * b }, { x - 1.04 * b, y + 1.72 * b, side * 0.18 * b }, 0.03 * b, "yellow")
+			kit.ball({ 0.1 * b, 0.1 * b, 0.24 * b }, { x - 0.92 * b, y + 1.42 * b, side * 0.24 * b }, "gold")
+		end
+		kit.chain({ { x + 0.72 * b, y + 1.1 * b, 0 }, { x + 0.86 * b, y + 0.8 * b, 0 }, { x + 0.84 * b, y + 0.45 * b, 0 } }, 0.035 * b, { "yellow" })
+	end },
+	earrings = { at = { 25, 8 }, draw = function(kit: any) -- 32:3
+		kit.add("Block", { 1.5, 0.04, 1.1 }, { 0, 0.03, 0 }, "redPale")
+		for k = 0, 17 do
+			local a, out = k * 2.4, 0.12 * math.sqrt(k)
+			kit.add("Cylinder", { 0.15, 0.05, 0.15 }, { math.cos(a) * out, 0.08 + 0.05 * (k % 3), math.sin(a) * out }, "gold")
+		end
+	end },
+	calffire = { at = { Land.CALF[1] + 2.4, Land.CALF[2] }, draw = function(kit: any) -- "burnt it in the fire" (32:20)
+		for k = 0, 15 do
+			local a, out = k * 2.4, 0.36 * math.sqrt(k)
+			kit.ball({ 0.7, 4.4 + 1.2 * kit.uneven(k) - out * 0.5, 0.9 }, { math.cos(a) * out, 2.4, math.sin(a) * out }, if k % 3 == 0 then "flameGlow" else "flameDeep")
+			kit.specs[#kit.specs].name = "Flame" .. k
+		end
+		for k = 0, 6 do
+			kit.ball({ 1 + k * 0.4, 1 + k * 0.4, 1 + k * 0.4 }, { 0.3 * math.sin(k) + k * 0.2, 5.2 + k * 1.1, 0 }, "smoke")
+			kit.specs[#kit.specs].name = "HazeSmoke"
+		end
+	end },
+	broken = { at = Land.BROKEN, draw = function(kit: any) -- "and brake them beneath the mount" (32:19)
+		for k = 0, 10 do
+			local a, out = k * 2.4, 0.34 * math.sqrt(k)
+			local size = 0.3 + 0.14 * kit.uneven(k)
+			kit.add("Block", { size, 0.09, size * 1.2 }, { math.cos(a) * out, 0.06 + 0.05 * (k % 2), math.sin(a) * out }, "stoneDark", { axis = { 0.18 * kit.uneven(k + 4), 1, 0.16 * kit.uneven(k + 9) } })
+			kit.add("Block", { size * 0.6, 0.02, 0.03 }, { math.cos(a) * out, 0.13 + 0.05 * (k % 2), math.sin(a) * out }, "rockDark")
+		end
+	end },
+	gate = { at = { -32, 2 }, draw = function(kit: any) -- "the gate of the camp" (32:26); how it was made is not told
+		for _, side in { -1, 1 } do
+			kit.rod({ side * 2.2, 0, side * 0.9 }, { side * 2.2, 3.6, side * 0.9 }, 0.09, "wood", true)
+			kit.add("Block", { 0.06, 1.5, 0.8 }, { side * 2.2, 2.7, side * 0.9 + 0.5 }, if side > 0 then "red" else "indigo")
+			for k = 1, 4 do
+				kit.rod({ side * (2.2 + k * 1.1), 0, side * (0.9 + k * 0.45) }, { side * (2.2 + k * 1.1), 1.3, side * (0.9 + k * 0.45) }, 0.06, "bark", true)
+			end
+			kit.rod({ side * 2.2, 1.1, side * 0.9 }, { side * 6.6, 1.1, side * 2.7 }, 0.03, "straw", true)
 		end
 	end },
 	altar = { at = Land.ALTAR, draw = function(kit: any) -- "an altar under the hill, and twelve pillars" (EXO 24:4)

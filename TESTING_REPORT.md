@@ -525,3 +525,19 @@ Played in Studio by a script that moves the player from place to place, in parts
 | All 20 test files, the scripture check, the release check (episodes 1 to 3 only) | Script | Passed. Two resting places were moved a little after the full run, and the land and story tests were run again |
 
 **Not tested:** real keys, controller or touch; the sound of it; a player trying to walk past the bounds in this episode; a phone; Xbox; the whole episode in one sitting.
+
+## 2026-12-19, Episode 22 "The golden calf and the tabernacle" on Roblox
+
+Played in Studio by a script that moves the player from place to place, in parts. Not every verse was shown on screen.
+
+| Check | How | Result |
+| --- | --- | --- |
+| The calf, the dancing, the broken tables, the calf burnt, the camp gate (EXO 32) | Played by a script | Passed, after making the calf bigger and raising it on a stone stand, because the crowd hid it |
+| Putting away the ornaments, bowing at the tent door, the light on the mountain, Moses' shining face and vail (EXO 33-34) | Played by a script | Passed, after moving the player out from under the tent roof. The light was made brighter |
+| Choosing the skins, carrying to the three benches (EXO 35) | Played by a script | Passed, after putting the carrying before the next verses. The crier of EXO 36:6 was moved and not looked at again |
+| Counting cubits: board, curtain, pillar; the list laid before Moses (EXO 36, 39) | Played by a script | Passed. Choosing a wrong piece was not tried |
+| Raising the boards, the coverings and the court; the cloud, the glory and the fire by night (EXO 40) | Played by a script | Passed |
+| The day of atonement, the goat led away, the reflection (LEV 16) | Played by a script | Passed, after bringing the player to the open gate; about 44 frames a second at the end |
+| All 20 test files, the scripture check, the release check (episodes 1 to 3 only) | Script | Passed |
+
+**Not tested:** real keys, controller or touch; the sound of it; a phone; Xbox; the whole episode in one sitting.

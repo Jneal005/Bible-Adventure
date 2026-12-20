@@ -37,6 +37,7 @@ Lands.ALL = {
 	marah = require("./Marah") :: any,
 	rephidim = require("./Rephidim") :: any,
 	sinai = require("./Sinai") :: any,
+	dwelling = require("./Dwelling") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.
