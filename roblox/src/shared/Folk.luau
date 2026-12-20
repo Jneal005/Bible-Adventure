@@ -208,6 +208,7 @@ Folk.WHO = {
 	HebWoman1 = { tunic = "woolTan", mantle = "bluePale", skin = "skin4", woman = true, bands = { "red", "cloth" } },
 	HebWoman2 = { tunic = "cloth", mantle = "redPale", skin = "skin5", woman = true, holds = "pitcher", bands = { "indigo" } },
 	HebBoy = { tunic = "woolLight", skin = "skin4", scale = 0.6, bands = { "red" } },
+	HebElder = { tunic = "wool", mantle = "woolDark", skin = "skin5", hair = "white", beard = "white", holds = "stick", bands = { "woolTan" }, scarf = "woolLight" },
 	HebGirl = { tunic = "bluePale", skin = "skin5", scale = 0.56, bands = { "cloth" } },
 	Taskmaster1 = { tunic = "linen", skin = "skin4", wig = true, holds = "stick", collar = { "leather", "red" } },
 	Taskmaster2 = { tunic = "linenShade", skin = "skin5", wig = true, holds = "stick", collar = { "leather" } },
@@ -261,6 +262,70 @@ Folk.WHO = {
 	MidShepherd1 = { tunic = "woolDark", mantle = "wool", skin = "skin6", beard = "hair", holds = "staff", bands = { "red" }, scarf = "leather" },
 	MidShepherd2 = { tunic = "wool", skin = "skin5", beard = "hair", holds = "staff", bands = { "yellow" }, scarf = "woolDark" },
 	MidShepherd3 = { tunic = "red", mantle = "woolDark", skin = "skin5", beard = "hairLight", holds = "staff", bands = { "indigo" }, scarf = "wool" },
+	-- Numbers 13 to 21. The twelve men are named in NUM 13:4-15; how they looked is ours.
+	Caleb = { tunic = "yellow", mantle = "woolDark", skin = "skin4", beard = "hair", bands = { "red", "cloth", "red" }, scarf = "red" },
+	Oshea = { tunic = "red", mantle = "woolLight", skin = "skin4", beard = "hair", bands = { "cloth", "indigo", "cloth" }, scarf = "indigo" }, -- Jehoshua, NUM 13:16; Joshua without his spear
+	Shammua = { tunic = "woolTan", mantle = "indigo", skin = "skin5", beard = "hair", bands = { "red", "cloth" }, scarf = "cloth" },
+	Shaphat = { tunic = "cloth", mantle = "red", skin = "skin4", beard = "hairLight", bands = { "indigo", "yellow" }, scarf = "yellow" },
+	Igal = { tunic = "bluePale", mantle = "wool", skin = "skin5", beard = "hair", bands = { "yellow", "red" }, scarf = "red" },
+	Palti = { tunic = "redPale", mantle = "indigoLight", skin = "skin4", beard = "hair", bands = { "cloth", "woolTan" }, scarf = "woolTan" },
+	Gaddiel = { tunic = "woolLight", mantle = "doorBlue", skin = "skin5", hair = "dove", beard = "dove", bands = { "red", "indigo" }, scarf = "indigo" },
+	Gaddi = { tunic = "wool", mantle = "yellow", skin = "skin4", beard = "hair", bands = { "red", "cloth" }, scarf = "cloth" },
+	Ammiel = { tunic = "linenShade", mantle = "grapeFruit", skin = "skin6", beard = "hair", bands = { "yellow", "red" }, scarf = "red" },
+	Sethur = { tunic = "red", mantle = "woolDark", skin = "skin5", beard = "hairLight", bands = { "cloth", "woolLight" }, scarf = "woolLight" },
+	Nahbi = { tunic = "indigoLight", mantle = "cloth", skin = "skin4", beard = "hair", bands = { "red", "yellow" }, scarf = "yellow" },
+	Geuel = { tunic = "woolTan", mantle = "leafDark", skin = "skin5", beard = "hair", bands = { "yellow", "indigo" }, scarf = "indigo" },
+	SpyMan = { tunic = "woolLight", mantle = "doorBlue", skin = "skin5", beard = "hairLight", bands = { "red", "cloth" }, scarf = "cloth" }, -- one of the twelve; the text does not say who bore the grapes
+	SpyManBear = { tunic = "woolLight", mantle = "doorBlue", skin = "skin5", beard = "hairLight", arms = 1, bands = { "red", "cloth" }, scarf = "cloth" }, -- one arm up to the staff
+	CanaanMan1 = { tunic = "redPale", mantle = "grapeFruit", skin = "skin5", beard = "hair", holds = "spear", bands = { "yellow", "grapeFruit", "yellow" }, scarf = "cloth" },
+	CanaanMan2 = { tunic = "cloth", mantle = "leafDark", skin = "skin6", beard = "hair", holds = "spear", bands = { "red", "leafDark" }, scarf = "yellow" },
+	CanaanWoman = { tunic = "yellow", mantle = "grapeFruit", skin = "skin5", woman = true, holds = "basket", bands = { "red" } },
+	AnakSon1 = { tunic = "grapeFruit", mantle = "flameDeep", skin = "skin5", beard = "hair", holds = "spear", bands = { "gold", "red", "gold" }, collar = { "gold", "red" } }, -- NUM 13:22, 33; drawn at their size by the scene
+	AnakSon2 = { tunic = "leafDark", mantle = "red", skin = "skin6", beard = "hair", holds = "stick", bands = { "gold", "cloth" }, collar = { "gold" } },
+	MosesAged = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "red", "cloth" }, scarf = "cloth" }, -- near the end of the forty years
+	MosesAgedUp = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "white", beard = "white", holds = "staff", arms = "up", bands = { "red", "cloth" }, scarf = "cloth" },
+	AaronAged = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "white", beard = "white", bands = { "yellow", "red" }, scarf = "woolLight" },
+	-- Numbers 22 to 24.
+	-- Joshua 2 to 6.
+	JoshuaAged = { tunic = "red", mantle = "woolLight", skin = "skin4", hair = "dove", beard = "dove", holds = "spear", bands = { "cloth", "indigo", "cloth" }, scarf = "indigo" },
+	-- Job. How any of them looked is not told; his sores are not drawn (JOB 2:7).
+	Job = { tunic = "cloth", mantle = "indigo", skin = "skin4", hair = "doveDark", beard = "dove", holds = "staff", bands = { "red", "yellow", "red" }, scarf = "yellow" },
+	JobMourning = { tunic = "woolTan", skin = "skin4", shaven = true }, -- "rent his mantle, and shaved his head" (JOB 1:20)
+	JobAged = { tunic = "cloth", mantle = "indigo", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "yellow", "red", "yellow" }, scarf = "red" },
+	JobWife = { tunic = "bluePale", mantle = "woolTan", skin = "skin5", hair = "doveDark", woman = true, bands = { "cloth" } },
+	JobSon1 = { tunic = "red", skin = "skin4", beard = "hair", bands = { "yellow" }, scarf = "cloth" },
+	JobSon2 = { tunic = "yellow", skin = "skin5", beard = "hair", bands = { "indigo" }, scarf = "red" },
+	JobDaughter1 = { tunic = "redPale", mantle = "yellow", skin = "skin4", woman = true, bands = { "red", "cloth" } }, -- "so fair" (JOB 42:15)
+	JobDaughter2 = { tunic = "cloth", mantle = "indigoLight", skin = "skin5", woman = true, bands = { "indigo", "yellow" } },
+	JobDaughter3 = { tunic = "yellow", mantle = "leaf", skin = "skin4", woman = true, bands = { "cloth", "red" } },
+	Eliphaz = { tunic = "woolLight", skin = "skin5", hair = "white", beard = "white", bands = { "indigo" } }, -- "rent every one his mantle" (JOB 2:12)
+	Bildad = { tunic = "redPale", skin = "skin4", hair = "dove", beard = "dove", bands = { "woolDark" } },
+	Zophar = { tunic = "leafDark", skin = "skin6", beard = "hair", bands = { "cloth" } },
+	UzMan1 = { tunic = "woolDark", skin = "skin5", beard = "hair", holds = "stick", scarf = "cloth" },
+	UzMan2 = { tunic = "wool", skin = "skin6", beard = "hair", bands = { "red" }, scarf = "woolTan" },
+	UzMan3 = { tunic = "woolTan", skin = "skin4", beard = "hairLight", scarf = "red" },
+	JoshuaOld = { tunic = "red", mantle = "woolLight", skin = "skin4", hair = "white", beard = "white", holds = "stick", bands = { "cloth", "indigo", "cloth" }, scarf = "indigo" }, -- JOS 24
+	CalebAged = { tunic = "indigoLight", mantle = "woolTan", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "red", "cloth", "red" }, scarf = "red" }, -- "fourscore and five years old" (JOS 14:10)
+	GibeonMan1 = { tunic = "leafDark", skin = "skin5", beard = "hair", holds = "stick", bands = { "yellow" }, scarf = "woolLight" },
+	GibeonMan2 = { tunic = "cloth", mantle = "leafDark", skin = "skin6", beard = "dove", hair = "dove", bands = { "red" }, scarf = "redPale" },
+	AmoriteMan1 = { tunic = "flameDeep", mantle = "woolDark", skin = "skin5", beard = "hair", holds = "spear", bands = { "indigo" }, scarf = "woolDark" },
+	AmoriteMan2 = { tunic = "woolDark", mantle = "flameDeep", skin = "skin6", beard = "hair", holds = "spear", bands = { "yellow" }, scarf = "flameDeep" },
+	Rahab = { tunic = "doorBlue", mantle = "redPale", skin = "skin5", woman = true, bands = { "red", "yellow", "red" } },
+	RahabFather = { tunic = "cloth", mantle = "woolDark", skin = "skin6", hair = "dove", beard = "dove", holds = "stick", bands = { "yellow" }, scarf = "redPale" },
+	RahabMother = { tunic = "woolTan", mantle = "indigoLight", skin = "skin5", woman = true, bands = { "yellow", "red" } },
+	RahabBrother = { tunic = "yellow", skin = "skin5", beard = "hair", bands = { "red", "indigo" }, scarf = "woolLight" },
+	KingsMan = { tunic = "grapeFruit", skin = "skin6", beard = "hair", holds = "spear", bands = { "yellow" }, scarf = "red" }, -- "the king of Jericho sent" (JOS 2:3)
+	PriestHorn = { tunic = "linen", skin = "skin4", beard = "hair", holds = "horn", bands = { "indigo" }, scarf = "white" },
+	StoneMan1 = { tunic = "woolTan", skin = "skin4", beard = "hair", holds = "rock", bands = { "red" }, scarf = "cloth" },
+	StoneMan2 = { tunic = "indigoLight", skin = "skin5", beard = "hair", holds = "rock", bands = { "cloth" }, scarf = "redPale" },
+	StoneMan3 = { tunic = "woolLight", skin = "skin4", beard = "hairLight", holds = "rock", bands = { "indigo" }, scarf = "woolTan" },
+	HostCaptain = { tunic = "white", skin = "skin4", holds = "sword", scale = 1.08, dark = true }, -- JOS 5:14; only a shape, and no face
+	Balaam = { tunic = "doorBlue", mantle = "yellow", skin = "skin5", hair = "dove", beard = "dove", holds = "staff", bands = { "yellow", "red", "yellow" }, scarf = "red" },
+	Balak = { tunic = "red", mantle = "grapeFruit", skin = "skin5", beard = "hair", holds = "stick", bands = { "gold", "yellow", "gold" }, collar = { "gold", "yellow" }, scarf = "gold" },
+	MoabPrince1 = { tunic = "grapeFruit", mantle = "yellow", skin = "skin5", beard = "hair", bands = { "gold", "red" }, collar = { "gold" }, scarf = "red" },
+	MoabPrince2 = { tunic = "flameDeep", mantle = "woolLight", skin = "skin6", beard = "hairLight", bands = { "yellow", "indigo" }, collar = { "gold" }, scarf = "cloth" },
+	MidianElder = { tunic = "indigo", mantle = "woolDark", skin = "skin6", hair = "white", beard = "white", holds = "staff", bands = { "yellow" }, scarf = "woolLight" },
+	BalaamMan = { tunic = "woolTan", skin = "skin5", beard = "hair", bands = { "doorBlue", "yellow" }, scarf = "doorBlue" }, -- the other of "his two servants" (NUM 22:22)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
@@ -330,6 +395,9 @@ function Folk.draw(kit: any, who: string)
 		elseif side == 1 and it.holds == "spear" then
 			rod({ 0.3, 0.1, 0.16 }, { 0.3, 1.74, 0.12 }, 0.02, "wood", true)
 			ball({ 0.07, 0.24, 0.03 }, { 0.3, 1.82, 0.12 }, "brickFired") -- a bronze point
+		elseif side == 1 and it.holds == "sword" then -- "his sword drawn in his hand" (JOS 5:13)
+			rod({ 0.3, 0.78, 0.1 }, { 0.3, 0.8, 0.24 }, 0.024, "wood", true)
+			add("Block", { 0.05, 0.03, 0.8 }, { 0.3, 0.82, 0.62 }, "silver")
 		elseif side == 1 and it.holds == "stick" then
 			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
 		end
@@ -359,6 +427,15 @@ function Folk.draw(kit: any, who: string)
 		for k = 0, 4 do
 			ball({ 0.06, 0.06, 0.04 }, { 0.32 + math.cos(k * 1.26) * 0.19, 0.8 + math.sin(k * 1.26) * 0.19, 0.22 }, "gold")
 		end
+	elseif it.holds == "horn" then -- "trumpets of rams' horns" (JOS 6:4), blown
+		part("body")
+		kit.chain({ { 0, 1.49, 0.2 }, { 0.06, 1.46, 0.34 }, { 0.15, 1.5, 0.47 }, { 0.2, 1.62, 0.55 } }, 0.04, { "horn" })
+		ball({ 0.13, 0.15, 0.13 }, { 0.22, 1.67, 0.57 }, "horn")
+		rod({ 0.28, 1.24, 0.06 }, { 0.12, 1.42, 0.34 }, 0.046, skin)
+	elseif it.holds == "rock" then -- "a stone upon his shoulder" (JOS 4:5)
+		part("body")
+		ball({ 0.46, 0.36, 0.5 }, { 0.26, 1.5, 0 }, "stone")
+		rod({ 0.3, 1.2, 0.08 }, { 0.46, 1.46, 0.14 }, 0.046, skin)
 	elseif it.holds == "ark" then -- "an ark of bulrushes" (EXO 2:3)
 		part("body")
 		for k = 0, 2 do

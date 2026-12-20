@@ -41,6 +41,11 @@ Animals.KINDS = {
 	camelrachel = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 }, -- "upon camels" (GEN 31:17)
 	camelleah = { speed = 0.7, room = 4, graze = 0.35, long = 2.6, stride = 1.5 },
 	frog = { speed = 0.5, room = 1.6, graze = 0, long = 0.3, stride = 0.3 }, -- EXO 8:6
+	arkborne = { speed = 0.8, room = 3, graze = 0, long = 2, stride = 0.5 }, -- the ark under its blue cloth (NUM 4:6), on four priests' shoulders
+	asssaddle = { speed = 0.8, room = 3, graze = 0.5, long = 1.3, stride = 0.6 }, -- Balaam's ass (NUM 22:21)
+	assridden = { speed = 0.8, room = 3, graze = 0.5, long = 1.3, stride = 0.6 },
+	assdown = { speed = 0.8, room = 3, graze = 0.1, long = 1.3, stride = 0.6 },
+	serpentfiery = { speed = 0.5, room = 1, graze = 0, long = 1, stride = 0.5 }, -- NUM 21:6
 	serpentrod = { speed = 0.5, room = 1, graze = 0, long = 1.2, stride = 0.5 }, -- EXO 4:3
 	donkeyfamily = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 }, -- EXO 4:20
 	donkeywood = { speed = 0.6, room = 3, graze = 0.9, long = 1.6, stride = 0.8 },
@@ -64,6 +69,15 @@ Animals.KINDS = {
 	wagonload = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 },
 	wagonbones = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "the bones of Joseph" (EXO 13:19)
 	wagonkin = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "their little ones, and their wives" (GEN 46:5)
+	-- Job's land, and the creatures of JOB 38-39 that are not drawn already.
+	oxplough = { speed = 0.6, room = 4, graze = 0, long = 4.6, stride = 0.95 }, -- JOB 1:14
+	oxwild = { speed = 0.6, room = 4, graze = 0.85, long = 2.7, stride = 1 }, -- for the KJV's "unicorn" (JOB 39:9), as the script asks
+	asswild = { speed = 0.9, room = 3, graze = 0.9, long = 1.6, stride = 0.9 },
+	ostrich = { speed = 1, room = 3, graze = 0.4, long = 1.2, stride = 1 },
+	eagle = { speed = 0.3, room = 2, graze = 0, long = 0.8, stride = 0.2 },
+	hawk = { speed = 6, room = 26, graze = 0, long = 0.8, stride = 1 },
+	horsewar = { speed = 1, room = 4, graze = 0, long = 2.2, stride = 1.2 },
+	camelraider = { speed = 2, room = 4, graze = 0, long = 2.6, stride = 1.6 }, -- JOB 1:15, only far off
 	flying = { speed = 6, room = 26, graze = 0, long = 1, stride = 1 },
 } :: { [string]: Kind }
 
@@ -267,7 +281,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonbones", "wagonkin" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "serpentfiery", "arkborne", "asssaddle", "assridden", "assdown", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonbones", "wagonkin", "oxplough", "oxwild", "asswild", "ostrich", "eagle", "hawk", "horsewar", "camelraider" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -431,6 +445,113 @@ function draw.serpentrod(kit, part)
 	end
 	kit.ball({ 0.15, 0.1, 0.22 }, { 0, 0.5, 0.42 }, "serpent")
 	eyes(kit, 0.06, 0.53, 0.46, 0.03)
+end
+
+-- "The priests that bare the ark of the covenant" (JOS 3:17). It is covered with
+-- "a cloth wholly of blue" (NUM 4:6), with its staves on their shoulders.
+function draw.arkborne(kit, part)
+	for i, side in { -1, 1 } do
+		for j, fore in { -1, 1 } do
+			local x, z = side * 0.42, fore * 1.15
+			for k, leg in { -0.09, 0.09 } do
+				part(if (i + j + k) % 2 == 0 then "legA" else "legB", { x + leg, 0.8, z })
+				kit.rod({ x + leg, 0.8, z }, { x + leg, 0.08, z }, 0.05, "skin4", true)
+				kit.ball({ 0.1, 0.09, 0.24 }, { x + leg, 0.05, z + 0.05 }, "leather")
+			end
+			part("body")
+			for k = 0, 5 do -- the robe
+				kit.add("Cylinder", { 0.52 - k * 0.045, 0.19, 0.5 - k * 0.045 }, { x, 0.43 + k * 0.18, z }, "linen")
+			end
+			kit.rod({ x + side * 0.16, 1.28, z }, { x - side * 0.05, 1.46, z + 0.14 }, 0.05, "linen", true)
+			kit.ball({ 0.3, 0.33, 0.3 }, { x + side * 0.1, 1.62, z }, "skin4")
+			kit.ball({ 0.34, 0.24, 0.34 }, { x + side * 0.1, 1.73, z - 0.02 }, "white")
+			kit.ball({ 0.26, 0.17, 0.2 }, { x + side * 0.1, 1.5, z + 0.06 }, "hair")
+			for _, e in { -1, 1 } do
+				kit.ball({ 0.04, 0.06, 0.03 }, { x + side * 0.1 + e * 0.06, 1.64, z + 0.145 }, "hoof")
+			end
+		end
+		kit.rod({ side * 0.3, 1.42, -1.6 }, { side * 0.3, 1.42, 1.6 }, 0.04, "gold")
+	end
+	part("body")
+	kit.add("Block", { 0.5, 0.56, 1.06 }, { 0, 1.44, 0 }, "doorBlue")
+	kit.add("Block", { 0.56, 0.3, 1.14 }, { 0, 1.22, 0 }, "doorBlue")
+	kit.ball({ 0.46, 0.24, 0.9 }, { 0, 1.74, 0 }, "doorBlue")
+end
+
+-- Balaam's ass, "upon which thou hast ridden ever since I was thine" (NUM 22:30):
+-- saddled, ridden, and fallen down. Paler than the rest, so that she is known.
+local function saddle(kit: Kit)
+	kit.ball({ 0.64, 0.36, 0.72 }, { 0, 1.1, -0.04 }, "red")
+	kit.ball({ 0.5, 0.2, 0.46 }, { 0, 1.28, -0.06 }, "yellow")
+	kit.rod({ -0.3, 0.8, 0 }, { 0.3, 0.8, 0 }, 0.04, "leather", true)
+end
+function draw.asssaddle(kit, part)
+	local first = #kit.specs + 1
+	draw.donkey(kit, part)
+	for k = first, #kit.specs do
+		local spec = kit.specs[k]
+		spec.color = if spec.color == "donkey" then "dove" elseif spec.color == "donkeyLight" then "woolLight" else spec.color
+	end
+	part("body")
+	saddle(kit)
+end
+function draw.assridden(kit, part)
+	draw.asssaddle(kit, part)
+	part("body") -- Balaam, as Folk draws him, seated
+	kit.ball({ 0.5, 0.36, 0.5 }, { 0, 1.42, -0.1 }, "doorBlue")
+	for _, side in { -1, 1 } do
+		kit.rod({ side * 0.22, 1.36, 0 }, { side * 0.36, 0.86, 0.12 }, 0.1, "doorBlue", true)
+		kit.ball({ 0.11, 0.1, 0.24 }, { side * 0.37, 0.76, 0.17 }, "leather")
+		kit.rod({ side * 0.22, 1.82, -0.08 }, { side * 0.2, 1.48, 0.28 }, 0.06, "yellow", true)
+		kit.ball({ 0.074, 0.09, 0.03 }, { side * 0.065, 2.13, 0.07 }, "white")
+		kit.ball({ 0.046, 0.064, 0.026 }, { side * 0.062, 2.127, 0.083 }, "hair")
+	end
+	kit.ball({ 0.46, 0.66, 0.34 }, { 0, 1.7, -0.12 }, "doorBlue")
+	kit.ball({ 0.48, 0.3, 0.36 }, { 0, 1.84, -0.13 }, "yellow")
+	kit.ball({ 0.33, 0.36, 0.32 }, { 0, 2.12, -0.08 }, "skin5")
+	kit.ball({ 0.39, 0.27, 0.38 }, { 0, 2.24, -0.115 }, "red")
+	kit.ball({ 0.34, 0.36, 0.18 }, { 0, 2.08, -0.19 }, "red")
+	kit.ball({ 0.28, 0.2, 0.24 }, { 0, 1.985, -0.03 }, "dove")
+end
+function draw.assdown(kit, part) -- "she fell down under Balaam" (NUM 22:27)
+	local first = #kit.specs + 1
+	draw.asssaddle(kit, part)
+	for k = first, #kit.specs do
+		local spec = kit.specs[k]
+		if spec.move == "legA" or spec.move == "legB" then -- folded under
+			spec.position[2] = math.min(spec.position[2], 0.1)
+			spec.size = { 0.14, 0.14, 0.42 }
+			spec.axis = nil
+			spec.shape = "Ball"
+		else
+			spec.position[2] -= 0.5
+		end
+	end
+	local moved = {}
+	for k = first, #kit.specs do
+		local pivot = kit.specs[k].pivot
+		if pivot and not moved[pivot] then
+			moved[pivot] = true
+			pivot[2] = math.max(0.1, pivot[2] - 0.5)
+		end
+	end
+end
+
+-- NUM 21:6, "fiery serpents". The text does not say how they looked; these are
+-- low, rust red and quick.
+function draw.serpentfiery(kit, part)
+	part("body")
+	for k = 0, 17 do
+		local t = k / 17
+		local thick = 0.13 * (1 - 0.7 * t ^ 2.4)
+		kit.ball({ thick, thick, thick * 1.5 }, { 0.13 * math.sin(k * 0.62), thick / 2, 0.3 - k * 0.055 }, if k % 3 == 0 then "flameDeep" else "rockRedDark")
+	end
+	part("head", { 0, 0.08, 0.3 })
+	for k = 0, 2 do
+		kit.ball({ 0.12, 0.12, 0.12 }, { 0, 0.08 + k * 0.06, 0.32 + 0.03 * k }, if k == 1 then "flameDeep" else "rockRedDark")
+	end
+	kit.ball({ 0.14, 0.09, 0.2 }, { 0, 0.24, 0.43 }, "rockRedDark")
+	eyes(kit, 0.055, 0.27, 0.48, 0.028)
 end
 
 function draw.donkeyload(kit, part) -- with a striped pack cloth, rolls and jars
@@ -977,6 +1098,92 @@ function draw.doveleaf(kit, part) -- "in her mouth was an olive leaf pluckt off"
 		kit.ball({ 0.05, 0.12, 0.03 }, { -0.12 + k * 0.06, 0.04 + (if k % 2 == 0 then 0.06 else -0.06), 0.37 }, if k % 2 == 0 then "leaf" else "leafLight")
 	end
 	small(kit, part, 1.1, "white", "dove", "beak")
+end
+
+-- "The oxen were plowing" (JOB 1:14): two under one yoke, and a wooden plough.
+function draw.oxplough(kit, part)
+	team(kit, part, "ox", 0.72, 1)
+	part("body")
+	kit.rod({ -1.25, 1.5, 1.7 }, { 1.25, 1.5, 1.7 }, 0.08, "timber")
+	for _, x in { -1, -0.44, 0.44, 1 } do
+		kit.rod({ x, 1.5, 1.7 }, { x, 1.02, 1.74 }, 0.04, "timberDark", true)
+	end
+	kit.rod({ 0, 1.46, 1.7 }, { 0, 0.5, -1.5 }, 0.06, "timber")
+	kit.rod({ 0, 0.52, -1.4 }, { 0, 0.04, -1.05 }, 0.07, "timberDark")
+	kit.rod({ 0, 0.5, -1.45 }, { 0, 1.05, -2 }, 0.05, "timber")
+	kit.rod({ -0.2, 1.05, -2 }, { 0.2, 1.05, -2 }, 0.04, "timber", true)
+end
+function draw.oxwild(kit, part)
+	local first = #kit.specs + 1
+	draw.oxfat(kit, part)
+	for k = first, #kit.specs do
+		local spec = kit.specs[k]
+		spec.color = if spec.color == "ox" then "barkDark" elseif spec.color == "cloth" then "oxDark" else spec.color
+	end
+	part("body")
+	kit.ball({ 0.94, 0.8, 0.9 }, { 0, 1.62, 0.5 }, "barkDark")
+	part("head", { 0, 1.35, 0.75 })
+	for _, side in { -1, 1 } do
+		kit.chain({ { side * 0.18, 1.66, 1.26 }, { side * 0.62, 1.8, 1.4 }, { side * 0.72, 2.1, 1.72 }, { side * 0.5, 2.34, 1.86 } }, 0.075, { "cloth" })
+	end
+end
+function draw.asswild(kit, part)
+	local first = #kit.specs + 1
+	draw.donkey(kit, part)
+	for k = first, #kit.specs do
+		local spec = kit.specs[k]
+		spec.color = if spec.color == "donkey" then "sand" elseif spec.color == "donkeyLight" then "cloth" else spec.color
+	end
+end
+function draw.ostrich(kit, part)
+	twoLegs(kit, part, 1.1, 0.14, 0.045, "redPale")
+	part("body")
+	kit.ball({ 0.8, 0.76, 1.15 }, { 0, 1.42, 0 }, "hoof")
+	for _, side in { -1, 1 } do
+		kit.ball({ 0.2, 0.5, 0.8 }, { side * 0.4, 1.44, -0.1 }, "horn")
+		kit.ball({ 0.22, 0.26, 0.4 }, { side * 0.4, 1.32, -0.42 }, "white")
+	end
+	kit.ball({ 0.4, 0.4, 0.34 }, { 0, 1.46, -0.64 }, "white")
+	part("head", { 0, 1.6, 0.46 })
+	kit.chain({ { 0, 1.55, 0.44 }, { 0, 1.9, 0.62 }, { 0, 2.3, 0.6 } }, 0.07, { "redPale" })
+	kit.ball({ 0.2, 0.19, 0.26 }, { 0, 2.36, 0.66 }, "redPale")
+	kit.ball({ 0.12, 0.05, 0.18 }, { 0, 2.33, 0.82 }, "beak")
+	eyes(kit, 0.09, 2.4, 0.7, 0.06)
+end
+function draw.eagle(kit, part)
+	twoLegs(kit, part, 0.2, 0.08, 0.03, "beak")
+	part("body")
+	kit.ball({ 0.4, 0.62, 0.46 }, { 0, 0.5, 0 }, "barkDark")
+	for _, side in { -1, 1 } do
+		kit.ball({ 0.16, 0.66, 0.42 }, { side * 0.2, 0.46, -0.06 }, "bark")
+	end
+	kit.ball({ 0.24, 0.12, 0.4 }, { 0, 0.2, -0.26 }, "bark")
+	part("head", { 0, 0.78, 0.06 })
+	kit.ball({ 0.26, 0.28, 0.3 }, { 0, 0.88, 0.08 }, "woolTan")
+	kit.ball({ 0.08, 0.12, 0.16 }, { 0, 0.84, 0.26 }, "beak")
+	eyes(kit, 0.11, 0.92, 0.18, 0.05)
+end
+function draw.hawk(kit, part)
+	small(kit, part, 2, "woolTan", "bark", "beak")
+end
+function draw.horsewar(kit, part) -- "hast thou clothed his neck with thunder?" (JOB 39:19)
+	local first = #kit.specs + 1
+	draw.horse(kit, part)
+	for k = #kit.specs, first, -1 do
+		local spec = kit.specs[k]
+		if spec.color == "red" or spec.color == "turquoise" then
+			table.remove(kit.specs, k) -- no cloth, no plumes: nobody rides it
+		elseif spec.color == "ox" then
+			spec.color = "bark"
+		end
+	end
+	part("head", { 0, 1.4, 0.6 })
+	for k = 0, 5 do
+		kit.ball({ 0.14, 0.4, 0.3 }, { 0, 1.5 + k * 0.13, 0.5 + k * 0.09 }, "hoof")
+	end
+end
+function draw.camelraider(kit, part)
+	camel(kit, part, false, false, { "woolDark", "flameDeep" })
 end
 
 -- Draws one animal at a place; "index" ties its parts together.

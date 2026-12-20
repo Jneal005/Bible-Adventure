@@ -31,6 +31,7 @@ export type State = { groups: { [string]: boolean }, strokes: { [string]: number
 -- What can be carried, and how it is named.
 Rules.BURDENS = {
 	beam = "a beam",
+	cluster = "a cluster of grapes, on a staff between two", -- NUM 13:23
 	peg = "wooden pegs",
 	pitch = "a pot of pitch",
 	grain = "a sack of grain",

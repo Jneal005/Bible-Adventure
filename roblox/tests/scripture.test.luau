@@ -24,6 +24,7 @@ local episodes = {
 	require("../src/shared/Episodes/Ep12"),
 	require("../src/shared/Episodes/Ep13"),
 	require("../src/shared/Episodes/Ep14"),
+	require("../src/shared/Episodes/Ep15"),
 	require("../src/shared/Episodes/Ep16"),
 	require("../src/shared/Episodes/Ep17"),
 	require("../src/shared/Episodes/Ep18"),
@@ -31,6 +32,11 @@ local episodes = {
 	require("../src/shared/Episodes/Ep20"),
 	require("../src/shared/Episodes/Ep21"),
 	require("../src/shared/Episodes/Ep22"),
+	require("../src/shared/Episodes/Ep23"),
+	require("../src/shared/Episodes/Ep24"),
+	require("../src/shared/Episodes/Ep25"),
+	require("../src/shared/Episodes/Ep26"),
+	require("../src/shared/Episodes/Ep27"),
 }
 
 local passed, failed = 0, 0

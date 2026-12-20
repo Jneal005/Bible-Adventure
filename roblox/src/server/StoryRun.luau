@@ -218,9 +218,19 @@ function act.choice(player, live, step)
 	end
 end
 
+-- The phrases of a verse, to be put in order (shown by the player's own screen).
+function act.order(player, live, step)
+	local n = live.run.at
+	remote:FireClient(player, { kind = "order", n = n, title = step.title, text = step.text, refs = step.refs })
+	wait(player, live, function()
+		return live.acked == n
+	end)
+end
+
 function act.wear(player, live, step)
 	local scene = Rules.scene(live.run.episode.id, step.scene)
-	wear(player, scene.as, step.wear, nil, scene.small, step.change)
+	local small = if step.small == false then nil else step.small or scene.small -- false: grown
+	wear(player, scene.as, step.wear, nil, small, step.change)
 	if step.tool then
 		player:SetAttribute("Tool", step.tool)
 	end
@@ -442,6 +452,14 @@ remote.OnServerEvent:Connect(function(player, kind, a, b)
 		-- their own story, so their word is enough.
 		if live.run.episode.id == Rules.EPISODES[1].id then
 			Rules.saw(live.run, a)
+		end
+	elseif kind == "beheld" and type(a) == "string" and string.sub(a, 1, 5) == "look:" then
+		-- Where the eyes are turned is only known on their own screen (NUM 21:8).
+		local step = Rules.current(live.run)
+		for _, part in step.parts or {} do
+			if table.find(part.events, a) then
+				Rules.saw(live.run, a)
+			end
 		end
 	elseif kind == "name" and a == live.animal and Naming.CREATURES[a] and not live.busy then
 		local animal = Naming.CREATURES[a].kind

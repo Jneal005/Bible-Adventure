@@ -49,7 +49,7 @@ Travel.PLACES = {
 for name, place in Lands.places() do
 	local ax, ay, az = Lands.point(place.land, place.at)
 	local fx, fy, fz = Lands.point(place.land, place.face)
-	Travel.PLACES[name] = { at = Vector3.new(ax, ay, az) * S, facing = Vector3.new(fx, fy, fz) * S, ownEyes = place.own == true }
+	Travel.PLACES[name] = { at = Vector3.new(ax, ay + (place.high or 0), az) * S, facing = Vector3.new(fx, fy, fz) * S, ownEyes = place.own == true }
 end
 
 -- Through their own eyes, or from behind. Roblox keeps the last distance, so

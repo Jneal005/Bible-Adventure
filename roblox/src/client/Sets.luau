@@ -4,6 +4,7 @@
 -- the cloud.
 
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local flames = require(script.Parent:WaitForChild("Flames"))
@@ -41,6 +42,17 @@ function Sets.show(name: string, seconds: number?)
 	end
 	model.Parent = workspace
 	flames(model)
+	if string.find(name, "_whirl$") then -- JOB 38:1: it turns while it is there
+		local middle, turned, beat = model:GetPivot(), 0, nil :: RBXScriptConnection?
+		beat = RunService.Heartbeat:Connect(function(dt)
+			if not model.Parent then
+				(beat :: RBXScriptConnection):Disconnect()
+				return
+			end
+			turned += dt * 0.5
+			model:PivotTo(middle * CFrame.Angles(0, turned, 0))
+		end)
+	end
 	for _, fn in listeners do
 		fn(model)
 	end

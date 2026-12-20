@@ -70,7 +70,7 @@ local Stage = {}
 -- Everything a cue can do: Story.client, then the newer ones in Act.
 Stage.CUES = {}
 for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
-	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar sea thirst great around hear wither move change map ahead tally", "%a+") do
+	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar sea thirst bite fall great around hear wither move change map ahead tally", "%a+") do
 	Stage.CUES[name] = true
 end
 
@@ -519,6 +519,12 @@ Stage.SCENES = {
 	ep20_bread_from_heaven = require("./Stages/Ep20") :: any,
 	ep21_the_mountain_of_fire = require("./Stages/Ep21") :: any,
 	ep22_the_golden_calf_and_the_tabernacle = require("./Stages/Ep22") :: any,
+	ep23_spies_in_the_land = require("./Stages/Ep23") :: any,
+	ep24_the_donkey_that_spoke = require("./Stages/Ep24") :: any,
+	ep25_choose_life = require("./Stages/Ep25") :: any,
+	ep26_the_scarlet_line = require("./Stages/Ep26") :: any,
+	ep27_as_for_me_and_my_house = require("./Stages/Ep27") :: any,
+	ep15_job = require("./Stages/Ep15") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

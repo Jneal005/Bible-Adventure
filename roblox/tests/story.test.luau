@@ -224,7 +224,7 @@ test("the story goes on where it was left, then to the next part", function()
 		local words = Rules.farewell(done)
 		assert(if ready[i + 1] then string.find(words, ready[i + 1].title, 1, true) ~= nil else string.find(words, "so far") ~= nil)
 	end
-	assert(#ready == 21)
+	assert(#ready == 27)
 	assert(Rules.next({ episode = "ep02_the_garden", scene = "gone" }, {}).id == ready[1].id)
 end)
 
@@ -451,6 +451,42 @@ test("what grows is light enough, and each creature can be drawn", function()
 	end
 	for _, beast in NewLand.HERD do
 		assert(Animals.KINDS[beast.kind] or beast.kind == "Lizard")
+	end
+end)
+
+test("a verse cut into phrases is still the whole verse", function()
+	local orders = 0
+	for _, scenes in Stage.SCENES do
+		for _, scene in scenes do
+			for _, steps in scene.beats or {} do
+				for _, step in steps do
+					if step.kind == "order" then
+						orders += 1
+						local whole = {}
+						for i, ref in step.refs do
+							whole[i] = Verses.find(ref)
+						end
+						local parts = Verses.phrases(step.refs)
+						assert(table.concat(parts, " ") == table.concat(whole, " "), "words were changed")
+						assert(#parts >= 3 and #parts <= 8, #parts)
+						for i, a in parts do
+							for k, b in parts do
+								assert(i == k or a ~= b, "two phrases are the same: " .. a)
+							end
+						end
+					end
+				end
+			end
+		end
+	end
+	assert(orders == 1)
+	for count = 2, 8 do
+		local mixed, seen = Verses.mixed(count), {}
+		assert(#mixed == count and mixed[1] ~= 1)
+		for _, k in mixed do
+			assert(not seen[k] and k >= 1 and k <= count)
+			seen[k] = true
+		end
 	end
 end)
 

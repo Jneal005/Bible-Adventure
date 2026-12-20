@@ -65,6 +65,7 @@ folder.Name = "WorkSpots"
 for _, it in Lands.built() do
 	for _, spot in it.land.SPOTS do
 		local x, y, z = Lands.point(it.name, spot.at)
+		y += spot.high or 0 -- on a roof
 		local anchor = Instance.new("Part")
 		anchor.Name = spot.id
 		anchor.Anchored, anchor.CanCollide, anchor.CanQuery, anchor.CanTouch = true, false, false, false

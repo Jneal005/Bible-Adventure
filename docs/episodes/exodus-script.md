@@ -1105,7 +1105,7 @@ Covers Exodus 13:17-22; Exodus 14:1-31; Exodus 15:1-21. Status: DRAFT, needs J's
 
 **Player's role** **GUESS** (*Creative reconstruction*): The same young Israelite from episodes 16 and 18, walking with the family in the great crowd. Unnamed, never receives revelation, never parts the sea. There is no combat: the text says 'The LORD shall fight for you, and ye shall hold your peace' (EXO 14:14).
 
-**How God is shown** **GUESS** (*Gameplay addition*): As the text describes: a pillar of cloud by day and a pillar of fire by night going before the people (EXO 13:21-22). At the sea the pillar moves behind them, dark on the Egyptian side and bright on Israel's (EXO 14:19-20). The angel of God (EXO 14:19) is shown only through the moving pillar, never as a figure.
+**How God is shown** **GUESS** (*Gameplay addition*): As the text describes: a pillar of cloud in the day and of fire in the night, going before the people (EXO 13:21-22). At the sea the pillar moves behind them, dark on the Egyptian side and bright on Israel's (EXO 14:19-20). The angel of God (EXO 14:19) is shown only through the moving pillar, never as a figure.
 
 ### A pillar of a cloud
 

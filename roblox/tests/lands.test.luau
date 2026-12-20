@@ -278,7 +278,7 @@ test("every scene asks only for things that exist", function()
 			end
 		end
 		for _, key in { "set", "from" } do
-			assert(not step[key] or SETS[step[key]], where .. ": " .. tostring(step[key]))
+			assert(not step[key] or step.cue == "thirst" or SETS[step[key]], where .. ": " .. tostring(step[key]))
 		end
 		assert(not step.sound or Sounds.ONCE[step.sound], where .. ": " .. tostring(step.sound))
 		assert(not step.around or Sounds.AROUND[step.around], where)
@@ -397,6 +397,96 @@ test("confused speech is made of shapes, not letters, and families differ", func
 	assert(not string.find(said, "%w") and said == Babel.say("Hand me the next brick, quickly", 3))
 	assert(said ~= Babel.say("Hand me the next brick, quickly", 4))
 	assert(Rules.episode("ep06_the_tower") ~= nil)
+end)
+
+test("what is never shown from Balaam to Jericho is not there", function()
+	local function everyone(id: string): { [string]: { [string]: boolean } }
+		local seen: { [string]: { [string]: boolean } } = {}
+		for name, scene in Stage.SCENES[id] do
+			seen[name] = {}
+			local function add(cast: { any }?)
+				for _, one in cast or {} do
+					seen[name][one.who] = true
+				end
+			end
+			add(scene.cast)
+			for _, group in { scene.beats or {}, scene.before or {}, scene.when or {} } do
+				for _, steps in group :: any do
+					for _, step in steps do
+						add(step.cast)
+						if step.who then
+							seen[name][step.who] = true
+						end
+						assert(step.kind ~= "raid" and step.act ~= "fight" and step.cue ~= "pillar" or id == "ep24_the_donkey_that_spoke", id .. " " .. name)
+					end
+				end
+			end
+		end
+		return seen
+	end
+	for _, seen in everyone("ep24_the_donkey_that_spoke") do
+		assert(not seen.angel, "NUM 22:23: the ass saw him")
+	end
+	local deu = everyone("ep25_choose_life")
+	for name, seen in deu do -- he goes up, and after that he is only read of
+		assert(name ~= "s5_nebo" or #Stage.SCENES.ep25_choose_life.s5_nebo.before["DEU 34:1"] > 0)
+	end
+	for ref, steps in Stage.SCENES.ep25_choose_life.s5_nebo.before do
+		for _, step in steps do
+			for _, one in step.cast or {} do
+				assert(not string.find(one.who, "^Moses"), ref)
+			end
+		end
+	end
+	local jos = everyone("ep26_the_scarlet_line")
+	assert(Folk.WHO.HostCaptain.dark and jos.s4_gilgal.HostCaptain and not jos.s5_jericho.HostCaptain)
+	local after = Stage.SCENES.ep26_the_scarlet_line.s5_jericho.before["JOS 6:21"]
+	assert(#after > 0)
+end)
+
+test("what is never shown in Numbers is not there, and only looking heals", function()
+	local scenes = Stage.SCENES.ep23_spies_in_the_land
+	local looked = false
+	for name, scene in scenes do
+		assert(not scene.pillar or scene.pillar.by == "cloud")
+		local all = {}
+		for _, steps in scene.beats do
+			for _, step in steps do
+				table.insert(all, step)
+			end
+		end
+		for _, steps in scene.before or {} do
+			for _, step in steps do
+				table.insert(all, step)
+			end
+		end
+		for _, step in all do
+			assert(not (step.kind == "raid" and step.part and step.part ~= "creep"), "nobody fights in " .. name)
+			assert(step.act ~= "fight", name)
+			for _, part in step.parts or {} do
+				if table.find(part.events, "look:brass") then
+					looked = true
+					for _, other in step.parts do
+						assert(other == part or other.need == 0, "nothing else is asked for, or helps")
+					end
+				end
+			end
+		end
+	end
+	assert(looked and scenes.s2_search.as == "Caleb" and scenes.s3_report.as ~= "Caleb")
+	local bitten = 0
+	for _, step in scenes.s6_serpent.beats[2] do
+		if step.cue == "people" then
+			for _, one in step.cast do
+				bitten += if one.lies then 1 else 0
+			end
+		end
+	end
+	local raised = 0
+	for _, spot in Lands.ALL.edomway.SPOTS do
+		raised += if spot.sends and spot.sends.cue == "fall" and spot.sends.way == 0 then 1 else 0
+	end
+	assert(bitten == 4 and raised == bitten, "everyone who lies down gets up again")
 end)
 
 print(string.format("%d passed, %d failed", passed, failed))

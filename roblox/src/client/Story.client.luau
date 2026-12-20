@@ -376,6 +376,43 @@ function show.choice(view)
 	end)
 end
 
+-- The phrases of a verse, to be put in order. There is no failing: after two
+-- misses the verse is shown, and after four only the next phrase is offered.
+function show.order(view)
+	local parts = Verses.phrases(view.refs)
+	local cites, whole = {}, {}
+	for i, ref in view.refs do
+		cites[i], whole[i] = Verses.cite(ref), Verses.find(ref) :: string
+	end
+	local put, missed = 0, 0
+	local function ask()
+		local labels, which = {}, {}
+		for _, k in Verses.mixed(#parts) do
+			if k > put and (missed < 4 or k == put + 1) then
+				table.insert(labels, parts[k])
+				table.insert(which, k)
+			end
+		end
+		local so = if put == 0 then "..." else table.concat(parts, " ", 1, put) .. " ..."
+		local help = if missed >= 2 then "\n\nListen again: " .. table.concat(whole, " ") elseif missed == 1 then "\n\nNot that one yet." else ""
+		open(view.title, (if put == 0 and missed == 0 then view.text .. "\n\n" else "") .. so .. help, table.concat(cites, ", "), labels, function(n)
+			if which[n] == put + 1 then
+				put, missed = put + 1, 0
+			else
+				missed += 1
+			end
+			if put == #parts then
+				shut()
+				remote:FireServer("next", view.n)
+			else
+				answer = nil
+				task.spawn(ask)
+			end
+		end)
+	end
+	ask()
+end
+
 local cue: { [string]: (number, any) -> () } = {}
 -- Eyes that open for the first time: a blur, a blink, and then the world.
 function cue.wake(seconds)

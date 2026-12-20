@@ -19,7 +19,7 @@ local Episode = {
 		guess = true,
 	},
 	howGodIsShown = {
-		text = "As the text describes: a pillar of cloud by day and a pillar of fire by night going before the people (EXO 13:21-22). At the sea the pillar moves behind them, dark on the Egyptian side and bright on Israel's (EXO 14:19-20). The angel of God (EXO 14:19) is shown only through the moving pillar, never as a figure.",
+		text = "As the text describes: a pillar of cloud in the day and of fire in the night, going before the people (EXO 13:21-22). At the sea the pillar moves behind them, dark on the Egyptian side and bright on Israel's (EXO 14:19-20). The angel of God (EXO 14:19) is shown only through the moving pillar, never as a figure.",
 		label = "Gameplay addition",
 		guess = true,
 	},

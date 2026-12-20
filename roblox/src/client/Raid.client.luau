@@ -149,7 +149,7 @@ local anchors: Folder? = nil
 local WORDS = { alert = "He has seen you", warn = "Back away!", charge = "Look out!", rest = "Out of breath" } :: { [string]: string }
 
 local function show(i: number): Shown
-	local model = (cast:WaitForChild((if state.part == "line" then "AmalekMan" else "KingMan") .. (if i % 2 == 1 then "1" else "2")) :: Model):Clone()
+	local model = (cast:WaitForChild(((Lands.ALL[state.land] :: any).RAID.who or (if state.part == "line" then "AmalekMan" else "KingMan")) .. (if i % 2 == 1 then "1" else "2")) :: Model):Clone()
 	local creature = Creature.new(CFrame.identity)
 	for _, part in model:GetChildren() do
 		if part:IsA("BasePart") then
@@ -473,7 +473,7 @@ RunService.PreRender:Connect(function(dt)
 		Crowds.push("linewest", front)
 		Crowds.push("lineeast", front)
 	end
-	local words = if state.part == "line" then (if state.up then "His hands are up: go forward" else "His hands are down: hold on")
+	local words = if state.part == "line" then (if (Lands.ALL[state.land] :: any).RAID.rush then "They are giving way: go forward" elseif state.up then "His hands are up: go forward" else "His hands are down: hold on")
 		elseif me.notice >= Stealth.CERTAIN then "Seen"
 		elseif me.notice >= Stealth.UNSURE then "They hear something"
 		elseif me.hidden then "Hidden in the grass"

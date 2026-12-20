@@ -154,6 +154,9 @@ local Palette = {
 	brickDark = "#a8835b",
 	roofTan = "#cfb07f",
 	doorBlue = "#3f7fa6",
+	riverMud = "#8d7a55", -- the Jordan in flood (JOS 3:15)
+	riverMudLight = "#a08c63",
+	riverFoam = "#d9cfb4",
 	-- Egypt, Genesis 37 onward
 	linen = "#f7f1e1",
 	linenShade = "#e2d8c0",

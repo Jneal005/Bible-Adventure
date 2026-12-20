@@ -146,6 +146,16 @@ Burdens.draw = {
 			kit.ball({ 0.5, 0.2, 0.3 }, { 0.2 + 0.1 * (k % 3), 0.08, k * 0.1 - 0.2 }, if k % 2 == 0 then "leaf" else "leafDark")
 		end
 	end,
+	-- "And they bare it between two upon a staff" (NUM 13:23). The staff runs along
+	-- Z, from one shoulder to the other; Works holds it there.
+	cluster = function(kit)
+		kit.rod({ 0, 0, -1.6 }, { 0, 0, 1.6 }, 0.035, "wood", true)
+		kit.rod({ 0, 0, 0 }, { 0.03, -0.2, 0.02 }, 0.03, "bark", true)
+		kit.ball({ 0.5, 0.1, 0.44 }, { 0.06, -0.14, 0.05 }, "vineLeaf")
+		for k, it in { { 0, -0.34, 0, 0.5 }, { 0.17, -0.44, 0.06, 0.36 }, { -0.17, -0.46, -0.04, 0.36 }, { 0.02, -0.58, 0.14, 0.36 }, { 0, -0.62, -0.13, 0.36 }, { 0.04, -0.8, 0.02, 0.3 }, { 0, -0.98, 0, 0.18 } } do
+			kit.ball({ it[4], it[4], it[4] }, { it[1], it[2], it[3] }, if k % 3 == 2 then "indigo" else "grapeFruit")
+		end
+	end,
 	wood = function(kit)
 		for k = 0, 5 do
 			kit.rod({ -0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, { 0.45, k // 3 * 0.12, (k % 3 - 1) * 0.12 }, 0.06, if k % 2 == 0 then "timber" else "bark", true)

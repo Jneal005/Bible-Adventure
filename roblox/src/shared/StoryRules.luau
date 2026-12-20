@@ -22,6 +22,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep12") :: any,
 	require("./Episodes/Ep13") :: any,
 	require("./Episodes/Ep14") :: any,
+	require("./Episodes/Ep15") :: any,
 	require("./Episodes/Ep16") :: any, -- 15, the book of Job, is not written yet
 	require("./Episodes/Ep17") :: any,
 	require("./Episodes/Ep18") :: any,
@@ -29,8 +30,13 @@ Rules.EPISODES = {
 	require("./Episodes/Ep20") :: any,
 	require("./Episodes/Ep21") :: any,
 	require("./Episodes/Ep22") :: any,
+	require("./Episodes/Ep23") :: any,
+	require("./Episodes/Ep24") :: any,
+	require("./Episodes/Ep25") :: any,
+	require("./Episodes/Ep26") :: any,
+	require("./Episodes/Ep27") :: any,
 }
-Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
+Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, order = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
 
 export type Run = { episode: any, steps: { any }, at: number, seen: { [string]: boolean } }
 
@@ -280,6 +286,8 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 					edges["line:held"] = true
 				elseif step.kind == "bound" and step.bound then
 					edges["edge:" .. step.bound.id] = true
+				elseif step.cue == "bite" and step.event then -- NUM 21:9, "when he beheld"
+					edges[step.event] = true
 				end
 			end
 		end

@@ -38,6 +38,21 @@ Lands.ALL = {
 	rephidim = require("./Rephidim") :: any,
 	sinai = require("./Sinai") :: any,
 	dwelling = require("./Dwelling") :: any,
+	eshcol = require("./Eshcol") :: any,
+	kadesh = require("./Kadesh") :: any,
+	edomway = require("./Edomway") :: any,
+	pethor = require("./Pethor") :: any,
+	moabroad = require("./Moabroad") :: any,
+	highplaces = require("./Highplaces") :: any,
+	plains = require("./Plains") :: any,
+	nebo = require("./Nebo") :: any,
+	jericho = require("./Jericho") :: any,
+	jordan = require("./Jordan") :: any,
+	gibeon = require("./Gibeon") :: any,
+	shechem = require("./Shechem") :: any,
+	inheritance = require("./Inheritance") :: any,
+	uz = require("./Uz") :: any,
+	wilds = require("./Wilds") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.
@@ -66,7 +81,7 @@ function Lands.places(): { [string]: Place }
 	for _, it in Lands.built() do
 		for name, place in it.land.PLACES do
 			assert(not places[name], name .. " is there twice")
-			places[name] = { land = it.name, at = place.at, face = place.face, own = place.own }
+			places[name] = { land = it.name, at = place.at, face = place.face, own = place.own, high = place.high }
 		end
 	end
 	return places

@@ -63,3 +63,11 @@ Browser build (2026-12-17): Type check passed; 18/18 unit tests passed; 8/8 brow
 
 ## Recommended next step
 J plays the story from the story stone near the start and says what to change. Claude then works through what J reports.
+
+## Paused 2026-12-19, work in progress
+- Episodes 23 to 27 and 15 (Job) are written but not finished. Not published.
+- Episode 23 was played start to finish by script. One fault is open: in scene 4, at evening, the whole screen went white until scene 5.
+- Episode 24 was played as far as scene 3 of its script run. Episodes 25, 26, 27 and 15 have not been played.
+- The 20 test groups passed with episodes 23 to 26 in. They have not been run since episodes 27 and 15 were added, so those two may not load yet.
+- Episodes 4 to 7 were played start to finish by script and reached their end.
+- Next: run the tests, fix the white screen, play episodes 24 to 27 and 15, then episodes 8 to 22 start to finish, open ExodusReview.rbxlx once, try the wrong measure in episode 22 and the boundary in episode 21, and fix the controller highlight in the waiting Xbox update.

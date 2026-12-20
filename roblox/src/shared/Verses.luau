@@ -14,6 +14,10 @@ local BOOKS: { [string]: { name: string, order: number } } = {
 	GEN = { name = "Genesis", order = 1 },
 	EXO = { name = "Exodus", order = 2 },
 	LEV = { name = "Leviticus", order = 3 },
+	NUM = { name = "Numbers", order = 4 },
+	DEU = { name = "Deuteronomy", order = 5 },
+	JOS = { name = "Joshua", order = 6 },
+	JOB = { name = "Job", order = 18 },
 }
 
 local Verses = {}
@@ -34,6 +38,36 @@ Verses.parse = parse
 -- A verse's words, or nil when the data does not have it.
 function Verses.find(ref: any): string?
 	return if type(ref) == "string" then KJV[ref] else nil
+end
+
+-- Verses cut into their phrases, at each comma, colon and semicolon, so that they
+-- can be put back in order (DEU 6:7, "thou shalt teach them diligently"). Joined
+-- again with spaces they are the verses, unchanged. A very short phrase stays with
+-- the next one.
+function Verses.phrases(refs: { string }): { string }
+	local list = {}
+	for _, ref in refs do
+		local start = ""
+		for word in string.gmatch(assert(Verses.find(ref), ref), "%S+") do
+			start = if start == "" then word else start .. " " .. word
+			if string.find(word, "[,:;%.]$") and string.find(start, " ") then
+				table.insert(list, start)
+				start = ""
+			end
+		end
+		if start ~= "" then
+			table.insert(list, start)
+		end
+	end
+	return list
+end
+-- The same mixed order every time, never the right one.
+function Verses.mixed(count: number): { number }
+	local list = {}
+	for k = 1, count do
+		table.insert(list, if k % 2 == 0 then 1 else #list + 1, k)
+	end
+	return list
 end
 
 -- How a reference is shown to players: "Genesis 1:1".

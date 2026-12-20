@@ -29,7 +29,8 @@ local function updateSpeed()
 	local running = Device.down("run")
 	local h = humanoid()
 	if h then
-		h.WalkSpeed = if running then RUN else WALK
+		local slow = player:GetAttribute("Slow") -- a load between two, or a bite (NUM 13:23; 21:6)
+		h.WalkSpeed = if slow then WALK * slow elseif running then RUN else WALK
 	end
 end
 
@@ -57,6 +58,7 @@ local function onSpawn(character: Model)
 	character:GetAttributeChangedSignal("Placed"):Connect(behind)
 	behind()
 end
+player:GetAttributeChangedSignal("Slow"):Connect(updateSpeed)
 player.CharacterAdded:Connect(onSpawn)
 if player.Character then
 	task.spawn(onSpawn, player.Character)

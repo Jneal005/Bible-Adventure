@@ -21,6 +21,7 @@ local Pillar = require(script.Parent:WaitForChild("Pillar"))
 local Sea = require(script.Parent:WaitForChild("Sea"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
 local Thirst = require(script.Parent:WaitForChild("Thirst"))
+local Bite = require(script.Parent:WaitForChild("Bite"))
 local Troupe = require(script.Parent:WaitForChild("Troupe"))
 local Weather = require(script.Parent:WaitForChild("Weather"))
 local hear = require(script.Parent:WaitForChild("Hear"))
@@ -48,6 +49,12 @@ act.crowd = Crowds.tell
 act.pillar = Pillar.set
 act.sea = Sea.set
 act.thirst = Thirst
+function act.bite(view)
+	Bite(if view.on == false then nil else view)
+end
+function act.fall(view) -- NUM 14:5, "fell on their faces"
+	Troupe.fall(view.id, view.way or 1)
+end
 function act.ahead(view) -- GEN 19:17: no looking back
 	Ahead.watch(if view.on == false then nil else view)
 end
@@ -206,6 +213,7 @@ function Act.scene(view: any)
 	Sea.set(nil)
 	Sea.set(view.sea)
 	Thirst(view.thirst)
+	Bite(nil)
 	Bounds(view.bound)
 	Weather.set(view.weather)
 	close(view.close == true)
@@ -223,6 +231,7 @@ function Act.over()
 	Pillar.set(nil)
 	Sea.set(nil)
 	Thirst(nil)
+	Bite(nil)
 	Bounds(nil)
 	Weather.set(nil)
 	close(false)

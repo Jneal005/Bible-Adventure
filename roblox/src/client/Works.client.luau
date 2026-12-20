@@ -14,6 +14,7 @@ local Act = require(script.Parent:WaitForChild("Act"))
 local Beat = require(script.Parent:WaitForChild("Beat"))
 local Bar = require(script.Parent:WaitForChild("StrengthBar"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
+local Troupe = require(script.Parent:WaitForChild("Troupe"))
 local hear = require(script.Parent:WaitForChild("Hear"))
 
 local S = Layout.STUDS_PER_METRE
@@ -96,8 +97,12 @@ folder.ChildAdded:Connect(sign)
 signs()
 
 -- What is in the arms.
-local held: { model: Model, parts: { [BasePart]: CFrame } }? = nil
+local held: { model: Model, parts: { [BasePart]: CFrame }, two: boolean }? = nil
 local function carry(item: string?)
+	if held and held.two then
+		Troupe.bear(false)
+		player:SetAttribute("Slow", nil)
+	end
 	if held then
 		held.model:Destroy()
 		held = nil
@@ -112,7 +117,11 @@ local function carry(item: string?)
 			end
 		end
 		model.Parent = workspace
-		held = { model = model, parts = parts }
+		held = { model = model, parts = parts, two = item == "cluster" }
+		if item == "cluster" then -- NUM 13:23, "between two upon a staff"
+			Troupe.bear(true)
+			player:SetAttribute("Slow", 0.8)
+		end
 	end
 end
 local bentAt = -10
@@ -120,6 +129,12 @@ RunService.PreRender:Connect(function()
 	local torso = player.Character and player.Character:FindFirstChild("UpperTorso") :: BasePart?
 	if held and torso then
 		local at = torso.CFrame * CFrame.new(0, -0.05 * S, -0.42 * S)
+		local other = if held.two then Troupe.hands() else nil
+		if held.two then
+			local mine = torso.Position + Vector3.yAxis * 0.24 * S
+			local theirs = other or mine - torso.CFrame.LookVector * Troupe.STAFF * S
+			at = CFrame.lookAt((mine + theirs) / 2, mine)
+		end
 		for part, base in held.parts do
 			part.CFrame = at * base
 		end
@@ -143,8 +158,9 @@ RunService.PreSimulation:Connect(function()
 			local shoulder = upper and upper:FindFirstChild(side .. "Shoulder") :: any
 			local elbow = lower and lower:FindFirstChild(side .. "Elbow") :: any
 			if shoulder and elbow then
-				shoulder.Transform = CFrame.Angles(0.75, 0, 0)
-				elbow.Transform = CFrame.Angles(0.75, 0, 0)
+				local up = held.two
+				shoulder.Transform = CFrame.Angles(if up then 1.1 else 0.75, 0, 0)
+				elbow.Transform = CFrame.Angles(if up then 1.9 else 0.75, 0, 0)
 			end
 		end
 	end
@@ -195,7 +211,9 @@ remote.OnClientEvent:Connect(function(view: any)
 			bentAt = os.clock()
 		end
 		hear(spot.sound or (if spot.gives or spot.takes then "rustle" else "tap"))
-		if view.kind == "done" then
+		if view.kind == "took" and spot.sends then -- it is in the arms now, not where it was
+			Act.cue(spot.sends)
+		elseif view.kind == "done" then
 			state.done[view.id] = true
 			finished[view.id] = true
 			paint(view.id)

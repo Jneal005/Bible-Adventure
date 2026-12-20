@@ -51,6 +51,10 @@ type Mover = {
 	head: number,
 	seed: number,
 	bowing: { from: number, times: number }?, -- GEN 33:3
+	lie: number, -- 1 on the face, -1 on the back, 0 standing
+	drawn: number,
+	lies: number, -- how far down they are now
+	bears: boolean?, -- carries the other end of what the player carries
 	scale: number?,
 	says: { any }?,
 	tongue: number?,
@@ -61,6 +65,7 @@ local movers: { [string]: Mover } = {}
 local folder: Model? = nil
 local drawing: RBXScriptConnection? = nil
 Troupe.still = false
+Troupe.STAFF = 2.5 -- metres between two who carry one staff
 Troupe.confused = false -- GEN 11:7: after this, only your own family is understood
 
 local function strideOf(kind: string): number
@@ -135,7 +140,21 @@ local heading = Vector3.new(0, 0, 1)
 local function step(mover: Mover, now: number, dt: number)
 	local target: Vector3? = nil
 	local pace, near = mover.pace, 0.05
-	if mover.path and now >= mover.began then
+	if mover.bears then -- the other end of the staff: a fixed way behind (NUM 13:23)
+		local at = you(mover.land)
+		if at then
+			local apart = (mover.at - at) * Vector3.new(1, 0, 1)
+			apart = if apart.Magnitude < 0.1 then -heading else apart.Unit
+			local to = at * Vector3.new(1, 0, 1) + apart * Troupe.STAFF
+			local went = ((to - mover.at) * Vector3.new(1, 0, 1)).Magnitude
+			mover.at = Vector3.new(to.X, heightOf(mover.land, to.X, to.Z), to.Z)
+			mover.want = math.atan2(-apart.X, -apart.Z)
+			mover.phase += went / strideOf(mover.kind) * math.pi * 0.62
+			mover.swing = MotionRules.follow(mover.swing, if went > 0.2 * dt then 1 else 0, 7, dt)
+			mover.yaw = mover.want
+		end
+		return
+	elseif mover.path and now >= mover.began then
 		target = vector(mover.land, mover.path[mover.leg])
 	elseif mover.follow then
 		local at = you(mover.land)
@@ -282,6 +301,14 @@ local function draw(mover: Mover, now: number)
 	if who and who.limp then
 		lean *= CFrame.Angles(0, 0, 0.13 * mover.swing * math.max(0, math.sin(mover.phase)))
 	end
+	if mover.lies ~= mover.lie then
+		local part = math.min(1, (now - mover.drawn) * 2.2)
+		mover.lies = if math.abs(mover.lie - mover.lies) < 0.01 then mover.lie else mover.lies + (mover.lie - mover.lies) * part
+	end
+	mover.drawn = now
+	if mover.lies ~= 0 then -- turned about the feet, and lifted by half their thickness
+		lean = CFrame.new(0, 0.17 * S * math.abs(mover.lies), 0) * CFrame.Angles(1.5 * mover.lies, 0, 0)
+	end
 	Creature.frames(mover.creature, CFrame.new(world(mover)) * CFrame.Angles(0, mover.yaw, 0) * lean, {
 		stride = mover.phase,
 		swing = mover.swing * (if kind then 1 else 0.85),
@@ -336,7 +363,7 @@ local function frame(dt: number)
 			-- Those standing still only breathe, so they take turns. So do those far
 			-- off, where nobody can tell, and those behind you, who still cast shadows.
 			local every = if far > 14 * S and to:Dot(ahead) < 0 then 12
-				elseif mover.swing <= 0.02 and not mover.fly and not mover.bowing then 5
+				elseif mover.swing <= 0.02 and not mover.fly and not mover.bowing and mover.lies == mover.lie then 5
 				elseif far > 45 * S then 3
 				elseif far > 22 * S then 2
 				else 1
@@ -412,7 +439,7 @@ function Troupe.bring(one: any)
 		mover = {
 			id = id, kind = one.who, scale = one.scale, land = land, creature = creature, model = model, at = vector(land, one.at), yaw = 0, want = 0,
 			path = nil, file = false, leg = 1, began = 0, loop = false, gone = false, pace = 1, follow = nil, graze = false, fly = false,
-			phase = count * 1.3, swing = 0, head = 0, seed = count * 1.7, says = nil, tongue = nil,
+			phase = count * 1.3, swing = 0, head = 0, seed = count * 1.7, says = nil, tongue = nil, lie = one.lies or 0, lies = one.lies or 0, drawn = os.clock(),
 		} :: Mover
 		movers[id] = mover
 		if one.face then
@@ -429,6 +456,7 @@ function Troupe.bring(one: any)
 		local kind = Animals.KINDS[one.who]
 		model.Parent = if kind and kind.light then workspace else stage -- light has no dark outline
 	end
+	mover.lie = one.lies or 0
 	mover.graze = one.graze == true
 	mover.fly = one.fly == true
 	mover.follow = one.follow
@@ -471,7 +499,7 @@ function Troupe.change(id: string, who: string)
 	if not mover then
 		return
 	end
-	local one = { id = id, who = who, scale = mover.scale, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, file = mover.file, graze = mover.graze, says = mover.says, pace = mover.pace }
+	local one = { id = id, who = who, scale = mover.scale, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, file = mover.file, graze = mover.graze, says = mover.says, pace = mover.pace, lies = if mover.lie ~= 0 then mover.lie else nil }
 	local yaw = mover.yaw
 	mover.model:Destroy()
 	movers[id] = nil
@@ -529,6 +557,34 @@ function Troupe.bow(id: string, times: number)
 			mover.bowing = { from = os.clock(), times = times }
 		end
 	end
+end
+
+-- One, or all whose id begins so, falls on the face (1), on the back (-1), or
+-- gets up again (0).
+function Troupe.fall(id: string, way: number)
+	for other, mover in movers do
+		if string.sub(other, 1, #id) == id then
+			mover.lie = way
+		end
+	end
+end
+
+-- Someone takes the other end of what the player carries, or lets it go. Gives
+-- back where their hands are, in studs, while they hold it.
+function Troupe.bear(on: boolean)
+	local mover = movers.bearer
+	if mover and on and Folk.WHO[mover.kind .. "Bear"] then
+		Troupe.change("bearer", mover.kind .. "Bear")
+		mover = movers.bearer
+	end
+	if mover then
+		mover.bears = on
+		mover.path, mover.follow = nil, nil
+	end
+end
+function Troupe.hands(): Vector3?
+	local mover = movers.bearer
+	return if mover and mover.bears then world(mover) + Vector3.yAxis * 1.36 * S else nil
 end
 
 -- Everyone turns to look at a point, as when something is heard.

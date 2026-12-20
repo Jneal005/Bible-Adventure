@@ -24,6 +24,7 @@ export type Plan = {
 	free: { Post },
 	toward: { number }, -- where the noise of the fight is
 	line: { Post }?, -- those who come at the player in a battle
+	rush: boolean?, -- JOS 10:10: from the first they only give way
 }
 type Man = {
 	beast: Wild.Beast,
@@ -71,6 +72,7 @@ Raid.STEADY = 85 -- the sum of them
 Raid.SUNSET = 125
 local PRESS = { up = 0.55, down = -0.5 } -- metres a second the line moves
 Raid.FRONT = { -9, 13 }
+Raid.RUSH = 70 -- seconds, when they only give way
 local AGAIN = 5 -- seconds until another man comes
 
 function Raid.hands(t: number): (boolean, boolean) -- up, and held by Aaron and Hur
@@ -325,12 +327,15 @@ function Raid.step(sim: Sim, place: Place, now: number, dt: number): { Event }
 	if sim.part == "line" and not sim.won then
 		sim.t += dt
 		local up, held = Raid.hands(sim.t)
+		if sim.plan.rush then
+			up, held = true, false
+		end
 		if up ~= sim.up or (held and sim.t - dt < Raid.STEADY) then
 			sim.up = up
 			table.insert(events, { kind = if held then "held" elseif up then "up" else "down" })
 		end
 		sim.front = math.clamp(sim.front + (if up then PRESS.up else PRESS.down) * dt, Raid.FRONT[1], Raid.FRONT[2])
-		if sim.t >= Raid.SUNSET then
+		if sim.t >= (if sim.plan.rush then Raid.RUSH else Raid.SUNSET) then
 			sim.won = true
 			Raid.rout(sim, now)
 			table.insert(events, { kind = "won" })

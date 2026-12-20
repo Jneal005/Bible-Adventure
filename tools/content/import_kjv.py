@@ -22,11 +22,18 @@ BOOKS = {  # code: (index in the 66-book order, file name used by aruljohn/Bible
     "LEV": (2, "Leviticus", "Leviticus"),
     "NUM": (3, "Numbers", "Numbers"),
     "DEU": (4, "Deuteronomy", "Deuteronomy"),
+    "JOS": (5, "Joshua", "Joshua"),
+    "JDG": (6, "Judges", "Judges"),
+    "RUT": (7, "Ruth", "Ruth"),
+    "JOB": (17, "Job", "Job"),
 }
 URL_B = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"
 URL_C = "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/KJV.json"
 URL_A = "https://raw.githubusercontent.com/aruljohn/Bible-kjv/master/{}.json"
 CACHE = Path("/tmp/kjv-sources")
+# Verses where no two copies agree and no episode needs them yet: keep the primary text, but mark it unresolved.
+# build.py refuses any episode that uses an unresolved verse, so a person must settle it first.
+UNRESOLVED_OK = {"JOS 19:2"}
 
 
 def fetch(url, name):
@@ -58,7 +65,7 @@ def main():
     A = {f"{code} {int(ch['chapter'])}:{int(v['verse'])}": clean(v["text"]) for ch in a["chapters"] for v in ch["verses"]}
     if set(B) != set(C) or set(B) != set(A):
         sys.exit(f"verse lists differ: B-C={set(B) ^ set(C)} B-A={set(B) ^ set(A)}")
-    text, notes, bad = {}, [], []
+    text, notes, bad, unresolved = {}, [], [], []
     for k in B:
         if B[k].lower() == C[k].lower() or B[k] == A[k]:
             text[k] = B[k]  # primary agrees with at least one other copy
@@ -68,6 +75,9 @@ def main():
         elif B[k].lower().startswith(C[k].lower()) and len(C[k]) > 20:
             text[k] = B[k][: len(C[k])]  # primary has a margin note glued on the end; cut it off
             notes.append(k)
+        elif k in UNRESOLVED_OK:
+            text[k] = B[k]
+            unresolved.append(k)
         else:
             bad.append(k)
     if bad:
@@ -91,6 +101,8 @@ def main():
         "verifiedOn": "see git history",
         "verses": B,
     }
+    if unresolved:
+        out["unresolvedVerses"] = {k: {"primary": B[k], "tieBreak": C[k], "third": A[k]} for k in unresolved}
     path = ROOT / f"content/scripture/kjv/{code}.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"{code}: {len(B)} verses written; {len(notes)} fixed from the other copies; third copy differs in {third}.")
