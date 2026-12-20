@@ -15,6 +15,7 @@ local UserInputService = game:GetService("UserInputService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Naming = require(Shared:WaitForChild("Naming"))
 local Rules = require(Shared:WaitForChild("StoryRules"))
+local Notes = require(Shared:WaitForChild("VerseNotes"))
 local Verses = require(Shared:WaitForChild("Verses"))
 local Act = require(script.Parent:WaitForChild("Act"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
@@ -95,6 +96,8 @@ local heading = Ui.text(window, 1, 16, true, "red")
 local words = Ui.text(window, 2, 21, false, "outline")
 local source = Ui.text(window, 3, 14, true, "indigo")
 
+local cloth, stone = window.BackgroundColor3, Ui.color("stoneDark"):Lerp(Color3.new(1, 1, 1), 0.12)
+local size = words.TextSize
 local made: { GuiObject } = {} -- buttons and boxes of the window showing now
 local answer: ((number) -> ())? = nil -- what choosing button n does
 local openedAt = 0
@@ -155,6 +158,8 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 		thing:Destroy()
 	end
 	table.clear(made)
+	window.BackgroundColor3 = cloth
+	words.TextSize = size
 	heading.Text, heading.Visible = title, title ~= ""
 	words.Text, words.Visible = text, text ~= ""
 	source.Text, source.Visible = citation or "", citation ~= nil
@@ -295,6 +300,10 @@ function show.verse(view)
 		open(if before == "" then "You, as " .. (view.as or "Adam") else speaker or view.title, before, citation, { said }, go)
 	else
 		open(speaker or view.title, text, citation, { "Go on" }, go)
+		if Notes.stone(view.ref) then -- EXO 20:2-17, large, as if cut in stone
+			window.BackgroundColor3 = stone
+			words.TextSize = math.floor(size * 1.3)
+		end
 	end
 end
 

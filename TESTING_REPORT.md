@@ -510,3 +510,18 @@ Played in Studio by a script that moves the player from place to place, in parts
 | All 20 test files, the scripture check, the release check (episodes 1 to 3 only) | Script | Passed |
 
 **Not tested:** real keys, controller or touch; the sound of it; how hard the battle feels to a person; Gentle and Steady on screen; a phone; Xbox; the whole episode in one sitting.
+
+## 2026-12-19, Episode 21 "The mountain of fire" on Roblox
+
+Played in Studio by a script that moves the player from place to place, in parts. Not every verse was shown on screen.
+
+| Check | How | Result |
+| --- | --- | --- |
+| Pitching the tent, the stream, the flock, answering with the people (EXO 19:1-8) | Played by a script | Passed, after lowering a camera that dipped under the ground |
+| Washing, the four markers, the three lambs (EXO 19:9-15) | Played by a script | Passed |
+| The cloud, the fire and the smoke, standing at the line (EXO 19:16-19) | Played by a script | Passed, after redrawing the cloud and the flames. The single lightning flash was not caught in a picture |
+| The commandments on stone-coloured pages, stepping back, Moses going into the darkness (EXO 20) | Played by a script | Passed, after moving the crowd out of the camera's way. The stone lines in the journal were not looked at |
+| The altar and twelve pillars, the people's answer, the pavement, the fire by night, the reflection (EXO 24) | Played by a script | Passed; about 37 frames a second at the end |
+| All 20 test files, the scripture check, the release check (episodes 1 to 3 only) | Script | Passed. Two resting places were moved a little after the full run, and the land and story tests were run again |
+
+**Not tested:** real keys, controller or touch; the sound of it; a player trying to walk past the bounds in this episode; a phone; Xbox; the whole episode in one sitting.

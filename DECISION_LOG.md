@@ -230,3 +230,12 @@
 | 2026-12-19 | Episode 20: the thirst bar only shows; nobody faints | Fair to every player |
 | 2026-12-19 | Episode 20: the quails are taken up, and no killing is shown | All ages |
 | 2026-12-19 | Episode 20: added: the family's words, the neighbours' pot, the cake, the water skins, and looking for manna on the seventh day, which the player may choose to do or not | Labelled as added in the game. EXO 16:20 and 16:27 tell of people who did so |
+| 2026-12-19 | Episode 21: the ten commandments are not numbered, and it is not said which stood on which table | Christians divide them differently, and the verses do not tell |
+| 2026-12-19 | Episode 21: God is shown only as cloud, fire, smoke and voice; in EXO 24:10 only the pavement and the sky are drawn | EXO 19:18, 20:21, 24:10 |
+| 2026-12-19 | Episode 21: the elders on the mountain are seen by nobody in particular. The player never passes the bounds | EXO 19:12; 24:9-11 |
+| 2026-12-19 | Episode 21: the offerings are only smoke, and the sprinkling of EXO 24:8 is Moses raising his hands | All ages |
+| 2026-12-19 | Episode 21: one mountain in a plain, like no real one | Which mountain was Sinai is debated |
+| 2026-12-19 | Episode 21: the lightning is one soft flash at a time, never a flicker | Safe for players whom flashing light can hurt |
+| 2026-12-19 | Episode 21: "day 1 of 40" is a message at the end, not a counter in the journal | Simpler; episode 22 begins when the forty days are over (EXO 24:18) |
+| 2026-12-19 | Episode 21: eighteen elders, with Moses and Aaron, stand for the seventy; Nadab and Abihu are not pointed out | Fewer figures keep the game quick |
+| 2026-12-19 | Episode 21: added: the tent, the stream, the washing, the last four markers with red cloth, the lambs, the family's words | Labelled as added in the game. EXO 19:10-12 tells of the washing and the bounds |

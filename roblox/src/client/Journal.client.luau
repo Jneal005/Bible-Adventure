@@ -91,12 +91,13 @@ local names: { [string]: string } = {} -- what they called each animal
 local showing: string? = nil -- "journal", a scroll's id, or nil when shut
 
 local lineCount = 0
-local function write(text: string, size: number, bold: boolean, color: string, name: string)
+local function write(text: string, size: number, bold: boolean, color: string, name: string): TextLabel
 	lineCount += 1
 	local label = Ui.text(page, lineCount, size, bold, color)
 	label.Name = name
 	label.Size = UDim2.new(1, -14, 0, 0) -- clear of the scroll bar
 	label.Text = text
+	return label
 end
 
 -- A line to write on. What is typed is kept when you click away or press Enter.
@@ -143,7 +144,10 @@ local function writeVerses(refs: { string }, extras: boolean)
 			chapter = heading
 			write(heading, 17, true, "indigo", "Chapter")
 		end
-		write(at.verse .. "   " .. (Verses.find(ref) :: string), 18, false, "outline", "Verse")
+		local line = write(at.verse .. "   " .. (Verses.find(ref) :: string), 18, false, "outline", "Verse")
+		if Notes.stone(ref) then
+			line.BackgroundColor3, line.BackgroundTransparency = Ui.color("stoneDark"), 0
+		end
 		if extras then
 			local linked = {}
 			for _, other in Notes.linked(ref) do

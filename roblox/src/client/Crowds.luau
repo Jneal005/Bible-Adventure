@@ -3,6 +3,7 @@
 -- near move on every frame, and those far off take turns. If the screen grows
 -- slow, the last of them are left out.
 
+local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RunService = game:GetService("RunService")
 
@@ -175,7 +176,14 @@ local function draw(company: Company, figure: Figure, n: number, now: number, ca
 		where.armUp = joint(Crowd.ARM, -2.5 + 0.05 * math.sin(now * 2 + member.phase))
 	end
 	local away = root.Position - camera
-	local aside = away.X * away.X + away.Z * away.Z < (0.6 * S) ^ 2 and math.abs(away.Y) < 2.2 * S -- the eye is inside them
+	local aside = false -- the eye is inside them, or they stand between it and the player
+	if away.Magnitude < 8 * S and math.abs(away.Y) < 2.6 * S then
+		local mine = Players.LocalPlayer.Character
+		local me = mine and mine:FindFirstChild("HumanoidRootPart") :: BasePart?
+		local line = (if me then me.Position - camera else Vector3.zero) * Vector3.new(1, 0, 1)
+		local t = math.clamp((away * Vector3.new(1, 0, 1)):Dot(line) / math.max(line:Dot(line), 0.01), 0, 0.85)
+		aside = ((away - line * t) * Vector3.new(1, 0, 1)).Magnitude < (if t < 0.5 then 1 else 0.7) * S
+	end
 	if aside ~= figure.aside then
 		figure.aside = aside
 		for _, one in figure.parts do

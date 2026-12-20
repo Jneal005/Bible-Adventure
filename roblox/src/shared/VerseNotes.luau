@@ -8,6 +8,14 @@ export type Note = { ref: string, label: string, text: string, source: string }
 
 local Notes = {}
 
+-- The ten commandments are shown on stone-coloured pages. They are not numbered,
+-- and it is not said which stood on which table: Christians divide them differently,
+-- and the verses do not tell.
+function Notes.stone(ref: string): boolean
+	local verse = tonumber(string.match(ref, "^EXO 20:(%d+)$"))
+	return verse ~= nil and verse >= 2 and verse <= 17
+end
+
 Notes.LINKS = {
 	{ a = "GEN 2:7", b = "GEN 3:19", words = "dust" },
 	{ a = "GEN 2:9", b = "GEN 3:22", words = "tree of life" },

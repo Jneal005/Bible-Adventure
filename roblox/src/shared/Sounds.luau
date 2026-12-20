@@ -30,6 +30,8 @@ Sounds.LOOPS = {
 	wheels = { id = 9112892135, level = 9.5 }, -- a wagon
 	fray = { id = 9114360656, level = 38, alive = true }, -- many men shouting
 	spring = { id = 9120552418, level = 13 },
+	quake = { id = 9112775165, level = 146 },
+	brook = { id = 9119646118, level = 11.6 },
 	crowd = { id = 9114012278, level = 1.7, alive = true }, -- many voices, no words
 } :: { [string]: Heard }
 -- Heard once at a time. "tops" are the loudest moments of each recording.
@@ -48,6 +50,11 @@ Sounds.ONCE = {
 	timbrel = { ids = { 9119034605, 9119034593, 9119034592 }, tops = { 118, 99, 88 }, volume = 0.5 }, -- a shaker of seeds
 	shout = { ids = { 9114360486, 9114360647 }, tops = { 61, 103 }, volume = 0.4 }, -- a great many voices, glad
 	sigh = { ids = { 9114010279 }, tops = { 83 }, volume = 0.4 }, -- and sorry
+	-- The trumpet of EXO 19:16-19, which "waxed louder and louder".
+	trumpetlow = { ids = { 9114820711 }, tops = { 192 }, volume = 0.16 },
+	trumpetmid = { ids = { 9114820996 }, tops = { 234 }, volume = 0.32 },
+	trumpetloud = { ids = { 9114819734 }, tops = { 183 }, volume = 0.55 },
+	quake = { ids = { 9112775165 }, tops = { 310 }, volume = 0.5 },
 	whale = { ids = { 9113906939, 9113907420, 9113907180 }, tops = { 79, 73, 211 }, volume = 0.35 },
 } :: { [string]: { ids: { number }, tops: { number }, volume: number } }
 
@@ -88,6 +95,10 @@ Sounds.AROUND = {
 	battle = { fray = 0.22, dry = 0.08 },
 	oasis = { birds = 0.2, dry = 0.06, crowd = 0.05 },
 	spring = { spring = 0.2, crowd = 0.1, dry = 0.06 },
+	stream = { brook = 0.12, birds = 0.1, crowd = 0.08, dry = 0.06 },
+	storming = { dry = 0.3, quake = 0.08 },
+	mount = { dry = 0.2, quake = 0.16, fire = 0.2 },
+	words = { dry = 0.08, fire = 0.06 }, -- quiet, so that the words are first
 	none = {},
 } :: { [string]: { [string]: number } }
 
