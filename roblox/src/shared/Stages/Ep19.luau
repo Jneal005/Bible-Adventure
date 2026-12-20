@@ -280,6 +280,7 @@ return {
 		bound = SHUT_IN,
 		when = {
 			["EXO 14:21"] = {
+				cue("change", { id = "moses", who = "MosesUp" }),
 				look(R, -33.5, -8, 3.4, 8, 2),
 				pause(3),
 				cue("around", { around = "gale" }),
@@ -336,9 +337,9 @@ return {
 			["EXO 14:24"] = { look(R, -36, 0, 12, 0, 2), pause(1), cue("shake", { fade = 2, size = 0.5, sound = "thunder" }) },
 			["EXO 14:25"] = { cue("crowd", { id = "host", act = "halt" }), look(R, 12, Sea.mid(12), 1.6, 0, 2) },
 			["EXO 14:26"] = { look(R, 71.6, -3, 1.4, 12, 2) },
-			["EXO 14:27"] = { look(R, 40, Sea.mid(40), 2, 0, 2), pause(2), cue("around", { around = "gale" }), cue("shake", { fade = 4, size = 0.5 }), sea(0, 9) },
+			["EXO 14:27"] = { cue("change", { id = "moses", who = "MosesUp" }), look(R, 40, Sea.mid(40), 2, 0, 2), pause(2), cue("around", { around = "gale" }), cue("shake", { fade = 4, size = 0.5 }), sea(0, 9) },
 			["EXO 14:28"] = { cue("around", { around = "shore" }) },
-			["EXO 14:30"] = { cue("light", { light = nil, fade = 8 }), look(R, 50, 0, 1, 0, 3) },
+			["EXO 14:30"] = { cue("change", { id = "moses", who = "MosesOld" }), cue("light", { light = nil, fade = 8 }), look(R, 50, 0, 1, 0, 3) },
 			["EXO 14:31"] = { cue("crowd", { id = "israel", act = "bow" }), look(R, 84, 0, 1, 8, 2) },
 		},
 		before = {

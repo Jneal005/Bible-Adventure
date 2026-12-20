@@ -6,7 +6,7 @@
 local Pillar = {}
 Pillar.HIGH = 46 -- metres
 Pillar.PUFFS = 64
-Pillar.KINDS = { cloud = true, fire = true, both = true } -- "both" is EXO 14:20
+Pillar.KINDS = { cloud = true, fire = true, both = true, glory = true } -- "both" is EXO 14:20
 
 -- Puff "i" at a time, in metres from the pillar's foot: x, y, z and how wide.
 -- They rise slowly, turning, and are smallest at the foot and at the top.

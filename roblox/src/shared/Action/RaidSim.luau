@@ -23,6 +23,7 @@ export type Plan = {
 	creep: { Post },
 	free: { Post },
 	toward: { number }, -- where the noise of the fight is
+	line: { Post }?, -- those who come at the player in a battle
 }
 type Man = {
 	beast: Wild.Beast,
@@ -46,6 +47,10 @@ export type Sim = {
 	crouched: boolean,
 	caught: number, -- how many times
 	stillTill: number, -- a moment to breathe after being drawn back
+	t: number, -- how long a battle has gone on
+	up: boolean, -- whether Moses' hands are up
+	front: number, -- metres the line has been pushed east
+	won: boolean,
 }
 
 local Raid = {}
@@ -54,17 +59,44 @@ Wild.KINDS.raider = { sight = 13, warnAt = 8, home = 15, warn = 1.2, speed = 4.6
 Raid.FALL = 1.2 -- seconds a beaten man is down before he runs
 local STROLL, LOOK = 1.1, 3 -- metres a second on watch; seconds he stands at each end
 local LURED, HEARS = 7, 16 -- a thrown stone: for how long, and from how far
+Wild.KINDS.amalek = { sight = 60, warnAt = 9, home = 26, warn = 1.1, speed = 4.4, reach = 1.7, harm = 13, rest = 1.6, nerve = 4 }
+
+-- The battle of EXO 17:8-13. "When Moses held up his hand, that Israel prevailed:
+-- and when he let down his hand, Amalek prevailed" (17:11). Nothing the player does
+-- changes his hands. They tire and fall, until Aaron and Hur stay them up, and
+-- then they are "steady until the going down of the sun" (17:12). How long each
+-- time lasts is Gameplay addition.
+Raid.HANDS = { 18, 12, 16, 13, 13, 13 } -- seconds: up, down, up, down, up, down
+Raid.STEADY = 85 -- the sum of them
+Raid.SUNSET = 125
+local PRESS = { up = 0.55, down = -0.5 } -- metres a second the line moves
+Raid.FRONT = { -9, 13 }
+local AGAIN = 5 -- seconds until another man comes
+
+function Raid.hands(t: number): (boolean, boolean) -- up, and held by Aaron and Hur
+	if t >= Raid.STEADY then
+		return true, true
+	end
+	for i, long in Raid.HANDS do
+		if t < long then
+			return i % 2 == 1, false
+		end
+		t -= long
+	end
+	return true, true
+end
+
 local KINDER = 0.45 -- after two failures the watchmen grow careless
 
 local function yawTo(fromX: number, fromZ: number, toX: number, toZ: number): number
 	return math.atan2(toX - fromX, toZ - fromZ)
 end
 
-local function men(posts: { Post }, now: number): { Man }
+local function men(posts: { Post }, now: number, kind: string): { Man }
 	local list = {}
 	for i, post in posts do
 		local face = if post.face then yawTo(post.at[1], post.at[2], post.face[1], post.face[2]) else 0
-		list[i] = { beast = Wild.new("raider", now), x = post.at[1], z = post.at[2], home = post.at, path = post.path, leg = 1, wait = 0, yaw = face, face = face, notice = 0 }
+		list[i] = { beast = Wild.new(kind, now), x = post.at[1], z = post.at[2], home = post.at, path = post.path, leg = 1, wait = 0, yaw = face, face = face, notice = 0 }
 	end
 	return list
 end
@@ -75,7 +107,11 @@ function Raid.new(plan: Plan, part: string, level: string, now: number): Sim
 	return {
 		plan = plan,
 		part = part,
-		men = men(if part == "free" then plan.free else plan.creep, now),
+		men = men(if part == "line" then plan.line :: any elseif part == "free" then plan.free else plan.creep, now, if part == "line" then "amalek" else "raider"),
+		t = 0,
+		up = true,
+		front = 0,
+		won = false,
 		fighter = Action.new(now),
 		level = Settings.numbers(choices),
 		crouched = false,
@@ -213,7 +249,11 @@ local function watch(man: Man, now: number, dt: number)
 end
 
 local function stepGuard(sim: Sim, i: number, man: Man, place: Place, metres: number, others: boolean, now: number, dt: number, events: { Event })
-	local beast, kind = man.beast, Wild.KINDS.raider
+	local beast = man.beast
+	local kind = Wild.KINDS[beast.kind]
+	local line = sim.part == "line"
+	local home = man.home[1] + (if line then sim.front else 0)
+	local speed = sim.level.beastSpeed * (if line then (if sim.up then 0.8 else 1.15) else 1)
 	if beast.mood == "gone" then
 		return
 	end
@@ -221,9 +261,9 @@ local function stepGuard(sim: Sim, i: number, man: Man, place: Place, metres: nu
 		beast.since += dt -- one at a time: the rest hold back
 	end
 	local before = beast.mood
-	local fromHome = math.sqrt((man.x - man.home[1]) ^ 2 + (man.z - man.home[2]) ^ 2)
-	local noticed = man.notice >= Stealth.CERTAIN or (before ~= "calm" and before ~= "home" and man.notice > 0)
-	local blow = Wild.step(beast, { metres = metres, fromHome = fromHome, noticed = noticed }, now, sim.level.beastSpeed)
+	local fromHome = math.sqrt((man.x - home) ^ 2 + (man.z - man.home[2]) ^ 2)
+	local noticed = line or man.notice >= Stealth.CERTAIN or (before ~= "calm" and before ~= "home" and man.notice > 0)
+	local blow = Wild.step(beast, { metres = metres, fromHome = fromHome, noticed = noticed }, now, speed)
 	if beast.mood ~= before then
 		table.insert(events, { kind = beast.mood, man = i })
 		if beast.mood == "home" then
@@ -237,20 +277,27 @@ local function stepGuard(sim: Sim, i: number, man: Man, place: Place, metres: nu
 			table.insert(events, { kind = "driven", man = i })
 		end
 	end
-	if beast.mood == "calm" then
+	if line and (beast.mood == "alert" or beast.mood == "calm") and metres > kind.warnAt * 0.8 then -- he comes looking for you
+		walk(man, place.x, place.z, STROLL * 1.8, dt, 2)
+		return
+	elseif beast.mood == "calm" then
 		watch(man, now, dt)
 		return
 	end
 	man.lure = nil
-	local pace, way = Wild.pace(beast, now, sim.level.beastSpeed)
+	local pace, way = Wild.pace(beast, now, speed)
 	if way == "home" then
-		walk(man, man.home[1], man.home[2], STROLL * 1.6, dt, 0)
+		walk(man, home, man.home[2], STROLL * 1.6, dt, 0)
 	elseif way == "you" then
 		walk(man, place.x, place.z, pace, dt, 0.9)
 	elseif way == "face" then
 		man.yaw = yawTo(man.x, man.z, place.x, place.z)
 	elseif way == "away" and now - beast.since > Raid.FALL then -- northward, the way the verse tells
-		walk(man, man.x + (man.x - place.x) * 0.4, man.z - 60, pace * 1.2, dt, 0)
+		if line then -- eastward, behind their own people
+			walk(man, man.x + 60, man.z + (man.z - place.z) * 0.4, pace * 1.2, dt, 0)
+		else
+			walk(man, man.x + (man.x - place.x) * 0.4, man.z - 60, pace * 1.2, dt, 0)
+		end
 	end
 end
 
@@ -275,6 +322,27 @@ function Raid.step(sim: Sim, place: Place, now: number, dt: number): { Event }
 		end
 		return events
 	end
+	if sim.part == "line" and not sim.won then
+		sim.t += dt
+		local up, held = Raid.hands(sim.t)
+		if up ~= sim.up or (held and sim.t - dt < Raid.STEADY) then
+			sim.up = up
+			table.insert(events, { kind = if held then "held" elseif up then "up" else "down" })
+		end
+		sim.front = math.clamp(sim.front + (if up then PRESS.up else PRESS.down) * dt, Raid.FRONT[1], Raid.FRONT[2])
+		if sim.t >= Raid.SUNSET then
+			sim.won = true
+			Raid.rout(sim, now)
+			table.insert(events, { kind = "won" })
+			return events
+		end
+		for _, man in sim.men do -- when one has had enough, another comes
+			if man.beast.mood == "gone" and now - man.beast.since > AGAIN * (if up then 2 else 1) then
+				man.beast, man.notice = Wild.new("amalek", now), 0
+				man.x, man.z = man.home[1] + sim.front, man.home[2]
+			end
+		end
+	end
 	local charging = 0
 	for i, man in sim.men do
 		charging = if man.beast.mood == "charge" then i else charging
@@ -291,6 +359,9 @@ function Raid.step(sim: Sim, place: Place, now: number, dt: number): { Event }
 			if force then
 				man.notice = 1
 				table.insert(events, { kind = "struck", man = i, n = force })
+				if sim.part == "line" then -- when his hands are down, a blow does little
+					force *= if sim.up then 1.6 else 0.6
+				end
 				if Wild.shaken(man.beast, force, now) then
 					table.insert(events, { kind = "driven", man = i })
 				end
@@ -303,7 +374,7 @@ function Raid.step(sim: Sim, place: Place, now: number, dt: number): { Event }
 		sim.stillTill = now + 1.5
 		for _, man in sim.men do
 			if man.beast.mood ~= "gone" and man.beast.mood ~= "flee" then
-				man.beast, man.x, man.z, man.notice, man.lure = Wild.new("raider", now), man.home[1], man.home[2], 0, nil
+				man.beast, man.x, man.z, man.notice, man.lure = Wild.new(man.beast.kind, now), man.home[1] + sim.front, man.home[2], 0, nil
 			end
 		end
 		table.insert(events, { kind = "spent" })

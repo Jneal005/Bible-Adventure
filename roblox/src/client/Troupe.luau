@@ -51,6 +51,7 @@ type Mover = {
 	head: number,
 	seed: number,
 	bowing: { from: number, times: number }?, -- GEN 33:3
+	scale: number?,
 	says: { any }?,
 	tongue: number?,
 }
@@ -289,6 +290,21 @@ local function draw(mover: Mover, now: number)
 		breathAt = now + mover.seed,
 	}, parts, frames)
 end
+-- Whoever the player's eye is inside of is not drawn, so that nobody who stands
+-- close can fill the screen.
+local inside: { [Mover]: boolean } = {}
+local function stepAside(mover: Mover, to: Vector3)
+	local room = (if Animals.KINDS[mover.kind] then 0.4 * Animals.KINDS[mover.kind].long + 0.2 else 0.7) * S
+	local hide = to.X * to.X + to.Z * to.Z < room * room and to.Y < 0.3 * S and to.Y > -2.2 * S
+	if hide ~= (inside[mover] == true) then
+		inside[mover] = if hide then true else nil
+		for _, part in mover.model:GetDescendants() do
+			if part:IsA("BasePart") then
+				part.LocalTransparencyModifier = if hide then 1 else 0
+			end
+		end
+	end
+end
 local function frame(dt: number)
 	local now = os.clock()
 	turn += 1
@@ -314,6 +330,9 @@ local function frame(dt: number)
 		if movers[mover.id] then
 			local to = world(mover) - eye
 			local far = to.Magnitude
+			if far < 5 * S or inside[mover] then
+				stepAside(mover, to)
+			end
 			-- Those standing still only breathe, so they take turns. So do those far
 			-- off, where nobody can tell, and those behind you, who still cast shadows.
 			local every = if far > 14 * S and to:Dot(ahead) < 0 then 12
@@ -391,7 +410,7 @@ function Troupe.bring(one: any)
 			end
 		end
 		mover = {
-			id = id, kind = one.who, land = land, creature = creature, model = model, at = vector(land, one.at), yaw = 0, want = 0,
+			id = id, kind = one.who, scale = one.scale, land = land, creature = creature, model = model, at = vector(land, one.at), yaw = 0, want = 0,
 			path = nil, file = false, leg = 1, began = 0, loop = false, gone = false, pace = 1, follow = nil, graze = false, fly = false,
 			phase = count * 1.3, swing = 0, head = 0, seed = count * 1.7, says = nil, tongue = nil,
 		} :: Mover
@@ -452,7 +471,7 @@ function Troupe.change(id: string, who: string)
 	if not mover then
 		return
 	end
-	local one = { id = id, who = who, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, file = mover.file, graze = mover.graze, says = mover.says, pace = mover.pace }
+	local one = { id = id, who = who, scale = mover.scale, land = mover.land, at = { mover.at.X, mover.at.Z, mover.at.Y }, follow = mover.follow, file = mover.file, graze = mover.graze, says = mover.says, pace = mover.pace }
 	local yaw = mover.yaw
 	mover.model:Destroy()
 	movers[id] = nil

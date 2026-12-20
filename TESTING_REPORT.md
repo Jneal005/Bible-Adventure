@@ -490,3 +490,23 @@ Played in Studio by a script that moves the player from place to place. Not ever
 | All 20 test files, and the scripture check | Script | Passed |
 
 **Not tested:** real keys, controller or touch; the sound of it (the new sounds were only measured for loudness); pressing on the beat by hand; a phone; Xbox; the whole episode in one sitting; the new sounds in episodes 17 and 18.
+
+## 2026-12-19, Episode 20 "Bread from heaven" on Roblox
+
+Played in Studio by a script that moves the player from place to place, in parts. Not every verse was shown on screen.
+
+| Check | How | Result |
+| --- | --- | --- |
+| The thirst bar, the bitter pool, the tree, the sweet water (EXO 15:22-26) | Played by a script | Passed, after making the bitter water look different from the sweet |
+| Elim: all twelve wells and all seven groves (EXO 15:27) | Played by a script | Passed |
+| The light in the cloud, the quails, the first morning of manna, the measure, the cake (EXO 16:1-18) | Played by a script | Passed, after redrawing the dew and moving people out of the camera's way |
+| The pot with worms, the sixth day, the seventh day (EXO 16:19-31) | Played by a script | Passed, after two faults: the sixth day never asked for a double gathering, and looking for manna on the seventh day stopped the scene. A test now catches both |
+| Moses strikes the rock, the water, the skins (EXO 17:1-7) | Played by a script | Passed, after redrawing the water |
+| The battle to sunset, twice (EXO 17:8-13) | Fought by a script, Story level | Passed: 21 and 22 men driven off. About 30 frames a second |
+| The battle on Gentle and Steady | Simulated in a test, not on screen | Passed |
+| The hilltop, the altar, the reflection (EXO 17:12-16) | Played by a script | Passed |
+| Episode 8's night raid, which shares the battle code | The creeping and part of the fight, by a script | Passed |
+| Moses' raised hands in episode 19 (EXO 14:21) | The scene was replayed | No errors; he is far off and small on the screen |
+| All 20 test files, the scripture check, the release check (episodes 1 to 3 only) | Script | Passed |
+
+**Not tested:** real keys, controller or touch; the sound of it; how hard the battle feels to a person; Gentle and Steady on screen; a phone; Xbox; the whole episode in one sitting.

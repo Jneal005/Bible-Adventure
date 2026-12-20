@@ -241,7 +241,7 @@ function act.message(player, _, step)
 end
 
 function act.raid(player, _, step) -- GEN 14:15 (Raid.server)
-	Signals.fire("raid", player, step.part)
+	Signals.fire("raid", player, step.part, step.land)
 end
 
 function act.pause(player, live, step)
@@ -282,7 +282,7 @@ local function enter(player: Player, live: Live, sceneId: string, first: boolean
 	local scene = Rules.scene(episode.id, sceneId)
 	Session.get(player).story = { episode = episode.id, scene = sceneId }
 	Signals.fire("raid", player, nil)
-	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, crowds = scene.crowds, pillar = scene.pillar, sea = scene.sea, bound = scene.bound, plain = scene.plain })
+	remote:FireClient(player, { kind = "scene", dark = scene.dark == true, cast = scene.cast or {}, light = scene.light, witness = scene.witness, world = scene.world, land = scene.land, show = scene.show, done = scene.done, weather = scene.weather, close = scene.close, lurk = scene.lurk, confused = scene.confused, around = scene.around, crowds = scene.crowds, pillar = scene.pillar, sea = scene.sea, thirst = scene.thirst, bound = scene.bound, plain = scene.plain })
 	player:SetAttribute("Tool", scene.tool or "none")
 	local away = scene.place ~= live.place or scene.rise -- a new morning finds the player back at their place
 	if scene.place and (first or (away and not scene.stay)) then

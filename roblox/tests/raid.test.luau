@@ -181,6 +181,65 @@ test("at the end everyone runs north and is gone", function()
 	end
 end)
 
+-- The battle of EXO 17:8-13.
+local VALLEY = { cover = {}, walls = {}, safe = { { -20, 0 } }, creep = {}, free = {}, toward = { 0, 0 }, line = { { at = { 12, -8 } }, { at = { 14, 0 } }, { at = { 12, 8 } }, { at = { 18, 4 } } } } :: any
+local function battle(level: string, fights: boolean): (any, { [string]: number }, number, number)
+	local sim, log, now = Raid.new(VALLEY, "line", level, 0), {}, 0
+	local low, high, x = 0, 0, -2
+	while now < 140 and not sim.won do
+		now += DT
+		x = sim.front - 2
+		local near, far = nil, 4
+		for _, man in sim.men do
+			local d = math.sqrt((man.x - x) ^ 2 + man.z ^ 2)
+			if d < far and man.beast.mood ~= "flee" and man.beast.mood ~= "gone" then
+				near, far = man, d
+			end
+		end
+		if fights and near and far < 2 then
+			Raid.ask(sim, "strike", nil, now)
+		end
+		local faceX, faceZ = if near then near.x - x else 1, if near then near.z else 0
+		for _, event in Raid.step(sim, { x = x, z = 0, faceX = faceX, faceZ = faceZ, speed = 0 }, now, DT) do
+			log[event.kind] = (log[event.kind] or 0) + 1
+			if event.kind == "up" or event.kind == "held" then
+				low = math.min(low, sim.front)
+			end
+		end
+		high = math.max(high, sim.front)
+	end
+	return sim, log, low, now
+end
+
+test("the line goes forward while his hands are up and back while they are down", function()
+	local sum = 0
+	for _, long in Raid.HANDS do
+		sum += long
+	end
+	assert(sum == Raid.STEADY and Raid.hands(1) == true and Raid.hands(Raid.HANDS[1] + 1) == false)
+	local sim, before = Raid.new(VALLEY, "line", "gentle", 0), 0
+	for k = 1, 20 * Raid.STEADY do
+		Raid.step(sim, { x = 900, z = 0, faceX = 1, faceZ = 0, speed = 0 }, k * DT, DT)
+		local up = Raid.hands(sim.t)
+		assert((sim.front >= before) == up or sim.front == before, "at " .. sim.t)
+		before = sim.front
+	end
+	local up, held = Raid.hands(Raid.SUNSET - 1)
+	assert(up and held, "steady until the going down of the sun")
+end)
+
+test("it ends at sunset whatever the player does, and nobody who fails is sent away", function()
+	for _, level in { "story", "gentle", "steady" } do
+		for _, fights in { true, false } do
+			local sim, log, _, now = battle(level, fights)
+			assert(sim.won and log.won == 1 and math.abs(now - Raid.SUNSET - 1.5 * (log.spent or 0)) < 1, level .. " ended at " .. now)
+			assert(log.down == 3 and log.up == 2 and log.held == 1)
+			assert(level ~= "story" or not log.spent, "nothing can hurt you")
+			print(string.format("   %s, %s: %d driven off, %d blows taken, pulled out %d times", level, if fights then "fighting" else "standing", log.driven or 0, log.hurt or 0, log.spent or 0))
+		end
+	end
+end)
+
 print(string.format("%d passed, %d failed", passed, failed))
 if failed > 0 then
 	error("tests failed")

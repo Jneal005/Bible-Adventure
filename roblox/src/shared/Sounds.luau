@@ -28,6 +28,8 @@ Sounds.LOOPS = {
 	rush = { id = 9114492638, level = 88 }, -- a flood of water
 	fire = { id = 9112780193, level = 5.6 },
 	wheels = { id = 9112892135, level = 9.5 }, -- a wagon
+	fray = { id = 9114360656, level = 38, alive = true }, -- many men shouting
+	spring = { id = 9120552418, level = 13 },
 	crowd = { id = 9114012278, level = 1.7, alive = true }, -- many voices, no words
 } :: { [string]: Heard }
 -- Heard once at a time. "tops" are the loudest moments of each recording.
@@ -44,6 +46,8 @@ Sounds.ONCE = {
 	wings = { ids = { 9112907273 }, tops = { 21 }, volume = 0.35 },
 	clap = { ids = { 9114771792, 9114771714, 9114771834 }, tops = { 194, 129, 189 }, volume = 0.4 },
 	timbrel = { ids = { 9119034605, 9119034593, 9119034592 }, tops = { 118, 99, 88 }, volume = 0.5 }, -- a shaker of seeds
+	shout = { ids = { 9114360486, 9114360647 }, tops = { 61, 103 }, volume = 0.4 }, -- a great many voices, glad
+	sigh = { ids = { 9114010279 }, tops = { 83 }, volume = 0.4 }, -- and sorry
 	whale = { ids = { 9113906939, 9113907420, 9113907180 }, tops = { 79, 73, 211 }, volume = 0.35 },
 } :: { [string]: { ids: { number }, tops: { number }, volume: number } }
 
@@ -81,6 +85,9 @@ Sounds.AROUND = {
 	gale = { dry = 0.34, surge = 0.16, rush = 0.2 }, -- EXO 14:21
 	between = { rush = 0.1, under = 0.12, crowd = 0.1 }, -- the waters on either hand
 	song = { crowd = 0.24, waves = 0.1 },
+	battle = { fray = 0.22, dry = 0.08 },
+	oasis = { birds = 0.2, dry = 0.06, crowd = 0.05 },
+	spring = { spring = 0.2, crowd = 0.1, dry = 0.06 },
 	none = {},
 } :: { [string]: { [string]: number } }
 

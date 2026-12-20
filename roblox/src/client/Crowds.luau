@@ -26,11 +26,12 @@ type Figure = {
 	from: Vector3?,
 	yaw: number,
 	plain: boolean,
+	aside: boolean,
 	stride: number,
 	drawn: number,
 	out: boolean,
 }
-type Company = { view: any, figures: { Figure }, model: Model, rows: number, began: number, act: string, acted: number }
+type Company = { shift: number?, view: any, figures: { Figure }, model: Model, rows: number, began: number, act: string, acted: number }
 
 local Crowds = {}
 local companies: { [string]: Company } = {}
@@ -38,7 +39,7 @@ local drawing: RBXScriptConnection? = nil
 local frame, slow, thin = 0, 0, 1 -- "thin" is the share of each company that is shown
 
 local function build(member: Crowd.Member, model: Model, torches: { n: number }): Figure
-	local figure: Figure = { member = member, parts = {}, yaw = 0, plain = false, stride = member.phase, drawn = 0, out = true }
+	local figure: Figure = { member = member, parts = {}, yaw = 0, plain = false, aside = false, stride = member.phase, drawn = 0, out = true }
 	for _, it in member.shapes do
 		local part = Instance.new("Part")
 		part.Anchored, part.CanCollide, part.CanQuery, part.CanTouch = true, false, false, false
@@ -82,7 +83,7 @@ local function belongs(company: Company, member: Crowd.Member, now: number): (nu
 	if view.path then
 		return Crowd.place(member, view.path, math.max(0, now - company.began) * (view.pace or 1.2), view.loop, company.rows)
 	end
-	local x, z = view.at[1] + member.spot[1], view.at[2] + member.spot[2]
+	local x, z = view.at[1] + member.spot[1] + (company.shift or 0), view.at[2] + member.spot[2]
 	local face = view.face or view.at
 	return x, z, face[1] - x, face[2] - z
 end
@@ -141,6 +142,8 @@ local function draw(company: Company, figure: Figure, n: number, now: number, ca
 			rise += 0.14 * math.abs(math.sin(now * 3.5 + member.phase * 0.2))
 			figure.yaw += gone * 1.2 * (if member.phase > math.pi then 1 else -1)
 		end
+	elseif person and company.act == "fight" then -- shoving and thrusting; nobody falls
+		lean = 0.16 + 0.16 * math.sin(now * 4 + member.phase)
 	elseif member.kind == "chariot" and company.act == "halt" then -- EXO 14:25
 		roll = if member.phase > math.pi then 0.24 else -0.24
 	end
@@ -161,13 +164,25 @@ local function draw(company: Company, figure: Figure, n: number, now: number, ca
 	if person then
 		where.armA = joint(Crowd.ARM, if lift > 0 then raised else -swing)
 		where.armB = joint(Crowd.ARM, if lift > 0 then raised else swing)
+		if company.act == "fight" then
+			where.armA = joint(Crowd.ARM, -0.9 + 0.5 * math.sin(now * 5 + member.phase))
+			where.armB = joint(Crowd.ARM, -0.7 + 0.5 * math.sin(now * 4 + member.phase))
+		end
 		if clap then
 			local beat = 0.3 * math.sin(now * 7 + member.phase * 0.2)
 			where.armA, where.armB = joint(Crowd.ARM, -1.5 + beat), joint(Crowd.ARM, -1.5 - beat)
 		end
 		where.armUp = joint(Crowd.ARM, -2.5 + 0.05 * math.sin(now * 2 + member.phase))
 	end
-	local plain = (root.Position - camera).Magnitude > FAR
+	local away = root.Position - camera
+	local aside = away.X * away.X + away.Z * away.Z < (0.6 * S) ^ 2 and math.abs(away.Y) < 2.2 * S -- the eye is inside them
+	if aside ~= figure.aside then
+		figure.aside = aside
+		for _, one in figure.parts do
+			one.part.LocalTransparencyModifier = if aside then 1 else 0
+		end
+	end
+	local plain = away.Magnitude > FAR
 	if plain ~= figure.plain then
 		figure.plain = plain
 		for _, one in figure.parts do
@@ -247,6 +262,9 @@ function Crowds.tell(view: any)
 		drop(view.id)
 		return
 	elseif not company then
+		if not view.count then
+			return -- they were never here: there is nobody to tell
+		end
 		company = come(view)
 	elseif view.at or view.path then
 		for _, figure in company.figures do
@@ -258,6 +276,14 @@ function Crowds.tell(view: any)
 	end
 	if view.act then
 		company.act, company.acted = view.act, os.clock()
+	end
+end
+
+-- A line of battle is pushed along the valley: so many metres east.
+function Crowds.push(id: string, metres: number)
+	local company = companies[id]
+	if company then
+		company.shift = metres
 	end
 end
 

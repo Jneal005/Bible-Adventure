@@ -145,7 +145,7 @@ test("people are drawn whole, dressed, and can walk", function()
 			high = math.max(high, s.position[2] + s.size[2] / 2)
 		end
 		assert(moves.legA and moves.legB and moves.head and moves.body, who)
-		assert(low > -0.05 and low < 0.06 and high > 0.8 and high < 2, who .. " " .. low .. " to " .. high)
+		assert(low > -0.05 and low < 0.06 and high > 0.8 and high < (if Folk.WHO[who].arms then 2.6 else 2), who .. " " .. low .. " to " .. high)
 		assert(#kit.specs < 130, who .. " has " .. #kit.specs)
 	end
 end)
@@ -199,8 +199,14 @@ test("every goal's work is there, and nothing else is asked for", function()
 			groups["do:" .. spot.id] = spot.group
 		end
 	end
+	local opened = {}
 	each(function(step, where)
+		for _, group in step.work or {} do
+			opened[group] = true
+		end
 		for _, part in step.parts or {} do
+			local near = part.near
+			assert(not near or (near.x and near.z and near.r), where .. " asks for nowhere: " .. tostring(part.text))
 			for _, event in part.events or {} do
 				if groups[event] then
 					assert(step.work and table.find(step.work, groups[event]), where .. " never opens " .. event)
@@ -208,6 +214,9 @@ test("every goal's work is there, and nothing else is asked for", function()
 			end
 		end
 	end)
+	for event, group in groups do
+		assert(opened[group], event .. " is never asked for")
+	end
 end)
 
 test("every scene asks only for things that exist", function()
@@ -215,7 +224,7 @@ test("every scene asks only for things that exist", function()
 		assert(type(view.id) == "string", where)
 		assert(not view.count or (Lands.ALL[view.land] and (view.at or view.path)), where)
 		assert(not view.path or #view.path >= 2, where)
-		assert(not view.act or table.find({ "bow", "shout", "sing", "dance", "halt", "stand", "gone" }, view.act), where)
+		assert(not view.act or table.find({ "bow", "shout", "sing", "dance", "fight", "halt", "stand", "gone" }, view.act), where)
 	end
 	local function pillar(view: any, where: string)
 		assert(not view.by or Pillar.KINDS[view.by], where)

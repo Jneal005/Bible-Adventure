@@ -26,6 +26,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep17") :: any,
 	require("./Episodes/Ep18") :: any,
 	require("./Episodes/Ep19") :: any,
+	require("./Episodes/Ep20") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
 
@@ -273,7 +274,9 @@ function Rules.validate(episode: any, places: { [string]: any }, events: { [stri
 		end
 		for _, steps in acted do
 			for _, step in steps do
-				if step.kind == "bound" and step.bound then
+				if step.kind == "raid" and step.part == "line" then
+					edges["line:held"] = true
+				elseif step.kind == "bound" and step.bound then
 					edges["edge:" .. step.bound.id] = true
 				end
 			end

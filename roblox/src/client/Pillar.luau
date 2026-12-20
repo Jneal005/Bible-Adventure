@@ -37,6 +37,13 @@ local function dress(by: string)
 			local px, _, pz = Rules.puff(i, 0)
 			fire = px * told.toward[1] + pz * told.toward[2] > 0
 		end
+		if by == "glory" then -- EXO 16:10: a light in the cloud, and nothing more
+			local bright = i % 2 == 0
+			part.Material = if bright then Enum.Material.Neon else Enum.Material.SmoothPlastic
+			part.Color = color(if bright then "flameLight" else "snow")
+			part.Transparency = if bright then 0.35 else 0.25
+			continue
+		end
 		part.Material = if fire then Enum.Material.Neon else Enum.Material.SmoothPlastic
 		part.Color = if fire then color(if i % 3 == 0 then "flameGlow" else "flameDeep") elseif by == "both" then color("storm") else color(if i % 4 == 0 then "snowShade" else "snow")
 		part.Transparency = if fire then 0.25 else 0.12
@@ -110,6 +117,9 @@ function Pillar.set(view: any?)
 		return
 	end
 	local old = told or {}
+	if not (view.land or old.land) then
+		return -- nothing was said about where: it was never raised here
+	end
 	local same = told ~= nil and (view.land == nil or view.land == old.land)
 	told = { land = view.land or old.land, by = view.by or old.by or "cloud", toward = view.toward or old.toward or { 1, 0 }, path = view.path, ahead = view.ahead, pace = view.pace, leaving = view.leaving }
 	if view.at and same and view.fade ~= 0 then -- it goes there; it does not jump

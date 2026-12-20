@@ -24,9 +24,11 @@ local function pick(list: { string }, n: number): string
 	return list[1 + math.floor(uneven(n) * #list) % #list]
 end
 
-local function person(i: number, torch: boolean, child: boolean): { Shape }
-	local robe, scarf, skin = pick(ROBES, i * 3.1), pick(SCARVES, i * 5.7), pick(SKINS, i * 7.3)
-	local woman = uneven(i * 9.1) > 0.5
+local DARK = { "woolDark", "coat", "oxDark", "leather", "wool" } -- Amalek, so that nobody mistakes the lines
+local function person(i: number, torch: boolean, child: boolean, who: string?): { Shape }
+	local robes = if who == "amalek" then DARK else ROBES
+	local robe, scarf, skin = pick(robes, i * 3.1), pick(if who == "amalek" then DARK else SCARVES, i * 5.7), pick(SKINS, i * 7.3)
+	local woman = not who and uneven(i * 9.1) > 0.5
 	local list: { Shape } = {
 		{ shape = "Cylinder", size = { 0.5, 0.95, 0.5 }, at = { 0, 0.72, 0 }, color = robe },
 		{ shape = "Ball", size = { 0.52, 0.52, 0.52 }, at = { 0, 1.16, 0 }, color = robe },
@@ -44,13 +46,16 @@ local function person(i: number, torch: boolean, child: boolean): { Shape }
 		table.insert(list, { shape = "Cylinder", size = { 0.07, 0.6, 0.07 }, at = { 0.31, 0.5, 0 }, color = "wood", joint = "armUp" })
 		table.insert(list, { shape = "Ball", size = { 0.26, 0.26, 0.26 }, at = { 0.31, 0.16, 0 }, color = "flameLight", joint = "armUp" })
 	end
+	if who then -- a spear or a staff
+		table.insert(list, { shape = "Cylinder", size = { 0.05, 1.7, 0.05 }, at = { 0.31, 0.95, 0.12 }, color = "wood", joint = "armB" })
+	end
 	if not child then
 		if woman then
 			table.insert(list, { shape = "Ball", size = { 0.4, 0.4, 0.4 }, at = { 0, 1.28, -0.12 }, color = scarf })
 		else
 			table.insert(list, { shape = "Ball", size = { 0.2, 0.2, 0.2 }, at = { 0, 1.38, 0.11 }, color = if uneven(i * 2.3) > 0.75 then "dove" else "hair", small = true })
 		end
-		local load = uneven(i * 11.9)
+		local load = if who then 1 else uneven(i * 11.9)
 		if load < 0.22 then -- a bundle on the back
 			table.insert(list, { shape = "Ball", size = { 0.55, 0.55, 0.55 }, at = { 0, 1.05, -0.36 }, color = pick(ROBES, i * 13) })
 		elseif load < 0.42 and woman then -- or on the head
@@ -104,6 +109,12 @@ local function chariot(i: number): { Shape }
 	return list
 end
 
+-- How far along the line someone stands; "gap" metres are left open in its middle
+-- for the player to fight in.
+local function parted(place: number, gap: number?): number
+	return place * 1.7 + (if place < 0 then -0.5 else 0.5) * (gap or 0)
+end
+
 -- Who is in a company. "herds" is the share of it that is animals, who come last;
 -- "wide" is how many metres across it walks; "torches" is for a night march.
 function Crowd.members(spec: any): { Member }
@@ -125,17 +136,19 @@ function Crowd.members(spec: any): { Member }
 			continue
 		end
 		local beastly = i > count - herds
-		local child = not beastly and uneven(n * 1.7) > 0.78
+		local child = not beastly and not spec.who and uneven(n * 1.7) > 0.78
 		local kind = if beastly then pick({ "sheep", "sheep", "goat", "sheep", "ox", "donkey" }, n) elseif child then "child" else "person"
 		local reach = 0.95 * math.sqrt(i - 0.5) * (spec.loose or 1)
 		local a = i * 2.399963
 		list[i] = {
 			kind = kind,
 			tall = if child then 0.6 + 0.18 * uneven(n * 2.9) elseif beastly then 1 else 0.94 + 0.14 * uneven(n * 2.9),
-			shapes = if beastly then beast(kind, n) else person(n, spec.torches == true and not child and i % 3 == 0, child),
+			shapes = if beastly then beast(kind, n) else person(n, spec.torches == true and not child and i % 3 == 0, child, spec.who),
 			row = math.floor((i - 1) / across) + 0.5 * uneven(n * 4.3),
 			side = ((i - 1) % across - (across - 1) / 2) * 1.3 + 0.5 * (uneven(n * 6.1) - 0.5),
-			spot = { math.cos(a) * reach * (spec.long or 1), math.sin(a) * reach },
+			spot = if spec.ranks -- in a line across the valley, "ranks" deep
+				then { ((i - 1) % spec.ranks - (spec.ranks - 1) / 2) * 1.7 + uneven(n * 4.3) - 0.5, parted((i - 1) // spec.ranks - (count / spec.ranks - 1) / 2, spec.gap) + uneven(n * 6.1) - 0.5 }
+				else { math.cos(a) * reach * (spec.long or 1), math.sin(a) * reach },
 			phase = uneven(n * 8.8) * math.pi * 2,
 		}
 	end

@@ -219,3 +219,14 @@
 | 2026-12-19 | Episode 19: clapping and the timbrel can't be failed; pressing on the beat only shines | Fair to every player |
 | 2026-12-19 | Episode 19: added: the old man, the lambs, the fish, the shell, the search for a way out, the father's words | Labelled as added in the game |
 | 2026-12-19 | Episode 19: Joseph's bones travel in a painted chest on an ox cart | EXO 13:19 and GEN 50:26; the cart and colours are added |
+| 2026-12-19 | Episode 20: Moses' hands rise and fall by the clock, and nothing the player does changes them | EXO 17:11-12: Aaron and Hur stayed up his hands |
+| 2026-12-19 | Episode 20: the battle cannot be lost. A beaten player is drawn back to their own people; beaten enemies get up and run. No blood, and no one is killed on screen | EXO 17:13 is read as text. All ages |
+| 2026-12-19 | Episode 20: the battle lasts about two minutes. Its lines, its numbers and its place are added | The text says only "until the going down of the sun" |
+| 2026-12-19 | Episode 20: the three men on the hill are drawn larger than life during the battle | So that the hands can be seen from the valley. They are their own size in the close view of EXO 17:12 |
+| 2026-12-19 | Episode 20: the glory of the LORD is a light in the cloud, with no figure | EXO 16:10 |
+| 2026-12-19 | Episode 20: Marah and Elim are one land; the camp in Sin, the rock and the battle are another | Less walking. The text tells of separate camping places; the plan is Creative reconstruction |
+| 2026-12-19 | Episode 20: the kind of tree at Marah is not named | EXO 15:25 does not say |
+| 2026-12-19 | Episode 20: the palms stand in seven groves of ten | EXO 15:27 gives the numbers, not how they stood |
+| 2026-12-19 | Episode 20: the thirst bar only shows; nobody faints | Fair to every player |
+| 2026-12-19 | Episode 20: the quails are taken up, and no killing is shown | All ages |
+| 2026-12-19 | Episode 20: added: the family's words, the neighbours' pot, the cake, the water skins, and looking for manna on the seventh day, which the player may choose to do or not | Labelled as added in the game. EXO 16:20 and 16:27 tell of people who did so |

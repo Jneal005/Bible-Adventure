@@ -1,5 +1,6 @@
 --!strict
--- The player's side of the night raid (GEN 14:15): keys, bars, and the watchmen
+-- The player's side of the night raid (GEN 14:15) and of the battle with Amalek
+-- (EXO 17:8-13): keys, bars, and the watchmen
 -- as they move. It asks the server for everything that counts and shows what the
 -- server answers (Raid.server, shared/Action/RaidSim).
 
@@ -11,14 +12,15 @@ local RunService = game:GetService("RunService")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Folder = Shared:WaitForChild("Action")
 local Action = require(Folder:WaitForChild("ActionRules"))
-local Dan = require(Shared:WaitForChild("Dan"))
 local Keys = require(Shared:WaitForChild("Keys"))
 local Lands = require(Shared:WaitForChild("Lands"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local MotionRules = require(Shared:WaitForChild("MotionRules"))
 local RaidSim = require(Folder:WaitForChild("RaidSim"))
 local Stealth = require(Folder:WaitForChild("StealthRules"))
+local Act = require(script.Parent:WaitForChild("Act"))
 local ActionPose = require(script.Parent:WaitForChild("ActionPose"))
+local Crowds = require(script.Parent:WaitForChild("Crowds"))
 local Creature = require(script.Parent:WaitForChild("Creature"))
 local Device = require(script.Parent:WaitForChild("Device"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
@@ -36,11 +38,12 @@ local state: any = nil -- the last word from the server
 local live = false
 local guarding, crouching = false, false
 local crouch = 0
+local front = 0 -- how far the line has been pushed, as it is shown
 local resting = false -- told the server to wait, while the player reads
 local joints: { [string]: any }, body: Model? = {}, nil
 
 local function point(x: number, z: number, up: number?): Vector3
-	local wx, wy, wz = Lands.point("dan", { x, z })
+	local wx, wy, wz = Lands.point(if state then state.land else "dan", { x, z })
 	return Vector3.new(wx, wy + (up or 0), wz) * S
 end
 local function root(): BasePart?
@@ -94,7 +97,7 @@ local function helpWords()
 	local kind = Device.kind()
 	local lines = {}
 	for _, it in Keys.RAID do
-		if (state.part == "free" or it.creep) and kind ~= "touch" then
+		if (if state.part == "line" then it.act ~= "crouch" else state.part == "free" or it.creep) and kind ~= "touch" then
 			table.insert(lines, it.words .. ": " .. (if kind == "pad" then it.padName else it.name))
 		end
 	end
@@ -146,7 +149,7 @@ local anchors: Folder? = nil
 local WORDS = { alert = "He has seen you", warn = "Back away!", charge = "Look out!", rest = "Out of breath" } :: { [string]: string }
 
 local function show(i: number): Shown
-	local model = (cast:WaitForChild(if i % 2 == 1 then "KingMan1" else "KingMan2") :: Model):Clone()
+	local model = (cast:WaitForChild((if state.part == "line" then "AmalekMan" else "KingMan") .. (if i % 2 == 1 then "1" else "2")) :: Model):Clone()
 	local creature = Creature.new(CFrame.identity)
 	for _, part in model:GetChildren() do
 		if part:IsA("BasePart") then
@@ -234,7 +237,7 @@ local function nearest(): Shown?
 end
 local function strong(what: string): boolean
 	local cost = if what == "roll" then Action.ROLL.cost else Action.MOVES[what].cost
-	return state ~= nil and state.part == "free" and state.me.doing == "" and state.me.strength >= cost / 2
+	return state ~= nil and state.part ~= "creep" and state.me.doing == "" and state.me.strength >= cost / 2
 end
 local rolling, rollWay = 0, Vector3.zero
 local acts: { [string]: (boolean) -> () } = {}
@@ -339,7 +342,7 @@ end
 local function arrange()
 	for _, made in touch:GetChildren() do
 		if made:IsA("TextButton") then
-			made.Visible = Device.kind() == "touch" and state ~= nil and (state.part == "free" or made:GetAttribute("Creep") == true)
+			made.Visible = Device.kind() == "touch" and state ~= nil and (if state.part == "line" then made.Name ~= "crouch" else state.part == "free" or made:GetAttribute("Creep") == true)
 		end
 	end
 	helpWords()
@@ -367,10 +370,10 @@ local function begin()
 	for i in state.men do
 		men[i] = show(i)
 	end
-	local fight = state.part == "free"
+	local fight = state.part ~= "creep"
 	healthOn(fight)
 	strengthOn(fight)
-	seenOn(true)
+	seenOn(state.part ~= "line")
 	gui.Enabled, resting = true, false
 	if not live then
 		bind()
@@ -382,6 +385,7 @@ local function begin()
 	arrange()
 end
 local function finish()
+	front = 0
 	live, state, guarding, crouching, crouch, rolling = false, nil, false, false, 0, 0
 	gui.Enabled = false
 	dark.BackgroundTransparency = 1
@@ -400,7 +404,19 @@ local SAID = {
 	rolled = "You rolled clear.",
 	turned = "You turned his spear aside!",
 	driven = "He has had enough. He scrambles up and runs.",
+	up = "Far up on the hill, his hands go up. All along the line, your people push forward.",
+	down = "His hands have come down. They are pressing you back. Hold on!",
+	held = "Two men are standing beside him now, one on each side. His hands do not come down.",
 } :: { [string]: string }
+-- What is seen on the hill (EXO 17:11-12). The player has no part in it.
+local function hill(kind: string)
+	Act.cue({ kind = "cue", cue = "change", id = "moses", who = if kind == "down" then "MosesOld" else "MosesUp" })
+	if kind == "held" then
+		Act.cue({ kind = "cue", cue = "change", id = "aaron", who = "AaronHold" })
+		Act.cue({ kind = "cue", cue = "change", id = "hur", who = "HurHold" })
+	end
+	hear(if kind == "down" then "sigh" else "shout")
+end
 tell.OnClientEvent:Connect(function(news: any)
 	if not news then
 		if live then
@@ -433,6 +449,9 @@ tell.OnClientEvent:Connect(function(news: any)
 		if kind == "hurt" or kind == "spent" then
 			guarding = false
 		end
+		if kind == "up" or kind == "down" or kind == "held" then
+			hill(kind)
+		end
 		if SAID[kind] then
 			say(SAID[kind])
 		end
@@ -449,7 +468,13 @@ RunService.PreRender:Connect(function(dt)
 	showHealth(me.health)
 	showStrength(me.strength)
 	showSeen(me.notice * 100)
-	local words = if me.notice >= Stealth.CERTAIN then "Seen"
+	if state.part == "line" then
+		front += (state.front - front) * math.min(1, dt * 3)
+		Crowds.push("linewest", front)
+		Crowds.push("lineeast", front)
+	end
+	local words = if state.part == "line" then (if state.up then "His hands are up: go forward" else "His hands are down: hold on")
+		elseif me.notice >= Stealth.CERTAIN then "Seen"
 		elseif me.notice >= Stealth.UNSURE then "They hear something"
 		elseif me.hidden then "Hidden in the grass"
 		elseif crouching then "Crouching"

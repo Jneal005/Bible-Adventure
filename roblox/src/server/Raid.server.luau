@@ -1,5 +1,5 @@
 --!strict
--- Runs the night raid of GEN 14:15 (shared/Action/RaidSim) for each player by
+-- Runs the night raid of GEN 14:15 and the battle of EXO 17 (shared/Action/RaidSim) for each player by
 -- themself, as the rest of the story is. The server decides who is seen and
 -- which blows land; a player's computer only asks.
 
@@ -23,7 +23,7 @@ local ASKS = 20 -- requests a second from one player; more are ignored
 local FAR = 110 -- metres; farther than this they are in another place
 local ask, tell = Remotes.event("RaidAsk"), Remotes.event("RaidTell")
 
-type Here = { sim: Raid.Sim, place: Raid.Place, last: Vector3?, asks: number, resting: boolean, news: { Raid.Event } }
+type Here = { land: string, sim: Raid.Sim, place: Raid.Place, last: Vector3?, asks: number, resting: boolean, news: { Raid.Event } }
 local here: { [Player]: Here } = {}
 
 local function leave(player: Player)
@@ -34,7 +34,7 @@ local function leave(player: Player)
 end
 
 -- The story opens a part of the raid, or ends it.
-Signals.on("raid", function(player: Player, part: string?)
+Signals.on("raid", function(player: Player, part: string?, land: string?)
 	local it = here[player]
 	if not part then
 		leave(player)
@@ -43,8 +43,10 @@ Signals.on("raid", function(player: Player, part: string?)
 			Raid.rout(it.sim, workspace:GetServerTimeNow())
 		end
 	else
+		local name = land or "dan"
 		here[player] = {
-			sim = Raid.new(Dan.RAID, part, player:GetAttribute("RaidLevel") :: any or "gentle", workspace:GetServerTimeNow()),
+			land = name,
+			sim = Raid.new((Lands.ALL[name] :: any).RAID, part, player:GetAttribute("RaidLevel") :: any or "gentle", workspace:GetServerTimeNow()),
 			place = { x = 999, z = 999, faceX = 0, faceZ = -1, speed = 0 },
 			last = nil, asks = 0, resting = false, news = {},
 		}
@@ -78,7 +80,7 @@ local function look(it: Here, root: BasePart, dt: number)
 	local at, face = root.Position, root.CFrame.LookVector
 	local moved = (at - (it.last or at)) * Vector3.new(1, 0, 1)
 	it.last = at
-	it.place.x, it.place.z = at.X / S - Dan.ORIGIN[1], at.Z / S - Dan.ORIGIN[2]
+	it.place.x, it.place.z = at.X / S - Lands.ALL[it.land].ORIGIN[1], at.Z / S - Lands.ALL[it.land].ORIGIN[2]
 	it.place.faceX, it.place.faceZ = face.X, face.Z
 	it.place.speed += (moved.Magnitude / S / dt - it.place.speed) * 0.3
 end
@@ -88,10 +90,10 @@ local function back(it: Here, root: BasePart)
 	local to = Raid.back(it.sim, it.place.x, it.place.z)
 	task.delay(0.45, function()
 		if root.Parent then
-			local x, y, z = Lands.point("dan", to)
+			local x, y, z = Lands.point(it.land, to)
 			local at = Vector3.new(x, y, z) * S + Vector3.yAxis * (FEET + 0.3)
 			root.AssemblyLinearVelocity = Vector3.zero
-			root.CFrame = CFrame.lookAt(at, at - Vector3.zAxis)
+			root.CFrame = CFrame.lookAt(at, at + (if it.sim.part == "line" then Vector3.xAxis else -Vector3.zAxis))
 			it.last = at
 		end
 	end)
@@ -109,7 +111,7 @@ local function send(player: Player, it: Here, now: number)
 	end
 	table.clear(it.news)
 	tell:FireClient(player, {
-		part = sim.part, men = men, events = news, now = now,
+		land = it.land, front = sim.front, up = sim.up, part = sim.part, men = men, events = news, now = now,
 		me = { health = f.health, strength = f.strength, doing = f.doing or "", began = f.began, guard = f.guard, crouched = sim.crouched, slow = Raid.slow(sim), notice = Raid.notice(sim), hidden = Raid.inCover(sim.plan, it.place.x, it.place.z) and sim.crouched },
 	})
 end
@@ -147,6 +149,8 @@ RunService.Heartbeat:Connect(function(dt)
 					table.insert(it.news, event)
 					if event.kind == "caught" or event.kind == "spent" then
 						back(it, root)
+					elseif event.kind == "won" then
+						Session.record(player, "line:held")
 					end
 				end
 			end

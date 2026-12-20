@@ -21,6 +21,7 @@ export type Person = {
 	fleece: boolean?, -- "the skins of the kids" on hands and neck (GEN 27:16)
 	skins: boolean?, -- a coat of skins, with wool at the hem (GEN 3:21)
 	scarf: string?,
+	arms: any?, -- "up", or 1 or -1 for one of them
 	hood: boolean?,
 	wig: boolean?, -- an Egyptian cut of black hair, with no scarf or shawl
 	nemes: boolean?, -- the striped head-cloth of a king of Egypt
@@ -226,6 +227,13 @@ Folk.WHO = {
 	MosesMidian = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", beard = "hair", holds = "staff", bands = { "red", "cloth" }, scarf = "cloth" },
 	Reuel = { tunic = "cloth", mantle = "yellow", skin = "skin5", hair = "white", beard = "white", holds = "staff", bands = { "red", "indigo", "red" }, scarf = "woolLight" }, -- also called Jethro (EXO 3:1)
 	MosesOld = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "red", "cloth" }, scarf = "cloth" }, -- fourscore years old (EXO 7:7)
+	MosesUp = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", arms = "up", bands = { "red", "cloth" }, scarf = "cloth" },
+	AaronHold = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", arms = 1, bands = { "yellow", "red" }, scarf = "woolLight" }, -- EXO 17:12, "the one on the one side"
+	Hur = { tunic = "linenShade", mantle = "red", skin = "skin5", hair = "dove", beard = "dove", bands = { "indigo", "red" }, scarf = "yellow" },
+	HurHold = { tunic = "linenShade", mantle = "red", skin = "skin5", hair = "dove", beard = "dove", arms = -1, bands = { "indigo", "red" }, scarf = "yellow" }, -- "and the other on the other side"
+	Joshua = { tunic = "red", mantle = "woolLight", skin = "skin4", beard = "hair", holds = "spear", bands = { "cloth", "indigo", "cloth" }, scarf = "indigo" }, -- EXO 17:9, "a young man" (EXO 33:11)
+	AmalekMan1 = { tunic = "woolDark", mantle = "coat", skin = "skin5", beard = "hair", holds = "spear", bands = { "flameDeep" }, scarf = "coat" },
+	AmalekMan2 = { tunic = "coat", skin = "skin6", beard = "hair", holds = "spear", bands = { "wool", "flameDeep" }, scarf = "woolDark" },
 	AaronRod = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "yellow", "red" }, scarf = "woolLight" },
 	PharaohExodus = { tunic = "linen", skin = "skin6", nemes = true, collar = { "red", "gold", "turquoise", "gold" }, holds = "stick", bands = { "red", "gold" } }, -- another king than Joseph's (EXO 1:8)
 	Aaron = { tunic = "cloth", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", bands = { "yellow", "red" }, scarf = "woolLight" },
@@ -288,6 +296,17 @@ function Folk.draw(kit: any, who: string)
 
 	for i, side in { -1, 1 } do
 		-- An arm swings with the leg on the other side.
+		if it.arms == "up" or it.arms == side then -- EXO 17:11, "when Moses held up his hand"
+			part("body")
+			ball({ 0.18, 0.18, 0.18 }, { side * 0.25, 1.28, 0 }, it.tunic)
+			rod({ side * 0.25, 1.28, 0 }, { side * 0.4, 1.52, 0.06 }, 0.07, it.tunic, true)
+			rod({ side * 0.4, 1.52, 0.06 }, { side * 0.36, 1.84, 0.12 }, 0.044, skin)
+			ball({ 0.1, 0.13, 0.1 }, { side * 0.36, 1.9, 0.12 }, skin)
+			if side == 1 and it.holds == "staff" then -- "the rod of God in mine hand" (EXO 17:9)
+				rod({ 0.5, 1.78, 0.14 }, { -0.62, 2.12, 0.12 }, 0.026, "wood", true)
+			end
+			continue
+		end
 		part(if i == 1 then "legB" else "legA", { side * 0.25, 1.28, 0 })
 		ball({ 0.17, 0.18, 0.18 }, { side * 0.25, 1.26, 0 }, it.tunic)
 		rod({ side * 0.25, 1.28, 0 }, { side * 0.31, 1.06, 0.02 }, 0.07, it.tunic, true)
