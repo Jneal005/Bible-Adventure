@@ -99,11 +99,32 @@ end
 local storyGoals: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
 local listeners: { (Player, string) -> () } = {}
 
+-- The first tasks, and after them the way on to the story.
+local function usualGoals(data: Data): any
+	local view = GoalRules.view(Goals, data.goals)
+	if view.allDone then
+		local ahead, steps = StoryRules.ahead(data.story, data.finished), {}
+		for i, text in ahead.steps do
+			steps[i] = { text = text, done = false }
+		end
+		view = { title = ahead.title, steps = steps, allDone = false }
+	end
+	view.stone = true -- a sign stands over the story stone
+	return view
+end
+function Session.ready(player: Player): boolean -- the first tasks are over
+	return GoalRules.view(Goals, Session.get(player).goals).allDone
+end
+local doneWith: { (Player) -> () } = {}
+function Session.onReady(fn: (Player) -> ())
+	table.insert(doneWith, fn)
+end
+
 -- Tell the player's screen what to show.
 function Session.push(player: Player)
 	local data = Session.get(player)
 	progressChanged:FireClient(player, {
-		goals = storyGoals[player] or GoalRules.view(Goals, data.goals),
+		goals = storyGoals[player] or usualGoals(data),
 		items = if storyGoals[player] then {} else ItemRules.view(Items, data.items, data.equipped), -- not in the story
 		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
 		notes = data.notes,
@@ -143,6 +164,11 @@ function Session.record(player: Player, event: string)
 	end
 	if GoalRules.record(Goals, Session.get(player).goals, event) then
 		Session.push(player)
+		if Session.ready(player) then
+			for _, fn in doneWith do
+				task.spawn(fn, player)
+			end
+		end
 	end
 end
 

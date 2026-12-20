@@ -337,6 +337,23 @@ local function finish(player: Player, live: Live)
 	Session.showGoals(player, nil)
 end
 
+-- Outside the story, a window offers what can be done next, so that the player is
+-- never left wondering. Closing it costs nothing: the corner says the same.
+local offered: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
+local function offer(player: Player, title: string?)
+	if lives[player] or not player.Parent or not Session.ready(player) then
+		return
+	end
+	local data = Session.get(player)
+	local ahead = Rules.ahead(data.story, data.finished)
+	offered[player] = ahead.offers
+	local options = {}
+	for i, it in ahead.offers do
+		options[i] = it.text
+	end
+	remote:FireClient(player, { kind = "offer", title = title or ahead.title, text = ahead.text, options = options })
+end
+
 local function play(player: Player, live: Live)
 	local sceneId: string? = nil
 	quiet(player, live)
@@ -349,7 +366,11 @@ local function play(player: Player, live: Live)
 			finish(player, live)
 			Session.save(player)
 			Travel.go(player, "stone") -- one key from the next part
-			showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
+			if Session.ready(player) then
+				offer(player, live.run.episode.title)
+			else -- they came to the story before the first tasks
+				showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
+			end
 			return
 		end
 		if step.scene ~= sceneId then
@@ -437,8 +458,26 @@ Session.onEvent(function(player, event)
 	end
 end)
 
+Session.onReady(function(player)
+	task.wait(4) -- time to read what the last task said
+	offer(player)
+end)
+
 remote.OnServerEvent:Connect(function(player, kind, a, b)
 	local live = lives[player]
+	if kind == "ready" then -- their screen has started: someone coming back is shown the way on
+		offer(player)
+		return
+	elseif kind == "offer" then
+		local chosen = offered[player] and offered[player][a]
+		offered[player] = nil
+		if chosen and chosen.go == "story" then
+			StoryRun.begin(player)
+		elseif chosen and chosen.go and not live then
+			task.spawn(Travel.go, player, chosen.go)
+		end
+		return
+	end
 	if not live then
 		return
 	elseif kind == "next" and a == live.run.at then

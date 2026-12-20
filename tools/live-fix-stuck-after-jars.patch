@@ -1,0 +1,319 @@
+diff --git a/release/client/Device.luau b/release/client/Device.luau
+index 5c3cb45..e6d0634 100644
+--- a/release/client/Device.luau
++++ b/release/client/Device.luau
+@@ -230,10 +230,9 @@ end)
+ local edge = Instance.new("Frame")
+ edge.Name = "Chosen"
+ edge.BackgroundTransparency = 1
+-edge.Position = UDim2.fromOffset(-5, -5)
+-edge.Size = UDim2.new(1, 10, 1, 10)
++edge.Size = UDim2.fromScale(1, 1)
+ local round = Instance.new("UICorner")
+-round.CornerRadius = UDim.new(0, 12)
++round.CornerRadius = UDim.new(0, 10)
+ round.Parent = edge
+ local line = Instance.new("UIStroke")
+ line.Thickness = 5
+diff --git a/release/client/Goals.client.luau b/release/client/Goals.client.luau
+index 9f4a834..4d1a947 100644
+--- a/release/client/Goals.client.luau
++++ b/release/client/Goals.client.luau
+@@ -3,11 +3,13 @@
+ 
+ local Players = game:GetService("Players")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local RunService = game:GetService("RunService")
+ local TweenService = game:GetService("TweenService")
+ 
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Device = require(script.Parent:WaitForChild("Device"))
+ local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
++local Layout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TestAreaLayout"))
+ 
+ local gui = Instance.new("ScreenGui")
+ gui.Name = "Goals"
+@@ -36,6 +38,45 @@ local title = Ui.text(panel, 0, 16, true, "red")
+ local carried = Ui.text(panel, 100, 15, true, "indigo")
+ carried.Name = "Carried"
+ 
++-- A sign over the story stone. When the stone is out of sight the sign waits at
++-- the edge of the screen, on the side to turn to.
++local signs = Instance.new("ScreenGui")
++signs.Name = "StorySign"
++signs.ResetOnSpawn = false
++signs.Enabled = false
++local sign = Instance.new("TextLabel")
++sign.Font = Enum.Font.GothamBold
++sign.TextSize = 18
++sign.TextColor3 = Ui.color("red")
++sign.AutomaticSize = Enum.AutomaticSize.XY
++sign.AnchorPoint = Vector2.new(0.5, 1)
++Ui.style(sign, 8)
++sign.Parent = signs
++signs.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
++local STONE = Vector3.new(Layout.STORY_STONE[1], 2.1, Layout.STORY_STONE[2]) * Layout.STUDS_PER_METRE
++local VILLAGE = 60 * Layout.STUDS_PER_METRE -- farther than this, the player is somewhere else
++local EDGE = 110 -- pixels kept free at the sides
++RunService.RenderStepped:Connect(function()
++	if not signs.Enabled then
++		return
++	end
++	local camera = workspace.CurrentCamera
++	sign.Visible = (camera.CFrame.Position - STONE).Magnitude < VILLAGE
++	if not sign.Visible then
++		return
++	end
++	local wide, high = signs.AbsoluteSize.X, signs.AbsoluteSize.Y
++	local at = camera:WorldToScreenPoint(STONE)
++	if at.Z > 0 and at.X > EDGE and at.X < wide - EDGE then
++		sign.Text = "The story"
++		sign.Position = UDim2.fromOffset(at.X, math.clamp(at.Y, 60, high - 60))
++	else
++		local right = camera.CFrame:PointToObjectSpace(STONE).X > 0
++		sign.Text = if right then "The story  >" else "<  The story"
++		sign.Position = UDim2.fromOffset(if right then wide - EDGE else EDGE, high * 0.5)
++	end
++end)
++
+ local rows: { Frame } = {}
+ local known: { [number]: boolean } = {} -- which steps were done last time
+ local SOFT = TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+@@ -46,6 +87,7 @@ progress.OnClientEvent:Connect(function(view: any)
+ 		row:Destroy()
+ 	end
+ 	table.clear(rows)
++	signs.Enabled = view.goals.stone == true
+ 	title.Text = view.goals.title .. (if view.goals.allDone then ": all done" else "")
+ 	local newly = false
+ 	for i, step in view.goals.steps do
+diff --git a/release/client/Story.client.luau b/release/client/Story.client.luau
+index c7a86a8..44d1c54 100644
+--- a/release/client/Story.client.luau
++++ b/release/client/Story.client.luau
+@@ -99,6 +99,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
+ local answer: ((number) -> ())? = nil -- what choosing button n does
+ local openedAt = 0
+ local turn = 0 -- goes up with every new window
++local offering = false -- the window is an offer, and the key for using things does not answer it
+ 
+ local function addButton(n: number, text: string, alone: boolean)
+ 	local button = Instance.new("TextButton")
+@@ -135,11 +136,17 @@ local function shut()
+ 	Device.focus(nil)
+ end
+ 
+--- Someone reading their journal or a scroll is not interrupted.
++-- Someone reading their journal or a scroll, choosing how they look or talking to
++-- somebody is not interrupted.
+ local function reading(): boolean
+-	local journal = playerGui:FindFirstChild("Journal")
+-	local page = journal and journal:FindFirstChild("Panel") :: Frame?
+-	return page ~= nil and page.Visible
++	for _, name in { "Journal", "Maker", "Dialogue" } do
++		local its = playerGui:FindFirstChild(name)
++		local page = its and (its:FindFirstChild("Panel") or its:FindFirstChildOfClass("Frame")) :: Frame?
++		if page ~= nil and page.Visible then
++			return true
++		end
++	end
++	return false
+ end
+ 
+ local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
+@@ -166,6 +173,7 @@ local function open(title: string, text: string, citation: string?, buttons: { s
+ 		table.insert(made, extra)
+ 	end
+ 	openedAt = os.clock()
++	offering = false
+ 	answer = chosen
+ 	ProximityPromptService.Enabled = false -- E moves the story on
+ 	words:SetAttribute("FullTextTransparency", 0)
+@@ -180,7 +188,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
+ 		return
+ 	end
+ 	local n = KEYS[input.KeyCode]
+-	if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.ButtonX then
++	if input.KeyCode == Enum.KeyCode.Return or not offering and (input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX) then
+ 		n = 1
+ 	end
+ 	if n and window:FindFirstChild("Choice" .. n) then
+@@ -475,6 +483,15 @@ function show.unnamed(view)
+ 	askName(view.animal, true)
+ end
+ 
++-- Outside the story: what can be done next.
++function show.offer(view)
++	open(view.title, view.text, nil, view.options, function(n)
++		shut()
++		remote:FireServer("offer", n)
++	end)
++	offering = true
++end
++
+ function show.over()
+ 	scenes += 1
+ 	if waiting then
+@@ -494,3 +511,6 @@ end
+ remote.OnClientEvent:Connect(function(view: any)
+ 	show[view.kind](view)
+ end)
++task.delay(3, function() -- once the world is there to look at
++	remote:FireServer("ready")
++end)
+diff --git a/release/server/Session.luau b/release/server/Session.luau
+index f8da636..5d6abff 100644
+--- a/release/server/Session.luau
++++ b/release/server/Session.luau
+@@ -99,11 +99,32 @@ end
+ local storyGoals: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
+ local listeners: { (Player, string) -> () } = {}
+ 
++-- The first tasks, and after them the way on to the story.
++local function usualGoals(data: Data): any
++	local view = GoalRules.view(Goals, data.goals)
++	if view.allDone then
++		local ahead, steps = StoryRules.ahead(data.story, data.finished), {}
++		for i, text in ahead.steps do
++			steps[i] = { text = text, done = false }
++		end
++		view = { title = ahead.title, steps = steps, allDone = false }
++	end
++	view.stone = true -- a sign stands over the story stone
++	return view
++end
++function Session.ready(player: Player): boolean -- the first tasks are over
++	return GoalRules.view(Goals, Session.get(player).goals).allDone
++end
++local doneWith: { (Player) -> () } = {}
++function Session.onReady(fn: (Player) -> ())
++	table.insert(doneWith, fn)
++end
++
+ -- Tell the player's screen what to show.
+ function Session.push(player: Player)
+ 	local data = Session.get(player)
+ 	progressChanged:FireClient(player, {
+-		goals = storyGoals[player] or GoalRules.view(Goals, data.goals),
++		goals = storyGoals[player] or usualGoals(data),
+ 		items = if storyGoals[player] then {} else ItemRules.view(Items, data.items, data.equipped), -- not in the story
+ 		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
+ 		notes = data.notes,
+@@ -143,6 +164,11 @@ function Session.record(player: Player, event: string)
+ 	end
+ 	if GoalRules.record(Goals, Session.get(player).goals, event) then
+ 		Session.push(player)
++		if Session.ready(player) then
++			for _, fn in doneWith do
++				task.spawn(fn, player)
++			end
++		end
+ 	end
+ end
+ 
+diff --git a/release/server/StoryRun.luau b/release/server/StoryRun.luau
+index 0ed7d6c..77cbdc9 100644
+--- a/release/server/StoryRun.luau
++++ b/release/server/StoryRun.luau
+@@ -306,6 +306,23 @@ local function finish(player: Player, live: Live)
+ 	Session.showGoals(player, nil)
+ end
+ 
++-- Outside the story, a window offers what can be done next, so that the player is
++-- never left wondering. Closing it costs nothing: the corner says the same.
++local offered: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
++local function offer(player: Player, title: string?)
++	if lives[player] or not player.Parent or not Session.ready(player) then
++		return
++	end
++	local data = Session.get(player)
++	local ahead = Rules.ahead(data.story, data.finished)
++	offered[player] = ahead.offers
++	local options = {}
++	for i, it in ahead.offers do
++		options[i] = it.text
++	end
++	remote:FireClient(player, { kind = "offer", title = title or ahead.title, text = ahead.text, options = options })
++end
++
+ local function play(player: Player, live: Live)
+ 	local sceneId: string? = nil
+ 	quiet(player, live)
+@@ -318,7 +335,11 @@ local function play(player: Player, live: Live)
+ 			finish(player, live)
+ 			Session.save(player)
+ 			Travel.go(player, "stone") -- one key from the next part
+-			showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
++			if Session.ready(player) then
++				offer(player, live.run.episode.title)
++			else -- they came to the story before the first tasks
++				showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
++			end
+ 			return
+ 		end
+ 		if step.scene ~= sceneId then
+@@ -372,8 +393,26 @@ Session.onEvent(function(player, event)
+ 	end
+ end)
+ 
++Session.onReady(function(player)
++	task.wait(4) -- time to read what the last task said
++	offer(player)
++end)
++
+ remote.OnServerEvent:Connect(function(player, kind, a, b)
+ 	local live = lives[player]
++	if kind == "ready" then -- their screen has started: someone coming back is shown the way on
++		offer(player)
++		return
++	elseif kind == "offer" then
++		local chosen = offered[player] and offered[player][a]
++		offered[player] = nil
++		if chosen and chosen.go == "story" then
++			StoryRun.begin(player)
++		elseif chosen and chosen.go and not live then
++			task.spawn(Travel.go, player, chosen.go)
++		end
++		return
++	end
+ 	if not live then
+ 		return
+ 	elseif kind == "next" and a == live.run.at then
+diff --git a/release/shared/StoryRules.luau b/release/shared/StoryRules.luau
+index aa51a63..693286c 100644
+--- a/release/shared/StoryRules.luau
++++ b/release/shared/StoryRules.luau
+@@ -201,6 +201,33 @@ function Rules.next(story: { episode: string, scene: string }?, finished: { [str
+ 	return ready[1], nil
+ end
+ 
++-- What can be done next, outside the story: what the corner of the screen says
++-- when the first tasks are over, and what is offered. Never empty, so that nobody
++-- is left with nothing to do. "go": "story", or a place to walk to.
++export type Ahead = { title: string, text: string, steps: { string }, offers: { { text: string, go: string? } } }
++function Rules.ahead(story: { episode: string, scene: string }?, finished: { [string]: boolean }): Ahead
++	local over = true
++	for _, episode in Rules.playable() do
++		over = over and finished[episode.id] == true
++	end
++	if over and not story then
++		return {
++			title = "The end of the story so far",
++			text = "You have finished every part that is ready. More of the story is being made.",
++			steps = { "Hear the story again, at the story stone", "Walk in the garden, from the standing stone", "Read your verses in the journal" },
++			offers = { { text = "Walk in the garden", go = "eden" }, { text = "Hear the story again from the beginning", go = "story" }, { text = "Stay here in the village" } },
++		}
++	end
++	local episode = Rules.next(story, finished)
++	local name = (if story then 'Go on with "' else 'Begin "') .. episode.title .. '"'
++	return {
++		title = "The story",
++		text = if story then "Your place in the story is kept." else "The story is ready when you are.",
++		steps = { "At the story stone: " .. string.lower(string.sub(name, 1, 1)) .. string.sub(name, 2) },
++		offers = { { text = name, go = "story" }, { text = "Not yet. I will look around first" } },
++	}
++end
++
+ -- What is said when a part ends.
+ function Rules.farewell(finished: { [string]: boolean }): string
+ 	for _, episode in Rules.playable() do

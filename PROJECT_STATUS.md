@@ -71,3 +71,10 @@ J plays the story from the story stone near the start and says what to change. C
 - The 20 test groups passed with episodes 23 to 26 in. They have not been run since episodes 27 and 15 were added, so those two may not load yet.
 - Episodes 4 to 7 were played start to finish by script and reached their end.
 - Next: run the tests, fix the white screen, play episodes 24 to 27 and 15, then episodes 8 to 22 start to finish, open ExodusReview.rbxlx once, try the wrong measure in episode 22 and the boundary in episode 21, and fix the controller highlight in the waiting Xbox update.
+
+## Paused 2026-12-19, 10:51 pm: the fix for getting stuck after the jars
+- J published the Xbox version (9:58 pm) and was stuck on a real Xbox after the jar puzzle. Cause: the "First steps" list ended there, and nothing led on to the story.
+- Fix, in the working code and as `tools/live-fix-stuck-after-jars.patch` for the live version (commit a582800 made with `tools/release.py 3`; the patch's paths begin with `release/`): after the jars, after each part and on coming back, a window offers the next part; the corner names the next step; a sign stands over the story stone. The highlight no longer covers the verse reference.
+- Tried by script with the controller layout: the jars, coming back, turning it down, the story stone, the end of Genesis 3. Pretend A and D-pad presses did not reach the game in Studio, so those presses are untested.
+- NOT done: the fix is not in J's open Studio place and not published. The exact live version with the patch started, but was not played again.
+- Next: one short run of that version, put it into the open place, then J publishes. After that, the list above.

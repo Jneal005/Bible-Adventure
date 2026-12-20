@@ -102,6 +102,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
 local answer: ((number) -> ())? = nil -- what choosing button n does
 local openedAt = 0
 local turn = 0 -- goes up with every new window
+local offering = false -- the window is an offer, and the key for using things does not answer it
 
 local function addButton(n: number, text: string, alone: boolean)
 	local button = Instance.new("TextButton")
@@ -138,11 +139,17 @@ local function shut()
 	Device.focus(nil)
 end
 
--- Someone reading their journal or a scroll is not interrupted.
+-- Someone reading their journal or a scroll, choosing how they look or talking to
+-- somebody is not interrupted.
 local function reading(): boolean
-	local journal = playerGui:FindFirstChild("Journal")
-	local page = journal and journal:FindFirstChild("Panel") :: Frame?
-	return page ~= nil and page.Visible
+	for _, name in { "Journal", "Maker", "Dialogue" } do
+		local its = playerGui:FindFirstChild(name)
+		local page = its and (its:FindFirstChild("Panel") or its:FindFirstChildOfClass("Frame")) :: Frame?
+		if page ~= nil and page.Visible then
+			return true
+		end
+	end
+	return false
 end
 
 local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
@@ -171,6 +178,7 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 		table.insert(made, extra)
 	end
 	openedAt = os.clock()
+	offering = false
 	answer = chosen
 	ProximityPromptService.Enabled = false -- E moves the story on
 	words:SetAttribute("FullTextTransparency", 0)
@@ -185,7 +193,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
 		return
 	end
 	local n = KEYS[input.KeyCode]
-	if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.ButtonX then
+	if input.KeyCode == Enum.KeyCode.Return or not offering and (input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX) then
 		n = 1
 	end
 	if n and window:FindFirstChild("Choice" .. n) then
@@ -584,6 +592,15 @@ function show.unnamed(view)
 	askName(view.animal, true)
 end
 
+-- Outside the story: what can be done next.
+function show.offer(view)
+	open(view.title, view.text, nil, view.options, function(n)
+		shut()
+		remote:FireServer("offer", n)
+	end)
+	offering = true
+end
+
 function show.over()
 	scenes += 1
 	if waiting then
@@ -607,4 +624,7 @@ remote.OnClientEvent:Connect(function(view: any)
 		catchUp()
 	end
 	show[view.kind](view)
+end)
+task.delay(3, function() -- once the world is there to look at
+	remote:FireServer("ready")
 end)

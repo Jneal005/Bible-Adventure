@@ -3,11 +3,13 @@
 
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local RunService = game:GetService("RunService")
 local TweenService = game:GetService("TweenService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Device = require(script.Parent:WaitForChild("Device"))
 local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
+local Layout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TestAreaLayout"))
 
 local gui = Instance.new("ScreenGui")
 gui.Name = "Goals"
@@ -36,6 +38,45 @@ local title = Ui.text(panel, 0, 16, true, "red")
 local carried = Ui.text(panel, 100, 15, true, "indigo")
 carried.Name = "Carried"
 
+-- A sign over the story stone. When the stone is out of sight the sign waits at
+-- the edge of the screen, on the side to turn to.
+local signs = Instance.new("ScreenGui")
+signs.Name = "StorySign"
+signs.ResetOnSpawn = false
+signs.Enabled = false
+local sign = Instance.new("TextLabel")
+sign.Font = Enum.Font.GothamBold
+sign.TextSize = 18
+sign.TextColor3 = Ui.color("red")
+sign.AutomaticSize = Enum.AutomaticSize.XY
+sign.AnchorPoint = Vector2.new(0.5, 1)
+Ui.style(sign, 8)
+sign.Parent = signs
+signs.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
+local STONE = Vector3.new(Layout.STORY_STONE[1], 2.1, Layout.STORY_STONE[2]) * Layout.STUDS_PER_METRE
+local VILLAGE = 60 * Layout.STUDS_PER_METRE -- farther than this, the player is somewhere else
+local EDGE = 110 -- pixels kept free at the sides
+RunService.RenderStepped:Connect(function()
+	if not signs.Enabled then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	sign.Visible = (camera.CFrame.Position - STONE).Magnitude < VILLAGE
+	if not sign.Visible then
+		return
+	end
+	local wide, high = signs.AbsoluteSize.X, signs.AbsoluteSize.Y
+	local at = camera:WorldToScreenPoint(STONE)
+	if at.Z > 0 and at.X > EDGE and at.X < wide - EDGE then
+		sign.Text = "The story"
+		sign.Position = UDim2.fromOffset(at.X, math.clamp(at.Y, 60, high - 60))
+	else
+		local right = camera.CFrame:PointToObjectSpace(STONE).X > 0
+		sign.Text = if right then "The story  >" else "<  The story"
+		sign.Position = UDim2.fromOffset(if right then wide - EDGE else EDGE, high * 0.5)
+	end
+end)
+
 local rows: { Frame } = {}
 local known: { [number]: boolean } = {} -- which steps were done last time
 local SOFT = TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
@@ -46,6 +87,7 @@ progress.OnClientEvent:Connect(function(view: any)
 		row:Destroy()
 	end
 	table.clear(rows)
+	signs.Enabled = view.goals.stone == true
 	title.Text = view.goals.title .. (if view.goals.allDone then ": all done" else "")
 	local newly = false
 	for i, step in view.goals.steps do

@@ -177,7 +177,7 @@ return {
 			[7] = steps(
 				cue("crowd", { id = "linewest", act = "gone" }),
 				cue("crowd", { id = "chase", land = G, path = DOWN, pace = 2.4, count = 40, herds = 0, wide = 5, seed = 8 }),
-				goal("The going down to Beth-horon", nil, {
+				goal("The road to Beth-horon", nil, {
 					walkTo("Follow the road over the edge of the hills, and down", "gibover", G, { 56, Gibeon.road(56) }, 6),
 					walkTo("On down, toward the valley of Ajalon", "gibdown", G, { 84, Gibeon.road(84) }, 6),
 				}),

@@ -225,6 +225,33 @@ function Rules.next(story: { episode: string, scene: string }?, finished: { [str
 	return ready[1], nil
 end
 
+-- What can be done next, outside the story: what the corner of the screen says
+-- when the first tasks are over, and what is offered. Never empty, so that nobody
+-- is left with nothing to do. "go": "story", or a place to walk to.
+export type Ahead = { title: string, text: string, steps: { string }, offers: { { text: string, go: string? } } }
+function Rules.ahead(story: { episode: string, scene: string }?, finished: { [string]: boolean }): Ahead
+	local over = true
+	for _, episode in Rules.playable() do
+		over = over and finished[episode.id] == true
+	end
+	if over and not story then
+		return {
+			title = "The end of the story so far",
+			text = "You have finished every part that is ready. More of the story is being made.",
+			steps = { "Hear the story again, at the story stone", "Walk in the garden, from the standing stone", "Read your verses in the journal" },
+			offers = { { text = "Walk in the garden", go = "eden" }, { text = "Hear the story again from the beginning", go = "story" }, { text = "Stay here in the village" } },
+		}
+	end
+	local episode = Rules.next(story, finished)
+	local name = (if story then 'Go on with "' else 'Begin "') .. episode.title .. '"'
+	return {
+		title = "The story",
+		text = if story then "Your place in the story is kept." else "The story is ready when you are.",
+		steps = { "At the story stone: " .. string.lower(string.sub(name, 1, 1)) .. string.sub(name, 2) },
+		offers = { { text = name, go = "story" }, { text = "Not yet. I will look around first" } },
+	}
+end
+
 -- What is said when a part ends.
 function Rules.farewell(finished: { [string]: boolean }): string
 	for _, episode in Rules.playable() do

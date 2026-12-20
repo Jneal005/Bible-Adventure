@@ -490,6 +490,29 @@ test("a verse cut into phrases is still the whole verse", function()
 	end
 end)
 
+test("outside the story there is always something to do next", function()
+	local finished = {}
+	local ready = Rules.playable()
+	local first = Rules.ahead(nil, finished)
+	assert(first.offers[1].go == "story" and string.find(first.steps[1], ready[1].title, 1, true), "a newcomer is shown the first part")
+	for i, episode in ready do
+		local scene = episode.scenes[1].id
+		local kept = Rules.ahead({ episode = episode.id, scene = scene }, finished)
+		assert(string.find(kept.steps[1], episode.title, 1, true) and kept.offers[1].go == "story", "a kept place is offered: " .. episode.id)
+		finished[episode.id] = true
+		local ahead = Rules.ahead(nil, finished)
+		assert(#ahead.steps > 0 and ahead.title ~= "" and ahead.text ~= "", "nothing to do after " .. episode.id)
+		assert(#ahead.offers >= 2 and ahead.offers[#ahead.offers].go == nil, "it can be turned down")
+		assert(ahead.offers[1].go ~= nil, "no way on after " .. episode.id)
+		if ready[i + 1] then
+			assert(string.find(ahead.offers[1].text, ready[i + 1].title, 1, true), "the next part is offered")
+		end
+		for _, offer in ahead.offers do
+			assert(offer.go == nil or offer.go == "story" or offer.go == "eden", "unknown way")
+		end
+	end
+end)
+
 test("nothing living is heard in Genesis 1 before the fifth day", function()
 	for _, state in NewLand.STATES do
 		for _, high in { -6, 0, 10, 45 } do

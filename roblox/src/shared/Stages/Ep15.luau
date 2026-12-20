@@ -103,6 +103,7 @@ return {
 			["JOB 1:4"] = { look(U, -32, 26, 2, 8, 2.5) },
 		},
 		beats = {
+			[1] = steps(message("A great household, in the east", "Tents, stone houses, wide fields, and herds as far as you can see. Nobody knows today where the land of Uz was.", "Historical context"), pause(1)),
 			[3] = steps(
 				goal("A morning's ploughing", { "plough" }, { part("Yoke the oxen, in the field to the east", "do:uzyoke") }),
 				cue("follow", { id = "team" }),
