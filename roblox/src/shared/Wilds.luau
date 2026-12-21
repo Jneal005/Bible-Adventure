@@ -14,7 +14,7 @@ local Land = {}
 Land.NAME = "Wilds"
 Land.ORIGIN = { 600, 8500 }
 Land.GROUND = 100
-Land.BLOCKS = 12
+Land.BLOCKS = 26 -- the snow heights rise to about 26 m
 Land.WATER = true
 Land.STONE = { -66, -44 }
 
@@ -62,7 +62,7 @@ function Land.height(x: number, z: number): number
 		land += 14 * smooth((math.abs(x) - 15) / 5) * smooth((z - 42) / 5) * smooth((68 - z) / 5) -- the doors of the sea
 		land -= 12 * smooth((z - 49) / 14) -- and the sea
 	end
-	return math.max(land, -8)
+	return math.max(land, -3.8) -- the ground is drawn no deeper than about 4.5 m
 end
 function Land.kind(x: number, z: number, height: number): string
 	if height > 17 and z < 0 then

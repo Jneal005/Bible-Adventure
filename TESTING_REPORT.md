@@ -1,5 +1,13 @@
 # Testing report
 
+## 2026-12-21, episode 23 white screen
+
+- Replayed episode 23 start to finish by script on the current code: it reached the end (97 verses, 16 goals, 253 of 253 steps, about 11 minutes). One person was lost on a path in scene 2 and found their way.
+- The white screen came back only when I jumped to the move into scene 5. It stayed white everywhere, even in episode 1, until Studio was restarted. The cause: Studio's window was minimized. A minimized Studio draws the 3D world as plain white (the same thing was noted on day one, further down). With the window showing, the move into scene 5 is dark for about 5 seconds and then the road shows; the same for the night in scene 4 (about 6 seconds).
+- So it is not a fault in the game; nothing changed. The one white frame in the full run was the travel cover (the cream sheet) for under a second, as it should be.
+- Two "StoryMood" colour effects were seen while testing. That comes from my test tool loading the scripts a second time, not from the game: the place has one copy.
+- All 20 test groups were run on the current code (with episodes 23 to 27 and 15 in). 19 passed. The land test found three lands whose ground went outside what is drawn: the city hill at Gibeon (about 21 m) and the ridge at Shechem (about 20 m) were taller than their 13 m allowance, so their tops would have been cut flat; and the sea in the Wilds (Job) went 8 m deep where only about 4.5 m is drawn. I raised the allowance for Gibeon and Shechem to 20 blocks and the Wilds to 26, and made the Wilds sea floor stop at 3.8 m. The land test then passed: 20 of 20 groups pass.
+
 ## 2026-12-21, bug hunt in the live game (Genesis 1-3 and the village)
 
 | Check | Result |
