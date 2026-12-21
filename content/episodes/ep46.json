@@ -1,0 +1,95 @@
+{
+  "episode": 46,
+  "id": "ep46_fourth_man_in_the_fire",
+  "title": "Fourth man in the fire",
+  "range": ["DAN 1:1-21", "DAN 2:1-49", "DAN 3:1-30"],
+  "scriptDoc": "exile-return-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is an added young captive from Judah, one of the 'children' brought to Babylon to be taught in the king's school (DAN 1:3-4), learning alongside Daniel, Hananiah, Mishael and Azariah. He eats pulse with them in the ten-day test. He is not one of the officials called to the plain of Dura (DAN 3:2-3), so he watches the bowing and the furnace from the city wall far off. The game does not make him bow or refuse to bow, because the text records only the three.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. 'The secret revealed unto Daniel in a night vision' (DAN 2:19) is Daniel waking and praying. The great image of the dream (DAN 2:31-35) is shown as the king describes it: gold, silver, brass, iron and clay, struck by a stone 'cut out without hands'. Its meaning is shown only in Daniel's KJV words; the game does not name which later kingdoms are meant. In the furnace the fourth figure, 'like the Son of God' (DAN 3:25), is a shape of light walking with the three; the game does not say who he is.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_school",
+      "title": "Daniel purposed in his heart",
+      "beats": [
+        { "type": "scripture", "refs": "DAN 1:1-2" },
+        { "type": "setting", "label": "Historical context", "text": "Babylon: huge walls of baked brick, the blue-glazed Ishtar gate with lions and dragons, a wide processional way, the Euphrates, palaces and a tall stepped temple tower." },
+        { "type": "scripture", "refs": "DAN 1:3-7" },
+        { "type": "objective", "label": "Gameplay addition", "text": "First day at the king's school: learn a few cuneiform signs pressed into clay with a reed, and the Chaldean names for the stars." },
+        { "type": "scripture", "refs": "DAN 1:8-10", "speaker": "The prince of the eunuchs" },
+        { "type": "scripture", "refs": "DAN 1:11-13", "speaker": "Daniel" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Ten-day test: each day, eat pulse and drink water with Daniel and his friends while the other students feast. A day counter runs to ten." },
+        { "type": "scripture", "refs": "DAN 1:14-16" },
+        { "type": "scripture", "refs": "DAN 1:17-21" }
+      ]
+    },
+    {
+      "id": "s2_dream",
+      "title": "There is a God in heaven that revealeth secrets",
+      "beats": [
+        { "type": "scripture", "refs": "DAN 2:1-4", "speaker": ["The king", "The Chaldeans"] },
+        { "type": "scripture", "refs": "DAN 2:5-11", "speaker": ["The king", "The Chaldeans"] },
+        { "type": "scripture", "refs": "DAN 2:12-13" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Arioch's soldiers come for the wise men. The player hides the students' clay tablets and runs to find Daniel." },
+        { "type": "scripture", "refs": "DAN 2:14-16", "speaker": "Daniel" },
+        { "type": "scripture", "refs": "DAN 2:17-18" },
+        { "type": "objective", "label": "Gameplay addition", "text": "That night, pray with Daniel and his three friends in his house (DAN 2:17-18)." },
+        { "type": "scripture", "ref": "DAN 2:19" },
+        { "type": "scripture", "refs": "DAN 2:20-23", "speaker": "Daniel" },
+        { "type": "scripture", "refs": "DAN 2:24-26", "speaker": ["Daniel", "Arioch", "The king"] },
+        { "type": "scripture", "refs": "DAN 2:27-30", "speaker": "Daniel" },
+        { "type": "scripture", "refs": "DAN 2:31-35", "speaker": "Daniel" },
+        { "type": "scripture", "refs": "DAN 2:36-40", "speaker": "Daniel" },
+        { "type": "scripture", "refs": "DAN 2:41-45", "speaker": "Daniel" },
+        { "type": "note", "label": "Gameplay addition", "text": "While Daniel speaks, the image appears in the air in the throne room and the stone strikes its feet. The journal keeps DAN 2:44 ('a kingdom, which shall never be destroyed') with no added commentary." },
+        { "type": "scripture", "refs": "DAN 2:46-49", "speaker": "The king" }
+      ]
+    },
+    {
+      "id": "s3_image",
+      "title": "We will not serve thy gods",
+      "beats": [
+        { "type": "scripture", "refs": "DAN 3:1-3" },
+        { "type": "note", "label": "Gameplay addition", "text": "The plain of Dura is seen from the city wall: a tall golden image glinting in the sun and a vast crowd of officials." },
+        { "type": "scripture", "refs": "DAN 3:4-7", "speaker": "An herald" },
+        { "type": "note", "label": "Gameplay addition", "text": "When the music sounds, the whole crowd goes down like a wave. Three tiny figures are still standing." },
+        { "type": "scripture", "refs": "DAN 3:8-12", "speaker": "Certain Chaldeans" },
+        { "type": "scripture", "refs": "DAN 3:13-15", "speaker": "Nebuchadnezzar" },
+        { "type": "scripture", "refs": "DAN 3:16-18", "speaker": "Shadrach, Meshach, and Abed-nego" },
+        { "type": "note", "label": "Gameplay addition", "text": "DAN 3:17-18 ('But if not...') is saved to the journal." }
+      ]
+    },
+    {
+      "id": "s4_furnace",
+      "title": "Four men loose, walking in the midst of the fire",
+      "beats": [
+        { "type": "scripture", "refs": "DAN 3:19-21" },
+        { "type": "scripture", "refs": "DAN 3:22-23" },
+        { "type": "note", "label": "Gameplay addition", "text": "The furnace is a great brick kiln with a mouth at the top and an opening at the side. The deaths of the soldiers in DAN 3:22 are KJV text only." },
+        { "type": "scripture", "refs": "DAN 3:24-25", "speaker": "Nebuchadnezzar" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Push through the crowd at the edge of the plain to get close enough to see. Inside the flames: four figures walking." },
+        { "type": "scripture", "ref": "DAN 3:26", "speaker": "Nebuchadnezzar" },
+        { "type": "scripture", "ref": "DAN 3:27" },
+        { "type": "note", "label": "Gameplay addition", "text": "Close-up of the three as they come out: hair, coats and skin untouched, and no smell of fire (DAN 3:27)." },
+        { "type": "scripture", "refs": "DAN 3:28-30", "speaker": "Nebuchadnezzar" }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["DAN 1:8", "DAN 2:28", "DAN 3:17", "DAN 3:18", "DAN 3:25"],
+    "text": "Far from home, Daniel 'purposed in his heart that he would not defile himself' (Daniel 1:8), and God gave him wisdom to say, 'there is a God in heaven that revealeth secrets' (Daniel 2:28). His friends told the king their God was able to save them, 'But if not... we will not serve thy gods' (Daniel 3:17-18). They were not kept out of the fire, but they were not alone in it (Daniel 3:25). Think about it: what would it look like to stay faithful even if God does not take the hard thing away?"
+  },
+  "addedDetail": [
+    "The young captive student, learning cuneiform, the ten-day counter, hiding the tablets, praying with Daniel, watching from the wall, pushing through to see the furnace: Creative reconstruction and Gameplay addition.",
+    "Babylon's walls, Ishtar gate and processional way, the king's school and clay tablets, brick kilns, the instruments of DAN 3:5: Historical context (period guide, exile and return)."
+  ]
+}

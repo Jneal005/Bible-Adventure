@@ -1,0 +1,112 @@
+{
+  "episode": 15,
+  "id": "ep15_job",
+  "title": "Job (side episode)",
+  "range": ["JOB 1:1-22", "JOB 2:1-13", "JOB 19:23-27", "JOB 38:1-41", "JOB 39:1-30", "JOB 40:1-5", "JOB 42:1-17"],
+  "scriptDoc": "job-numbers-joshua-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "JOB 3:1-19:22", "reason": "Job's lament and the long debate with his three friends. Too long to play; Job 19:23-27 is kept as the one passage from it." },
+    { "refs": "JOB 19:28-37:24", "reason": "The rest of the debate and Elihu's speeches. Too long to play; can become optional journal readings." },
+    { "refs": "JOB 40:6-41:34", "reason": "Behemoth and leviathan. Christians and scholars identify these creatures differently, and drawing them would take a side; left as text for a later optional reading." }
+  ],
+  "playerRole": {
+    "text": "The player is an added young servant of Job who works with the oxen. When the Sabeans raid the field, the player is the servant who says 'I only am escaped alone to tell thee' (JOB 1:15): the text names no servant, and making the player one of the four messengers keeps every event as written. After that the player stays near Job as a servant of the house. Job is a side episode because the text does not say when Job lived.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "The two scenes in heaven (JOB 1:6-12; 2:1-7) are KJV text over a bright, empty sky: no figure of the LORD and no figure of Satan is drawn, and the player does not see these scenes happen, only reads them. When 'the LORD answered Job out of the whirlwind' (JOB 38:1), a huge whirlwind fills the sky over the ash heap and God's words appear as KJV text. Each question in chapters 38-39 opens a short look at the part of creation it names.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_uz",
+      "title": "A man in the land of Uz",
+      "beats": [
+        { "type": "setting", "label": "Creative reconstruction", "text": "Job's great farm in the land of Uz: tents and stone houses, wide fields, herds of camels, oxen and asses, flocks of sheep. A feast house where Job's sons and daughters gather." },
+        { "type": "scripture", "refs": "JOB 1:1-5" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Work the field with the oxen: yoke a pair, plough a row, water them. Job walks the fields and greets his workers by name." }
+      ]
+    },
+    {
+      "id": "s2_heaven",
+      "title": "Doth Job fear God for nought?",
+      "beats": [
+        { "type": "scripture", "refs": "JOB 1:6-12" },
+        { "type": "note", "label": "Gameplay addition", "text": "Text only over a bright sky. The player does not know about this conversation; the game says so with a line in the journal: 'Job never heard these words.'" }
+      ]
+    },
+    {
+      "id": "s3_messengers",
+      "title": "I only am escaped alone to tell thee",
+      "beats": [
+        { "type": "objective", "label": "Gameplay addition", "text": "Ploughing. Riders appear on the ridge. Run: escape across the fields and ditches to Job's house, with dust and shouting behind. No one is shown being struck." },
+        { "type": "scripture", "refs": "JOB 1:13-15" },
+        { "type": "note", "label": "Gameplay addition", "text": "The player's character speaks the messenger's KJV words in JOB 1:14-15 as a fixed reply." },
+        { "type": "scripture", "refs": "JOB 1:16-19" },
+        { "type": "note", "label": "Gameplay addition", "text": "The other three messengers arrive one after another while the player is still standing there. The fall of the house (JOB 1:19) is text only." },
+        { "type": "scripture", "refs": "JOB 1:20-22", "speaker": "Job" }
+      ]
+    },
+    {
+      "id": "s4_ashes",
+      "title": "He sat down among the ashes",
+      "beats": [
+        { "type": "scripture", "refs": "JOB 2:1-7" },
+        { "type": "scripture", "refs": "JOB 2:8-10" },
+        { "type": "note", "label": "Gameplay addition", "text": "Job is seen from a distance sitting on the ash heap outside the town. The boils are not drawn up close." },
+        { "type": "scripture", "refs": "JOB 2:11-13" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Seven days and seven nights of silence (JOB 2:13). Bring water and bread to the four men sitting on the ground, at morning and evening. No one speaks. The player can sit with them." }
+      ]
+    },
+    {
+      "id": "s5_redeemer",
+      "title": "I know that my redeemer liveth",
+      "beats": [
+        { "type": "action", "label": "Gameplay addition", "text": "Days pass with the friends arguing. The player hears raised voices from far off; the journal notes that the debate fills Job 3-37." },
+        { "type": "scripture", "refs": "JOB 19:23-27", "speaker": "Job" },
+        { "type": "note", "label": "Gameplay addition", "text": "Job's words are written on a page the player finds and keeps, as Job wishes 'that they were printed in a book' (JOB 19:23). The game adds no explanation of who the redeemer is; the text is left to speak." }
+      ]
+    },
+    {
+      "id": "s6_whirlwind",
+      "title": "Out of the whirlwind",
+      "beats": [
+        { "type": "scripture", "refs": "JOB 38:1-3" },
+        { "type": "scripture", "refs": "JOB 38:4-11", "speaker": "The LORD" },
+        { "type": "objective", "label": "Gameplay addition", "text": "God's questions become places. With each question the player is shown that part of creation: the foundations of the earth and the measuring line (38:4-6), the morning stars (38:7), the sea held behind doors (38:8-11). The player can look but cannot answer; the only button is 'Listen'." },
+        { "type": "scripture", "refs": "JOB 38:12-24", "speaker": "The LORD" },
+        { "type": "scripture", "refs": "JOB 38:25-38", "speaker": "The LORD" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Snow and hail stores (38:22), rain on the empty wilderness (38:26), the Pleiades and the bands of Orion in the night sky (38:31), clouds and lightning (38:35)." },
+        { "type": "scripture", "refs": "JOB 38:39-41", "speaker": "The LORD" },
+        { "type": "scripture", "refs": "JOB 39:1-30", "speaker": "The LORD" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The animals of chapters 38-39, one by one: the lion and the raven feeding their young, the wild goats and hinds, the wild ass, the unicorn (shown as a wild ox, see note), the ostrich ('peacocks' and 'ostrich', 39:13), the war horse, the hawk and the eagle. Each is seen living free, with no human help." },
+        { "type": "note", "label": "Historical context", "text": "The KJV word 'unicorn' (JOB 39:9-10) translates a Hebrew word for a strong wild animal; most Bible dictionaries take it as the wild ox (aurochs). The game keeps the KJV word in the text and shows a wild ox, and notes this in the journal. GUESS for J: the other option is to show no animal for this verse." },
+        { "type": "scripture", "refs": "JOB 40:1-2", "speaker": "The LORD" },
+        { "type": "scripture", "refs": "JOB 40:3-5", "speaker": "Job" }
+      ]
+    },
+    {
+      "id": "s7_end",
+      "title": "The latter end of Job",
+      "beats": [
+        { "type": "scripture", "refs": "JOB 42:1-6", "speaker": "Job" },
+        { "type": "scripture", "refs": "JOB 42:7-9" },
+        { "type": "scripture", "ref": "JOB 42:10" },
+        { "type": "scripture", "refs": "JOB 42:11-17" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Years later: the farm is full again, with twice the herds (JOB 42:12). The player, now older, ploughs the same field with new oxen. The episode ends at a feast with Job's family." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["JOB 1:21", "JOB 19:25", "JOB 38:4", "JOB 42:5"],
+    "text": "Job lost almost everything and never found out why. Still he said, 'the LORD gave, and the LORD hath taken away; blessed be the name of the LORD' (Job 1:21), and 'I know that my redeemer liveth' (Job 19:25). When God finally spoke, he did not explain; he showed Job how great and wise he is: 'Where wast thou when I laid the foundations of the earth?' (Job 38:4). That was enough for Job: 'now mine eye seeth thee' (Job 42:5). Think about it: can you trust God even when you don't know why something happened?"
+  },
+  "addedDetail": [
+    "The oxen servant, ploughing, the escape run, bringing food during the seven days, finding Job's written words, the creation views for each question, the farm restored: Creative reconstruction and Gameplay addition.",
+    "Uz is not located in the text; the farm is a generic Near Eastern farm (period guide Part 2)."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "episode": 44,
+  "id": "ep44_the_lost_book",
+  "title": "The lost book",
+  "range": ["2KI 22:1-20", "2KI 23:1-3", "2KI 23:21-25"],
+  "scriptDoc": "kings-prophets-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "2KI 21:1-26", "reason": "Manasseh and Amon, including child sacrifice (21:6). Not suitable to play for all ages; the journal card says only that these kings 'did evil in the sight of the LORD' and gives the reference." },
+    { "refs": "2KI 23:4-20", "reason": "Josiah's destruction of idols and high places, including the burning of bones and the killing of the priests of the high places (23:16, 23:20). Shown only as a short journal summary with references." },
+    { "refs": "2KI 23:26-30", "reason": "The LORD's anger still standing against Judah, and Josiah's death at Megiddo. Text kept in the journal; his death is not played." }
+  ],
+  "playerRole": {
+    "text": "The player is an added young worker among 'the carpenters, and builders, and masons' repairing the house of the LORD (2KI 22:5-6). While clearing a storeroom, the player is nearby when Hilkiah finds the book. The text says Hilkiah found it (2KI 22:8), so the player only carries lamps and helps clear rubble; he does not find it himself. Later he is among 'all the people, both small and great' at the reading (2KI 23:2).",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. His word comes through Huldah the prophetess (2KI 22:15-20) as KJV text. The game does not say which book of the law was found, because the text calls it only 'the book of the law' (2KI 22:8).",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_repairs",
+      "title": "Repair the breaches of the house",
+      "beats": [
+        { "type": "note", "label": "Gameplay addition", "text": "Journal card: after Hezekiah, kings Manasseh and Amon did evil in the sight of the LORD (2KI 21, reference only). The temple has been neglected for years." },
+        { "type": "scripture", "refs": "2KI 22:1-2" },
+        { "type": "scripture", "refs": "2KI 22:3-7", "speaker": "Josiah" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Repair work: carry hewn stone and timber (2KI 22:6), patch cracks, clear years of dust and broken pots from the side chambers. Lamps are needed in the dark rooms." }
+      ]
+    },
+    {
+      "id": "s2_found",
+      "title": "I have found the book of the law",
+      "beats": [
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Clearing puzzle: move heavy chests and rubble in a dark storeroom to open a path for the high priest. When the path is clear, Hilkiah steps through and lifts something from a dusty corner." },
+        { "type": "scripture", "ref": "2KI 22:8", "speaker": "Hilkiah" },
+        { "type": "scripture", "refs": "2KI 22:9-10", "speaker": "Shaphan" },
+        { "type": "scripture", "ref": "2KI 22:11" },
+        { "type": "note", "label": "Gameplay addition", "text": "The reading before the king is a cutaway. The player hears afterwards that the king tore his clothes." },
+        { "type": "scripture", "refs": "2KI 22:12-13", "speaker": "Josiah" }
+      ]
+    },
+    {
+      "id": "s3_huldah",
+      "title": "Because thine heart was tender",
+      "beats": [
+        { "type": "setting", "label": "Historical context", "text": "Huldah lives 'in Jerusalem in the college' (2KI 22:14), the newer quarter of the city. The player carries a lamp for the king's messengers through narrow streets." },
+        { "type": "scripture", "ref": "2KI 22:14" },
+        { "type": "scripture", "refs": "2KI 22:15-17", "speaker": "Huldah" },
+        { "type": "scripture", "refs": "2KI 22:18-20", "speaker": "Huldah" }
+      ]
+    },
+    {
+      "id": "s4_covenant",
+      "title": "With all their heart and all their soul",
+      "beats": [
+        { "type": "scripture", "refs": "2KI 23:1-2" },
+        { "type": "scripture", "ref": "2KI 23:3" },
+        { "type": "note", "label": "Gameplay addition", "text": "At 2KI 23:3 the player presses a button to stand with the crowd, as 'all the people stood to the covenant'." },
+        { "type": "note", "label": "Gameplay addition", "text": "Journal card: Josiah removed the idols and high places from the land (2KI 23:4-20, references only)." },
+        { "type": "scripture", "refs": "2KI 23:21-23" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Prepare the passover with your family: unleavened bread, bitter herbs, the lamb roasted (as in Episode 18)." },
+        { "type": "scripture", "refs": "2KI 23:24-25" }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["2KI 22:11", "2KI 22:19", "2KI 23:3", "2KI 23:25"],
+    "text": "God's word had been lost in his own house. When King Josiah heard it read, he tore his clothes (2 Kings 22:11), and God said that his heart was tender (2 Kings 22:19). Josiah did not keep the book on a shelf: he read it to everyone and made a covenant to keep it 'with all their heart and all their soul' (2 Kings 23:3). Think about it: what happens when God's word gets 'lost' in a life, and what does it look like to find it again?"
+  },
+  "addedDetail": [
+    "The young repair worker, carrying stone and timber, the storeroom clearing puzzle, carrying the lamp to Huldah's house, the stand-with-the-crowd button, the family passover: Creative reconstruction and Gameplay addition.",
+    "Temple side chambers, repair crews and wages, Jerusalem's newer quarter, the passover meal: Historical context (period guide, Kings and prophets)."
+  ]
+}
