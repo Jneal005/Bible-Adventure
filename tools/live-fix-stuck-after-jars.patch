@@ -286,6 +286,23 @@ index bcb589a..384281d 100644
  		(drawing :: RBXScriptConnection):Disconnect()
  		Witness.stop()
  		player:SetAttribute("World", nil)
+diff --git a/a/release/server/BuildCast.server.luau b/b/release/server/BuildCast.server.luau
+index 1dcc0ab..76b569c 100644
+--- a/a/release/server/BuildCast.server.luau
++++ b/b/release/server/BuildCast.server.luau
+@@ -23,7 +23,12 @@ local SHADOW = 0.45 -- metres
+ local cast = Instance.new("Folder")
+ cast.Name = "Cast"
+ 
++local made = 0
+ local function make(name: string, draw: (any) -> (), where: Instance?): Model
++	made += 1
++	if made % 12 == 0 then
++		task.wait() -- a breath now and then, or a busy server stops the script halfway
++	end
+ 	local kit = Shapes()
+ 	draw(kit)
+ 	local built, model = Instance.new("Model"), Instance.new("Model")
 diff --git a/a/release/server/Session.luau b/b/release/server/Session.luau
 index f8da636..5d6abff 100644
 --- a/a/release/server/Session.luau
@@ -405,20 +422,26 @@ index cdeb59b..9ed8b74 100644
  		return
  	elseif kind == "next" and a == live.run.at then
 diff --git a/a/release/server/Travel.luau b/b/release/server/Travel.luau
-index c8e8ec5..ac406f1 100644
+index c8e8ec5..5e26775 100644
 --- a/a/release/server/Travel.luau
 +++ b/b/release/server/Travel.luau
-@@ -75,8 +75,7 @@ local going: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+@@ -75,8 +75,13 @@ local going: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
  
  function Travel.go(player: Player, name: string)
  	local place = Travel.PLACES[name]
 -	local character = player.Character
 -	if going[player] or not place or not character then
++	-- A move asked for while another is still on its way waits for it, and then
++	-- goes: skipping it would leave the player behind in the last place.
++	local waited = os.clock()
++	while going[player] and player.Parent and os.clock() - waited < PATIENCE + 15 do
++		task.wait(0.1)
++	end
 +	if going[player] or not place or not player.Character then
  		return
  	end
  	going[player] = true
-@@ -86,19 +85,42 @@ function Travel.go(player: Player, name: string)
+@@ -86,19 +91,42 @@ function Travel.go(player: Player, name: string)
  		player:RequestStreamAroundAsync(at, 6)
  	end)
  	task.wait(0.4) -- let the cover finish fading in
@@ -442,8 +465,7 @@ index c8e8ec5..ac406f1 100644
 +				task.wait(0.2)
 +			until player.Character or not player.Parent or os.clock() - began > 10
 +			character = player.Character
- 		end
--		root.Anchored = false
++		end
 +		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
 +		local root = character and character:FindFirstChild("HumanoidRootPart")
 +		if not (character and humanoid and root and root:IsA("BasePart")) then
@@ -468,7 +490,8 @@ index c8e8ec5..ac406f1 100644
 +			repeat
 +				task.wait(0.2)
 +			until player.Character ~= character or not player.Parent or os.clock() - began > 10
-+		end
+ 		end
+-		root.Anchored = false
 +		covered:FireClient(player, true)
  	end
  	covered:FireClient(player, false)
