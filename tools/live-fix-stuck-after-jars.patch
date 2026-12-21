@@ -15,6 +15,34 @@ index 5c3cb45..e6d0634 100644
  round.Parent = edge
  local line = Instance.new("UIStroke")
  line.Thickness = 5
+diff --git a/a/release/client/DialogueBox.client.luau b/b/release/client/DialogueBox.client.luau
+index 57180b0..78d0505 100644
+--- a/a/release/client/DialogueBox.client.luau
++++ b/b/release/client/DialogueBox.client.luau
+@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
+ 
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Device = require(script.Parent:WaitForChild("Device"))
++local Narrate = require(script.Parent:WaitForChild("Narrate"))
+ local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
+ local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Dialogue") :: RemoteEvent
+ 
+@@ -44,6 +45,7 @@ remote.OnClientEvent:Connect(function(view: any)
+ 	if not view then
+ 		Ui.fade(panel, false)
+ 		Device.focus(nil)
++		Narrate.stop()
+ 		return
+ 	end
+ 	for _, button in buttons do
+@@ -75,6 +77,7 @@ remote.OnClientEvent:Connect(function(view: any)
+ 	words.TextTransparency = 1 -- each new line of speech fades in
+ 	Ui.fade(panel, true)
+ 	Device.focus(buttons[1])
++	Narrate.say(words.Text, view.citation)
+ end)
+ 
+ -- B goes back: the last answer is always the one that takes leave.
 diff --git a/a/release/client/Goals.client.luau b/b/release/client/Goals.client.luau
 index 9f4a834..4d1a947 100644
 --- a/a/release/client/Goals.client.luau
@@ -87,11 +115,122 @@ index 9f4a834..4d1a947 100644
  	title.Text = view.goals.title .. (if view.goals.allDone then ": all done" else "")
  	local newly = false
  	for i, step in view.goals.steps do
+diff --git a/b/release/client/Narrate.luau b/b/release/client/Narrate.luau
+new file mode 100644
+index 0000000..183a8dc
+--- /dev/null
++++ b/b/release/client/Narrate.luau
+@@ -0,0 +1,97 @@
++--!strict
++-- Reads the words of a window aloud, on this player's own computer only, in the
++-- voice they chose (shared/Voice). A new window, or the window going away, stops
++-- the reading. If the voice cannot be had, nothing is heard and the words still
++-- show.
++
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local SoundService = game:GetService("SoundService")
++
++local Voice = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Voice"))
++
++local player = Players.LocalPlayer
++local Narrate = {}
++
++local speech: AudioTextToSpeech? = nil
++local reading = 0 -- counts readings, so an old one stops when a new one starts
++
++local function make(): AudioTextToSpeech?
++	if speech then
++		return speech
++	end
++	local ok = pcall(function()
++		local voice = Instance.new("AudioTextToSpeech")
++		voice.Name = "Narrator"
++		voice.AutoLocalize = false -- the words exactly as written, never translated
++		voice.Volume = 1.6
++		local out = Instance.new("AudioDeviceOutput")
++		out.Name = "NarratorOut"
++		out.Player = player
++		local wire = Instance.new("Wire")
++		wire.SourceInstance, wire.TargetInstance = voice, out
++		wire.Parent, out.Parent, voice.Parent = voice, voice, SoundService
++		speech = voice
++	end)
++	return if ok then speech else nil
++end
++
++function Narrate.choice(): Voice.Choice
++	return Voice.clean({ on = player:GetAttribute("VoiceOn"), id = player:GetAttribute("VoiceId") })
++end
++
++function Narrate.stop()
++	reading += 1
++	if speech then
++		pcall(function()
++			(speech :: AudioTextToSpeech):Pause()
++		end)
++	end
++end
++
++-- Reads the words, and then the place in the Bible if there is one.
++function Narrate.say(text: string, citation: string?)
++	Narrate.stop()
++	local choice = Narrate.choice()
++	if not choice.on then
++		return
++	end
++	local pieces = Voice.pieces(text)
++	local place = Voice.citation(citation)
++	if place then
++		table.insert(pieces, place)
++	end
++	local mine = reading
++	task.spawn(function()
++		local voice = make()
++		if not voice then
++			return
++		end
++		for _, piece in pieces do
++			if reading ~= mine then
++				return
++			end
++			local ok = pcall(function()
++				voice.VoiceId = choice.id
++				voice.Text = piece
++				voice.TimePosition = 0
++				if voice:LoadAsync() ~= Enum.AssetFetchStatus.Success then
++					error("not loaded")
++				end
++			end)
++			if not ok or reading ~= mine then
++				return
++			end
++			voice:Play()
++			local began = os.clock()
++			while reading == mine and not voice.IsPlaying and os.clock() - began < 2 do
++				task.wait(0.05) -- it may take a moment to begin
++			end
++			while reading == mine and voice.IsPlaying and os.clock() - began < 60 do
++				task.wait(0.1)
++			end
++		end
++	end)
++end
++
++return Narrate
 diff --git a/a/release/client/Story.client.luau b/b/release/client/Story.client.luau
-index a7ee9a2..9ab5514 100644
+index a7ee9a2..d4e0c92 100644
 --- a/a/release/client/Story.client.luau
 +++ b/b/release/client/Story.client.luau
-@@ -99,6 +99,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
+@@ -19,6 +19,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
+ local Act = require(script.Parent:WaitForChild("Act"))
+ local Cast = require(script.Parent:WaitForChild("Cast"))
+ local Mood = require(script.Parent:WaitForChild("Mood"))
++local Narrate = require(script.Parent:WaitForChild("Narrate"))
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Device = require(script.Parent:WaitForChild("Device"))
+ local hear = require(script.Parent:WaitForChild("Hear"))
+@@ -99,6 +100,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
  local answer: ((number) -> ())? = nil -- what choosing button n does
  local openedAt = 0
  local turn = 0 -- goes up with every new window
@@ -99,8 +238,11 @@ index a7ee9a2..9ab5514 100644
  
  local function addButton(n: number, text: string, alone: boolean)
  	local button = Instance.new("TextButton")
-@@ -135,11 +136,17 @@ local function shut()
+@@ -133,15 +135,23 @@ local function shut()
+ 	ProximityPromptService.Enabled = true
+ 	Ui.fade(window, false)
  	Device.focus(nil)
++	Narrate.stop()
  end
  
 --- Someone reading their journal or a scroll is not interrupted.
@@ -120,8 +262,11 @@ index a7ee9a2..9ab5514 100644
 +	return false
  end
  
++local PLAIN = { ["Go on"] = true, ["Finish"] = true, ["Begin"] = true, ["Continue"] = true, ["OK"] = true }
  local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
-@@ -166,6 +173,7 @@ local function open(title: string, text: string, citation: string?, buttons: { s
+ 	turn += 1
+ 	local mine = turn
+@@ -166,12 +176,17 @@ local function open(title: string, text: string, citation: string?, buttons: { s
  		table.insert(made, extra)
  	end
  	openedAt = os.clock()
@@ -129,7 +274,17 @@ index a7ee9a2..9ab5514 100644
  	answer = chosen
  	ProximityPromptService.Enabled = false -- E moves the story on
  	words:SetAttribute("FullTextTransparency", 0)
-@@ -180,7 +188,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
+ 	words.TextTransparency = 1
+ 	Ui.fade(window, true, 0.45)
+ 	Device.focus(made[1])
++	-- Read aloud, for those who asked: the words, the player's own words on a
++	-- single button, and the place in the Bible.
++	local own = if #buttons == 1 and not PLAIN[buttons[1]] then buttons[1] else nil
++	Narrate.say(if own then (if text == "" then own else text .. " " .. own) else text, citation)
+ end
+ 
+ local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }
+@@ -180,7 +195,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
  		return
  	end
  	local n = KEYS[input.KeyCode]
@@ -138,7 +293,7 @@ index a7ee9a2..9ab5514 100644
  		n = 1
  	end
  	if n and window:FindFirstChild("Choice" .. n) then
-@@ -471,6 +479,16 @@ function show.unnamed(view)
+@@ -471,6 +486,16 @@ function show.unnamed(view)
  	askName(view.animal, true)
  end
  
@@ -155,13 +310,81 @@ index a7ee9a2..9ab5514 100644
  function show.over()
  	scenes += 1
  	if waiting then
-@@ -490,3 +508,6 @@ end
+@@ -490,3 +515,6 @@ end
  remote.OnClientEvent:Connect(function(view: any)
  	show[view.kind](view)
  end)
 +task.delay(3, function() -- once the world is there to look at
 +	remote:FireServer("ready")
 +end)
+diff --git a/b/release/client/Voice.client.luau b/b/release/client/Voice.client.luau
+new file mode 100644
+index 0000000..be5083e
+--- /dev/null
++++ b/b/release/client/Voice.client.luau
+@@ -0,0 +1,62 @@
++--!strict
++-- The reading-aloud button (Gameplay addition): N, pressing the left stick, or a
++-- tap goes round off, each voice, and off again (shared/Voice). The choice is
++-- kept with the player's progress; client/Narrate does the reading.
++
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++
++local Shared = ReplicatedStorage:WaitForChild("Shared")
++local Keys = require(Shared:WaitForChild("Keys"))
++local Voice = require(Shared:WaitForChild("Voice"))
++local Device = require(script.Parent:WaitForChild("Device"))
++local Narrate = require(script.Parent:WaitForChild("Narrate"))
++local Ui = require(script.Parent:WaitForChild("Ui"))
++
++local player = Players.LocalPlayer
++local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Voice") :: RemoteEvent
++
++local gui = Instance.new("ScreenGui")
++gui.Name = "VoiceButton"
++gui.ResetOnSpawn = false
++gui.Parent = player:WaitForChild("PlayerGui")
++Ui.safe(gui)
++
++local button = Instance.new("TextButton")
++button.Name = "Voice"
++button.Size = UDim2.fromOffset(0, 32)
++button.AutomaticSize = Enum.AutomaticSize.X
++button.Font = Enum.Font.GothamBold
++button.TextSize = Ui.size(15)
++button.TextColor3 = Ui.color("outline")
++Ui.style(button, 6)
++button.Parent = gui
++Ui.fit(button)
++
++local function write()
++	button.Text = Keys.label("voice", "Voice: " .. Voice.name(Narrate.choice()), Device.kind())
++end
++Device.watch(function(kind)
++	local touch = kind == "touch" -- the bottom of the screen is for the thumbs
++	button.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
++	button.Position = if touch then UDim2.new(0, 16, 0, 96) else UDim2.new(0, 16, 1, -16 - 84 * Ui.grow()) -- above the journal
++	write()
++end)
++player:GetAttributeChangedSignal("VoiceOn"):Connect(write)
++player:GetAttributeChangedSignal("VoiceId"):Connect(write)
++write()
++
++local function change()
++	local choice = Voice.next(Narrate.choice())
++	-- Shown at once; the server keeps it and says the same back.
++	player:SetAttribute("VoiceOn", choice.on)
++	player:SetAttribute("VoiceId", choice.id)
++	remote:FireServer(choice)
++	if choice.on then
++		Narrate.say("This voice will read the words aloud.")
++	else
++		Narrate.stop()
++	end
++end
++Device.on("voice", change)
++button.Activated:Connect(change)
 diff --git a/a/release/client/World.luau b/b/release/client/World.luau
 index bcb589a..384281d 100644
 --- a/a/release/client/World.luau
@@ -304,10 +527,35 @@ index 1dcc0ab..76b569c 100644
  	draw(kit)
  	local built, model = Instance.new("Model"), Instance.new("Model")
 diff --git a/a/release/server/Session.luau b/b/release/server/Session.luau
-index f8da636..5d6abff 100644
+index f8da636..4f606f5 100644
 --- a/a/release/server/Session.luau
 +++ b/b/release/server/Session.luau
-@@ -99,11 +99,32 @@ end
+@@ -15,6 +15,7 @@ local Interactions = require(Shared:WaitForChild("Interactions"))
+ local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+ local Looks = require(Shared:WaitForChild("Looks"))
+ local SaveRules = require(Shared:WaitForChild("SaveRules"))
++local Voice = require(Shared:WaitForChild("Voice"))
+ local Verses = require(Shared:WaitForChild("Verses"))
+ local Naming = require(Shared:WaitForChild("Naming"))
+ local StoryRules = require(Shared:WaitForChild("StoryRules"))
+@@ -36,6 +37,7 @@ export type Data = {
+ 	names: { [string]: string }, -- what they called each kind of animal
+ 	story: { episode: string, scene: string }?, -- the scene they have reached
+ 	finished: { [string]: boolean }, -- episodes played to the end
++	voice: any?, -- reading aloud: { on, id } (shared/Voice); nil until they choose
+ }
+ 
+ local Session = {}
+@@ -44,7 +46,7 @@ local canSave: { [Player]: boolean } = {}
+ local loading: { [Player]: boolean } = {}
+ local saving = 0 -- saves on their way
+ 
+-local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode }
++local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode, voice = Voice.clean }
+ for _, creature in Naming.CREATURES do
+ 	known.animals[creature.kind] = true
+ end
+@@ -99,11 +101,32 @@ end
  local storyGoals: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
  local listeners: { (Player, string) -> () } = {}
  
@@ -341,7 +589,7 @@ index f8da636..5d6abff 100644
  		items = if storyGoals[player] then {} else ItemRules.view(Items, data.items, data.equipped), -- not in the story
  		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
  		notes = data.notes,
-@@ -143,6 +164,11 @@ function Session.record(player: Player, event: string)
+@@ -143,6 +166,11 @@ function Session.record(player: Player, event: string)
  	end
  	if GoalRules.record(Goals, Session.get(player).goals, event) then
  		Session.push(player)
@@ -496,6 +744,41 @@ index c8e8ec5..5e26775 100644
  	end
  	covered:FireClient(player, false)
  	going[player] = nil
+diff --git a/b/release/server/Voice.server.luau b/b/release/server/Voice.server.luau
+new file mode 100644
+index 0000000..eba8f0d
+--- /dev/null
++++ b/b/release/server/Voice.server.luau
+@@ -0,0 +1,29 @@
++--!strict
++-- Keeps each player's reading-aloud choice (shared/Voice) with their progress, and
++-- shows it to their own computer as attributes (client/Narrate reads them).
++
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++
++local Voice = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Voice"))
++local Remotes = require(script.Parent:WaitForChild("Remotes"))
++local Session = require(script.Parent:WaitForChild("Session"))
++
++local function show(player: Player, choice: Voice.Choice)
++	player:SetAttribute("VoiceOn", choice.on)
++	player:SetAttribute("VoiceId", choice.id)
++end
++
++Remotes.event("Voice").OnServerEvent:Connect(function(player, raw)
++	local choice = Voice.clean(raw)
++	Session.get(player).voice = choice
++	show(player, choice)
++end)
++
++local function arrive(player: Player)
++	show(player, Voice.clean(Session.get(player).voice))
++end
++Players.PlayerAdded:Connect(arrive)
++for _, player in Players:GetPlayers() do
++	task.spawn(arrive, player)
++end
 diff --git a/a/release/server/WaterPuzzle.server.luau b/b/release/server/WaterPuzzle.server.luau
 index 8cf3fe4..fbb7637 100644
 --- a/a/release/server/WaterPuzzle.server.luau
@@ -541,10 +824,26 @@ index f5477aa..3def805 100644
  	},
  }
 diff --git a/a/release/shared/Keys.luau b/b/release/shared/Keys.luau
-index 81fc35c..35e1154 100644
+index 81fc35c..f49cfef 100644
 --- a/a/release/shared/Keys.luau
 +++ b/b/release/shared/Keys.luau
-@@ -72,6 +72,7 @@ Keys.WORDS = {
+@@ -13,6 +13,7 @@ Keys.ACTIONS = {
+ 	look = { keys = { "C" }, pad = "DPadLeft", name = "C", padName = "D-pad left" },
+ 	help = { keys = { "H" }, pad = "DPadUp", name = "H", padName = "D-pad up" },
+ 	hold = { keys = { "R" }, pad = "DPadRight", name = "R", padName = "D-pad right" },
++	voice = { keys = { "N" }, pad = "ButtonL3", name = "N", padName = "Left stick press" }, -- reading aloud: off, each voice, off
+ } :: { [string]: Key }
+ -- Only in GEN 1, where nothing can be used or picked up.
+ Keys.WITNESS = {
+@@ -40,6 +41,7 @@ Keys.HELP = {
+ 	{ "Hold / put away", "R", "D-pad right", "Hold button" },
+ 	{ "Change your look", "C", "D-pad left", "Tap it" },
+ 	{ "Journal", "J", "Y", "Tap it" },
++	{ "Reading aloud", "N", "Press left stick", "Voice button" },
+ 	{ "Hide help", "H", "D-pad up", "Tap here" },
+ }
+ local COLUMN = { keys = 2, pad = 3, touch = 4 }
+@@ -72,6 +74,7 @@ Keys.WORDS = {
  	sink = { keys = "Q", pad = "B", touch = "Sink" },
  	move = { keys = "W, A, S and D", pad = "the left stick", touch = "your left thumb" },
  	run = { keys = "Shift", pad = "LT", touch = "Run" },
@@ -565,6 +864,45 @@ index 903ea5c..258acfe 100644
  for _, event in Land.MOVING do
  	Land.EVENTS[event] = true
  end
+diff --git a/a/release/shared/SaveRules.luau b/b/release/shared/SaveRules.luau
+index 626e68e..cce78e2 100644
+--- a/a/release/shared/SaveRules.luau
++++ b/b/release/shared/SaveRules.luau
+@@ -16,6 +16,7 @@ export type Known = {
+ 	used: { [string]: boolean }, -- ids of things that can be used
+ 	checkpoints: { any },
+ 	look: ((any) -> any)?, -- checks a saved look, or gives nil
++	voice: ((any) -> any)?, -- checks the saved reading-aloud choice
+ 	verse: ((any) -> any)?, -- gives something when this reference is real
+ 	animals: { [string]: boolean }?, -- kinds that can be named
+ 	scene: ((any, any) -> any)?, -- gives something when this episode has this scene
+@@ -23,7 +24,7 @@ export type Known = {
+ }
+ 
+ function Rules.fresh(): any
+-	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {} }
++	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {}, voice = nil }
+ end
+ 
+ function Rules.encode(data: any): any
+@@ -40,6 +41,7 @@ function Rules.encode(data: any): any
+ 		names = table.clone(data.names),
+ 		story = if data.story then table.clone(data.story) else nil,
+ 		finished = table.clone(data.finished),
++		voice = if data.voice then table.clone(data.voice) else nil,
+ 	}
+ end
+ 
+@@ -116,6 +118,9 @@ function Rules.decode(raw: any, known: Known): (any, string?)
+ 	if known.look then
+ 		data.look = known.look(raw.look)
+ 	end
++	if known.voice and raw.voice ~= nil then
++		data.voice = known.voice(raw.voice)
++	end
+ 	return data, nil
+ end
+ 
 diff --git a/a/release/shared/StoryRules.luau b/b/release/shared/StoryRules.luau
 index 5947e57..431e394 100644
 --- a/a/release/shared/StoryRules.luau
@@ -636,3 +974,127 @@ index 2c60317..3e36ad2 100644
  					{
  						kind = "goal",
  						title = "Till the ground",
+diff --git a/b/release/shared/Voice.luau b/b/release/shared/Voice.luau
+new file mode 100644
+index 0000000..6629903
+--- /dev/null
++++ b/b/release/shared/Voice.luau
+@@ -0,0 +1,118 @@
++--!strict
++-- Reading aloud (Gameplay addition): Roblox's own free text-to-speech voices read
++-- the words in the story windows, for anybody who turns it on. Off at first. One
++-- button goes round: off, then each voice, then off again. Pure, so tests can
++-- check it; the sound itself is made in client/Narrate.
++
++local Voice = {}
++
++-- Roblox's English voices (AudioTextToSpeech.VoiceId). A woman's voice first.
++Voice.VOICES = {
++	{ id = "2", name = "British woman" },
++	{ id = "1", name = "British man" },
++	{ id = "4", name = "American woman" },
++	{ id = "3", name = "American man" },
++	{ id = "8", name = "Australian woman" },
++	{ id = "7", name = "Australian man" },
++}
++Voice.LIMIT = 300 -- characters Roblox reads at a time
++
++export type Choice = { on: boolean, id: string }
++
++function Voice.off(): Choice
++	return { on = false, id = Voice.VOICES[1].id }
++end
++
++local function known(id: any): boolean
++	for _, voice in Voice.VOICES do
++		if voice.id == id then
++			return true
++		end
++	end
++	return false
++end
++
++-- A saved or sent choice, made safe: anything odd is "off".
++function Voice.clean(raw: any): Choice
++	if type(raw) ~= "table" or not known(raw.id) then
++		return Voice.off()
++	end
++	return { on = raw.on == true, id = raw.id }
++end
++
++-- What one press of the voice button gives: off, each voice in turn, off.
++function Voice.next(choice: Choice): Choice
++	if not choice.on then
++		return { on = true, id = Voice.VOICES[1].id }
++	end
++	for i, voice in Voice.VOICES do
++		if voice.id == choice.id then
++			local after = Voice.VOICES[i + 1]
++			return if after then { on = true, id = after.id } else { on = false, id = Voice.VOICES[1].id }
++		end
++	end
++	return Voice.off()
++end
++
++function Voice.name(choice: Choice): string
++	if choice.on then
++		for _, voice in Voice.VOICES do
++			if voice.id == choice.id then
++				return voice.name
++			end
++		end
++	end
++	return "Off"
++end
++
++-- "Numbers 22:31, King James Version" is read "Numbers 22, verse 31"; lists of
++-- several places, and anything that is not a place in the Bible, are not read.
++function Voice.citation(text: string?): string?
++	if not text then
++		return nil
++	end
++	local book, chapter, verse = string.match(text, "^(%d? ?[%a ]-) (%d+):(%d+)")
++	if not book or string.find(text, ";") or string.find(text, "Read again") then
++		return nil
++	end
++	local last = string.match(text, "^[^,]-%d+:%d+%-(%d+)")
++	return book .. " " .. chapter .. (if last then ", verses " .. verse .. " to " .. last else ", verse " .. verse)
++end
++
++-- The words as they are to be heard: no markup, no button names in braces, and
++-- in pieces no longer than Roblox reads at once, cut where a sentence ends if it
++-- can, else at a comma or a space. Nothing is added to the words or taken out.
++function Voice.pieces(text: string): { string }
++	local plain = string.gsub(text, "<[^>]->", "")
++	plain = string.gsub(plain, "[{}]", "")
++	plain = string.gsub(plain, "%s+", " ")
++	plain = string.match(plain, "^%s*(.-)%s*$") :: string
++	local out = {}
++	while #plain > Voice.LIMIT do
++		local cut = 0
++		for _, marks in { "[%.%?!]", "[;:]", ",", " " } do
++			local at = 1
++			while true do
++				local found = string.find(plain, marks, at)
++				if not found or found > Voice.LIMIT then
++					break
++				end
++				cut, at = found, found + 1
++			end
++			if cut > Voice.LIMIT / 3 then
++				break
++			end
++		end
++		if cut == 0 then
++			cut = Voice.LIMIT
++		end
++		table.insert(out, (string.match(string.sub(plain, 1, cut), "^%s*(.-)%s*$")))
++		plain = string.match(string.sub(plain, cut + 1), "^%s*(.-)$") :: string
++	end
++	if plain ~= "" then
++		table.insert(out, plain)
++	end
++	return out
++end
++
++return Voice
