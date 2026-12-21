@@ -1,0 +1,198 @@
+{
+  "episode": 60,
+  "id": "ep60_road_to_damascus",
+  "title": "Road to Damascus",
+  "range": [
+    "ACT 9:1-31"
+  ],
+  "scriptDoc": "acts-revelation-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is one of 'the men which journeyed with him' (ACT 9:7), unnamed in the text. They 'stood speechless, hearing a voice, but seeing no man', so the player hears the voice but sees no one. After leading Saul by the hand into Damascus (ACT 9:8), the player stays on as an added worker in the house of Judas in Straight street (ACT 9:11). The text does not say what Saul's companions did afterwards, and the game does not say whether the player believed.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. 'A light from heaven' shines round about Saul (ACT 9:3), so bright the screen goes white. The Lord's voice is KJV text; the player sees no one, as ACT 9:7 says. The Lord speaking to Ananias 'in a vision' (ACT 9:10) is a story picture with text only.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_letters",
+      "title": "Breathing out threatenings",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "Jerusalem, then the road north-east to Damascus, about a week's journey through Galilee and the Golan hills to a green oasis city."
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:1-2"
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Load the mules, carry the sealed letters to the synagogues in a leather case, and keep up with Saul on the road."
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:3"
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:4",
+          "speaker": "A voice"
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:5",
+          "speaker": [
+            "Saul",
+            "The Lord"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:6",
+          "speaker": [
+            "Saul",
+            "The Lord"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:7"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The player hears the words but sees no one, only the light fading."
+        }
+      ]
+    },
+    {
+      "id": "s2_straight",
+      "title": "Into the street which is called Straight",
+      "beats": [
+        {
+          "type": "scripture",
+          "refs": "ACT 9:8-9"
+        },
+        {
+          "type": "puzzle",
+          "label": "Gameplay addition",
+          "text": "Lead the blind Saul by the hand through Damascus to the house of Judas in Straight street: a long colonnaded street running east to west across the city. Guide him past carts, steps and crowds."
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Saul neither eats nor drinks for three days (ACT 9:9). Carry water to his room; it stays untouched."
+        }
+      ]
+    },
+    {
+      "id": "s3_ananias",
+      "title": "He is a chosen vessel unto me",
+      "beats": [
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: across the city, a disciple named Ananias at prayer."
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:10",
+          "speaker": [
+            "The Lord",
+            "Ananias"
+          ]
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:11-12",
+          "speaker": "The Lord"
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:13-14",
+          "speaker": "Ananias"
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:15-16",
+          "speaker": "The Lord"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "Answer a knock at Judas's door: a nervous man asks for Saul of Tarsus. Lead him to the room."
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:17",
+          "speaker": "Ananias"
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:18-19"
+        }
+      ]
+    },
+    {
+      "id": "s4_basket",
+      "title": "Let him down by the wall in a basket",
+      "beats": [
+        {
+          "type": "scripture",
+          "ref": "ACT 9:20"
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:21",
+          "speaker": "All that heard him"
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:22-24"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Men watch the city gates day and night (ACT 9:24)."
+        },
+        {
+          "type": "scripture",
+          "ref": "ACT 9:25"
+        },
+        {
+          "type": "puzzle",
+          "label": "Gameplay addition",
+          "text": "The escape: at night, help carry a large rope basket through the dark lanes to a house built on the city wall, avoiding the watchers at the gates. The disciples lower Saul down outside; the player keeps the lamp hidden."
+        },
+        {
+          "type": "scripture",
+          "refs": "ACT 9:26-31"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Jerusalem and Barnabas are a short story picture: the disciples afraid of Saul, then Barnabas bringing him to the apostles (ACT 9:26-27)."
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": [
+      "ACT 9:15",
+      "ACT 9:31"
+    ],
+    "text": "Saul set out to bind believers, but the Lord said of him, 'he is a chosen vessel unto me, to bear my name before the Gentiles, and kings, and the children of Israel' (Acts 9:15). The man who hunted the church became its messenger, and the churches 'had rest... and were multiplied' (Acts 9:31). Think about it: is anyone too far gone for God to change?"
+  },
+  "addedDetail": [
+    "The companion on the road, loading mules, the letter case, leading Saul, working in Judas's house, answering the door, carrying the basket: Creative reconstruction and Gameplay addition.",
+    "The Jerusalem-Damascus road, Damascus's long straight colonnaded street, houses on city walls, rope baskets: Historical context (period guide, Acts to Revelation)."
+  ]
+}

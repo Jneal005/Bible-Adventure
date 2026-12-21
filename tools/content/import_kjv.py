@@ -44,6 +44,14 @@ BOOKS = {  # code: (index in the 66-book order, file name used by aruljohn/Bible
     "MRK": (40, "Mark", "Mark"),
     "LUK": (41, "Luke", "Luke"),
     "JHN": (42, "John", "John"),
+    "ACT": (43, "Acts", "Acts"),
+    "ROM": (44, "Romans", "Romans"),
+    "1CO": (45, "1Corinthians", "1 Corinthians"),
+    "GAL": (47, "Galatians", "Galatians"),
+    "EPH": (48, "Ephesians", "Ephesians"),
+    "COL": (50, "Colossians", "Colossians"),
+    "PHM": (56, "Philemon", "Philemon"),
+    "REV": (65, "Revelation", "Revelation"),
     "JOB": (17, "Job", "Job"),
 }
 URL_B = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"
@@ -60,7 +68,8 @@ def lig(t):
 # PSA: one copy glues the psalm title onto verse 1 and another prints it in capitals, so these ten
 # verse-1 texts get no two-of-three agreement. Held back until checked against a printed KJV.
 UNRESOLVED_OK = {"JOS 19:2", "PSA 3:1", "PSA 8:1", "PSA 15:1", "PSA 70:1", "PSA 79:1", "PSA 85:1", "PSA 92:1",
-                 "PSA 131:1", "PSA 132:1", "PSA 141:1"}
+                 "PSA 131:1", "PSA 132:1", "PSA 141:1",
+                 "ROM 16:5"}  # ROM 16:5: Epaenetus / Epenetus / well-beloved, no two copies agree
 
 
 def fetch(url, name):
@@ -85,7 +94,7 @@ def main():
     b = fetch(URL_B, "b.json")[idx]["chapters"]
     c = fetch(URL_C, "c.json")["books"][idx]
     roman = re.sub(r"^(I{1,3}) ", lambda m: f"{len(m.group(1))} ", c["name"])  # "I Samuel" -> "1 Samuel"
-    assert roman == english, c["name"]
+    assert roman in (english, {"Revelation": "Revelation of John"}.get(english)), c["name"]
     a = fetch(URL_A.format(a_name), f"a-{a_name}.json")
 
     B = {f"{code} {ci + 1}:{vi + 1}": clean(t) for ci, ch in enumerate(b) for vi, t in enumerate(ch)}

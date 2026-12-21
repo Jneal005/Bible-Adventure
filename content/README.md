@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `2CH.json`, `1KI.json`, `2KI.json`, `JOB.json`, `PSA.json`, `ISA.json`, `JER.json`, `LAM.json`, `JON.json`, `DAN.json`, `EST.json`, `EZR.json`, `NEH.json`, `MAT.json`, `MRK.json`, `LUK.json`, `JHN.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py ACT` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
-| `episodes/ep01.json` ... `ep57.json` | Episodes 1-57 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `2CH.json`, `1KI.json`, `2KI.json`, `JOB.json`, `PSA.json`, `ISA.json`, `JER.json`, `LAM.json`, `JON.json`, `DAN.json`, `EST.json`, `EZR.json`, `NEH.json`, `MAT.json`, `MRK.json`, `LUK.json`, `JHN.json`, `ACT.json`, `ROM.json`, `1CO.json`, `GAL.json`, `EPH.json`, `COL.json`, `PHM.json`, `REV.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py HEB` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2`, `ROM 16:5` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
+| `episodes/ep01.json` ... `ep67.json` | Episodes 1-67 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md`, `kings-prophets-script.md`, `exile-return-script.md`, `gospels-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md`, `kings-prophets-period-guide.md`, `exile-return-period-guide.md`, `gospels-period-guide.md` | Period-accuracy guides, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md`, `kings-prophets-build-list.md`, `exile-return-build-list.md`, `gospels-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md`, `kings-prophets-script.md`, `exile-return-script.md`, `gospels-script.md`, `acts-revelation-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md`, `kings-prophets-period-guide.md`, `exile-return-period-guide.md`, `gospels-period-guide.md`, `acts-revelation-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md`, `kings-prophets-build-list.md`, `exile-return-build-list.md`, `gospels-build-list.md`, `acts-revelation-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -101,6 +101,13 @@ episode files until J reviews them.
 41. Shown as written with no explanation, because churches differ: the rock and the keys (Mat 16:18-19), the bread and cup (Mat 26:26-28), the baptism, and the opened graves (Mat 27:52-53). The number of wise men and the time of their visit are not given.
 42. Mat 27:25 is shown as the words of the crowd in that courtyard, with no comment, and never applied to a people.
 43. The devil in the temptation is a voice and a shadow, never a figure.
+
+## Acts to Revelation episodes 58-67 working defaults (2026-12-21, for J's review)
+44. Players (all added): a pilgrim from Crete (the land is a guess); a Jerusalem believer scattered in Acts 8; one of Saul's companions (Acts 9:7), who hears but sees no one, and whose own faith the game leaves unsaid; one of Cornelius's two household servants (Acts 10:7); a member of the jailer's household (Acts 16:33); a sailor; a companion of Tychicus; an attendant who carries John's book to the seven churches; John's view in Revelation 4-22.
+45. Left out for length only: Acts 3:11-26, 7:1-53, 13:5-16:8, 28:12-15, 28:17-29, and most of the letters. Rev 19:17-20:10 is not staged, because Christians read its order and meaning very differently and the battle is not for all ages; Rev 21:8 and 22:15 stay in the journal.
+46. Revelation follows the text's order with no end-times timeline; measurements and numbers are given as written, with no conversion or meaning added.
+47. Scrolls in ep64 come from Romans, 1 Corinthians, Ephesians and Galatians, marked as a Gameplay addition; the game does not claim those letters were in Colossae.
+48. Acts 8:37 is shown as printed in the KJV, with no comment. ROM 16:5 is held back (no two copies agree) and not used.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |

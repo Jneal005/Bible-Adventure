@@ -59,18 +59,32 @@ local episodes = {
 	require("../src/shared/Episodes/Ep55"),
 	require("../src/shared/Episodes/Ep56"),
 	require("../src/shared/Episodes/Ep57"),
+	require("../src/shared/Episodes/Ep58"),
+	require("../src/shared/Episodes/Ep59"),
+	require("../src/shared/Episodes/Ep60"),
+	require("../src/shared/Episodes/Ep61"),
+	require("../src/shared/Episodes/Ep62"),
+	require("../src/shared/Episodes/Ep63"),
+	require("../src/shared/Episodes/Ep64"),
+	require("../src/shared/Episodes/Ep65"),
+	require("../src/shared/Episodes/Ep66"),
+	require("../src/shared/Episodes/Ep67"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 4334, "expected the 4334 verses episodes 1-57 use, got " .. count)
+assert(count == 4878, "expected the 4878 verses episodes 1-67 use, got " .. count)
 assert(KJV["NEH 8:10"] and string.find(KJV["NEH 8:10"], "the joy of the LORD is your strength", 1, true), "NEH 8:10 text")
 assert(KJV["LUK 2:11"] and string.find(KJV["LUK 2:11"], "a Saviour, which is Christ the Lord", 1, true), "LUK 2:11 text")
 assert(KJV["JHN 11:35"] == "Jesus wept.", "JHN 11:35 text")
 assert(KJV["JHN 3:16"] and string.find(KJV["JHN 3:16"], "God so loved the world", 1, true), "JHN 3:16 text")
 assert(KJV["MAT 28:6"] and string.find(KJV["MAT 28:6"], "for he is risen", 1, true), "MAT 28:6 text")
+assert(KJV["ACT 16:31"] and string.find(KJV["ACT 16:31"], "Believe on the Lord Jesus Christ", 1, true), "ACT 16:31 text")
+assert(KJV["ROM 16:5"] == nil, "unresolved ROM 16:5 must not ship")
+assert(KJV["REV 21:4"] and string.find(KJV["REV 21:4"], "wipe away all tears", 1, true), "REV 21:4 text")
+assert(KJV["REV 22:21"] and string.find(KJV["REV 22:21"], "Amen", 1, true), "REV 22:21 text")
 assert(KJV["1KI 18:39"] and string.find(KJV["1KI 18:39"], "The LORD, he is the God", 1, true), "1KI 18:39 text")
 assert(KJV["LAM 3:23"] == "They are new every morning: great is thy faithfulness.", "LAM 3:23 text")
 assert(KJV["1SA 3:10"] and string.find(KJV["1SA 3:10"], "Speak; for thy servant heareth", 1, true), "1SA 3:10 text")
