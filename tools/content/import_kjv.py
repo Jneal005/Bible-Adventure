@@ -40,12 +40,21 @@ BOOKS = {  # code: (index in the 66-book order, file name used by aruljohn/Bible
     "LAM": (24, "Lamentations", "Lamentations"),
     "DAN": (26, "Daniel", "Daniel"),
     "JON": (31, "Jonah", "Jonah"),
+    "MAT": (39, "Matthew", "Matthew"),
+    "MRK": (40, "Mark", "Mark"),
+    "LUK": (41, "Luke", "Luke"),
+    "JHN": (42, "John", "John"),
     "JOB": (17, "Job", "Job"),
 }
 URL_B = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"
 URL_C = "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/KJV.json"
 URL_A = "https://raw.githubusercontent.com/aruljohn/Bible-kjv/master/{}.json"
 CACHE = Path("/tmp/kjv-sources")
+
+
+def lig(t):
+    """The primary copy prints the 1769 ligatures (Cæsar); copy A spells them out (Caesar). Same words."""
+    return t.replace("\u00e6", "ae").replace("\u00c6", "Ae").replace("\u0153", "oe").replace("\u0152", "Oe")
 # Verses where no two copies agree and no episode needs them yet: keep the primary text, but mark it unresolved.
 # build.py refuses any episode that uses an unresolved verse, so a person must settle it first.
 # PSA: one copy glues the psalm title onto verse 1 and another prints it in capitals, so these ten
@@ -86,7 +95,7 @@ def main():
         sys.exit(f"verse lists differ: B-C={set(B) ^ set(C)} B-A={set(B) ^ set(A)}")
     text, notes, bad, unresolved = {}, [], [], []
     for k in B:
-        if B[k].lower() == C[k].lower() or B[k] == A[k]:
+        if B[k].lower() == C[k].lower() or B[k] == A[k] or lig(B[k]) == A[k]:
             text[k] = B[k]  # primary agrees with at least one other copy
         elif A[k].lower() == C[k].lower():
             text[k] = A[k]  # the other two agree against the primary

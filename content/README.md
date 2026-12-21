@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `2CH.json`, `1KI.json`, `2KI.json`, `JOB.json`, `PSA.json`, `ISA.json`, `JER.json`, `LAM.json`, `JON.json`, `DAN.json`, `EST.json`, `EZR.json`, `NEH.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py MAT` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
-| `episodes/ep01.json` ... `ep49.json` | Episodes 1-49 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `2CH.json`, `1KI.json`, `2KI.json`, `JOB.json`, `PSA.json`, `ISA.json`, `JER.json`, `LAM.json`, `JON.json`, `DAN.json`, `EST.json`, `EZR.json`, `NEH.json`, `MAT.json`, `MRK.json`, `LUK.json`, `JHN.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py ACT` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
+| `episodes/ep01.json` ... `ep57.json` | Episodes 1-57 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md`, `kings-prophets-script.md`, `exile-return-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md`, `kings-prophets-period-guide.md`, `exile-return-period-guide.md` | Period-accuracy guides, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md`, `kings-prophets-build-list.md`, `exile-return-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md`, `kings-prophets-script.md`, `exile-return-script.md`, `gospels-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md`, `kings-prophets-period-guide.md`, `exile-return-period-guide.md`, `gospels-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md`, `kings-prophets-build-list.md`, `exile-return-build-list.md`, `gospels-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -91,6 +91,16 @@ episode files until J reviews them.
 33. Players (all added): ep46 a captive student who watches Dura from the wall (he neither bows nor refuses, since the text records only the three); ep47 a palace scribe; ep48 one of Esther's chamberlains; ep49 a returning child, then a builder of the same family ninety years on.
 34. The fourth figure in the furnace (Dan 3:25) is a shape of light, never named. The dream image's kingdoms (Dan 2) are not identified. Daniel 7-12 is not staged, because its meaning is disputed.
 35. Esther: God is never named in the book, so ep48 shows no sign of him; the reflection points this out. Est 2:12-14 and 9:1-19 are left out.
+
+## Gospels episodes 50-57 working defaults (2026-12-21, for J's review)
+36. Jesus is shown as a person and speaks only Gospel words (the design document's recommendation). J has not answered this yet; a decision card is open, and the build keeps Jesus as one swappable model so "from behind only" or "not shown" can be applied later.
+37. Players (all added except ep53): a Bethlehem shepherd boy; a Nazareth boy, later in the Jordan crowd; a hired servant of Zebedee (Mrk 1:20) in one of the "other little ships" (Mrk 4:36); the lad with the loaves (Jhn 6:9), who never speaks; a Bethany neighbour among the comforters (Jhn 11:19); a servant in the house of the upper room; an onlooker at the cross (Luk 23:48); a companion with the women at dawn.
+38. Where the text names who was present (Zacharias, Gabriel, the temptation, the confession, the Transfiguration, the upper room, Emmaus, Jhn 21, the mountain in Galilee), the scene is a story picture, not a place the player walks into.
+39. Parallel accounts are not merged: the cross follows Matthew, Luke and John in turn, and Easter morning is played twice ("As John tells it"). Verses that retell the same moment are listed under "omitted" as parallels, in the journal.
+40. Left out: Mat 2:16-18 (the children of Bethlehem) for all ages; parts of the Sermon on the Mount and Luk 1:39-80 for length only. The scourging and mocking (Mat 27:26-31) are text over a closed gate; the cross is seen from far off with no blood or wounds.
+41. Shown as written with no explanation, because churches differ: the rock and the keys (Mat 16:18-19), the bread and cup (Mat 26:26-28), the baptism, and the opened graves (Mat 27:52-53). The number of wise men and the time of their visit are not given.
+42. Mat 27:25 is shown as the words of the crowd in that courtyard, with no comment, and never applied to a people.
+43. The devil in the temptation is a voice and a shadow, never a figure.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |

@@ -1,0 +1,434 @@
+{
+  "episode": 57,
+  "id": "ep57_he_is_risen",
+  "title": "He is risen",
+  "range": [
+    "MAT 28:1-10",
+    "JHN 20:1-18",
+    "LUK 24:13-35",
+    "JHN 20:24-29",
+    "JHN 21:1-17",
+    "MAT 28:16-20"
+  ],
+  "scriptDoc": "gospels-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "The player is an added young companion who walks with the women to the tomb at dawn and keeps a respectful distance. Matthew and John each tell the morning; the game plays each account in turn, as written, and does not merge them into one timeline (GUESS). Emmaus, the Sea of Tiberias and the mountain in Galilee play as story pictures, because the text names who was there. When the two from Emmaus return, the player is in the room with 'the eleven gathered together, and them that were with them' (LUK 24:33), and is in the house again 'after eight days' when Thomas is there (JHN 20:26).",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. The angel of the Lord at the tomb has a 'countenance... like lightning' and 'raiment white as snow' (MAT 28:3), shown as a tall shape of bright light. The risen Jesus is the same person the player has seen, in ordinary daylight. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). This is a working default from the design document; J's answer on how Jesus is shown may change it (the other choices are seen from behind or far off only, or not shown at all).",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_dawn",
+      "title": "He is not here: for he is risen",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "A garden outside the city walls at first light. The tomb is cut into the rock, with a great stone at the door and Roman guards (MAT 27:66, in the journal)."
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Carry spices and a lamp, and walk with the women through the dark streets to the tomb."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 28:1-4"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The ground shakes. The player sees the stone rolled back and a figure of light sitting on it, and drops the lamp."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 28:5-7",
+          "speaker": "The angel"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 28:8"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "Run with the women from the tomb 'with fear and great joy' (MAT 28:8)."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 28:9",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 28:10",
+          "speaker": "Jesus"
+        }
+      ]
+    },
+    {
+      "id": "s2_john",
+      "title": "Why weepest thou?",
+      "beats": [
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "A title card: 'As John tells it'. The morning is shown again from John's account, without changing either."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:1"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:2",
+          "speaker": "Mary Magdalene"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 20:3-4"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "Run to the tomb behind Peter and the other disciple, and fall behind as they race ahead."
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 20:5-8"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The linen clothes lie in the tomb, and the napkin is 'wrapped together in a place by itself' (JHN 20:7)."
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 20:9-10"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 20:11-12"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:13",
+          "speaker": [
+            "The angels",
+            "Mary Magdalene"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:14"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:15",
+          "speaker": [
+            "Jesus",
+            "Mary Magdalene"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:16",
+          "speaker": [
+            "Jesus",
+            "Mary Magdalene"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:17",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:18"
+        }
+      ]
+    },
+    {
+      "id": "s3_emmaus",
+      "title": "Did not our heart burn within us",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "The road to Emmaus, about threescore furlongs from Jerusalem (LUK 24:13), through hills in the late afternoon. A village house with a table and bread."
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: two travellers walk west, and a third joins them on the road."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 24:13-16"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:17",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:18",
+          "speaker": "Cleopas"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:19",
+          "speaker": [
+            "Jesus",
+            "Cleopas and his companion"
+          ]
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 24:20-24",
+          "speaker": "Cleopas and his companion"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 24:25-26",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:27"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:28"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:29",
+          "speaker": "Cleopas and his companion"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 24:30-31"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:32",
+          "speaker": "Cleopas and his companion"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:33"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:34",
+          "speaker": "The eleven"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The player is in the Jerusalem room when the two burst in out of the night."
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 24:35"
+        }
+      ]
+    },
+    {
+      "id": "s4_thomas",
+      "title": "My Lord and my God",
+      "beats": [
+        {
+          "type": "scripture",
+          "ref": "JHN 20:24"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:25",
+          "speaker": [
+            "The other disciples",
+            "Thomas"
+          ]
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Eight days later: bar the door and help set the lamps in the house."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:26",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:27",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Jesus holds out his hands to Thomas. The game shows his hands only from a distance, with no wounds drawn in detail."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:28",
+          "speaker": "Thomas"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 20:29",
+          "speaker": "Jesus"
+        }
+      ]
+    },
+    {
+      "id": "s5_shore",
+      "title": "Lovest thou me?",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "The Sea of Tiberias (Galilee) at dawn: a boat close to shore, a charcoal fire on the beach with fish and bread."
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: the seven disciples named in JHN 21:2 fish all night."
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 21:1-2"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:3",
+          "speaker": [
+            "Simon Peter",
+            "The disciples"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:4"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:5",
+          "speaker": [
+            "Jesus",
+            "The disciples"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:6",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:7",
+          "speaker": "That disciple whom Jesus loved"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 21:8-9"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:10",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:11"
+        },
+        {
+          "type": "puzzle",
+          "label": "Gameplay addition",
+          "text": "Count the catch: the player can count the great fishes as they are drawn ashore, to an hundred and fifty and three (JHN 21:11). The net does not break."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:12",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 21:13-14"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:15",
+          "speaker": [
+            "Jesus",
+            "Simon Peter"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:16",
+          "speaker": [
+            "Jesus",
+            "Simon Peter"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 21:17",
+          "speaker": [
+            "Jesus",
+            "Simon Peter"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "s6_mountain",
+      "title": "Go ye therefore",
+      "beats": [
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: a mountain in Galilee, the eleven standing on it."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 28:16-17"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 28:18-20",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The last words stay on screen over a wide view of the land, the roads and the sea, leading into the next part of the story."
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": [
+      "MAT 28:6",
+      "JHN 20:29",
+      "MAT 28:20"
+    ],
+    "text": "At dawn the angel said, 'He is not here: for he is risen, as he said' (Matthew 28:6). Jesus told Thomas, 'blessed are they that have not seen, and yet have believed' (John 20:29), and his last words in Matthew are a promise: 'lo, I am with you alway, even unto the end of the world' (Matthew 28:20). Think about it: what changed for the disciples when they knew he was alive?"
+  },
+  "addedDetail": [
+    "The young companion, carrying spices, dropping the lamp, running with the women and behind the disciples, barring the door, counting the fish: Creative reconstruction and Gameplay addition.",
+    "A garden tomb with a rolling stone, burial spices and linen, the Emmaus road and a village house, a Galilee fishing boat and a charcoal fire on the shore: Historical context (period guide, the Gospels)."
+  ]
+}

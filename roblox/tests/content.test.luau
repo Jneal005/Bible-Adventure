@@ -51,14 +51,26 @@ local episodes = {
 	require("../src/shared/Episodes/Ep47"),
 	require("../src/shared/Episodes/Ep48"),
 	require("../src/shared/Episodes/Ep49"),
+	require("../src/shared/Episodes/Ep50"),
+	require("../src/shared/Episodes/Ep51"),
+	require("../src/shared/Episodes/Ep52"),
+	require("../src/shared/Episodes/Ep53"),
+	require("../src/shared/Episodes/Ep54"),
+	require("../src/shared/Episodes/Ep55"),
+	require("../src/shared/Episodes/Ep56"),
+	require("../src/shared/Episodes/Ep57"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 3795, "expected the 3795 verses episodes 1-49 use, got " .. count)
+assert(count == 4334, "expected the 4334 verses episodes 1-57 use, got " .. count)
 assert(KJV["NEH 8:10"] and string.find(KJV["NEH 8:10"], "the joy of the LORD is your strength", 1, true), "NEH 8:10 text")
+assert(KJV["LUK 2:11"] and string.find(KJV["LUK 2:11"], "a Saviour, which is Christ the Lord", 1, true), "LUK 2:11 text")
+assert(KJV["JHN 11:35"] == "Jesus wept.", "JHN 11:35 text")
+assert(KJV["JHN 3:16"] and string.find(KJV["JHN 3:16"], "God so loved the world", 1, true), "JHN 3:16 text")
+assert(KJV["MAT 28:6"] and string.find(KJV["MAT 28:6"], "for he is risen", 1, true), "MAT 28:6 text")
 assert(KJV["1KI 18:39"] and string.find(KJV["1KI 18:39"], "The LORD, he is the God", 1, true), "1KI 18:39 text")
 assert(KJV["LAM 3:23"] == "They are new every morning: great is thy faithfulness.", "LAM 3:23 text")
 assert(KJV["1SA 3:10"] and string.find(KJV["1SA 3:10"], "Speak; for thy servant heareth", 1, true), "1SA 3:10 text")

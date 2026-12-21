@@ -1,0 +1,345 @@
+{
+  "episode": 54,
+  "id": "ep54_who_do_you_say",
+  "title": "Who say ye that I am?",
+  "range": [
+    "MAT 16:13-20",
+    "MAT 17:1-9",
+    "JHN 11:1-44"
+  ],
+  "scriptDoc": "gospels-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "Scenes 1-2 (Peter's confession and the Transfiguration) play as story pictures, because the text puts only the disciples, and then only Peter, James and John, there. From scene 3 the player is an added young neighbour in Bethany, one of 'many of the Jews' who 'came to Martha and Mary, to comfort them' (JHN 11:19), and one of those who 'took away the stone' (JHN 11:41).",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. At the Transfiguration Jesus' face shines 'as the sun' and his clothes are 'white as the light' (MAT 17:2), shown in the comic style's glow; Moses and Elias are two men in light. The 'bright cloud' overshadows them, and the voice out of the cloud is KJV text (MAT 17:5). Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). This is a working default from the design document; J's answer on how Jesus is shown may change it (the other choices are seen from behind or far off only, or not shown at all).",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_confession",
+      "title": "Thou art the Christ",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "Caesarea Philippi in the far north: a cliff and spring at the foot of Mount Hermon, a Roman town with a temple cut into the rock."
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: the disciples walk with Jesus on a road among the springs and rocks."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 16:13",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 16:14",
+          "speaker": "The disciples"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 16:15",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 16:16",
+          "speaker": "Simon Peter"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 16:17-19",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 16:20"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The words about the rock and the keys (MAT 16:18-19) are shown as written, with no explanation, because Christians understand them in different ways."
+        }
+      ]
+    },
+    {
+      "id": "s2_mountain",
+      "title": "This is my beloved Son; hear ye him",
+      "beats": [
+        {
+          "type": "scripture",
+          "refs": "MAT 17:1-3"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: a high mountain, unnamed in the text. The light grows until the scene is almost white."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 17:4",
+          "speaker": "Peter"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 17:5",
+          "speaker": "A voice out of the cloud"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 17:6"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 17:7",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 17:8"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 17:9",
+          "speaker": "Jesus"
+        }
+      ]
+    },
+    {
+      "id": "s3_bethany",
+      "title": "He whom thou lovest is sick",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "Bethany: a village on the far side of the Mount of Olives, about fifteen furlongs from Jerusalem (JHN 11:18). Stone houses, olive and fig trees, and rock-cut tombs in the hillside closed with a stone."
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "The player's family live near Martha, Mary and their brother Lazarus. Fetch water and help in their courtyard while Lazarus is sick."
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:1-2"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:3",
+          "speaker": "Martha and Mary"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "A messenger runs off towards the Jordan. The next scenes beyond the Jordan are a story picture."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:4",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:5-6"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:7",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:8",
+          "speaker": "The disciples"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:9-11",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:12",
+          "speaker": "The disciples"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:13"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:14-15",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:16",
+          "speaker": "Thomas"
+        }
+      ]
+    },
+    {
+      "id": "s4_mourning",
+      "title": "If thou hadst been here",
+      "beats": [
+        {
+          "type": "scripture",
+          "refs": "JHN 11:17-19"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The burial has already happened when the scene opens (JHN 11:17); only the closed tomb is seen. The house is full of people comforting the sisters."
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Help the mourners: bring bread to the house, sit with the family, and keep the lamps lit."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:20"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:21-22",
+          "speaker": "Martha"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:23",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:24",
+          "speaker": "Martha"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:25-26",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:27",
+          "speaker": "Martha"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:28",
+          "speaker": "Martha"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:29-31"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "The player follows Mary out of the house with the others, thinking she is going to the grave to weep (JHN 11:31)."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:32",
+          "speaker": "Mary"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:33"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:34",
+          "speaker": [
+            "Jesus",
+            "The people"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:35"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:36",
+          "speaker": "The Jews"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:37",
+          "speaker": "Some of them"
+        }
+      ]
+    },
+    {
+      "id": "s5_tomb",
+      "title": "Lazarus, come forth",
+      "beats": [
+        {
+          "type": "scripture",
+          "ref": "JHN 11:38"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:39",
+          "speaker": [
+            "Jesus",
+            "Martha"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:40",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "puzzle",
+          "label": "Gameplay addition",
+          "text": "Take away the stone (JHN 11:41): work with the other men to lever and shift the heavy stone that lies upon the cave (JHN 11:38)."
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 11:41-42",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:43",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 11:44",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "Help loose the grave clothes from Lazarus's hands and feet (JHN 11:44). He stands in the sunlight, alive. Nothing about death is shown on screen."
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": [
+      "MAT 16:16",
+      "JHN 11:25",
+      "JHN 11:26"
+    ],
+    "text": "Jesus asked his disciples, 'whom say ye that I am?' and Peter answered, 'Thou art the Christ, the Son of the living God' (Matthew 16:15-16). At Bethany he told Martha, 'I am the resurrection, and the life: he that believeth in me, though he were dead, yet shall he live' (John 11:25), and then asked her, 'Believest thou this?' (John 11:26). Think about it: how would you answer his question, 'whom say ye that I am?'"
+  },
+  "addedDetail": [
+    "The Bethany neighbour and their family, helping in the courtyard and the house of mourning, levering the stone, loosing the grave clothes: Creative reconstruction and Gameplay addition.",
+    "Caesarea Philippi's spring and rock shrine, Bethany's houses and rock-cut tombs with rolling or blocking stones, mourning customs: Historical context (period guide, the Gospels)."
+  ]
+}
