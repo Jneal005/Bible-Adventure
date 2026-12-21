@@ -29,13 +29,18 @@ local episodes = {
 	require("../src/shared/Episodes/Ep25"),
 	require("../src/shared/Episodes/Ep26"),
 	require("../src/shared/Episodes/Ep27"),
+	require("../src/shared/Episodes/Ep28"),
+	require("../src/shared/Episodes/Ep29"),
+	require("../src/shared/Episodes/Ep30"),
+	require("../src/shared/Episodes/Ep31"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 2116, "expected the 2116 verses episodes 1-27 use, got " .. count)
+assert(count == 2413, "expected the 2413 verses episodes 1-31 use, got " .. count)
+assert(KJV["RUT 4:22"] == "And Obed begat Jesse, and Jesse begat David.", "RUT 4:22 text")
 assert(KJV["DEU 6:4"] == "Hear, O Israel: The LORD our God is one LORD:", "DEU 6:4 text")
 assert(KJV["JOB 19:25"] and string.find(KJV["JOB 19:25"], "my redeemer liveth", 1, true), "JOB 19:25 text")
 assert(KJV["JOS 19:2"] == nil, "unresolved JOS 19:2 is never shipped")

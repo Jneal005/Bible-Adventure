@@ -1,0 +1,113 @@
+{
+  "episode": 30,
+  "id": "ep30_the_strong_man",
+  "title": "The strong man",
+  "range": ["JDG 13:1-25", "JDG 14:1-20", "JDG 15:1-20", "JDG 16:4-31"],
+  "scriptDoc": "judges-ruth-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "JDG 8:29-12:15", "reason": "Abimelech, Tola, Jair, Jephthah (including his vow and his daughter, 11:30-40) and the minor judges. Not suitable to play for all ages or beyond the outline; listed in the journal." },
+    { "refs": "JDG 16:1-3", "reason": "Samson at Gaza with a harlot. Not suitable for an all-ages episode. The gates of Gaza (16:3) are mentioned in the journal by reference only." }
+  ],
+  "playerRole": {
+    "text": "The player is an added young Danite from Zorah, a cousin in Manoah's clan, who grows up alongside Samson and sees parts of his life from the edge. The player is never at the temple of Dagon. At the end the player is among 'his brethren and all the house of his father' who bring Samson home (JDG 16:31), which fits a cousin.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. The angel of the LORD who visits Manoah's wife is 'a man of God' with a 'very terrible' face (JDG 13:6) that the game keeps in shadow; he goes up in the flame of the altar (JDG 13:20). The game does not say who he is, though Manoah says 'we have seen God' (JDG 13:22). 'The Spirit of the LORD came upon him' (JDG 14:6, 14:19, 15:14) is shown only by a gust of wind and Samson's sudden strength, never as a power the player has.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_birth",
+      "title": "A Nazarite unto God",
+      "beats": [
+        { "type": "scripture", "ref": "JDG 13:1" },
+        { "type": "setting", "label": "Historical context", "text": "Zorah: a hill village above the valley of Sorek on the edge of the low country, looking west to Philistine towns. Terraced fields, threshing floors, vines." },
+        { "type": "scripture", "refs": "JDG 13:2-5" },
+        { "type": "scripture", "refs": "JDG 13:6-7", "speaker": "Manoah's wife" },
+        { "type": "scripture", "refs": "JDG 13:8-14" },
+        { "type": "note", "label": "Gameplay addition", "text": "JDG 13:3-23 is seen as a cutaway from the edge of Manoah's field, where the young cousin is herding goats." },
+        { "type": "scripture", "refs": "JDG 13:15-18" },
+        { "type": "scripture", "refs": "JDG 13:19-21" },
+        { "type": "scripture", "ref": "JDG 13:22", "speaker": "Manoah" },
+        { "type": "scripture", "ref": "JDG 13:23", "speaker": "Manoah's wife" },
+        { "type": "scripture", "refs": "JDG 13:24-25" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Time skip: the cousins grow up. Mini-game: race young Samson up the terraces (he always wins). His hair is never cut; the player's family notes that no razor touches it (JDG 13:5)." }
+      ]
+    },
+    {
+      "id": "s2_riddle",
+      "title": "Out of the strong came forth sweetness",
+      "beats": [
+        { "type": "scripture", "refs": "JDG 14:1-4" },
+        { "type": "scripture", "refs": "JDG 14:5-6" },
+        { "type": "note", "label": "Gameplay addition", "text": "JDG 14:5-6 is heard, not seen: a roar from the vineyards, a struggle hidden by vines, and Samson walking out alone. The lion is not shown torn. The text says he told no one (JDG 14:6), so the player does not see it either." },
+        { "type": "scripture", "refs": "JDG 14:7-9" },
+        { "type": "scripture", "refs": "JDG 14:10-14" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "At the wedding feast the player hears the riddle and can try answering it in the journal. The answer is revealed only when the men of the city give it (JDG 14:18)." },
+        { "type": "scripture", "refs": "JDG 14:15-18" },
+        { "type": "scripture", "refs": "JDG 14:19-20" },
+        { "type": "note", "label": "Gameplay addition", "text": "The killing at Ashkelon (JDG 14:19) is KJV text only." }
+      ]
+    },
+    {
+      "id": "s3_lehi",
+      "title": "The jawbone of an ass",
+      "beats": [
+        { "type": "scripture", "refs": "JDG 15:1-3" },
+        { "type": "scripture", "refs": "JDG 15:4-5" },
+        { "type": "note", "label": "Gameplay addition", "text": "The burning of the fields (JDG 15:5) is shown as fire lines racing across Philistine grain at night, seen from the hills; no animals are shown hurt." },
+        { "type": "scripture", "refs": "JDG 15:6-8" },
+        { "type": "note", "label": "Gameplay addition", "text": "The deaths in JDG 15:6 and the slaughter in JDG 15:8 are KJV text only." },
+        { "type": "scripture", "refs": "JDG 15:9-13" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Chase sequence: Philistine soldiers spread through Lehi (JDG 15:9). The player, carrying news to Zorah, must get through the valley unseen." },
+        { "type": "scripture", "ref": "JDG 15:14" },
+        { "type": "scripture", "refs": "JDG 15:15-16" },
+        { "type": "action", "label": "Gameplay addition", "text": "From a ridge the player sees the cords fall from Samson's arms 'as flax that was burnt with fire' (JDG 15:14) and the Philistines scatter in a cloud of dust. The deaths in JDG 15:15 are KJV text only; no one is shown struck." },
+        { "type": "scripture", "refs": "JDG 15:17-20" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Bring a water skin down to Samson and find the spring at Lehi (JDG 15:19) already flowing." }
+      ]
+    },
+    {
+      "id": "s4_delilah",
+      "title": "Wherein thy great strength lieth",
+      "beats": [
+        { "type": "scripture", "refs": "JDG 16:4-5" },
+        { "type": "note", "label": "Gameplay addition", "text": "JDG 16:4-20 is a set of cutaways at Delilah's house in the valley of Sorek. The player is not there; between them, the player sees Philistine lords and silver going up the valley road." },
+        { "type": "scripture", "refs": "JDG 16:6-9", "speaker": ["Delilah", "Samson"] },
+        { "type": "scripture", "refs": "JDG 16:10-12", "speaker": ["Delilah", "Samson"] },
+        { "type": "scripture", "refs": "JDG 16:13-14", "speaker": ["Delilah", "Samson"] },
+        { "type": "scripture", "refs": "JDG 16:15-17", "speaker": ["Delilah", "Samson"] },
+        { "type": "scripture", "refs": "JDG 16:18-20" },
+        { "type": "scripture", "ref": "JDG 16:21" },
+        { "type": "note", "label": "Gameplay addition", "text": "JDG 16:21 is text only. Afterwards Samson is shown at the mill in Gaza with a cloth over his eyes; his injury is never drawn." },
+        { "type": "scripture", "ref": "JDG 16:22" }
+      ]
+    },
+    {
+      "id": "s5_dagon",
+      "title": "Remember me, I pray thee",
+      "beats": [
+        { "type": "scripture", "refs": "JDG 16:23-25" },
+        { "type": "scripture", "refs": "JDG 16:26-27" },
+        { "type": "scripture", "ref": "JDG 16:28", "speaker": "Samson" },
+        { "type": "scripture", "refs": "JDG 16:29-30" },
+        { "type": "note", "label": "Gameplay addition", "text": "The house of Dagon is seen only from outside, far off, with the crowd on the roof (JDG 16:27). JDG 16:30 is a wide shot of the roof falling in a cloud of dust, then KJV text. No bodies are shown." },
+        { "type": "scripture", "ref": "JDG 16:31" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Walk home to Zorah with Samson's brethren. The burial between Zorah and Eshtaol (JDG 16:31) is text only, over a view of the hills at evening." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["JDG 13:5", "JDG 16:20", "JDG 16:28"],
+    "text": "Samson was set apart to God from birth (Judges 13:5), and his strength was a gift, not his own. When he gave away his secret, 'he wist not that the LORD was departed from him' (Judges 16:20). Yet even blind and in chains he prayed, 'O Lord GOD, remember me, I pray thee' (Judges 16:28), and God heard him. Think about it: is anyone too far gone to call on God?"
+  },
+  "addedDetail": [
+    "The young Danite cousin, herding by Manoah's field, the terrace race, the riddle in the journal, the hidden lion fight, the Lehi chase, the water skin, the Philistine silver on the road, the cloth over Samson's eyes, the walk home: Creative reconstruction and Gameplay addition.",
+    "Zorah and Eshtaol above the Sorek valley, Timnath, Lehi, Gaza, a Philistine temple with a flat roof on pillars: Historical context (period guide, Judges and Ruth)."
+  ]
+}

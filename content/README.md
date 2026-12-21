@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JOB.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py JDG`. A verse the three copies can't agree on (only `JOS 19:2` so far) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
-| `episodes/ep01.json` ... `ep27.json` | Episodes 1-27 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `JOB.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py 1SA` (add the code to BOOKS first). A verse the three copies can't agree on (only `JOS 19:2` so far) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
+| `episodes/ep01.json` ... `ep31.json` | Episodes 1-31 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md` | Period-accuracy guides, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -68,6 +68,12 @@ episode files until J reviews them.
 18. Job 39:9-10 "unicorn" is drawn as a wild ox (a marked guess).
 19. Third combat: Gibeon and Beth-horon (Josh 10), shield and staff, with a water-carrier option. The sun standing still (Josh 10:12-13) is shown plainly with no explanation of how.
 20. Never shown: the angel of the LORD (ep24, only the ass sees him) or the face of the captain of the LORD's host (Josh 5:13-15); Moses' death or burial; the killing and burning at Jericho (Josh 6:21, 6:24), which are text only.
+
+## Judges and Ruth episodes 28-31 working defaults (2026-12-21, for J's review)
+21. Players (all added, unnamed): ep28 Deborah's runner; ep29 a young man of Abi-ezer, one of Gideon's ten servants and then one of the 300; ep30 a young Danite cousin of Samson; ep31 a young gleaner in Boaz's field.
+22. Left out for all ages: Judg 1-3 (incl. Ehud and Eglon), 7:24-8:27, 8:29-12:15 (incl. Jephthah's vow), 16:1-3 (Gaza), 17-21. Listed in the episode files and summarised in the journal.
+23. No player combat in episodes 28-31. Gideon's 300 only stand and blow trumpets (Judg 7:21). Jael's act, Samson's killings and his blinding are text only.
+24. Ruth 3 (the threshing floor) is a quiet cutaway from a distance; the game adds no explanation of the custom.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |
