@@ -47,13 +47,18 @@ local episodes = {
 	require("../src/shared/Episodes/Ep43"),
 	require("../src/shared/Episodes/Ep44"),
 	require("../src/shared/Episodes/Ep45"),
+	require("../src/shared/Episodes/Ep46"),
+	require("../src/shared/Episodes/Ep47"),
+	require("../src/shared/Episodes/Ep48"),
+	require("../src/shared/Episodes/Ep49"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 3440, "expected the 3440 verses episodes 1-45 use, got " .. count)
+assert(count == 3795, "expected the 3795 verses episodes 1-49 use, got " .. count)
+assert(KJV["NEH 8:10"] and string.find(KJV["NEH 8:10"], "the joy of the LORD is your strength", 1, true), "NEH 8:10 text")
 assert(KJV["1KI 18:39"] and string.find(KJV["1KI 18:39"], "The LORD, he is the God", 1, true), "1KI 18:39 text")
 assert(KJV["LAM 3:23"] == "They are new every morning: great is thy faithfulness.", "LAM 3:23 text")
 assert(KJV["1SA 3:10"] and string.find(KJV["1SA 3:10"], "Speak; for thy servant heareth", 1, true), "1SA 3:10 text")
