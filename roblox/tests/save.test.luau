@@ -1,5 +1,6 @@
 -- Plain Luau tests for saving (no Roblox needed).
 -- Run from the repo root: luau roblox/tests/save.test.luau
+local Voice = require("../src/shared/Voice")
 local Rules = require("../src/shared/SaveRules")
 local Goals = require("../src/shared/Goals")
 local Items = require("../src/shared/Items")
@@ -20,7 +21,7 @@ local function test(name: string, fn: () -> ())
 	end
 end
 
-local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find }
+local KNOWN = { goals = Goals, items = Items, used = { well = true, olive = true }, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, voice = Voice.clean }
 
 local function progress()
 	return { goals = { talk = true, water = true }, used = { well = 3 }, items = { water = 1, staff = 1 }, equipped = { hand = "staff" }, checkpoint = "platform", verses = {}, notes = {}, names = {}, finished = {} }
@@ -133,6 +134,17 @@ test("a chosen look is kept, and an older save without one still loads", functio
 	assert(back.look.figure == "woman" and back.look.skin == "tone7" and back.look.mantle == "yellow")
 	assert(Rules.decode({ version = 1 }, KNOWN).look == nil)
 	assert(Rules.decode({ version = 1, look = "x" }, KNOWN).look == nil)
+end)
+
+test("the reading-aloud choice is kept, and an older save without one still loads", function()
+	local store, data = fakeStore(), progress()
+	data.voice = { on = true, id = "3" }
+	Rules.save(store, "p", data)
+	local back = Rules.load(store, "p", KNOWN)
+	assert(back.voice.on == true and back.voice.id == "3")
+	assert(Rules.decode({ version = 1 }, KNOWN).voice == nil)
+	local odd = Rules.decode({ version = 1, voice = { on = true, id = "999" } }, KNOWN).voice
+	assert(odd.on == false, "a voice that does not exist is off")
 end)
 
 test("verses in the journal are kept, and made-up ones are not", function()

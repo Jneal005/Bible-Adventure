@@ -51,6 +51,9 @@ local function use(player: Player, spot: Rules.Spot)
 		showMessage:FireClient(player, spot.object, (spot.early :: any).text)
 	elseif what ~= "closed" then
 		remote:FireClient(player, { kind = what, id = spot.id, carry = work.state.carry, left = if spot.tires then work.effort.left else nil })
+		if what == "took" then
+			Session.record(player, "do:" .. spot.id) -- a goal may ask for the taking itself
+		end
 		if what == "done" then
 			if spot.says then
 				showMessage:FireClient(player, spot.object, spot.says.text)

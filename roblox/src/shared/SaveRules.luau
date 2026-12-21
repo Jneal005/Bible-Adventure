@@ -16,6 +16,7 @@ export type Known = {
 	used: { [string]: boolean }, -- ids of things that can be used
 	checkpoints: { any },
 	look: ((any) -> any)?, -- checks a saved look, or gives nil
+	voice: ((any) -> any)?, -- checks the saved reading-aloud choice
 	verse: ((any) -> any)?, -- gives something when this reference is real
 	animals: { [string]: boolean }?, -- kinds that can be named
 	scene: ((any, any) -> any)?, -- gives something when this episode has this scene
@@ -23,7 +24,7 @@ export type Known = {
 }
 
 function Rules.fresh(): any
-	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {} }
+	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {}, voice = nil }
 end
 
 function Rules.encode(data: any): any
@@ -40,6 +41,7 @@ function Rules.encode(data: any): any
 		names = table.clone(data.names),
 		story = if data.story then table.clone(data.story) else nil,
 		finished = table.clone(data.finished),
+		voice = if data.voice then table.clone(data.voice) else nil,
 	}
 end
 
@@ -115,6 +117,9 @@ function Rules.decode(raw: any, known: Known): (any, string?)
 	end
 	if known.look then
 		data.look = known.look(raw.look)
+	end
+	if known.voice and raw.voice ~= nil then
+		data.voice = known.voice(raw.voice)
 	end
 	return data, nil
 end

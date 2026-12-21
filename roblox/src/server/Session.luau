@@ -15,6 +15,7 @@ local Interactions = require(Shared:WaitForChild("Interactions"))
 local Layout = require(Shared:WaitForChild("TestAreaLayout"))
 local Looks = require(Shared:WaitForChild("Looks"))
 local SaveRules = require(Shared:WaitForChild("SaveRules"))
+local Voice = require(Shared:WaitForChild("Voice"))
 local Verses = require(Shared:WaitForChild("Verses"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local StoryRules = require(Shared:WaitForChild("StoryRules"))
@@ -36,6 +37,7 @@ export type Data = {
 	names: { [string]: string }, -- what they called each kind of animal
 	story: { episode: string, scene: string }?, -- the scene they have reached
 	finished: { [string]: boolean }, -- episodes played to the end
+	voice: any?, -- reading aloud: { on, id } (shared/Voice); nil until they choose
 }
 
 local Session = {}
@@ -44,7 +46,7 @@ local canSave: { [Player]: boolean } = {}
 local loading: { [Player]: boolean } = {}
 local saving = 0 -- saves on their way
 
-local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode }
+local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode, voice = Voice.clean }
 for _, creature in Naming.CREATURES do
 	known.animals[creature.kind] = true
 end

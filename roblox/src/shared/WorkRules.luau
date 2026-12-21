@@ -90,6 +90,13 @@ function Rules.use(state: State, spot: Spot): string
 		if state.carry == spot.gives then
 			return "full"
 		end
+		if spot.strokes then -- gathering takes a few strokes before there is anything to carry
+			state.strokes[spot.id] = (state.strokes[spot.id] or 0) + 1
+			if state.strokes[spot.id] < spot.strokes then
+				return "stroke"
+			end
+			state.strokes[spot.id] = 0
+		end
 		state.carry = spot.gives -- what was held is set down where it came from
 		return "took"
 	elseif not Rules.ready(state, spot) then

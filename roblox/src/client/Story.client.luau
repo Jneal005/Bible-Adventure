@@ -20,6 +20,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
 local Act = require(script.Parent:WaitForChild("Act"))
 local Cast = require(script.Parent:WaitForChild("Cast"))
 local Mood = require(script.Parent:WaitForChild("Mood"))
+local Narrate = require(script.Parent:WaitForChild("Narrate"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Device = require(script.Parent:WaitForChild("Device"))
 local hear = require(script.Parent:WaitForChild("Hear"))
@@ -137,6 +138,7 @@ local function shut()
 	ProximityPromptService.Enabled = true
 	Ui.fade(window, false)
 	Device.focus(nil)
+	Narrate.stop()
 end
 
 -- Someone reading their journal or a scroll, choosing how they look or talking to
@@ -152,6 +154,7 @@ local function reading(): boolean
 	return false
 end
 
+local PLAIN = { ["Go on"] = true, ["Finish"] = true, ["Begin"] = true, ["Continue"] = true, ["OK"] = true }
 local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
 	turn += 1
 	local mine = turn
@@ -185,6 +188,10 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 	words.TextTransparency = 1
 	Ui.fade(window, true, 0.45)
 	Device.focus(made[1])
+	-- Read aloud, for those who asked: the words, the player's own words on a
+	-- single button, and the place in the Bible.
+	local own = if #buttons == 1 and not PLAIN[buttons[1]] then buttons[1] else nil
+	Narrate.say(if own then (if text == "" then own else text .. " " .. own) else text, citation)
 end
 
 local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }

@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
 
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Device = require(script.Parent:WaitForChild("Device"))
+local Narrate = require(script.Parent:WaitForChild("Narrate"))
 local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
 local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Dialogue") :: RemoteEvent
 
@@ -44,6 +45,7 @@ remote.OnClientEvent:Connect(function(view: any)
 	if not view then
 		Ui.fade(panel, false)
 		Device.focus(nil)
+		Narrate.stop()
 		return
 	end
 	for _, button in buttons do
@@ -75,6 +77,7 @@ remote.OnClientEvent:Connect(function(view: any)
 	words.TextTransparency = 1 -- each new line of speech fades in
 	Ui.fade(panel, true)
 	Device.focus(buttons[1])
+	Narrate.say(words.Text, view.citation)
 end)
 
 -- B goes back: the last answer is always the one that takes leave.

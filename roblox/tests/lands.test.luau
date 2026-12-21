@@ -489,6 +489,16 @@ test("what is never shown in Numbers is not there, and only looking heals", func
 	assert(bitten == 4 and raised == bitten, "everyone who lies down gets up again")
 end)
 
+test("gathering that gives something takes its strokes, and then counts as done", function()
+	local spot = { id = "ears", group = "g", at = { 0, 0 }, object = "Barley", action = "Gather", gives = "sheaf", strokes = 3 } :: any
+	local state = { groups = { g = true }, strokes = {}, done = {}, carry = nil } :: any
+	assert(Work.use(state, spot) == "stroke" and Work.use(state, spot) == "stroke")
+	assert(Work.use(state, spot) == "took" and state.carry == "sheaf")
+	assert(Work.use(state, spot) == "full")
+	local jar = { id = "jar", group = "g", at = { 0, 0 }, object = "Jar", action = "Take", gives = "water" } :: any
+	assert(Work.use(state, jar) == "took" and state.carry == "water", "one stroke when none are given")
+end)
+
 print(string.format("%d passed, %d failed", passed, failed))
 if failed > 0 then
 	error("tests failed")

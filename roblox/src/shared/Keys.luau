@@ -13,6 +13,7 @@ Keys.ACTIONS = {
 	look = { keys = { "C" }, pad = "DPadLeft", name = "C", padName = "D-pad left" },
 	help = { keys = { "H" }, pad = "DPadUp", name = "H", padName = "D-pad up" },
 	hold = { keys = { "R" }, pad = "DPadRight", name = "R", padName = "D-pad right" },
+	voice = { keys = { "N" }, pad = "ButtonL3", name = "N", padName = "Left stick press" }, -- reading aloud: off, each voice, off
 } :: { [string]: Key }
 -- Only in GEN 1, where nothing can be used or picked up.
 Keys.WITNESS = {
@@ -49,6 +50,7 @@ Keys.HELP = {
 	{ "Hold / put away", "R", "D-pad right", "Hold button" },
 	{ "Change your look", "C", "D-pad left", "Tap it" },
 	{ "Journal", "J", "Y", "Tap it" },
+	{ "Reading aloud", "N", "Press left stick", "Voice button" },
 	{ "Hide help", "H", "D-pad up", "Tap here" },
 }
 local COLUMN = { keys = 2, pad = 3, touch = 4 }

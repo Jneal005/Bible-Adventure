@@ -23,7 +23,12 @@ local SHADOW = 0.45 -- metres
 local cast = Instance.new("Folder")
 cast.Name = "Cast"
 
+local made = 0
 local function make(name: string, draw: (any) -> (), where: Instance?): Model
+	made += 1
+	if made % 12 == 0 then
+		task.wait() -- a breath now and then, or a busy server stops the script halfway
+	end
 	local kit = Shapes()
 	draw(kit)
 	local built, model = Instance.new("Model"), Instance.new("Model")
