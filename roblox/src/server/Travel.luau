@@ -75,8 +75,7 @@ local going: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 
 function Travel.go(player: Player, name: string)
 	local place = Travel.PLACES[name]
-	local character = player.Character
-	if going[player] or not place or not character then
+	if going[player] or not place or not player.Character then
 		return
 	end
 	going[player] = true
@@ -86,19 +85,42 @@ function Travel.go(player: Player, name: string)
 		player:RequestStreamAroundAsync(at, 6)
 	end)
 	task.wait(0.4) -- let the cover finish fading in
-	local humanoid = character:FindFirstChildOfClass("Humanoid")
-	local root = character:FindFirstChild("HumanoidRootPart")
-	if player.Character == character and humanoid and humanoid.Health > 0 and root and root:IsA("BasePart") then
-		root.Anchored = true
-		landed[player] = nil
-		character:PivotTo(CFrame.lookAt(at, Vector3.new(place.facing.X, at.Y, place.facing.Z)))
-		Travel.view(player, place.ownEyes)
-		covered:FireClient(player, true, at, place.facing)
-		local began = os.clock()
-		while not landed[player] and player.Parent and os.clock() - began < PATIENCE do
-			task.wait(0.1)
+	-- A player who dies or resets on the way comes back to life here too, not in the village.
+	for _ = 1, 3 do
+		local character = player.Character
+		if not character then
+			local began = os.clock()
+			repeat
+				task.wait(0.2)
+			until player.Character or not player.Parent or os.clock() - began > 10
+			character = player.Character
 		end
-		root.Anchored = false
+		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
+		local root = character and character:FindFirstChild("HumanoidRootPart")
+		if not (character and humanoid and root and root:IsA("BasePart")) then
+			break
+		end
+		if humanoid.Health > 0 then
+			root.Anchored = true
+			landed[player] = nil
+			character:PivotTo(CFrame.lookAt(at, Vector3.new(place.facing.X, at.Y, place.facing.Z)))
+			Travel.view(player, place.ownEyes)
+			covered:FireClient(player, true, at, place.facing)
+			local began = os.clock()
+			while not landed[player] and player.Parent and player.Character == character and os.clock() - began < PATIENCE do
+				task.wait(0.1)
+			end
+			root.Anchored = false
+			if player.Character == character then
+				break
+			end
+		else
+			local began = os.clock()
+			repeat
+				task.wait(0.2)
+			until player.Character ~= character or not player.Parent or os.clock() - began > 10
+		end
+		covered:FireClient(player, true)
 	end
 	covered:FireClient(player, false)
 	going[player] = nil

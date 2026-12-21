@@ -7,6 +7,8 @@
 - So it is not a fault in the game; nothing changed. The one white frame in the full run was the travel cover (the cream sheet) for under a second, as it should be.
 - Two "StoryMood" colour effects were seen while testing. That comes from my test tool loading the scripts a second time, not from the game: the place has one copy.
 - All 20 test groups were run on the current code (with episodes 23 to 27 and 15 in). 19 passed. The land test found three lands whose ground went outside what is drawn: the city hill at Gibeon (about 21 m) and the ridge at Shechem (about 20 m) were taller than their 13 m allowance, so their tops would have been cut flat; and the sea in the Wilds (Job) went 8 m deep where only about 4.5 m is drawn. I raised the allowance for Gibeon and Shechem to 20 blocks and the Wilds to 26, and made the Wilds sea floor stop at 3.8 m. The land test then passed: 20 of 20 groups pass.
+- Episodes 24 and 25 played start to finish by script: both reached the end (ep 24: 96 verses, 9 goals, 257 of 257 steps, about 8 minutes; ep 25: 55 verses, 6 goals, 222 of 222 steps, about 6.5 minutes). No script errors, no blank screens; the angel in the road is not shown. Frame rate 29-39 on this laptop.
+- Dying during a move (live game fix): I started a move to Gibeon and killed the player 0.2 s in. Before the fix they came back in the village; now they came back at Gibeon, free to move, with the cover lifted. Put into J's open Studio; the place matches the live tree (146 scripts).
 
 ## 2026-12-21, bug hunt in the live game (Genesis 1-3 and the village)
 

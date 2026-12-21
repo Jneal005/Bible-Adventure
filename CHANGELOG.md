@@ -5,6 +5,7 @@
 - Fixed: the field message said "Hold E" on every device; it now names the right button (X on a controller), and says strength comes back after a moment, as it does.
 - Fixed: the river goals said "stand" and "follow", but the stone has to be read; they now say so.
 - Fixed: in the garden, if someone else watered the beds first, your goal could not be finished; now everyone at that goal gets it.
+- Fixed: dying or resetting while the story moved you to a new place left you back in the village while the story went on. The move now waits for you to come back to life and brings you to the new place too.
 - Fixed: after the "Begin" window, X could stop answering the next verse window in a rare case.
 - Fixed: after the last jar nothing led on, and players were stuck. Now a window offers to begin "Let there be light" (also when coming back), the corner names the next step, and a sign stands over the story stone. After each part a window offers what is next.
 - Changed (J's request): the second day's goal is now "Rise up through the clouds" and is done once you are above them. The three cloud openings, which were too hard to hit, are no longer a goal. After 20 s a hint names the button to rise.
