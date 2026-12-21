@@ -120,7 +120,16 @@ local function act(player: Player, id: string)
 		task.wait(1.2)
 		local done = Puzzle.solved(state)
 		local words = if done then Puzzle.LINES.solved else Puzzle.LINES.grown
-		for _, helper in nearby() do
+		local helpers = nearby()
+		if done then -- also anyone whose story is at the garden goal, wherever they stand
+			for _, player in Players:GetPlayers() do
+				local story = Session.get(player) and Session.get(player).story
+				if story and story.scene == "s5_keep" and not table.find(helpers, player) then
+					table.insert(helpers, player)
+				end
+			end
+		end
+		for _, helper in helpers do
 			showMessage:FireClient(helper, "The garden", words.text)
 			if done then
 				Session.met(helper, { "GEN 2:15" })

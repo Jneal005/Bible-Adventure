@@ -88,7 +88,7 @@ index 9f4a834..4d1a947 100644
  	local newly = false
  	for i, step in view.goals.steps do
 diff --git a/a/release/client/Story.client.luau b/b/release/client/Story.client.luau
-index a7ee9a2..5ae3013 100644
+index a7ee9a2..9ab5514 100644
 --- a/a/release/client/Story.client.luau
 +++ b/b/release/client/Story.client.luau
 @@ -99,6 +99,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
@@ -138,23 +138,24 @@ index a7ee9a2..5ae3013 100644
  		n = 1
  	end
  	if n and window:FindFirstChild("Choice" .. n) then
-@@ -471,6 +479,15 @@ function show.unnamed(view)
+@@ -471,6 +479,16 @@ function show.unnamed(view)
  	askName(view.animal, true)
  end
  
 +-- Outside the story: what can be done next.
 +function show.offer(view)
-+	open(view.title, view.text, nil, view.options, function(n)
++	local function chosen(n: number)
 +		shut()
 +		remote:FireServer("offer", n)
-+	end)
-+	offering = true
++	end
++	open(view.title, view.text, nil, view.options, chosen)
++	offering = answer == chosen -- not when another window came first
 +end
 +
  function show.over()
  	scenes += 1
  	if waiting then
-@@ -490,3 +507,6 @@ end
+@@ -490,3 +508,6 @@ end
  remote.OnClientEvent:Connect(function(view: any)
  	show[view.kind](view)
  end)
@@ -162,7 +163,7 @@ index a7ee9a2..5ae3013 100644
 +	remote:FireServer("ready")
 +end)
 diff --git a/a/release/client/World.luau b/b/release/client/World.luau
-index bcb589a..bea6537 100644
+index bcb589a..384281d 100644
 --- a/a/release/client/World.luau
 +++ b/b/release/client/World.luau
 @@ -16,6 +16,8 @@ local hear = require(script.Parent:WaitForChild("Hear"))
@@ -199,18 +200,53 @@ index bcb589a..bea6537 100644
  
  local function found(event: string)
  	if not sent[event] then
-@@ -92,19 +112,38 @@ local function bounds(): (number, number)
+@@ -92,19 +112,73 @@ local function bounds(): (number, number)
  end
  
  -- The things the goals ask for, noticed by where the witness is or looks.
++-- After a while, the name of the nearest thing still to find, over it, or at the
++-- edge of the screen on the side to turn to.
++local NAMES = { ["see:grass"] = "Grass", ["see:herb"] = "Herb yielding seed", ["see:tree"] = "Fruit tree", ["see:seed"] = "Fallen fruit", ["see:hill"] = "The high hill", ["see:cattle"] = "Cattle", ["see:creeping"] = "Creeping things", ["see:beasts"] = "Beasts of the earth" }
++local shownSince: { [number]: number } = {}
 +local function rising(at: Vector3)
 +	local day2 = made == NewLand.order("firmament") and not sent["see:above"]
 +	secondDay = if day2 then secondDay or os.clock() else nil
-+	pointer.Enabled = day2 and os.clock() - (secondDay :: number) > HINT_AFTER
-+	if pointer.Enabled then
-+		local kind = Device.kind()
-+		local button = if kind == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif kind == "touch" then "Rise" else Keys.WITNESS.rise.name
-+		pointing.Text = "Hold " .. button .. " to rise up through the clouds"
++	if day2 then
++		pointer.Enabled = os.clock() - (secondDay :: number) > HINT_AFTER
++		if pointer.Enabled then
++			local kind = Device.kind()
++			local button = if kind == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif kind == "touch" then "Rise" else Keys.WITNESS.rise.name
++			pointing.Text = "Hold " .. button .. " to rise up through the clouds"
++			pointing.Position = UDim2.fromScale(0.5, 0.3)
++		end
++		return
++	end
++	local best: Vector3?, name, far = nil, "", math.huge
++	for _, sight in NewLand.SIGHTS do
++		if not sent[sight.event] and NAMES[sight.event] and made == NewLand.order(sight.after) then
++			local spot = Vector3.new(sight.at[1], NewLand.height(sight.at[1], sight.at[2]) + sight.high, sight.at[2])
++			local apart = (spot - at).Magnitude
++			if apart < far then
++				best, name, far = spot, NAMES[sight.event], apart
++			end
++		end
++	end
++	shownSince[made] = shownSince[made] or os.clock()
++	pointer.Enabled = best ~= nil and os.clock() - shownSince[made] > HINT_AFTER
++	if not pointer.Enabled then
++		return
++	end
++	local camera = workspace.CurrentCamera
++	local place = (CENTRE + (best :: Vector3) + Vector3.new(0, 1.5, 0)) * S
++	local screen = camera:WorldToViewportPoint(place)
++	local wide, high = pointer.AbsoluteSize.X, pointer.AbsoluteSize.Y
++	if screen.Z > 0 and screen.X > 120 and screen.X < wide - 120 and screen.Y > 60 and screen.Y < high - 60 then
++		pointing.Text = name
++		pointing.Position = UDim2.fromOffset(screen.X, screen.Y)
++	else
++		local right = camera.CFrame:PointToObjectSpace(place).X > 0
++		pointing.Text = if right then name .. "  >" else "<  " .. name
++		pointing.Position = UDim2.fromOffset(if right then wide - 160 else 160, high * 0.4)
 +	end
 +end
 +
@@ -224,11 +260,12 @@ index bcb589a..bea6537 100644
  		if not sent[sight.event] and made >= NewLand.order(sight.after) then
  			local foot = if sight.high > 20 then 0 else NewLand.height(sight.at[1], sight.at[2])
 -			if (Vector3.new(sight.at[1], foot + sight.high, sight.at[2]) - at).Magnitude < sight.r then
+-				found(sight.event)
 +			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
 +			if sight.high > 20 then -- the cloud openings are no longer a goal
 +				continue
-+			elseif (spot - at).Magnitude < sight.r then
- 				found(sight.event)
++			elseif Vector3.new(spot.X - at.X, 0, spot.Z - at.Z).Magnitude < sight.r * 1.5 and math.abs(spot.Y - at.Y) < sight.r + 4 then
++				found(sight.event) -- near enough from above or beside it
  			end
  		end
  	end
@@ -239,12 +276,13 @@ index bcb589a..bea6537 100644
  	if lights then
  		local eye = Witness.look()
  		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()
-@@ -415,6 +454,8 @@ end
+@@ -415,6 +489,9 @@ end
  
  function World.stop()
  	if folder then
 +		pointer.Enabled = false
 +		secondDay = nil
++		table.clear(shownSince);
  		(drawing :: RBXScriptConnection):Disconnect()
  		Witness.stop()
  		player:SetAttribute("World", nil)
@@ -366,6 +404,28 @@ index cdeb59b..9ed8b74 100644
  	if not live then
  		return
  	elseif kind == "next" and a == live.run.at then
+diff --git a/a/release/server/WaterPuzzle.server.luau b/b/release/server/WaterPuzzle.server.luau
+index 8cf3fe4..fbb7637 100644
+--- a/a/release/server/WaterPuzzle.server.luau
++++ b/b/release/server/WaterPuzzle.server.luau
+@@ -120,7 +120,16 @@ local function act(player: Player, id: string)
+ 		task.wait(1.2)
+ 		local done = Puzzle.solved(state)
+ 		local words = if done then Puzzle.LINES.solved else Puzzle.LINES.grown
+-		for _, helper in nearby() do
++		local helpers = nearby()
++		if done then -- also anyone whose story is at the garden goal, wherever they stand
++			for _, player in Players:GetPlayers() do
++				local story = Session.get(player) and Session.get(player).story
++				if story and story.scene == "s5_keep" and not table.find(helpers, player) then
++					table.insert(helpers, player)
++				end
++			end
++		end
++		for _, helper in helpers do
+ 			showMessage:FireClient(helper, "The garden", words.text)
+ 			if done then
+ 				Session.met(helper, { "GEN 2:15" })
 diff --git a/a/release/shared/Episodes/Ep01.luau b/b/release/shared/Episodes/Ep01.luau
 index f5477aa..3def805 100644
 --- a/a/release/shared/Episodes/Ep01.luau
@@ -388,6 +448,18 @@ index f5477aa..3def805 100644
  		"Sound of deep water before light: Gameplay addition, suggested by 'the face of the deep' and 'the face of the waters' (GEN 1:2).",
  	},
  }
+diff --git a/a/release/shared/Keys.luau b/b/release/shared/Keys.luau
+index 81fc35c..35e1154 100644
+--- a/a/release/shared/Keys.luau
++++ b/b/release/shared/Keys.luau
+@@ -72,6 +72,7 @@ Keys.WORDS = {
+ 	sink = { keys = "Q", pad = "B", touch = "Sink" },
+ 	move = { keys = "W, A, S and D", pad = "the left stick", touch = "your left thumb" },
+ 	run = { keys = "Shift", pad = "LT", touch = "Run" },
++	work = { keys = "Hold E", pad = "Hold X", touch = "Hold the sign" },
+ } :: { [string]: { [string]: string } }
+ function Keys.words(text: string, kind: Kind): string
+ 	return (string.gsub(text, "{(%a+)}", function(name)
 diff --git a/a/release/shared/NewLand.luau b/b/release/shared/NewLand.luau
 index 903ea5c..258acfe 100644
 --- a/a/release/shared/NewLand.luau
@@ -440,7 +512,7 @@ index 5947e57..431e394 100644
  function Rules.farewell(finished: { [string]: boolean }): string
  	for _, episode in Rules.playable() do
 diff --git a/a/release/shared/StoryStage.luau b/b/release/shared/StoryStage.luau
-index 2c60317..8d6df14 100644
+index 2c60317..3e36ad2 100644
 --- a/a/release/shared/StoryStage.luau
 +++ b/b/release/shared/StoryStage.luau
 @@ -123,7 +123,7 @@ Stage.SCENES = {
@@ -452,3 +524,23 @@ index 2c60317..8d6df14 100644
  					},
  					{ kind = "cue", cue = "day", seconds = 10 },
  				},
+@@ -277,8 +277,8 @@ Stage.SCENES = {
+ 						title = "The river",
+ 						label = ADDED,
+ 						parts = {
+-							{ text = "Follow the river down to where it parts", label = ADDED, events = { "use:edenParting" } },
+-							{ text = "Stand over each of the four heads", label = ADDED, need = 4, events = { "use:edenPison", "use:edenGihon", "use:edenHiddekel", "use:edenEuphrates" } },
++							{ text = "Follow the river down to where it parts, and read the stone there", label = ADDED, events = { "use:edenParting" } },
++							{ text = "Read the stone over each of the four heads", label = ADDED, need = 4, events = { "use:edenPison", "use:edenGihon", "use:edenHiddekel", "use:edenEuphrates" } },
+ 						},
+ 					},
+ 				},
+@@ -477,7 +477,7 @@ Stage.SCENES = {
+ 					{ kind = "cue", cue = "look", at = { Field.GATE[1], -7 }, high = 2.6, land = "field", seconds = 7 },
+ 				},
+ 				[5] = {
+-					{ kind = "message", title = "Your strength", text = "Hold E to work. Each stroke is tiring. When your strength is spent, stand and rest.", label = ADDED },
++					{ kind = "message", title = "Your strength", text = "{work} to work. Each stroke is tiring. When your strength is spent, stop a moment and it comes back.", label = ADDED },
+ 					{
+ 						kind = "goal",
+ 						title = "Till the ground",

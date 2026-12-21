@@ -112,14 +112,49 @@ local function bounds(): (number, number)
 end
 
 -- The things the goals ask for, noticed by where the witness is or looks.
+-- After a while, the name of the nearest thing still to find, over it, or at the
+-- edge of the screen on the side to turn to.
+local NAMES = { ["see:grass"] = "Grass", ["see:herb"] = "Herb yielding seed", ["see:tree"] = "Fruit tree", ["see:seed"] = "Fallen fruit", ["see:hill"] = "The high hill", ["see:cattle"] = "Cattle", ["see:creeping"] = "Creeping things", ["see:beasts"] = "Beasts of the earth" }
+local shownSince: { [number]: number } = {}
 local function rising(at: Vector3)
 	local day2 = made == NewLand.order("firmament") and not sent["see:above"]
 	secondDay = if day2 then secondDay or os.clock() else nil
-	pointer.Enabled = day2 and os.clock() - (secondDay :: number) > HINT_AFTER
-	if pointer.Enabled then
-		local kind = Device.kind()
-		local button = if kind == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif kind == "touch" then "Rise" else Keys.WITNESS.rise.name
-		pointing.Text = "Hold " .. button .. " to rise up through the clouds"
+	if day2 then
+		pointer.Enabled = os.clock() - (secondDay :: number) > HINT_AFTER
+		if pointer.Enabled then
+			local kind = Device.kind()
+			local button = if kind == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif kind == "touch" then "Rise" else Keys.WITNESS.rise.name
+			pointing.Text = "Hold " .. button .. " to rise up through the clouds"
+			pointing.Position = UDim2.fromScale(0.5, 0.3)
+		end
+		return
+	end
+	local best: Vector3?, name, far = nil, "", math.huge
+	for _, sight in NewLand.SIGHTS do
+		if not sent[sight.event] and NAMES[sight.event] and made == NewLand.order(sight.after) then
+			local spot = Vector3.new(sight.at[1], NewLand.height(sight.at[1], sight.at[2]) + sight.high, sight.at[2])
+			local apart = (spot - at).Magnitude
+			if apart < far then
+				best, name, far = spot, NAMES[sight.event], apart
+			end
+		end
+	end
+	shownSince[made] = shownSince[made] or os.clock()
+	pointer.Enabled = best ~= nil and os.clock() - shownSince[made] > HINT_AFTER
+	if not pointer.Enabled then
+		return
+	end
+	local camera = workspace.CurrentCamera
+	local place = (CENTRE + (best :: Vector3) + Vector3.new(0, 1.5, 0)) * S
+	local screen = camera:WorldToViewportPoint(place)
+	local wide, high = pointer.AbsoluteSize.X, pointer.AbsoluteSize.Y
+	if screen.Z > 0 and screen.X > 120 and screen.X < wide - 120 and screen.Y > 60 and screen.Y < high - 60 then
+		pointing.Text = name
+		pointing.Position = UDim2.fromOffset(screen.X, screen.Y)
+	else
+		local right = camera.CFrame:PointToObjectSpace(place).X > 0
+		pointing.Text = if right then name .. "  >" else "<  " .. name
+		pointing.Position = UDim2.fromOffset(if right then wide - 160 else 160, high * 0.4)
 	end
 end
 
@@ -135,8 +170,8 @@ local function notice(dt: number, t: number)
 			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
 			if sight.high > 20 then -- the cloud openings are no longer a goal
 				continue
-			elseif (spot - at).Magnitude < sight.r then
-				found(sight.event)
+			elseif Vector3.new(spot.X - at.X, 0, spot.Z - at.Z).Magnitude < sight.r * 1.5 and math.abs(spot.Y - at.Y) < sight.r + 4 then
+				found(sight.event) -- near enough from above or beside it
 			end
 		end
 	end
@@ -456,6 +491,7 @@ function World.stop()
 	if folder then
 		pointer.Enabled = false
 		secondDay = nil
+		table.clear(shownSince);
 		(drawing :: RBXScriptConnection):Disconnect()
 		Witness.stop()
 		player:SetAttribute("World", nil)

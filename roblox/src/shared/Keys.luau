@@ -82,6 +82,7 @@ Keys.WORDS = {
 	sink = { keys = "Q", pad = "B", touch = "Sink" },
 	move = { keys = "W, A, S and D", pad = "the left stick", touch = "your left thumb" },
 	run = { keys = "Shift", pad = "LT", touch = "Run" },
+	work = { keys = "Hold E", pad = "Hold X", touch = "Hold the sign" },
 } :: { [string]: { [string]: string } }
 function Keys.words(text: string, kind: Kind): string
 	return (string.gsub(text, "{(%a+)}", function(name)

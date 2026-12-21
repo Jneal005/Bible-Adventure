@@ -594,11 +594,12 @@ end
 
 -- Outside the story: what can be done next.
 function show.offer(view)
-	open(view.title, view.text, nil, view.options, function(n)
+	local function chosen(n: number)
 		shut()
 		remote:FireServer("offer", n)
-	end)
-	offering = true
+	end
+	open(view.title, view.text, nil, view.options, chosen)
+	offering = answer == chosen -- not when another window came first
 end
 
 function show.over()

@@ -285,8 +285,8 @@ Stage.SCENES = {
 						title = "The river",
 						label = ADDED,
 						parts = {
-							{ text = "Follow the river down to where it parts", label = ADDED, events = { "use:edenParting" } },
-							{ text = "Stand over each of the four heads", label = ADDED, need = 4, events = { "use:edenPison", "use:edenGihon", "use:edenHiddekel", "use:edenEuphrates" } },
+							{ text = "Follow the river down to where it parts, and read the stone there", label = ADDED, events = { "use:edenParting" } },
+							{ text = "Read the stone over each of the four heads", label = ADDED, need = 4, events = { "use:edenPison", "use:edenGihon", "use:edenHiddekel", "use:edenEuphrates" } },
 						},
 					},
 				},
@@ -485,7 +485,7 @@ Stage.SCENES = {
 					{ kind = "cue", cue = "look", at = { Field.GATE[1], -7 }, high = 2.6, land = "field", seconds = 7 },
 				},
 				[5] = {
-					{ kind = "message", title = "Your strength", text = "Hold E to work. Each stroke is tiring. When your strength is spent, stand and rest.", label = ADDED },
+					{ kind = "message", title = "Your strength", text = "{work} to work. Each stroke is tiring. When your strength is spent, stop a moment and it comes back.", label = ADDED },
 					{
 						kind = "goal",
 						title = "Till the ground",
