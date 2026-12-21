@@ -29,7 +29,7 @@ LABELS = {"Scripture", "Historical context", "Creative reconstruction", "Gamepla
 BEAT_TYPES = {"scripture", "setting", "action", "objective", "puzzle", "note"}
 REF_RE = re.compile(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)$")
 RANGE_RE = re.compile(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)-(\d+):(\d+)$")
-BOOK_NAMES = {"GEN": "Genesis", "EXO": "Exodus", "LEV": "Leviticus", "NUM": "Numbers", "DEU": "Deuteronomy", "JOS": "Joshua", "JDG": "Judges", "RUT": "Ruth", "JOB": "Job"}
+BOOK_NAMES = {"GEN": "Genesis", "EXO": "Exodus", "LEV": "Leviticus", "NUM": "Numbers", "DEU": "Deuteronomy", "JOS": "Joshua", "JDG": "Judges", "RUT": "Ruth", "1SA": "1 Samuel", "2SA": "2 Samuel", "1KI": "1 Kings", "2KI": "2 Kings", "1CH": "1 Chronicles", "PSA": "Psalms", "JOB": "Job"}
 
 
 def book_names(text):

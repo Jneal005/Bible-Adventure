@@ -25,6 +25,12 @@ BOOKS = {  # code: (index in the 66-book order, file name used by aruljohn/Bible
     "JOS": (5, "Joshua", "Joshua"),
     "JDG": (6, "Judges", "Judges"),
     "RUT": (7, "Ruth", "Ruth"),
+    "1SA": (8, "1Samuel", "1 Samuel"),
+    "2SA": (9, "2Samuel", "2 Samuel"),
+    "1KI": (10, "1Kings", "1 Kings"),
+    "2KI": (11, "2Kings", "2 Kings"),
+    "1CH": (12, "1Chronicles", "1 Chronicles"),
+    "PSA": (18, "Psalms", "Psalms"),
     "JOB": (17, "Job", "Job"),
 }
 URL_B = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"
@@ -33,7 +39,10 @@ URL_A = "https://raw.githubusercontent.com/aruljohn/Bible-kjv/master/{}.json"
 CACHE = Path("/tmp/kjv-sources")
 # Verses where no two copies agree and no episode needs them yet: keep the primary text, but mark it unresolved.
 # build.py refuses any episode that uses an unresolved verse, so a person must settle it first.
-UNRESOLVED_OK = {"JOS 19:2"}
+# PSA: one copy glues the psalm title onto verse 1 and another prints it in capitals, so these ten
+# verse-1 texts get no two-of-three agreement. Held back until checked against a printed KJV.
+UNRESOLVED_OK = {"JOS 19:2", "PSA 3:1", "PSA 8:1", "PSA 15:1", "PSA 70:1", "PSA 79:1", "PSA 85:1", "PSA 92:1",
+                 "PSA 131:1", "PSA 132:1", "PSA 141:1"}
 
 
 def fetch(url, name):
@@ -57,7 +66,8 @@ def main():
     idx, a_name, english = BOOKS[code]
     b = fetch(URL_B, "b.json")[idx]["chapters"]
     c = fetch(URL_C, "c.json")["books"][idx]
-    assert c["name"] == english, c["name"]
+    roman = re.sub(r"^(I{1,3}) ", lambda m: f"{len(m.group(1))} ", c["name"])  # "I Samuel" -> "1 Samuel"
+    assert roman == english, c["name"]
     a = fetch(URL_A.format(a_name), f"a-{a_name}.json")
 
     B = {f"{code} {ci + 1}:{vi + 1}": clean(t) for ci, ch in enumerate(b) for vi, t in enumerate(ch)}
