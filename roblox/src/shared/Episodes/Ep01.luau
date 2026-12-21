@@ -93,7 +93,7 @@ local Episode = {
 				{
 					type = "objective",
 					label = "Gameplay addition",
-					text = "Rise up between the waters below and the clouds above. Find three openings in the cloud layer to see the open sky.",
+					text = "Rise up between the waters below and the clouds above, and go up through the clouds until you are above them.",
 				},
 				{
 					type = "note",
@@ -293,7 +293,7 @@ local Episode = {
 		text = "Everything you watched came about because God spoke. You did not make any of it; you only saw it. Again and again God saw that it was good (Genesis 1:10, 12, 18, 21, 25), and at the end it was very good (Genesis 1:31). People were made in God's own image (Genesis 1:27). Then God rested and blessed the seventh day (Genesis 2:3). Think about it: what did you see today that was good?",
 	},
 	addedDetail = {
-		"Witness view, journal, day/night cycle, cloud openings, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.",
+		"Witness view, journal, day/night cycle, rising through the clouds, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.",
 		"Sound of deep water before light: Gameplay addition, suggested by 'the face of the deep' and 'the face of the waters' (GEN 1:2).",
 	},
 }

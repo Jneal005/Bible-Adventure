@@ -60,23 +60,22 @@ local animals: { Animal } = {}
 local sent: { [string]: boolean } = {}
 local sang = 0 -- when a whale was last heard
 local near = 0 -- seconds spent close to the flock
--- The three openings of the second day: a soft light through each, and after a
--- while a word at the edge of the screen pointing to the nearest one not found.
-local shafts: { BasePart } = {}
+-- The second day: after a while, a word telling how to rise, until the
+-- witness is above the clouds.
 local secondDay: number? = nil -- when the second day began
-local lastAt: Vector3? = nil -- where the witness was in the last frame
-local POINT_AFTER = 25 -- seconds
+local HINT_AFTER = 20 -- seconds
 local pointer = Instance.new("ScreenGui")
-pointer.Name = "OpeningPointer"
+pointer.Name = "RiseHint"
 pointer.ResetOnSpawn = false
 pointer.Enabled = false
 local pointing = Instance.new("TextLabel")
 pointing.Font = Enum.Font.GothamBold
-pointing.TextSize = 18
+pointing.TextSize = 20
 pointing.TextColor3 = Ui.color("red")
 pointing.AutomaticSize = Enum.AutomaticSize.XY
 pointing.AnchorPoint = Vector2.new(0.5, 0.5)
-Ui.style(pointing, 8)
+pointing.Position = UDim2.fromScale(0.5, 0.3)
+Ui.style(pointing, 10)
 pointing.Parent = pointer
 pointer.Parent = player:WaitForChild("PlayerGui")
 
@@ -113,46 +112,20 @@ local function bounds(): (number, number)
 end
 
 -- The things the goals ask for, noticed by where the witness is or looks.
-local function openings(at: Vector3)
-	local day2 = made == NewLand.order("firmament")
+local function rising(at: Vector3)
+	local day2 = made == NewLand.order("firmament") and not sent["see:above"]
 	secondDay = if day2 then secondDay or os.clock() else nil
-	local nearest: Vector3?, far = nil, math.huge
-	for i, opening in NewLand.OPENINGS do
-		local unfound = not sent["see:opening" .. i]
-		if shafts[i] then
-			shafts[i].Transparency = if day2 and unfound then 0.72 + 0.06 * math.sin(os.clock() * 1.6 + i) else 1
-		end
-		local spot = Vector3.new(opening[1], NewLand.CLOUDS, opening[2])
-		local apart = (spot - at).Magnitude
-		if day2 and unfound and apart < far then
-			nearest, far = spot, apart
-		end
-	end
-	pointer.Enabled = nearest ~= nil and os.clock() - (secondDay or os.clock()) > POINT_AFTER
-	if not pointer.Enabled then
-		return
-	end
-	local camera = workspace.CurrentCamera
-	local place = (CENTRE + (nearest :: Vector3)) * S
-	local screen = camera:WorldToViewportPoint(place)
-	local wide, high = pointer.AbsoluteSize.X, pointer.AbsoluteSize.Y
-	local below = at.Y < NewLand.CLOUDS - 6
-	local words = if below then "Open sky (hold " .. (if Device.kind() == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif Device.kind() == "touch" then "Rise" else Keys.WITNESS.rise.name) .. " to rise)" else "Open sky"
-	if screen.Z > 0 and screen.X > 120 and screen.X < wide - 120 and screen.Y > 60 and screen.Y < high - 60 then
-		pointing.Text = words
-		pointing.Position = UDim2.fromOffset(screen.X, screen.Y)
-	else
-		local side = camera.CFrame:PointToObjectSpace(place)
-		local right = side.X > 0
-		pointing.Text = if right then words .. "  >" else "<  " .. words
-		pointing.Position = UDim2.fromOffset(if right then wide - 160 else 160, high * 0.4)
+	pointer.Enabled = day2 and os.clock() - (secondDay :: number) > HINT_AFTER
+	if pointer.Enabled then
+		local kind = Device.kind()
+		local button = if kind == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif kind == "touch" then "Rise" else Keys.WITNESS.rise.name
+		pointing.Text = "Hold " .. button .. " to rise up through the clouds"
 	end
 end
 
 local function notice(dt: number, t: number)
 	if not Witness.free then
 		pointer.Enabled = false
-		lastAt = nil
 		return
 	end
 	local at = Witness.at
@@ -160,22 +133,17 @@ local function notice(dt: number, t: number)
 		if not sent[sight.event] and made >= NewLand.order(sight.after) then
 			local foot = if sight.high > 20 then 0 else NewLand.height(sight.at[1], sight.at[2])
 			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
-			if sight.high > 20 then -- an opening in the clouds: under it and near the clouds is enough
-				-- the whole way flown since the last frame counts, so passing through fast is enough
-				local from = lastAt or at
-				local way = Vector3.new(at.X - from.X, 0, at.Z - from.Z)
-				local t = if way.Magnitude > 0.01 then math.clamp(Vector3.new(spot.X - from.X, 0, spot.Z - from.Z):Dot(way) / way:Dot(way), 0, 1) else 0
-				local closest = from + (at - from) * t
-				if Vector3.new(spot.X - closest.X, 0, spot.Z - closest.Z).Magnitude < sight.r + 3 and math.max(at.Y, from.Y) > spot.Y - 8 then
-					found(sight.event)
-				end
+			if sight.high > 20 then -- the cloud openings are no longer a goal
+				continue
 			elseif (spot - at).Magnitude < sight.r then
 				found(sight.event)
 			end
 		end
 	end
-	openings(at)
-	lastAt = at
+	if made >= NewLand.order("firmament") and at.Y > NewLand.ABOVE then
+		found("see:above")
+	end
+	rising(at)
 	if lights then
 		local eye = Witness.look()
 		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()
@@ -442,15 +410,6 @@ local function begin()
 		local part = plain(Enum.PartType.Ball, Vector3.new(cloud.size[1], cloud.size[2], cloud.size[3]), "white")
 		part.Transparency = 1
 		clouds[n] = { part = part, place = Vector3.new(cloud.at[1], cloud.high, cloud.at[2]), n = n }
-	end
-	table.clear(shafts)
-	for i, opening in NewLand.OPENINGS do -- a soft light through each opening, from the sea to the sky
-		local shaft = plain(Enum.PartType.Cylinder, Vector3.new(70, 7, 7), "white")
-		shaft.Shape = Enum.PartType.Cylinder
-		shaft.Material = Enum.Material.Neon
-		shaft.Transparency = 1
-		shaft.CFrame = CFrame.new((CENTRE + Vector3.new(opening[1], NewLand.CLOUDS, opening[2])) * S) * CFrame.Angles(0, 0, math.pi / 2)
-		shafts[i] = shaft
 	end
 	tint = Instance.new("ColorCorrectionEffect")
 	tint.Parent = Lighting

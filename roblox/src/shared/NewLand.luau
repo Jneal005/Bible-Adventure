@@ -77,6 +77,8 @@ Land.EVENTS = {} :: { [string]: boolean }
 for _, sight in Land.SIGHTS do
 	Land.EVENTS[sight.event] = true
 end
+Land.ABOVE = Land.CLOUDS + 4 -- higher than this is above the clouds (the second day's goal)
+Land.EVENTS["see:above"] = true
 for _, event in Land.MOVING do
 	Land.EVENTS[event] = true
 end

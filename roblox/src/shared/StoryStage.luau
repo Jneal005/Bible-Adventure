@@ -131,7 +131,7 @@ Stage.SCENES = {
 						kind = "goal",
 						title = "The second day",
 						label = ADDED,
-						parts = { { text = "Rise to the clouds and find three openings to the sky", label = ADDED, need = 3, events = { "see:opening1", "see:opening2", "see:opening3" } } },
+						parts = { { text = "Rise up through the clouds", label = ADDED, need = 1, events = { "see:above" } } },
 					},
 					{ kind = "cue", cue = "day", seconds = 10 },
 				},

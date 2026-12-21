@@ -52,7 +52,7 @@ Covers Genesis 1:1-2:3. Status: DRAFT, needs J's approval (biblical content).
 > And God called the firmament Heaven. And the evening and the morning were the second day.
 > — *Genesis 1:8*
 
-- **Objective** (*Gameplay addition*): Rise up between the waters below and the clouds above. Find three openings in the cloud layer to see the open sky.
+- **Objective** (*Gameplay addition*): Rise up between the waters below and the clouds above, and go up through the clouds until you are above them.
 
 - **Note** (*Gameplay addition*): Christians read 'firmament' in different ways. Show an ordinary open sky between sea and clouds, with no solid dome and no science diagram.
 
@@ -166,7 +166,7 @@ Verses it rests on: Genesis 1:1, Genesis 1:27, Genesis 1:31, Genesis 2:3.
 
 ### Added detail in this episode
 
-- Witness view, journal, day/night cycle, cloud openings, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.
+- Witness view, journal, day/night cycle, rising through the clouds, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.
 - Sound of deep water before light: Gameplay addition, suggested by 'the face of the deep' and 'the face of the waters' (GEN 1:2).
 
 ## Episode 2: The garden
