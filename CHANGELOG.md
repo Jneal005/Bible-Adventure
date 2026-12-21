@@ -1,5 +1,10 @@
 # Changelog
 
+## Fix for the live game (2026-12-21, put into J's open Studio; J publishes)
+- Fixed: after the last jar nothing led on, and players were stuck. Now a window offers to begin "Let there be light" (also when coming back), the corner names the next step, and a sign stands over the story stone. After each part a window offers what is next.
+- Changed (J's request): the second day's goal is now "Rise up through the clouds" and is done once you are above them. The three cloud openings, which were too hard to hit, are no longer a goal. After 20 s a hint names the button to rise.
+- Fixed: the controller highlight no longer covers the verse reference.
+
 ## Xbox and TV (ready for J to publish, with Genesis 1-3 only)
 - New: the whole game can be played with an Xbox controller: walking, looking, talking, signs, the journal and its notes, the character maker, and naming the animals (a ready name, or one you type).
 - New: on a TV the words and buttons are bigger, stay inside the edges a TV may cut off, and the chat window is hidden.

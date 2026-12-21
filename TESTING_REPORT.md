@@ -1,5 +1,22 @@
 # Testing report
 
+## 2026-12-21, fix for the live game (jars, second day)
+
+Run by Claude in a throwaway play session in J's Studio, on the published version with only the fix added, with the controller layout.
+
+| Test | Result |
+| --- | --- |
+| Open place before the fix equals the published version (146 scripts) | Passed |
+| New player: last jar placed, the "Begin" window opens with Begin chosen | Passed |
+| Begin starts Genesis 1 (scene s0_beginning) | Passed |
+| Coming back with the first tasks done: the window opens again | Passed (2026-12-19) |
+| "Not yet": corner goal and the sign over the stone point to the story; the stone starts it | Passed (2026-12-19) |
+| End of Genesis 3 offers: walk in the garden, hear again, stay | Passed (2026-12-19) |
+| Second day: hint "Hold A to rise up through the clouds" after 20 s | Passed |
+| Holding rise lifts through the clouds; the goal completes and day 3 begins | Passed (rise held through a test-only switch; real A presses cannot be sent in Studio) |
+| Open place after the fix equals the fixed version | Passed |
+| Not tested: real controller buttons (J to try on Xbox after publishing) | Untested |
+
 ## 2026-12-18, Phase 2 on Roblox
 
 Run by Claude in Studio on J's PC with simulated key presses.

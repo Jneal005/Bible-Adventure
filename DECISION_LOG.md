@@ -251,3 +251,5 @@
 | 2026-12-19 | Episode 22: the goat is led out of sight and no more is shown | LEV 16:21-22. Christians differ on the meaning of the scapegoat, so the game does not explain it |
 | 2026-12-19 | Episode 22: the altar and twelve pillars of episode 21 are not drawn in the calf scenes | Simpler; they would stand behind the crowd |
 | 2026-12-19 | Episode 22: added: the family's gift of red skins, the benches, the measuring, the crier's words, helping to raise the boards and the court, making way for the goat | Labelled as added in the game. EXO 35:20-29, 36:6, 39:42-43 |
+| 2026-12-21 | After the first tasks, after each part and on coming back, the game always offers the next step (window, corner goal, sign over the stone) | J was stuck on Xbox after the jar puzzle with nothing to do |
+| 2026-12-21 | Second day goal: rise up through the clouds; complete once above them (labelled Gameplay addition; GEN 1:6-8 unchanged) | J's request, after the three openings did not count when flown through |
