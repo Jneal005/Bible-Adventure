@@ -1,5 +1,17 @@
 # Testing report
 
+## 2026-12-21, bug hunt in the live game (Genesis 1-3 and the village)
+
+| Check | Result |
+| --- | --- |
+| 13 automatic check groups on the live version (story, eden, goals, save, keys, interaction, dialogue, items, carry, scripture, water, layout, motion) | All pass (the story group's "13 parts" count only fits the full build) |
+| Automatic player through Genesis 1, 2 and 3 | All finished, no script errors. It cannot fly, eat fruit or hide, so those goals were checked by reading the code instead |
+| Code read for dead ends (every goal against what sends it) | No goal that can never be done; 7 problems found, 5 fixed (see CHANGELOG), 2 in KNOWN_ISSUES |
+| Day 3: "Grass" shown over the grass after 20 s | Passed |
+| Field message on a controller: "Hold X to work" | Passed |
+| A slip of mine broke the story window in the test copy; the test caught it, fixed, every changed file parsed | Passed |
+| Open place equals the fixed version | Passed |
+
 ## 2026-12-21, fix for the live game (jars, second day)
 
 Run by Claude in a throwaway play session in J's Studio, on the published version with only the fix added, with the controller layout.

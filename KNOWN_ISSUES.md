@@ -2,6 +2,9 @@
 
 | Issue | Impact | Plan |
 | --- | --- | --- |
+| If you die or reset while the story is moving you to a new place, you can come back in the village while the story goes on (found by reading the code, 2026-12-21) | Rare; goals tied to that place cannot be done until you leave the story and start again | Make the respawn finish the move |
+| Pressing A on a story window while flying in Genesis 1 can also lift you a little | Small | Change carefully: the same button rises, and a wrong change could stop rising |
+| Genesis 1 day 5 (birds and sea) ran at 20 fps on average, at times 4, in Studio on J's PC | May stutter on slower devices | Lighten that scene |
 | In the story, animals stop turning to you after GEN 3:7, but do not yet move away as the script says | Small | Add when the animals get more movement |
 | The fig-leaf aprons are sewn with one choice in the story window, not in the journal as the script says | Small | J to say whether it should be a task |
 | Sound levels were measured and evened out, but nobody has listened. Clearing thorns uses the digging sound | Some may be too loud, too quiet or not fit | J to listen; volumes are in Sounds.luau |
