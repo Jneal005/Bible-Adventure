@@ -30,7 +30,12 @@ BOOKS = {  # code: (index in the 66-book order, file name used by aruljohn/Bible
     "1KI": (10, "1Kings", "1 Kings"),
     "2KI": (11, "2Kings", "2 Kings"),
     "1CH": (12, "1Chronicles", "1 Chronicles"),
+    "2CH": (13, "2Chronicles", "2 Chronicles"),
     "PSA": (18, "Psalms", "Psalms"),
+    "ISA": (22, "Isaiah", "Isaiah"),
+    "JER": (23, "Jeremiah", "Jeremiah"),
+    "LAM": (24, "Lamentations", "Lamentations"),
+    "JON": (31, "Jonah", "Jonah"),
     "JOB": (17, "Job", "Job"),
 }
 URL_B = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"

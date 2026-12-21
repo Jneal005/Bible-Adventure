@@ -39,13 +39,23 @@ local episodes = {
 	require("../src/shared/Episodes/Ep35"),
 	require("../src/shared/Episodes/Ep36"),
 	require("../src/shared/Episodes/Ep37"),
+	require("../src/shared/Episodes/Ep38"),
+	require("../src/shared/Episodes/Ep39"),
+	require("../src/shared/Episodes/Ep40"),
+	require("../src/shared/Episodes/Ep41"),
+	require("../src/shared/Episodes/Ep42"),
+	require("../src/shared/Episodes/Ep43"),
+	require("../src/shared/Episodes/Ep44"),
+	require("../src/shared/Episodes/Ep45"),
 }
 
 local count = 0
 for _ in KJV do
 	count += 1
 end
-assert(count == 2897, "expected the 2897 verses episodes 1-37 use, got " .. count)
+assert(count == 3440, "expected the 3440 verses episodes 1-45 use, got " .. count)
+assert(KJV["1KI 18:39"] and string.find(KJV["1KI 18:39"], "The LORD, he is the God", 1, true), "1KI 18:39 text")
+assert(KJV["LAM 3:23"] == "They are new every morning: great is thy faithfulness.", "LAM 3:23 text")
 assert(KJV["1SA 3:10"] and string.find(KJV["1SA 3:10"], "Speak; for thy servant heareth", 1, true), "1SA 3:10 text")
 assert(KJV["PSA 51:10"] == "Create in me a clean heart, O God; and renew a right spirit within me.", "PSA 51:10 text")
 assert(KJV["RUT 4:22"] == "And Obed begat Jesse, and Jesse begat David.", "RUT 4:22 text")

@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `JOB.json`, `PSA.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py 1KI` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
-| `episodes/ep01.json` ... `ep37.json` | Episodes 1-37 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `2CH.json`, `1KI.json`, `2KI.json`, `JOB.json`, `PSA.json`, `ISA.json`, `JER.json`, `LAM.json`, `JON.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py DAN` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
+| `episodes/ep01.json` ... `ep45.json` | Episodes 1-45 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md` | Period-accuracy guides, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md`, `kings-prophets-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md`, `kings-prophets-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md`, `kings-prophets-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -80,6 +80,12 @@ episode files until J reviews them.
 26. David and Bathsheba (2 Sam 11:2-25) is not shown: a one-line journal card states the sin, and Nathan's words in 2 Sam 12:9 name it. 2 Sam 12:11-12 and 12:26-31 are left out. Psalm 51 is placed after the child's death because its KJV title ties it to Nathan's visit (placement marked as added).
 27. The Goliath episode ends at 1 Sam 17:50, before the beheading. The duel's outcome is fixed.
 28. Left out for all ages or scope: 1 Sam 2:22-25, 4-7, 11-12, 13:16-14:52, 15:32-33, 18:17-30, 19, 21-23, 25, 27-2 Sam 4, 2 Sam 5:11-25. All listed in the files.
+
+## Kings and prophets episodes 38-45 working defaults (2026-12-21, for J's review)
+29. Players (all added): ep38 stonecutter; ep39 labourer of Ephraim who goes to Jerusalem with those who 'set their hearts to seek the LORD' (2 Chr 11:16); ep40 Obadiah's servant; ep41 a village girl who becomes Naaman's little maid (the link is a guess), then Naaman's servant; ep42 mariner, then a Ninevite; ep43 watchman; ep44 temple repair worker (Hilkiah finds the book, not the player); ep45 palace servant who tends the hearth when the roll is burned, helps pull Jeremiah out, and is carried to Babylon.
+30. Left out for all ages: 1 Ki 18:28 (the prophets cutting themselves), 2 Ki 21 (child sacrifice), 2 Ki 23:4-20 (the purge), Jer 39:6-7 (Zedekiah's sons and eyes); the rest are scope gaps listed in the files.
+31. Isaiah 6: the Lord on the throne is shown only as light, smoke and shaking doorposts; seraphims as winged light.
+32. Lamentations 3:22-26 closes episode 45 without saying who wrote the book.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |
