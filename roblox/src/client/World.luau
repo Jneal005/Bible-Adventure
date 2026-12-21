@@ -64,6 +64,7 @@ local near = 0 -- seconds spent close to the flock
 -- while a word at the edge of the screen pointing to the nearest one not found.
 local shafts: { BasePart } = {}
 local secondDay: number? = nil -- when the second day began
+local lastAt: Vector3? = nil -- where the witness was in the last frame
 local POINT_AFTER = 25 -- seconds
 local pointer = Instance.new("ScreenGui")
 pointer.Name = "OpeningPointer"
@@ -151,6 +152,7 @@ end
 local function notice(dt: number, t: number)
 	if not Witness.free then
 		pointer.Enabled = false
+		lastAt = nil
 		return
 	end
 	local at = Witness.at
@@ -159,7 +161,12 @@ local function notice(dt: number, t: number)
 			local foot = if sight.high > 20 then 0 else NewLand.height(sight.at[1], sight.at[2])
 			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
 			if sight.high > 20 then -- an opening in the clouds: under it and near the clouds is enough
-				if Vector3.new(spot.X - at.X, 0, spot.Z - at.Z).Magnitude < sight.r + 3 and at.Y > spot.Y - 8 then
+				-- the whole way flown since the last frame counts, so passing through fast is enough
+				local from = lastAt or at
+				local way = Vector3.new(at.X - from.X, 0, at.Z - from.Z)
+				local t = if way.Magnitude > 0.01 then math.clamp(Vector3.new(spot.X - from.X, 0, spot.Z - from.Z):Dot(way) / way:Dot(way), 0, 1) else 0
+				local closest = from + (at - from) * t
+				if Vector3.new(spot.X - closest.X, 0, spot.Z - closest.Z).Magnitude < sight.r + 3 and math.max(at.Y, from.Y) > spot.Y - 8 then
 					found(sight.event)
 				end
 			elseif (spot - at).Magnitude < sight.r then
@@ -168,6 +175,7 @@ local function notice(dt: number, t: number)
 		end
 	end
 	openings(at)
+	lastAt = at
 	if lights then
 		local eye = Witness.look()
 		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()

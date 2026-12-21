@@ -162,7 +162,7 @@ index a7ee9a2..5ae3013 100644
 +	remote:FireServer("ready")
 +end)
 diff --git a/a/release/client/World.luau b/b/release/client/World.luau
-index bcb589a..d75db33 100644
+index bcb589a..1f10fe1 100644
 --- a/a/release/client/World.luau
 +++ b/b/release/client/World.luau
 @@ -16,6 +16,8 @@ local hear = require(script.Parent:WaitForChild("Hear"))
@@ -174,7 +174,7 @@ index bcb589a..d75db33 100644
  
  local S = Layout.STUDS_PER_METRE
  local CENTRE = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
-@@ -58,6 +60,24 @@ local animals: { Animal } = {}
+@@ -58,6 +60,25 @@ local animals: { Animal } = {}
  local sent: { [string]: boolean } = {}
  local sang = 0 -- when a whale was last heard
  local near = 0 -- seconds spent close to the flock
@@ -182,6 +182,7 @@ index bcb589a..d75db33 100644
 +-- while a word at the edge of the screen pointing to the nearest one not found.
 +local shafts: { BasePart } = {}
 +local secondDay: number? = nil -- when the second day began
++local lastAt: Vector3? = nil -- where the witness was in the last frame
 +local POINT_AFTER = 25 -- seconds
 +local pointer = Instance.new("ScreenGui")
 +pointer.Name = "OpeningPointer"
@@ -199,7 +200,7 @@ index bcb589a..d75db33 100644
  
  local function found(event: string)
  	if not sent[event] then
-@@ -92,19 +112,62 @@ local function bounds(): (number, number)
+@@ -92,19 +113,69 @@ local function bounds(): (number, number)
  end
  
  -- The things the goals ask for, noticed by where the witness is or looks.
@@ -242,6 +243,7 @@ index bcb589a..d75db33 100644
  local function notice(dt: number, t: number)
  	if not Witness.free then
 +		pointer.Enabled = false
++		lastAt = nil
  		return
  	end
  	local at = Witness.at
@@ -251,7 +253,12 @@ index bcb589a..d75db33 100644
 -			if (Vector3.new(sight.at[1], foot + sight.high, sight.at[2]) - at).Magnitude < sight.r then
 +			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
 +			if sight.high > 20 then -- an opening in the clouds: under it and near the clouds is enough
-+				if Vector3.new(spot.X - at.X, 0, spot.Z - at.Z).Magnitude < sight.r + 3 and at.Y > spot.Y - 8 then
++				-- the whole way flown since the last frame counts, so passing through fast is enough
++				local from = lastAt or at
++				local way = Vector3.new(at.X - from.X, 0, at.Z - from.Z)
++				local t = if way.Magnitude > 0.01 then math.clamp(Vector3.new(spot.X - from.X, 0, spot.Z - from.Z):Dot(way) / way:Dot(way), 0, 1) else 0
++				local closest = from + (at - from) * t
++				if Vector3.new(spot.X - closest.X, 0, spot.Z - closest.Z).Magnitude < sight.r + 3 and math.max(at.Y, from.Y) > spot.Y - 8 then
 +					found(sight.event)
 +				end
 +			elseif (spot - at).Magnitude < sight.r then
@@ -260,10 +267,11 @@ index bcb589a..d75db33 100644
  		end
  	end
 +	openings(at)
++	lastAt = at
  	if lights then
  		local eye = Witness.look()
  		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()
-@@ -372,6 +435,15 @@ local function begin()
+@@ -372,6 +443,15 @@ local function begin()
  		part.Transparency = 1
  		clouds[n] = { part = part, place = Vector3.new(cloud.at[1], cloud.high, cloud.at[2]), n = n }
  	end
@@ -279,7 +287,7 @@ index bcb589a..d75db33 100644
  	tint = Instance.new("ColorCorrectionEffect")
  	tint.Parent = Lighting
  	sky = Instance.new("Sky") -- no sun, moon or stars before the fourth day
-@@ -415,6 +487,8 @@ end
+@@ -415,6 +495,8 @@ end
  
  function World.stop()
  	if folder then
