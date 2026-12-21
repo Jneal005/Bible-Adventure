@@ -22,7 +22,7 @@ local Episode = {
 		guess = true,
 	},
 	howGodIsShown = {
-		text = "God is not drawn. The angel of the Lord at the tomb has a 'countenance... like lightning' and 'raiment white as snow' (MAT 28:3), shown as a tall shape of bright light. The risen Jesus is the same person the player has seen, in ordinary daylight. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). This is a working default from the design document; J's answer on how Jesus is shown may change it (the other choices are seen from behind or far off only, or not shown at all).",
+		text = "God is not drawn. The angel of the Lord at the tomb has a 'countenance... like lightning' and 'raiment white as snow' (MAT 28:3), shown as a tall shape of bright light. The risen Jesus is the same person the player has seen, in ordinary daylight. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). J decided this on 2026-12-21.",
 		label = "Gameplay addition",
 		guess = true,
 	},

@@ -31,7 +31,7 @@ local Episode = {
 		guess = true,
 	},
 	howGodIsShown = {
-		text = "God is not drawn. The darkness from the sixth to the ninth hour (MAT 27:45), the earthquake and the veil of the temple torn 'from the top to the bottom' (MAT 27:51) are shown as events. The cross is shown with great care: the camera stays at a distance or on the faces of the watchers, and there is no blood, no wounds and no close view of suffering. The scourging and the mocking (MAT 27:26-31) are text only over a closed gate. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). This is a working default from the design document; J's answer on how Jesus is shown may change it (the other choices are seen from behind or far off only, or not shown at all).",
+		text = "God is not drawn. The darkness from the sixth to the ninth hour (MAT 27:45), the earthquake and the veil of the temple torn 'from the top to the bottom' (MAT 27:51) are shown as events. The cross is shown with great care: the camera stays at a distance or on the faces of the watchers, and there is no blood, no wounds and no close view of suffering. The scourging and the mocking (MAT 27:26-31) are text only over a closed gate. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). J decided this on 2026-12-21.",
 		label = "Gameplay addition",
 		guess = true,
 	},

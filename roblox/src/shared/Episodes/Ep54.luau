@@ -19,7 +19,7 @@ local Episode = {
 		guess = true,
 	},
 	howGodIsShown = {
-		text = "God is not drawn. At the Transfiguration Jesus' face shines 'as the sun' and his clothes are 'white as the light' (MAT 17:2), shown in the comic style's glow; Moses and Elias are two men in light. The 'bright cloud' overshadows them, and the voice out of the cloud is KJV text (MAT 17:5). Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). This is a working default from the design document; J's answer on how Jesus is shown may change it (the other choices are seen from behind or far off only, or not shown at all).",
+		text = "God is not drawn. At the Transfiguration Jesus' face shines 'as the sun' and his clothes are 'white as the light' (MAT 17:2), shown in the comic style's glow; Moses and Elias are two men in light. The 'bright cloud' overshadows them, and the voice out of the cloud is KJV text (MAT 17:5). Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). J decided this on 2026-12-21.",
 		label = "Gameplay addition",
 		guess = true,
 	},

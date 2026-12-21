@@ -9,7 +9,7 @@ that fits both.
   many sites (the place of the Transfiguration, Calvary, the tomb, Emmaus) are debated. The game names no year, says
   "some time later" for the wise men, plays parallel accounts one Gospel at a time, and never labels a modern site as
   "the" place.
-- How Jesus is shown is a working default (shown as a person, Gospel words only) until J answers. Keep his model
+- J decided (2026-12-21) that Jesus is shown as a person who speaks only Gospel words. Keep his model
   ordinary: a Galilean man of the period, dressed like those around him. No halo, no glow, except at the
   Transfiguration, where the text describes it (Mat 17:2).
 - Words over the bread and cup (Mat 26:26-28), the rock and the keys (Mat 16:18-19), and the baptism are shown as

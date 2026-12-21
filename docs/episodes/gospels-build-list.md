@@ -9,9 +9,8 @@ the crowd at the Jordan; ep52 a hired servant in Zebedee's boat; ep53 the lad wi
 ep54 a Bethany neighbour; ep55 a servant in the house of the upper room; ep56 an onlooker; ep57 a companion with the
 women at dawn.
 **New book keys:** `MAT`, `MRK`, `LUK`, `JHN`.
-**How Jesus is shown:** working default from the design document: an ordinary Galilean man of the period, speaking
-only Gospel words with the citation. J has a decision card open; if J picks "from behind or far away" or "not shown",
-the episodes need a camera rule instead of a face, so keep Jesus as one swappable character model.
+**How Jesus is shown:** decided by J on 2026-12-21: shown as a person, an ordinary Galilean man of the period,
+speaking only Gospel words with the citation.
 **Combat:** none in any Gospel episode (Jesus never fights). Ep50 has a jackal scared off with a sling and shout; ep55
 has one sword flash at the arrest (Mat 26:51) with no wound and no player fight.
 **Never shown:** God the Father as a figure (voices are text over sky or cloud); the devil as a figure (a voice and a

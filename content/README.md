@@ -93,7 +93,7 @@ episode files until J reviews them.
 35. Esther: God is never named in the book, so ep48 shows no sign of him; the reflection points this out. Est 2:12-14 and 9:1-19 are left out.
 
 ## Gospels episodes 50-57 working defaults (2026-12-21, for J's review)
-36. Jesus is shown as a person and speaks only Gospel words (the design document's recommendation). J has not answered this yet; a decision card is open, and the build keeps Jesus as one swappable model so "from behind only" or "not shown" can be applied later.
+36. Jesus is shown as a person and speaks only Gospel words. J decided this on 2026-12-21 (decision card).
 37. Players (all added except ep53): a Bethlehem shepherd boy; a Nazareth boy, later in the Jordan crowd; a hired servant of Zebedee (Mrk 1:20) in one of the "other little ships" (Mrk 4:36); the lad with the loaves (Jhn 6:9), who never speaks; a Bethany neighbour among the comforters (Jhn 11:19); a servant in the house of the upper room; an onlooker at the cross (Luk 23:48); a companion with the women at dawn.
 38. Where the text names who was present (Zacharias, Gabriel, the temptation, the confession, the Transfiguration, the upper room, Emmaus, Jhn 21, the mountain in Galilee), the scene is a story picture, not a place the player walks into.
 39. Parallel accounts are not merged: the cross follows Matthew, Luke and John in turn, and Easter morning is played twice ("As John tells it"). Verses that retell the same moment are listed under "omitted" as parallels, in the journal.
