@@ -1,7 +1,7 @@
-diff --git a/release/client/Device.luau b/release/client/Device.luau
+diff --git a/a/release/client/Device.luau b/b/release/client/Device.luau
 index 5c3cb45..e6d0634 100644
---- a/release/client/Device.luau
-+++ b/release/client/Device.luau
+--- a/a/release/client/Device.luau
++++ b/b/release/client/Device.luau
 @@ -230,10 +230,9 @@ end)
  local edge = Instance.new("Frame")
  edge.Name = "Chosen"
@@ -15,10 +15,10 @@ index 5c3cb45..e6d0634 100644
  round.Parent = edge
  local line = Instance.new("UIStroke")
  line.Thickness = 5
-diff --git a/release/client/Goals.client.luau b/release/client/Goals.client.luau
+diff --git a/a/release/client/Goals.client.luau b/b/release/client/Goals.client.luau
 index 9f4a834..4d1a947 100644
---- a/release/client/Goals.client.luau
-+++ b/release/client/Goals.client.luau
+--- a/a/release/client/Goals.client.luau
++++ b/b/release/client/Goals.client.luau
 @@ -3,11 +3,13 @@
  
  local Players = game:GetService("Players")
@@ -87,10 +87,10 @@ index 9f4a834..4d1a947 100644
  	title.Text = view.goals.title .. (if view.goals.allDone then ": all done" else "")
  	local newly = false
  	for i, step in view.goals.steps do
-diff --git a/release/client/Story.client.luau b/release/client/Story.client.luau
-index c7a86a8..44d1c54 100644
---- a/release/client/Story.client.luau
-+++ b/release/client/Story.client.luau
+diff --git a/a/release/client/Story.client.luau b/b/release/client/Story.client.luau
+index a7ee9a2..5ae3013 100644
+--- a/a/release/client/Story.client.luau
++++ b/b/release/client/Story.client.luau
 @@ -99,6 +99,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
  local answer: ((number) -> ())? = nil -- what choosing button n does
  local openedAt = 0
@@ -138,7 +138,7 @@ index c7a86a8..44d1c54 100644
  		n = 1
  	end
  	if n and window:FindFirstChild("Choice" .. n) then
-@@ -475,6 +483,15 @@ function show.unnamed(view)
+@@ -471,6 +479,15 @@ function show.unnamed(view)
  	askName(view.animal, true)
  end
  
@@ -154,17 +154,144 @@ index c7a86a8..44d1c54 100644
  function show.over()
  	scenes += 1
  	if waiting then
-@@ -494,3 +511,6 @@ end
+@@ -490,3 +507,6 @@ end
  remote.OnClientEvent:Connect(function(view: any)
  	show[view.kind](view)
  end)
 +task.delay(3, function() -- once the world is there to look at
 +	remote:FireServer("ready")
 +end)
-diff --git a/release/server/Session.luau b/release/server/Session.luau
+diff --git a/a/release/client/World.luau b/b/release/client/World.luau
+index bcb589a..d75db33 100644
+--- a/a/release/client/World.luau
++++ b/b/release/client/World.luau
+@@ -16,6 +16,8 @@ local hear = require(script.Parent:WaitForChild("Hear"))
+ local Creature = require(script.Parent:WaitForChild("Creature"))
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Witness = require(script.Parent:WaitForChild("Witness"))
++local Device = require(script.Parent:WaitForChild("Device"))
++local Keys = require(Shared:WaitForChild("Keys"))
+ 
+ local S = Layout.STUDS_PER_METRE
+ local CENTRE = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
+@@ -58,6 +60,24 @@ local animals: { Animal } = {}
+ local sent: { [string]: boolean } = {}
+ local sang = 0 -- when a whale was last heard
+ local near = 0 -- seconds spent close to the flock
++-- The three openings of the second day: a soft light through each, and after a
++-- while a word at the edge of the screen pointing to the nearest one not found.
++local shafts: { BasePart } = {}
++local secondDay: number? = nil -- when the second day began
++local POINT_AFTER = 25 -- seconds
++local pointer = Instance.new("ScreenGui")
++pointer.Name = "OpeningPointer"
++pointer.ResetOnSpawn = false
++pointer.Enabled = false
++local pointing = Instance.new("TextLabel")
++pointing.Font = Enum.Font.GothamBold
++pointing.TextSize = 18
++pointing.TextColor3 = Ui.color("red")
++pointing.AutomaticSize = Enum.AutomaticSize.XY
++pointing.AnchorPoint = Vector2.new(0.5, 0.5)
++Ui.style(pointing, 8)
++pointing.Parent = pointer
++pointer.Parent = player:WaitForChild("PlayerGui")
+ 
+ local function found(event: string)
+ 	if not sent[event] then
+@@ -92,19 +112,62 @@ local function bounds(): (number, number)
+ end
+ 
+ -- The things the goals ask for, noticed by where the witness is or looks.
++local function openings(at: Vector3)
++	local day2 = made == NewLand.order("firmament")
++	secondDay = if day2 then secondDay or os.clock() else nil
++	local nearest: Vector3?, far = nil, math.huge
++	for i, opening in NewLand.OPENINGS do
++		local unfound = not sent["see:opening" .. i]
++		if shafts[i] then
++			shafts[i].Transparency = if day2 and unfound then 0.72 + 0.06 * math.sin(os.clock() * 1.6 + i) else 1
++		end
++		local spot = Vector3.new(opening[1], NewLand.CLOUDS, opening[2])
++		local apart = (spot - at).Magnitude
++		if day2 and unfound and apart < far then
++			nearest, far = spot, apart
++		end
++	end
++	pointer.Enabled = nearest ~= nil and os.clock() - (secondDay or os.clock()) > POINT_AFTER
++	if not pointer.Enabled then
++		return
++	end
++	local camera = workspace.CurrentCamera
++	local place = (CENTRE + (nearest :: Vector3)) * S
++	local screen = camera:WorldToViewportPoint(place)
++	local wide, high = pointer.AbsoluteSize.X, pointer.AbsoluteSize.Y
++	local below = at.Y < NewLand.CLOUDS - 6
++	local words = if below then "Open sky (hold " .. (if Device.kind() == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif Device.kind() == "touch" then "Rise" else Keys.WITNESS.rise.name) .. " to rise)" else "Open sky"
++	if screen.Z > 0 and screen.X > 120 and screen.X < wide - 120 and screen.Y > 60 and screen.Y < high - 60 then
++		pointing.Text = words
++		pointing.Position = UDim2.fromOffset(screen.X, screen.Y)
++	else
++		local side = camera.CFrame:PointToObjectSpace(place)
++		local right = side.X > 0
++		pointing.Text = if right then words .. "  >" else "<  " .. words
++		pointing.Position = UDim2.fromOffset(if right then wide - 160 else 160, high * 0.4)
++	end
++end
++
+ local function notice(dt: number, t: number)
+ 	if not Witness.free then
++		pointer.Enabled = false
+ 		return
+ 	end
+ 	local at = Witness.at
+ 	for _, sight in NewLand.SIGHTS do
+ 		if not sent[sight.event] and made >= NewLand.order(sight.after) then
+ 			local foot = if sight.high > 20 then 0 else NewLand.height(sight.at[1], sight.at[2])
+-			if (Vector3.new(sight.at[1], foot + sight.high, sight.at[2]) - at).Magnitude < sight.r then
++			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
++			if sight.high > 20 then -- an opening in the clouds: under it and near the clouds is enough
++				if Vector3.new(spot.X - at.X, 0, spot.Z - at.Z).Magnitude < sight.r + 3 and at.Y > spot.Y - 8 then
++					found(sight.event)
++				end
++			elseif (spot - at).Magnitude < sight.r then
+ 				found(sight.event)
+ 			end
+ 		end
+ 	end
++	openings(at)
+ 	if lights then
+ 		local eye = Witness.look()
+ 		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()
+@@ -372,6 +435,15 @@ local function begin()
+ 		part.Transparency = 1
+ 		clouds[n] = { part = part, place = Vector3.new(cloud.at[1], cloud.high, cloud.at[2]), n = n }
+ 	end
++	table.clear(shafts)
++	for i, opening in NewLand.OPENINGS do -- a soft light through each opening, from the sea to the sky
++		local shaft = plain(Enum.PartType.Cylinder, Vector3.new(70, 7, 7), "white")
++		shaft.Shape = Enum.PartType.Cylinder
++		shaft.Material = Enum.Material.Neon
++		shaft.Transparency = 1
++		shaft.CFrame = CFrame.new((CENTRE + Vector3.new(opening[1], NewLand.CLOUDS, opening[2])) * S) * CFrame.Angles(0, 0, math.pi / 2)
++		shafts[i] = shaft
++	end
+ 	tint = Instance.new("ColorCorrectionEffect")
+ 	tint.Parent = Lighting
+ 	sky = Instance.new("Sky") -- no sun, moon or stars before the fourth day
+@@ -415,6 +487,8 @@ end
+ 
+ function World.stop()
+ 	if folder then
++		pointer.Enabled = false
++		secondDay = nil
+ 		(drawing :: RBXScriptConnection):Disconnect()
+ 		Witness.stop()
+ 		player:SetAttribute("World", nil)
+diff --git a/a/release/server/Session.luau b/b/release/server/Session.luau
 index f8da636..5d6abff 100644
---- a/release/server/Session.luau
-+++ b/release/server/Session.luau
+--- a/a/release/server/Session.luau
++++ b/b/release/server/Session.luau
 @@ -99,11 +99,32 @@ end
  local storyGoals: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
  local listeners: { (Player, string) -> () } = {}
@@ -211,11 +338,11 @@ index f8da636..5d6abff 100644
  	end
  end
  
-diff --git a/release/server/StoryRun.luau b/release/server/StoryRun.luau
-index 0ed7d6c..77cbdc9 100644
---- a/release/server/StoryRun.luau
-+++ b/release/server/StoryRun.luau
-@@ -306,6 +306,23 @@ local function finish(player: Player, live: Live)
+diff --git a/a/release/server/StoryRun.luau b/b/release/server/StoryRun.luau
+index cdeb59b..9ed8b74 100644
+--- a/a/release/server/StoryRun.luau
++++ b/b/release/server/StoryRun.luau
+@@ -293,6 +293,23 @@ local function finish(player: Player, live: Live)
  	Session.showGoals(player, nil)
  end
  
@@ -239,7 +366,7 @@ index 0ed7d6c..77cbdc9 100644
  local function play(player: Player, live: Live)
  	local sceneId: string? = nil
  	quiet(player, live)
-@@ -318,7 +335,11 @@ local function play(player: Player, live: Live)
+@@ -305,7 +322,11 @@ local function play(player: Player, live: Live)
  			finish(player, live)
  			Session.save(player)
  			Travel.go(player, "stone") -- one key from the next part
@@ -252,7 +379,7 @@ index 0ed7d6c..77cbdc9 100644
  			return
  		end
  		if step.scene ~= sceneId then
-@@ -372,8 +393,26 @@ Session.onEvent(function(player, event)
+@@ -359,8 +380,26 @@ Session.onEvent(function(player, event)
  	end
  end)
  
@@ -279,10 +406,10 @@ index 0ed7d6c..77cbdc9 100644
  	if not live then
  		return
  	elseif kind == "next" and a == live.run.at then
-diff --git a/release/shared/StoryRules.luau b/release/shared/StoryRules.luau
-index aa51a63..693286c 100644
---- a/release/shared/StoryRules.luau
-+++ b/release/shared/StoryRules.luau
+diff --git a/a/release/shared/StoryRules.luau b/b/release/shared/StoryRules.luau
+index 5947e57..431e394 100644
+--- a/a/release/shared/StoryRules.luau
++++ b/b/release/shared/StoryRules.luau
 @@ -201,6 +201,33 @@ function Rules.next(story: { episode: string, scene: string }?, finished: { [str
  	return ready[1], nil
  end
