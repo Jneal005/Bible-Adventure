@@ -75,6 +75,12 @@ local going: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
 
 function Travel.go(player: Player, name: string)
 	local place = Travel.PLACES[name]
+	-- A move asked for while another is still on its way waits for it, and then
+	-- goes: skipping it would leave the player behind in the last place.
+	local waited = os.clock()
+	while going[player] and player.Parent and os.clock() - waited < PATIENCE + 15 do
+		task.wait(0.1)
+	end
 	if going[player] or not place or not player.Character then
 		return
 	end

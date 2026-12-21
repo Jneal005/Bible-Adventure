@@ -6,6 +6,8 @@
 - Fixed: the river goals said "stand" and "follow", but the stone has to be read; they now say so.
 - Fixed: in the garden, if someone else watered the beds first, your goal could not be finished; now everyone at that goal gets it.
 - Fixed: dying or resetting while the story moved you to a new place left you back in the village while the story went on. The move now waits for you to come back to life and brings you to the new place too.
+- Fixed: a move to a new place asked for while another move was still on its way was skipped, leaving you in the last place. It now waits and then goes.
+- Fixed: the people and animals are built in short turns, so a busy server no longer stops halfway and leaves the world without them.
 - Fixed: after the "Begin" window, X could stop answering the next verse window in a rare case.
 - Fixed: after the last jar nothing led on, and players were stuck. Now a window offers to begin "Let there be light" (also when coming back), the corner names the next step, and a sign stands over the story stone. After each part a window offers what is next.
 - Changed (J's request): the second day's goal is now "Rise up through the clouds" and is done once you are above them. The three cloud openings, which were too hard to hit, are no longer a goal. After 20 s a hint names the button to rise.
