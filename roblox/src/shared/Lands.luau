@@ -72,6 +72,7 @@ Lands.ALL = {
 	joppa = require("./Joppa") :: any,
 	nineveh = require("./Nineveh") :: any,
 	babylon = require("./Babylon") :: any,
+	shushan = require("./Shushan") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.

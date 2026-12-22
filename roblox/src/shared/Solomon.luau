@@ -35,6 +35,7 @@ Land.PLACES = {
 	solgate = { at = { 58, 14 }, face = Land.GATE },
 	solfar = { at = { 70, -40 }, face = Land.HOUSE },
 	solgibeon = { at = { -22, 42 }, face = Land.GIBEON },
+	solwall = { at = { 52, -14 }, face = { 62, -14 } },
 }
 
 local function smooth(x: number): number
@@ -103,6 +104,15 @@ Land.SPOTS = {
 	{ id = "solrags", group = "rags", at = { Land.STORE[1] - 3, Land.STORE[2] - 3 }, object = "The storeroom under the treasury", action = "Gather old rags and worn clothes", hold = 1, reach = 3, sound = "rustle", gives = "cloth" },
 	{ id = "solcistern", group = "rags", takes = "cloth", at = { -14, 22 }, object = "The mouth of the cistern", action = "Let the rags down on the cords", hold = 1, reach = 3, sound = "rustle" },
 	{ id = "solpull", group = "pull", at = { -13, 20.6 }, object = "The cords, with the others", action = "Pull, steadily", strokes = 8, beat = 1.3, reach = 3, sound = "groan", says = line("Slow. Steady. Out of the mire, an inch at a time.") },
+	-- episode 49: Nehemiah's wall, along the east side of the city
+	{ id = "solrubble", group = "section", at = { 59, -16 }, object = "The heaps of rubbish", action = "Sort out the good stones", strokes = 4, reach = 3, sound = "dig", says = line("Burnt stone crumbles in your hands. You keep the sound ones.") },
+	{ id = "solsetstone", group = "section", after = "solrubble", at = { 60.4, -12 }, object = "Your family's section of wall", action = "Set the stones", strokes = 4, reach = 3, sound = "hammer" },
+	{ id = "solcore", group = "section", after = "solsetstone", at = { 60.4, -18 }, object = "The middle of the wall", action = "Fill the core with rubble", strokes = 4, reach = 3, sound = "dig", says = line("Higher every day. The whole wall is joined together, halfway up.") },
+	{ id = "solheap", group = "guard", at = { 54, -24 }, object = "A stone for the wall, your spear in the other hand", action = "Take up the stone", hold = 0.6, reach = 3, sound = "dig", gives = "stone" },
+	{ id = "solwallset", group = "guard", takes = "stone", at = { 60.4, -22 }, object = "The top of your section", action = "Set it, still holding the spear", hold = 1, reach = 3, sound = "hammer" },
+	{ id = "solstandup", group = "reading", at = { 44, 4 }, object = "The book, opened", action = "Stand up with all the people", hold = 1, reach = 3, sound = "breath" },
+	{ id = "solportion", group = "portions", at = { 40, 8 }, object = "A share of the feast", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "bread" },
+	{ id = "solfamily", group = "portions", takes = "bread", at = { 20, 32 }, object = "A family with nothing prepared", action = "Give them the portion", hold = 0.8, reach = 3, sound = "breath", says = line("They had nothing ready. Now there is enough for all of them.") },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
@@ -111,6 +121,26 @@ Land.SPOTS = {
 } :: { any }
 
 Land.SETS = {
+	ruins = { at = { 62, 0 }, draw = function(kit: any) -- "the wall of Jerusalem also is broken down, and the gates thereof are burned" (NEH 1:3)
+		for k = 0, 22 do
+			local z = -44 + k * 4.2
+			if math.abs(z - 10) > 5 then
+				kit.add("Block", { 2.2, 0.5 + (k * 7 % 5) * 0.3, 3.6 }, { (k % 3) * 0.6 - 0.6, 0.4, z }, if k % 2 == 0 then "stone" else "stoneDark")
+			end
+		end
+	end },
+	rebuilt = { at = { 62, 0 }, draw = function(kit: any) -- "so the wall was finished" (NEH 6:15)
+		for k = 0, 22 do
+			local z = -44 + k * 4.2
+			if math.abs(z - 10) > 5 then
+				kit.add("Block", { 2.2, 5, 4.3 }, { 0, 2.5, z }, if k % 2 == 0 then "stone" else "plaster", { collide = true })
+			end
+		end
+	end },
+	pulpit = { at = { 48, -2 }, draw = function(kit: any) -- "a pulpit of wood, which they had made for the purpose" (NEH 8:4)
+		kit.add("Block", { 3, 1.4, 2 }, { 0, 0.7, 0 }, "timber", { collide = true })
+		kit.add("Block", { 0.8, 0.9, 0.5 }, { 0, 1.85, -0.4 }, "timberDark")
+	end },
 	cistern = { at = { -14, 22 }, draw = function(kit: any) -- the dungeon "wherein there was no water, but mire" (JER 38:6)
 		kit.add("Cylinder", { 0.4, 3.4, 3.4 }, { 0, 0.2, 0 }, "stone", { axis = { 0, 1, 0 } })
 		kit.add("Cylinder", { 0.42, 2.6, 2.6 }, { 0, 0.22, 0 }, "abyss", { axis = { 0, 1, 0 } })

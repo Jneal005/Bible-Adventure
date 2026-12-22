@@ -545,6 +545,8 @@ Stage.SCENES = {
 	ep45_weeping_prophet = require("./Stages/Ep45") :: any,
 	ep46_fourth_man_in_the_fire = require("./Stages/Ep46") :: any,
 	ep47_the_lions_den = require("./Stages/Ep47") :: any,
+	ep48_for_such_a_time_as_this = require("./Stages/Ep48") :: any,
+	ep49_rebuilding_the_walls = require("./Stages/Ep49") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

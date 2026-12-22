@@ -553,6 +553,26 @@ Folk.WHO = {
 	QueenMother = { tunic = "turquoise", mantle = "gold", skin = "skin3", hair = "white", woman = true, scarf = "gold", bands = { "gold" } }, -- "the queen" (DAN 5:10)
 	Darius = { tunic = "doorBlue", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "doorBlue" } }, -- "Darius the Median" (DAN 5:31)
 	President = { tunic = "red", mantle = "doorBlue", skin = "skin3", hair = "hair", beard = "hair", scarf = "yellow", bands = { "gold" } }, -- "the presidents and princes" (DAN 6:4)
+	-- Esther, Ezra and Nehemiah (episodes 48-49).
+	Esther = { tunic = "woolLight", mantle = "turquoise", skin = "skin4", hair = "hair", woman = true, bands = { "turquoise" } }, -- "fair and beautiful" (EST 2:7)
+	EstherQueen = { tunic = "turquoise", mantle = "gold", skin = "skin4", hair = "hair", woman = true, scarf = "gold", bands = { "gold", "turquoise" } }, -- "her royal apparel" (EST 5:1)
+	Mordecai = { tunic = "woolTan", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", bands = { "indigo" } }, -- EST 2:5
+	MordecaiSack = { tunic = "woolDark", skin = "skin4", hair = "dove", beard = "dove", bands = { "woolDark" } }, -- "put on sackcloth with ashes" (EST 4:1)
+	MordecaiRobed = { tunic = "doorBlue", mantle = "white", skin = "skin4", hair = "dove", beard = "dove", scarf = "gold", bands = { "gold", "doorBlue" } }, -- "royal apparel of blue and white" (EST 8:15)
+	Ahasuerus = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", hood = true, bands = { "gold", "red", "gold" } }, -- EST 1:1
+	Haman = { tunic = "yellow", mantle = "red", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "red" } }, -- "the Agagite" (EST 3:1)
+	Hatach = { tunic = "woolLight", mantle = "turquoise", skin = "skin3", hair = "hair", bands = { "yellow" } }, -- EST 4:5
+	PersianScribe = { tunic = "woolLight", mantle = "indigo", skin = "skin3", hair = "hair", beard = "hair", bands = { "indigo" } }, -- "the king's scribes" (EST 3:12)
+	Rider = { tunic = "red", skin = "skin3", hair = "hair", beard = "hair", hood = true, bands = { "yellow" } }, -- "posts on horseback" (EST 8:10)
+	ReturnChild = { tunic = "woolTan", skin = "skin4", hair = "hair", scale = 0.62, bands = { "cloth" } },
+	Sheshbazzar = { tunic = "red", mantle = "woolTan", skin = "skin4", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold" } }, -- "the prince of Judah" (EZR 1:8)
+	Zerubbabel = { tunic = "indigo", mantle = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "indigo" } }, -- EZR 3:8
+	Jeshua = { tunic = "linen", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", bands = { "doorBlue" } }, -- EZR 3:8
+	Nehemiah = { tunic = "turquoise", mantle = "gold", skin = "skin4", hair = "hair", beard = "hair", bands = { "gold" } }, -- "I was the king's cupbearer" (NEH 1:11)
+	Artaxerxes = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", hood = true, bands = { "gold", "red" } }, -- NEH 2:1
+	Sanballat = { tunic = "yellow", mantle = "woolDark", skin = "skin3", hair = "hair", beard = "hair", bands = { "red" } }, -- "the Horonite" (NEH 2:10)
+	Ezra = { tunic = "linen", mantle = "woolLight", skin = "skin4", hair = "white", beard = "white", holds = "roll", bands = { "doorBlue" } }, -- "the scribe" (NEH 8:1)
+	BuilderGuard = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", bands = { "cloth" } }, -- NEH 4:17
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

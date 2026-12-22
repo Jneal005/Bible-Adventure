@@ -45,7 +45,7 @@ return {
 			[1] = steps(message("David's house", "Stone walls, cedar beams from Tyre, a flat roof over the city. Most of the army is away at the war."), pause(2)),
 			[3] = steps(
 				goal("Palace chores", { "chores" }, {
-					part("Fill a jar at the spring", "do:zionwater"),
+					part("Draw water at the cistern", "do:zionwater"),
 					part("Pour it into the palace jars", "do:zionjar"),
 					part("Sweep the court", "do:zionsweep"),
 					part("Take a message to the gate", "do:ziongatemsg"),

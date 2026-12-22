@@ -86,6 +86,8 @@ Land.SPOTS = {
 	{ id = "bablamps", group = "night", at = { Land.THRONE[1] + 3, Land.THRONE[2] + 3 }, object = "The lamps, burning low", action = "Keep them lit till dawn", strokes = 6, beat = 1.8, reach = 3, sound = "breath", says = line("The king will not eat. He sent the musicians away. Nobody sleeps.") },
 	{ id = "babrope", group = "rope", at = { Land.DEN[1] - 2, Land.DEN[2] - 5 }, object = "The ropes, down into the den", action = "Pull with the others", strokes = 6, beat = 1.2, reach = 3, sound = "groan" },
 	{ id = "babnew", group = "newdecree", at = { Land.SCRIBES[1] + 2, Land.SCRIBES[2] + 4.4 }, object = "The new decree", action = "Write it out, gladly", strokes = 6, reach = 3, sound = "tap" },
+	-- episode 49
+	{ id = "babcount", group = "count", at = { 18, 14 }, object = "The temple vessels", action = "Help count them as they are handed over", strokes = 5, reach = 3, sound = "tap", says = line("Chargers of gold, chargers of silver, knives, basins. Some are the very cups from Belshazzar's feast.") },
 } :: { any }
 
 Land.SETS = {
