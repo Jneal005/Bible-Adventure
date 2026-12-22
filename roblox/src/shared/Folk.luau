@@ -592,6 +592,25 @@ Folk.WHO = {
 	Teacher = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", hood = true, bands = { "doorBlue" } }, -- "the doctors" (LUK 2:46)
 	Pharisee = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "hair", beard = "hair", hood = true, bands = { "doorBlue", "white" } }, -- MAT 3:7
 	Pilgrim = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "red" } },
+	-- Galilee (episodes 52-53).
+	Simon = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "hair", bands = { "red" } }, -- "Simon, which is called Peter" (MAT 4:18)
+	Andrew = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "yellow" } }, -- MAT 4:18
+	James = { tunic = "turquoise", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "James the son of Zebedee" (MAT 4:21)
+	JohnApostle = { tunic = "woolLight", mantle = "turquoise", skin = "skin4", hair = "hair", bands = { "cloth" } }, -- "John his brother" (MAT 4:21)
+	Zebedee = { tunic = "woolDark", skin = "skin5", hair = "white", beard = "white", bands = { "turquoise" } }, -- MRK 1:20
+	Fisherman = { tunic = "woolTan", skin = "skin5", hair = "hair", beard = "hair", bands = { "woolDark" } }, -- "the hired servants" (MRK 1:20)
+	Jairus = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", bands = { "doorBlue", "gold" } }, -- "one of the rulers of the synagogue" (MRK 5:22)
+	WomanHealed = { tunic = "woolDark", mantle = "woolTan", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "cloth" } }, -- MRK 5:25
+	Damsel = { tunic = "woolLight", skin = "skin4", hair = "hair", woman = true, scale = 0.8, bands = { "red" } }, -- "she was of the age of twelve years" (MRK 5:42)
+	Mourner = { tunic = "woolDark", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "woolDark" } }, -- MRK 5:38
+	LadMother = { tunic = "woolTan", mantle = "red", skin = "skin4", hair = "hair", woman = true, bands = { "yellow" } },
+	Samaritan = { tunic = "yellow", mantle = "woolTan", skin = "skin3", hair = "hair", beard = "hair", hood = true, bands = { "red" } }, -- "a certain Samaritan" (LUK 10:33)
+	Traveller = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "a certain man went down" (LUK 10:30)
+	Levite = { tunic = "linen", mantle = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "doorBlue" } }, -- LUK 10:32
+	ParableFather = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "white", beard = "white", bands = { "gold" } }, -- LUK 15:20
+	YoungerSon = { tunic = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "woolDark" } }, -- LUK 15:13-20
+	YoungerSonRobed = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "hair", beard = "hair", bands = { "gold" } }, -- "the best robe" (LUK 15:22)
+	ElderSon = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- "his elder son was in the field" (LUK 15:25)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
