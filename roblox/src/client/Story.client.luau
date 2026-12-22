@@ -155,6 +155,7 @@ local function reading(): boolean
 end
 
 local PLAIN = { ["Go on"] = true, ["Finish"] = true, ["Begin"] = true, ["Continue"] = true, ["OK"] = true }
+local readingRefs: { string }? = nil -- the verse a window about to open is
 local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
 	turn += 1
 	local mine = turn
@@ -191,7 +192,9 @@ local function open(title: string, text: string, citation: string?, buttons: { s
 	-- Read aloud, for those who asked: the words, the player's own words on a
 	-- single button, and the place in the Bible.
 	local own = if #buttons == 1 and not PLAIN[buttons[1]] then buttons[1] else nil
-	Narrate.say(if own then (if text == "" then own else text .. " " .. own) else text, citation)
+	local refs = readingRefs
+	readingRefs = nil
+	Narrate.say(if own then (if text == "" then own else text .. " " .. own) else text, citation, if own then nil else refs)
 end
 
 local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }
@@ -314,6 +317,7 @@ function show.verse(view)
 		local before, said = parted(text, view.own.from)
 		open(if before == "" then "You, as " .. (view.as or "Adam") else speaker or view.title, before, citation, { said }, go)
 	else
+		readingRefs = { view.ref } -- a person who recorded it may read it
 		open(speaker or view.title, text, citation, { "Go on" }, go)
 		if Notes.stone(view.ref) then -- EXO 20:2-17, large, as if cut in stone
 			window.BackgroundColor3 = stone
@@ -361,6 +365,9 @@ function show.scene(view)
 	shine(false)
 	darken(view.dark, if view.dark then 0.5 else 0.8)
 	if view.witness then
+		if World.past(view.world) then
+			World.stop()
+		end
 		World.midday()
 		World.set(view.world, 0)
 		Witness.free = view.witness == "free"

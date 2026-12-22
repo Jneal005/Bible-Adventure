@@ -553,6 +553,12 @@ function World.dark(): boolean
 	return folder ~= nil and made < NewLand.order("light")
 end
 
+-- Whether more has been made than a state: going back to the bare land
+-- (GEN 2:5) needs the world begun again.
+function World.past(state: string): boolean
+	return folder ~= nil and made > NewLand.order(state)
+end
+
 function World.running(): boolean
 	return folder ~= nil
 end

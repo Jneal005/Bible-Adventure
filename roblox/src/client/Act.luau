@@ -20,6 +20,7 @@ local Mood = require(script.Parent:WaitForChild("Mood"))
 local Pillar = require(script.Parent:WaitForChild("Pillar"))
 local Sea = require(script.Parent:WaitForChild("Sea"))
 local Sets = require(script.Parent:WaitForChild("Sets"))
+local Pictures = require(script.Parent:WaitForChild("Pictures"))
 local Thirst = require(script.Parent:WaitForChild("Thirst"))
 local Bite = require(script.Parent:WaitForChild("Bite"))
 local Troupe = require(script.Parent:WaitForChild("Troupe"))
@@ -137,6 +138,10 @@ function act.move(view)
 	end)
 end
 
+function act.picture(view) -- the picture book of GEN 1-3 (Pictures)
+	Pictures.play(view)
+end
+
 Act.KNOWN = act
 Act.bound = Bounds
 
@@ -200,6 +205,7 @@ end
 
 -- Everything a scene begins with.
 function Act.scene(view: any)
+	Pictures.clear()
 	lurk(nil)
 	Ahead.over()
 	Sets.only(view.show or {})
@@ -222,6 +228,7 @@ function Act.scene(view: any)
 end
 
 function Act.over()
+	Pictures.clear()
 	lurk(nil)
 	Ahead.over()
 	MapCard.hide()

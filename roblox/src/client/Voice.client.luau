@@ -10,6 +10,8 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local Shared = ReplicatedStorage:WaitForChild("Shared")
 local Keys = require(Shared:WaitForChild("Keys"))
 local Voice = require(Shared:WaitForChild("Voice"))
+local Verses = require(Shared:WaitForChild("Verses"))
+local Readings = require(Shared:WaitForChild("Readings"))
 local Device = require(script.Parent:WaitForChild("Device"))
 local Narrate = require(script.Parent:WaitForChild("Narrate"))
 local Ui = require(script.Parent:WaitForChild("Ui"))
@@ -134,7 +136,15 @@ local function set(key: string, value: any)
 	player:SetAttribute("VoiceId", chosen.id)
 	player:SetAttribute("VoiceSpeed", chosen.speed)
 	remote:FireServer(chosen)
-	if chosen.on then
+	if chosen.on and not Voice.spoken(chosen.id) then -- a reader: a verse they recorded
+		for _, ref in { "GEN 1:1", "JOS 1:1", "LUK 2:1", "1SA 3:4" } do
+			local verses = Readings.VERSES[chosen.id]
+			if verses and verses[ref] then
+				Narrate.say(Verses.find(ref) or "", nil, { ref })
+				break
+			end
+		end
+	elseif chosen.on then
 		Narrate.say("This voice will read the words aloud.")
 	else
 		Narrate.stop()

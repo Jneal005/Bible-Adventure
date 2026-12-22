@@ -16,6 +16,7 @@ local Notes = require(Shared:WaitForChild("VerseNotes"))
 local NoteRules = require(Shared:WaitForChild("NoteRules"))
 local Naming = require(Shared:WaitForChild("Naming"))
 local JournalBook = require(Shared:WaitForChild("JournalBook"))
+local Rules = require(Shared:WaitForChild("StoryRules"))
 local TweenService = game:GetService("TweenService")
 local Ui = require(script.Parent:WaitForChild("Ui"))
 local Device = require(script.Parent:WaitForChild("Device"))
@@ -209,6 +210,7 @@ local function clear()
 end
 
 local fill: () -> ()
+local show: (string?) -> ()
 local function go(book: string?, chapter: number?, animals: boolean?)
 	shelf = { book = book, chapter = chapter, animals = animals }
 	fill()
@@ -238,6 +240,36 @@ local function bookOf(code: string): JournalBook.Book?
 end
 
 local first: GuiObject? = nil -- what a controller starts on
+local storyRemote = remotes:WaitForChild("Story") :: RemoteEvent
+
+-- The chapters the story plays, by book, so that those not reached yet can be
+-- shown locked.
+local playedCache: { [string]: { number } }? = nil
+local function played(): { [string]: { number } } -- worked out the first time it is needed
+	if playedCache then
+		return playedCache
+	end
+	local found: { [string]: { number } } = {}
+	for _, episode in Rules.playable() do
+		for _, step in Rules.steps(episode) do
+			if step.kind == "verse" then
+				local at = Verses.parse(step.ref)
+				if at then
+					local list = found[at.book] or {}
+					found[at.book] = list
+					if not table.find(list, at.chapter) then
+						table.insert(list, at.chapter)
+					end
+				end
+			end
+		end
+	end
+	for _, list in found do
+		table.sort(list)
+	end
+	playedCache = found
+	return found
+end
 function fill()
 	clear()
 	first = nil
@@ -262,6 +294,16 @@ function fill()
 	elseif book and shelf.chapter and table.find(book.chapters, shelf.chapter) then
 		back.Visible = true
 		title.Text = book.name .. " " .. shelf.chapter
+		if Rules.chapterStart(book.code, shelf.chapter) then
+			lineCount += 1
+			local code, chapter = book.code, shelf.chapter
+			local playButton = choice(page, "▶  Play from here", lineCount, true, function()
+				show(nil)
+				storyRemote:FireServer("from", code, chapter)
+			end)
+			playButton.BackgroundColor3 = Ui.color("leafLight")
+			first = playButton
+		end
 		writeVerses(JournalBook.chapter(met, book.code, shelf.chapter), true)
 		write(Verses.translation, 14, true, "leather", "Translation")
 		-- On to the next chapter without going back to the shelf.
@@ -290,11 +332,28 @@ function fill()
 		cells.SortOrder = Enum.SortOrder.LayoutOrder
 		cells.Parent = grid
 		grid.Parent = page
-		for k, chapter in book.chapters do
-			local made = choice(grid, tostring(chapter), k, false, function()
-				go(book.code, chapter)
-			end)
-			first = first or made
+		-- Every chapter the story plays; those not reached yet are locked.
+		local all = table.clone(played()[book.code] or {})
+		for _, chapter in book.chapters do
+			if not table.find(all, chapter) then
+				table.insert(all, chapter)
+			end
+		end
+		table.sort(all)
+		for k, chapter in all do
+			if table.find(book.chapters, chapter) then
+				local made = choice(grid, tostring(chapter), k, false, function()
+					go(book.code, chapter)
+				end)
+				first = first or made
+			else
+				local locked = choice(grid, "🔒 " .. chapter, k, false, function() end)
+				locked.Name = "Locked"
+				locked.AutoButtonColor = false
+				locked.BackgroundTransparency = 0.6
+				locked.TextTransparency = 0.45
+				locked.Selectable = false
+			end
 		end
 	else
 		title.Text = "Journal"
@@ -360,7 +419,7 @@ local function busy(): boolean
 	return (telling ~= nil and telling.Visible) or (making ~= nil and making.Visible) or (talking ~= nil and talking.Visible)
 end
 
-local function show(what: string?)
+function show(what: string?)
 	if what and busy() then
 		return
 	end

@@ -444,6 +444,39 @@ function StoryRun.begin(player: Player)
 	task.spawn(keepBounds, player, live)
 end
 
+-- Begins again from a chapter they have already reached (the journal's "Play
+-- from here"). A chapter not yet reached stays locked.
+function StoryRun.from(player: Player, book: string, chapter: number)
+	local episodeId, sceneId = Rules.chapterStart(book, chapter)
+	if not episodeId then
+		return
+	end
+	local data = Session.get(player)
+	local prefix = book .. " " .. chapter .. ":"
+	local reached = false
+	for ref in data.verses do
+		if string.sub(ref, 1, #prefix) == prefix then
+			reached = true
+			break
+		end
+	end
+	if not reached then
+		return
+	end
+	local old = lives[player]
+	if old then
+		finish(player, old)
+		task.wait(0.5) -- the screen closes the old scene first
+	end
+	if lives[player] then
+		return
+	end
+	local live: Live = { run = Rules.start(Rules.episode(episodeId), sceneId), ended = false, acked = 0, chose = 1, place = nil, hold = false, animal = 0, busy = false }
+	lives[player] = live
+	task.spawn(play, player, live)
+	task.spawn(keepBounds, player, live)
+end
+
 -- Leaves the story. Their place in it is kept.
 function StoryRun.leave(player: Player)
 	local live = lives[player]
@@ -481,6 +514,11 @@ remote.OnServerEvent:Connect(function(player, kind, a, b)
 	local live = lives[player]
 	if kind == "ready" then -- their screen has started: someone coming back is shown the way on
 		offer(player)
+		return
+	elseif kind == "from" then -- a chapter chosen in the journal
+		if type(a) == "string" and type(b) == "number" and #a <= 3 and b >= 1 and b <= 150 and b % 1 == 0 then
+			task.spawn(StoryRun.from, player, a, b)
+		end
 		return
 	elseif kind == "offer" then
 		local chosen = offered[player] and offered[player][a]

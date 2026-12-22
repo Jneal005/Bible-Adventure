@@ -14,6 +14,7 @@ local Eden = require("./Eden")
 local Field = require("./Field")
 local Naming = require("./Naming")
 local NewLand = require("./NewLand")
+local PictureBook = require("./PictureBook")
 
 export type Part = {
 	text: string,
@@ -70,7 +71,7 @@ local Stage = {}
 -- Everything a cue can do: Story.client, then the newer ones in Act.
 Stage.CUES = {}
 for name in string.gmatch("wake sleep bring look offer world day days near belly sunset alone "
-	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar sea thirst bite fall great around hear wither move change map ahead tally", "%a+") do
+	.. "still walk go follow settle face bow people confuse show hide swap light weather shake crowd pillar sea thirst bite fall great around hear wither move change map ahead tally picture", "%a+") do
 	Stage.CUES[name] = true
 end
 
@@ -239,12 +240,12 @@ Stage.SCENES = {
 		},
 	},
 	ep02_the_garden = {
-		s1_mist = {
-			place = "eden",
-			dark = true,
+		s1_mist = { -- before the garden is planted (GEN 2:8): the bare land of the first days
+			place = "newland",
 			hold = true,
+			witness = "still",
+			world = "land",
 			beats = {},
-			later = { [4] = "The bare, misty ground is built with the lands of episode 1. Until then these verses are read on a black screen." },
 		},
 		s2_breath = {
 			place = "eden",
@@ -566,5 +567,39 @@ Stage.SCENES = {
 	ep66_worthy_is_the_lamb = require("./Stages/Ep66") :: any,
 	ep67_all_things_new = require("./Stages/Ep67") :: any,
 } :: { [string]: { [string]: Scene } }
+
+-- The picture book of Genesis 1-3: what is seen while each verse is read comes
+-- after whatever the verse already makes happen.
+local EPISODE_DATA = {
+	ep01_let_there_be_light = require("./Episodes/Ep01") :: any,
+	ep02_the_garden = require("./Episodes/Ep02") :: any,
+	ep03_the_fall = require("./Episodes/Ep03") :: any,
+}
+for _, id in PictureBook.EPISODES do
+	local episode = EPISODE_DATA[id]
+	for _, scene in episode.scenes do
+		local staged = Stage.SCENES[id][scene.id]
+		for _, beat in scene.beats do
+			local page = beat.ref and PictureBook.PAGES[beat.ref]
+			if staged and page and #page.cues > 0 then
+				local when = staged.when or {}
+				staged.when = when
+				local list = {}
+				local old = when[beat.ref]
+				if old and old[1] then
+					table.move(old, 1, #old, 1, list)
+				elseif old and old.state then
+					table.insert(list, { kind = "cue", cue = "picture", state = old.state, seconds = old.seconds }) -- as before, without other changes
+				elseif old and old.look then
+					table.insert(list, { kind = "cue", cue = "picture", land = "newland", at = old.look, high = 2, turn = true })
+				end
+				for _, cue in page.cues do
+					table.insert(list, cue)
+				end
+				when[beat.ref] = list
+			end
+		end
+	end
+end
 
 return Stage

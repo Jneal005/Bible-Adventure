@@ -2,6 +2,7 @@
 -- The journal library: books, chapters, and where it opens.
 
 local JournalBook = require("../src/shared/JournalBook")
+local StoryRules = require("../src/shared/StoryRules")
 local Verses = require("../src/shared/Verses")
 
 local passed, failed = 0, 0
@@ -45,6 +46,16 @@ test("it opens at the latest chapter", function()
 	assert(book == "EXO" and chapter == 3, "else the last in Bible order")
 	book, chapter = JournalBook.opening({}, nil)
 	assert(book == nil and chapter == nil, "empty")
+end)
+
+test("a chapter starts the story at its first scene", function()
+	local episode, scene = StoryRules.chapterStart("GEN", 1)
+	assert(episode == "ep01_let_there_be_light" and scene == "s0_beginning", "Genesis 1")
+	episode, scene = StoryRules.chapterStart("GEN", 2)
+	assert(episode == "ep01_let_there_be_light" and scene == "s7_day7", "Genesis 2 begins on the seventh day")
+	episode, scene = StoryRules.chapterStart("GEN", 3)
+	assert(episode == "ep03_the_fall" and scene == "s1_serpent", "Genesis 3")
+	assert(StoryRules.chapterStart("GEN", 99) == nil, "no such chapter")
 end)
 
 print(passed .. " passed, " .. failed .. " failed")

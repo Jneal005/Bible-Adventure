@@ -4,13 +4,98 @@
 -- Narration menu (client/Voice.client) turns it on or off and picks the voice and
 -- the speed. Pure, so tests can check it; the sound is made in client/Narrate.
 
+local Readings = require("./Readings")
+
 local Voice = {}
+
+local function find(list: { any }, id: any): any
+	for _, one in list do
+		if one.id == id then
+			return one
+		end
+	end
+	return nil
+end
 
 -- Roblox's voices (AudioTextToSpeech.VoiceId). Only the British woman is kept:
 -- J found the others too machine-like. Add one here to offer it in the menu.
-Voice.VOICES = {
+Voice.SPOKEN = {
 	{ id = "2", name = "British woman" },
 }
+-- People reading the KJV aloud (Readings, from LibriVox). A reader is offered
+-- once at least one of their recordings has been uploaded. Where a reader has
+-- not recorded every verse of a passage, the whole passage is read by the
+-- FALLBACK reader, so the voice never changes in the middle; failing that, by
+-- the British woman. Words added by the game are always read by her.
+Voice.READERS = {
+	{ id = "joy-chan", name = "Joy Chan" },
+	{ id = "susan-denney", name = "Susan Denney" },
+	{ id = "michael-armenta", name = "Michael Armenta" },
+}
+Voice.FALLBACK = "michael-armenta"
+
+local function uploaded(reader: string): boolean
+	local verses = Readings.VERSES[reader]
+	if not verses then
+		return false
+	end
+	local files = {}
+	for _, clip in verses do
+		files[clip[1]] = true
+	end
+	for file in files do
+		if (Readings.ASSETS[file] or "") ~= "" then
+			return true
+		end
+	end
+	return false
+end
+
+-- What the menu offers: readers with recordings first, then Roblox's voice.
+Voice.VOICES = {}
+for _, reader in Voice.READERS do
+	if uploaded(reader.id) then
+		table.insert(Voice.VOICES, { id = reader.id, name = reader.name, reader = true })
+	end
+end
+for _, voice in Voice.SPOKEN do
+	table.insert(Voice.VOICES, voice)
+end
+
+-- Whether an id is one of Roblox's own voices (not a reader).
+function Voice.spoken(id: string): boolean
+	return find(Voice.SPOKEN, id) ~= nil
+end
+
+export type Clip = { asset: string, from: number, to: number }
+
+-- The recordings to play for a passage (its verses in order), or nil when the
+-- built-in voice must read it: the chosen reader if they have every verse,
+-- else the fallback reader if they do.
+function Voice.clips(id: string, refs: { string }): ({ Clip }?, string?)
+	if #refs == 0 then
+		return nil, nil
+	end
+	for _, reader in { id, Voice.FALLBACK } do
+		local verses = Readings.VERSES[reader]
+		if verses then
+			local list: { Clip } = {}
+			for _, ref in refs do
+				local clip = verses[ref]
+				local asset = clip and Readings.ASSETS[clip[1]] or ""
+				if asset == "" then
+					list = {}
+					break
+				end
+				table.insert(list, { asset = "rbxassetid://" .. asset, from = clip[2], to = clip[3] })
+			end
+			if #list == #refs then
+				return list, reader
+			end
+		end
+	end
+	return nil, nil
+end
 Voice.NORMAL = "normal"
 Voice.SPEEDS = {
 	{ id = "slow", name = "Slow", rate = 0.8 },
@@ -24,15 +109,6 @@ export type Choice = { on: boolean, id: string, speed: string }
 
 function Voice.off(): Choice
 	return { on = false, id = Voice.VOICES[1].id, speed = Voice.NORMAL }
-end
-
-local function find(list: { any }, id: any): any
-	for _, one in list do
-		if one.id == id then
-			return one
-		end
-	end
-	return nil
 end
 
 -- A saved or sent choice, made safe. A voice no longer offered becomes the first

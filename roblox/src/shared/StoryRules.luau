@@ -160,6 +160,20 @@ function Rules.start(episode: any, sceneId: string?): Run
 	return { episode = episode, steps = steps, at = at, seen = {} }
 end
 
+-- Where a chapter of the Bible begins in the story: the first scene, in a
+-- playable episode, that reads a verse of it. Nil when no episode reads it.
+function Rules.chapterStart(book: string, chapter: number): (string?, string?)
+	local prefix = book .. " " .. chapter .. ":"
+	for _, episode in Rules.playable() do
+		for _, step in Rules.steps(episode) do
+			if step.kind == "verse" and string.sub(step.ref, 1, #prefix) == prefix then
+				return episode.id, step.scene
+			end
+		end
+	end
+	return nil, nil
+end
+
 function Rules.current(run: Run): any
 	return run.steps[run.at]
 end

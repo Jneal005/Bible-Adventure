@@ -14,6 +14,7 @@ local player = Players.LocalPlayer
 local Narrate = {}
 
 local speech: AudioTextToSpeech? = nil
+local recording: Sound? = nil -- a person reading (Voice.READERS)
 local chapter: string? = nil -- the chapter last read from
 local reading = 0 -- counts readings, so an old one stops when a new one starts
 
@@ -48,22 +49,74 @@ function Narrate.stop()
 			(speech :: AudioTextToSpeech):Pause()
 		end)
 	end
+	if recording then
+		(recording :: Sound):Stop()
+	end
 end
 
--- Reads the words; first "Genesis, chapter 2" when a new chapter begins.
-function Narrate.say(text: string, citation: string?)
+-- Plays the verses one after another from their recordings.
+local function play(clips: { Voice.Clip }, rate: number, mine: number)
+	local sound = recording
+	if not sound then
+		local made = Instance.new("Sound")
+		made.Name = "Reader"
+		made.Volume = 1.4
+		made.PlaybackRegionsEnabled = true
+		made.Parent = SoundService
+		recording = made
+		sound = made
+	end
+	local reader = sound :: Sound
+	for _, clip in clips do
+		if reading ~= mine then
+			return
+		end
+		if reader.SoundId ~= clip.asset then
+			reader.SoundId = clip.asset
+			local began = os.clock()
+			while not reader.IsLoaded and os.clock() - began < 10 and reading == mine do
+				task.wait(0.1)
+			end
+		end
+		if reading ~= mine or not reader.IsLoaded then
+			return
+		end
+		reader.PlaybackSpeed = rate
+		reader.PlaybackRegion = NumberRange.new(clip.from, clip.to)
+		reader.TimePosition = clip.from
+		reader:Play()
+		local long = (clip.to - clip.from) / rate + 1
+		local began = os.clock()
+		task.wait(0.2)
+		while reading == mine and reader.IsPlaying and os.clock() - began < long do
+			task.wait(0.1)
+		end
+		reader:Stop()
+	end
+end
+
+-- Reads the words; first "Genesis, chapter 2" when a new chapter begins. "refs"
+-- are the verses the words are, when they are scripture: those can be read by a
+-- person who recorded them (Voice.clips). Anything else is read by Roblox's voice.
+function Narrate.say(text: string, citation: string?, refs: { string }?)
 	Narrate.stop()
 	local choice = Narrate.choice()
 	if not choice.on then
 		return
 	end
-	local pieces = Voice.pieces(text)
 	local heading
 	heading, chapter = Voice.heading(citation, chapter)
+	local mine = reading
+	local clips = refs and Voice.clips(choice.id, refs)
+	if clips then -- a person reads it; their reading has no heading of its own
+		task.spawn(play, clips, Voice.rate(choice), mine)
+		return
+	end
+	local pieces = Voice.pieces(text)
 	if heading then
 		table.insert(pieces, 1, heading)
 	end
-	local mine = reading
+	local spoken = if Voice.spoken(choice.id) then choice.id else Voice.SPOKEN[1].id
 	task.spawn(function()
 		local voice = make()
 		if not voice then
@@ -74,7 +127,7 @@ function Narrate.say(text: string, citation: string?)
 				return
 			end
 			local ok = pcall(function()
-				voice.VoiceId = choice.id
+				voice.VoiceId = spoken
 				voice.Speed = Voice.rate(choice)
 				voice.Text = piece
 				voice.TimePosition = 0
