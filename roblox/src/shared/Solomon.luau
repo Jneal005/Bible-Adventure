@@ -36,6 +36,9 @@ Land.PLACES = {
 	solfar = { at = { 70, -40 }, face = Land.HOUSE },
 	solgibeon = { at = { -22, 42 }, face = Land.GIBEON },
 	solwall = { at = { 52, -14 }, face = { 62, -14 } },
+	solmaster = { at = { 22, 27 }, face = { 23, 36 } }, -- before the householder's house
+	solupper = { at = { 0, 47 }, face = { 0, 40 } },
+	solpalace = { at = { -30, 4 }, face = { -28, -6 } },
 }
 
 local function smooth(x: number): number
@@ -121,6 +124,12 @@ Land.SPOTS = {
 	{ id = "solask1", group = "search", at = { 46, 26 }, object = "A seller in the market", action = "Ask about the boy", hold = 1, reach = 3, sound = "breath", says = line("He shrugs. So many boys in town for the feast.") },
 	{ id = "solask2", group = "search", after = "solask1", at = { 33, 32 }, object = "A lodging place", action = "Ask at the door", hold = 1, reach = 3, sound = "breath", says = line("No one of that name here. Try the temple: they say a boy is asking the teachers questions.") },
 	{ id = "solask3", group = "search", after = "solask2", at = { 40, -20 }, object = "The colonnades of the temple courts", action = "Look among the teachers", hold = 1, reach = 3, sound = "breath" },
+	-- episode 55: the upper room in a householder's house (MAT 26:18), and the high priest's courtyard
+	{ id = "solfillj", group = "room", at = { 18, 30 }, object = "The water skin by the door", action = "Fill the jar", hold = 0.6, reach = 3, sound = "rustle", gives = "water" },
+	{ id = "solbasin", group = "room", takes = "water", at = { 24, 31.2 }, object = "The basin, with a towel beside it", action = "Pour water in", hold = 0.6, reach = 3, sound = "rustle" },
+	{ id = "solcushion", group = "room", at = { 20.6, 31.2 }, object = "The low tables and cushions", action = "Lay them out", strokes = 3, reach = 3, sound = "tap" },
+	{ id = "sollamp", group = "room", at = { 27, 31.2 }, object = "The lamps", action = "Fill and set them out", hold = 1, reach = 3, sound = "tap" },
+	{ id = "solloaves", group = "room", after = "solcushion", at = { 22.4, 29.6 }, object = "Bread without leaven", action = "Set it ready", hold = 0.8, reach = 3, sound = "rustle" },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
@@ -129,6 +138,44 @@ Land.SPOTS = {
 } :: { any }
 
 Land.SETS = {
+	tables = { at = { 36, -26 }, draw = function(kit: any) -- "the tables of the moneychangers, and the seats of them that sold doves" (MAT 21:12)
+		for k = 0, 3 do
+			kit.add("Block", { 2, 0.8, 0.9 }, { -6 + k * 3.4, 0.4, 0 }, "timber", { collide = true })
+			kit.ball({ 0.14, 0.05, 0.14 }, { -6.4 + k * 3.4, 0.84, 0.1 }, "gold")
+			kit.ball({ 0.14, 0.05, 0.14 }, { -5.6 + k * 3.4, 0.84, -0.1 }, "silver")
+		end
+		for k = 0, 2 do
+			kit.add("Block", { 0.9, 0.7, 0.7 }, { -5 + k * 4, 0.35, 2.6 }, "straw")
+		end
+	end },
+	overturned = { at = { 36, -26 }, draw = function(kit: any) -- the tables over, the coins scattered; no one is hurt
+		for k = 0, 3 do
+			kit.add("Block", { 2, 0.9, 0.8 }, { -6 + k * 3.4, 0.45, 0.4 }, "timber")
+		end
+		for k = 0, 17 do
+			kit.ball({ 0.14, 0.04, 0.14 }, { -7 + k * 0.8, 0.03, -0.8 + (k % 4) * 0.6 }, if k % 2 == 0 then "gold" else "silver")
+		end
+	end },
+	upper = { at = { 0, 40 }, draw = function(kit: any) -- the room, shown as a story picture: low tables, cushions, lamps
+		kit.add("Block", { 9, 0.2, 7 }, { 0, 0.1, 0 }, "plaster")
+		kit.add("Block", { 9, 3, 0.3 }, { 0, 1.5, -3.5 }, "plaster", { collide = true })
+		kit.add("Block", { 0.3, 3, 7 }, { -4.5, 1.5, 0 }, "plaster", { collide = true })
+		kit.add("Block", { 0.3, 3, 7 }, { 4.5, 1.5, 0 }, "plaster", { collide = true })
+		kit.add("Block", { 5, 0.4, 1.2 }, { 0, 0.4, -1 }, "timberDark")
+		for k = 0, 3 do
+			kit.ball({ 0.14, 0.2, 0.14 }, { -3 + k * 2, 2.2, -3.3 }, "flame")
+		end
+		kit.add("Cylinder", { 0.3, 0.7, 0.7 }, { 3.2, 0.25, 2 }, "brass", { axis = { 0, 1, 0 } }) -- the basin
+	end },
+	palace = { at = { -30, -6 }, draw = function(kit: any) -- the high priest's courtyard (MAT 26:58, 69): walls, a porch, a gate and a fire of coals
+		kit.add("Block", { 14, 3, 0.6 }, { 0, 1.5, -7 }, "plaster", { collide = true })
+		kit.add("Block", { 0.6, 3, 14 }, { -7, 1.5, 0 }, "plaster", { collide = true })
+		kit.add("Block", { 5, 3, 0.6 }, { -4.5, 1.5, 7 }, "plaster", { collide = true })
+		kit.add("Block", { 5, 3, 0.6 }, { 4.5, 1.5, 7 }, "plaster", { collide = true })
+		kit.add("Block", { 6, 0.3, 3 }, { 0, 3.1, -5.4 }, "timberDark") -- the porch roof
+		kit.add("Cylinder", { 0.3, 1.4, 1.4 }, { 2, 0.15, 0 }, "stoneDark", { axis = { 0, 1, 0 } })
+		kit.ball({ 0.8, 0.4, 0.8 }, { 2, 0.4, 0 }, "flame")
+	end },
 	ruins = { at = { 62, 0 }, draw = function(kit: any) -- "the wall of Jerusalem also is broken down, and the gates thereof are burned" (NEH 1:3)
 		for k = 0, 22 do
 			local z = -44 + k * 4.2

@@ -611,6 +611,20 @@ Folk.WHO = {
 	YoungerSon = { tunic = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "woolDark" } }, -- LUK 15:13-20
 	YoungerSonRobed = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "hair", beard = "hair", bands = { "gold" } }, -- "the best robe" (LUK 15:22)
 	ElderSon = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- "his elder son was in the field" (LUK 15:25)
+	-- Bethany and the last week (episodes 54-55).
+	Martha = { tunic = "woolTan", mantle = "red", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "cloth" } }, -- JHN 11:1
+	MaryBethany = { tunic = "woolLight", mantle = "turquoise", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "cloth" } }, -- JHN 11:2
+	LazarusBound = { tunic = "white", mantle = "white", skin = "skin4", hair = "hair", hood = true, bands = { "white" } }, -- "bound hand and foot with graveclothes" (JHN 11:44)
+	Lazarus = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- JHN 11:44
+	Thomas = { tunic = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "yellow" } }, -- "which is called Didymus" (JHN 11:16)
+	Disciple = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } },
+	Judas = { tunic = "woolTan", mantle = "yellow", skin = "skin4", hair = "hair", beard = "hair", bands = { "red" } }, -- MAT 26:47
+	Householder = { tunic = "woolLight", mantle = "woolDark", skin = "skin4", hair = "dove", beard = "dove", bands = { "indigo" } }, -- "such a man" (MAT 26:18)
+	Changer = { tunic = "yellow", mantle = "indigo", skin = "skin3", hair = "hair", beard = "hair", bands = { "gold" } }, -- "the moneychangers" (MAT 21:12)
+	TempleGuard = { tunic = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", hood = true, bands = { "doorBlue" } }, -- "staves" (MAT 26:47)
+	Malchus = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "doorBlue" } }, -- "a servant of the high priest" (MAT 26:51)
+	Maid = { tunic = "woolTan", skin = "skin4", hair = "hair", woman = true, bands = { "red" } }, -- "a damsel" (MAT 26:69)
+	SimonGrief = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "hair", hood = true, bands = { "red" } }, -- MAT 26:75
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
