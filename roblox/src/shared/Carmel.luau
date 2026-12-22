@@ -58,7 +58,7 @@ end
 local A, R = Land.ALTAR, Land.RUBBLE
 local function stone(i: number): any
 	local a = i * 0.52
-	return { id = "carstone" .. i, group = "stones", at = { R[1] + math.cos(a) * 2.6, R[2] + math.sin(a) * 2 }, object = "A stone of the old altar", action = "Carry it to the altar", hold = 0.5, reach = 2.4, sound = "tap" }
+	return { id = "carstone" .. i, group = "stones", at = { R[1] + math.cos(a) * 4, R[2] + math.sin(a) * 3.4 }, object = "A stone of the old altar", action = "Carry it to the altar", hold = 0.5, reach = 2.4, sound = "tap" }
 end
 local function barrel(i: number): any
 	local first = { id = "carfill" .. i, group = "barrels", at = { Land.SPRING[1] + 1.4, Land.SPRING[2] }, object = "The spring", action = "Fill a barrel", hold = 0.8, reach = 3, sound = "rustle", gives = "water" }

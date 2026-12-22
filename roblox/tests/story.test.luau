@@ -73,7 +73,7 @@ end)
 
 -- Where an episode's plan goes back on purpose: episode 43 shows the water works'
 -- summary (2KI 20:20) with the tunnel, before the siege of 2KI 18.
-local STEP_BACK = { ["2KI 18:13"] = true }
+local STEP_BACK = { ["2KI 18:13"] = true, ["JHN 3:16"] = true } -- JHN 3:16 closes episode 56 as words spoken earlier
 test("each verse is shown once, in order, or read out in the world", function()
 	for _, episode in Rules.playable() do
 		local shown = {}
@@ -229,7 +229,7 @@ test("the story goes on where it was left, then to the next part", function()
 		local words = Rules.farewell(done)
 		assert(if ready[i + 1] then string.find(words, ready[i + 1].title, 1, true) ~= nil else string.find(words, "so far") ~= nil)
 	end
-	assert(#ready == 55) -- episodes 1-55
+	assert(#ready == 57) -- episodes 1-57
 	assert(Rules.next({ episode = "ep02_the_garden", scene = "gone" }, {}).id == ready[1].id)
 end)
 

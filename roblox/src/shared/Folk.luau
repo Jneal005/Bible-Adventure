@@ -625,6 +625,19 @@ Folk.WHO = {
 	Malchus = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "doorBlue" } }, -- "a servant of the high priest" (MAT 26:51)
 	Maid = { tunic = "woolTan", skin = "skin4", hair = "hair", woman = true, bands = { "red" } }, -- "a damsel" (MAT 26:69)
 	SimonGrief = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "hair", hood = true, bands = { "red" } }, -- MAT 26:75
+	-- The cross and the empty tomb (episodes 56-57). Jesus is seen only from far off on the hill.
+	Pilate = { tunic = "white", mantle = "red", skin = "skin3", hair = "hair", bands = { "red", "gold" } }, -- "the governor" (MAT 27:11)
+	Roman = { tunic = "red", skin = "skin3", hair = "hair", holds = "spear", hood = true, bands = { "brass" } }, -- "the soldiers of the governor" (MAT 27:27)
+	Centurion = { tunic = "red", mantle = "brass", skin = "skin3", hair = "dove", hood = true, bands = { "brass", "red" } }, -- MAT 27:54
+	Cyrenian = { tunic = "woolTan", skin = "skin6", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "one Simon a Cyrenian, coming out of the country" (LUK 23:26)
+	CyrenianBeam = { tunic = "woolTan", skin = "skin6", hair = "hair", beard = "hair", holds = "wood", bands = { "cloth" } }, -- "on him they laid the cross" (LUK 23:26)
+	JesusBound = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- MAT 27:2
+	MaryMother = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", hair = "dove", woman = true, hood = true, bands = { "cloth" } }, -- JHN 19:25
+	MaryMagdalene = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "cloth" } }, -- JHN 19:25
+	OtherMary = { tunic = "woolTan", mantle = "indigo", skin = "skin4", hair = "dove", woman = true, hood = true, bands = { "cloth" } }, -- "the other Mary" (MAT 27:61)
+	JosephArimathaea = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", bands = { "gold" } }, -- "a rich man of Arimathaea" (MAT 27:57)
+	Cleopas = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- LUK 24:18
+	Nathanael = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "turquoise" } }, -- "Nathanael of Cana in Galilee" (JHN 21:2)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

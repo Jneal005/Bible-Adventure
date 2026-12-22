@@ -39,6 +39,9 @@ Land.PLACES = {
 	solmaster = { at = { 22, 27 }, face = { 23, 36 } }, -- before the householder's house
 	solupper = { at = { 0, 47 }, face = { 0, 40 } },
 	solpalace = { at = { -30, 4 }, face = { -28, -6 } },
+	solhill = { at = { -38, 6 }, face = { -68, 0 } }, -- far back from the hill
+	soltomb = { at = { -50, -10 }, face = { -56, -14 } },
+	solpraetorium = { at = { 30, 30 }, face = Land.SEAT },
 }
 
 local function smooth(x: number): number
@@ -130,6 +133,10 @@ Land.SPOTS = {
 	{ id = "solcushion", group = "room", at = { 20.6, 31.2 }, object = "The low tables and cushions", action = "Lay them out", strokes = 3, reach = 3, sound = "tap" },
 	{ id = "sollamp", group = "room", at = { 27, 31.2 }, object = "The lamps", action = "Fill and set them out", hold = 1, reach = 3, sound = "tap" },
 	{ id = "solloaves", group = "room", after = "solcushion", at = { 22.4, 29.6 }, object = "Bread without leaven", action = "Set it ready", hold = 0.8, reach = 3, sound = "rustle" },
+	-- episode 57
+	{ id = "solspice", group = "spices", at = { 20.4, 30.6 }, object = "The spices the women prepared", action = "Take them up, and a lamp", hold = 0.8, reach = 3, sound = "rustle" },
+	{ id = "solbar", group = "door", at = { 3.4, 45 }, object = "The door", action = "Bar it", hold = 1, reach = 3, sound = "shut", says = line("Shut tight, for fear. Nobody goes out after dark.") },
+	{ id = "sollamps2", group = "door", at = { -3, 45 }, object = "The lamps", action = "Light them", strokes = 3, beat = 1.2, reach = 3, sound = "breath" },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
@@ -138,6 +145,36 @@ Land.SPOTS = {
 } :: { any }
 
 Land.SETS = {
+	crosses = { at = { -68, 0 }, draw = function(kit: any) -- three crosses on the hill (LUK 23:33), seen only from far off
+		for k = -1, 1 do
+			kit.add("Block", { 0.3, 4.4, 0.3 }, { k * 4, 2.2, 0 }, "timberDark")
+			kit.add("Block", { 2.2, 0.26, 0.26 }, { k * 4, 3.6, 0 }, "timberDark")
+		end
+	end },
+	tomb = { at = { -56, -14 }, draw = function(kit: any) -- "his own new tomb, which he had hewn out in the rock" (MAT 27:60)
+		kit.add("Block", { 6, 5, 0.8 }, { 0, 2.5, -4 }, "rock", { collide = true }) -- hollow, so the linen inside can be seen
+		kit.add("Block", { 2, 5, 4 }, { -2, 2.5, -2.4 }, "rock", { collide = true })
+		kit.add("Block", { 2, 5, 4 }, { 2, 2.5, -2.4 }, "rock", { collide = true })
+		kit.add("Block", { 2, 1.2, 3.4 }, { 0, 4.4, -2.1 }, "rock")
+		kit.add("Block", { 2, 3.2, 0.6 }, { 0, 3.4, -0.7 }, "rock", { collide = true })
+	end },
+	stone = { at = { -56, -14 }, draw = function(kit: any) -- "a great stone to the door of the sepulchre"
+		kit.add("Cylinder", { 0.6, 2.6, 2.6 }, { 0, 1.3, 0 }, "stoneDark", { axis = { 0, 0, 1 }, collide = true })
+	end },
+	rolled = { at = { -56, -14 }, draw = function(kit: any) -- "rolled back the stone from the door" (MAT 28:2)
+		kit.add("Cylinder", { 0.6, 2.6, 2.6 }, { 2.6, 1.3, 0 }, "stoneDark", { axis = { 0, 0, 1 }, collide = true })
+	end },
+	linen = { at = { -56, -16.6 }, draw = function(kit: any) -- "the linen clothes lie, and the napkin ... wrapped together in a place by itself" (JHN 20:6-7)
+		kit.add("Block", { 1.6, 0.12, 0.5 }, { -0.3, 0.06, 0 }, "white")
+		kit.ball({ 0.3, 0.14, 0.24 }, { 0.9, 0.08, 0.2 }, "white")
+	end },
+	veil = { at = { Land.PORCH[1] - 1, Land.PORCH[2] }, draw = function(kit: any) -- "the veil of the temple" (MAT 27:51)
+		kit.add("Block", { 0.1, 6, 6 }, { 0, 3, 0 }, "red")
+	end },
+	torn = { at = { Land.PORCH[1] - 1, Land.PORCH[2] }, draw = function(kit: any) -- "rent in twain from the top to the bottom"
+		kit.add("Block", { 0.1, 6, 2.6 }, { 0, 3, -1.7 }, "red")
+		kit.add("Block", { 0.1, 6, 2.6 }, { 0, 3, 1.7 }, "red")
+	end },
 	tables = { at = { 36, -26 }, draw = function(kit: any) -- "the tables of the moneychangers, and the seats of them that sold doves" (MAT 21:12)
 		for k = 0, 3 do
 			kit.add("Block", { 2, 0.8, 0.9 }, { -6 + k * 3.4, 0.4, 0 }, "timber", { collide = true })

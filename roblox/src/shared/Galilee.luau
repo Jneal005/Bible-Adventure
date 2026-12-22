@@ -134,6 +134,8 @@ Land.SPOTS = {
 	fragment(7), fragment(8), fragment(9), fragment(10), fragment(11), fragment(12),
 	{ id = "galsheep", group = "lostsheep", at = { Land.MOUNT[1] - 8, Land.MOUNT[2] + 10 }, object = "Something white among the rocks", action = "Look", hold = 1.2, reach = 3, sound = "bleat", says = line("There it is, caught in the thorns. The shepherd lifts it onto his shoulders.") },
 	{ id = "galsweep", group = "lostcoin", at = { J[1] + 5, J[2] + 1 }, object = "The dark floor, by lamplight", action = "Sweep carefully", strokes = 6, reach = 3, sound = "rustle", says = line("A glint in the dust. Found!") },
+	-- episode 57: "an hundred and fifty and three" (JHN 21:11)
+	{ id = "galcount", group = "count", at = { 1, 18 }, object = "The great fishes, drawn up on the shore", action = "Count them", strokes = 9, beat = 0.7, reach = 3, sound = "tap", says = line("You lose count twice and start again. However many there are, the net has not torn.") },
 } :: { any }
 
 local function boat(kit: any, mast: boolean)
@@ -152,6 +154,11 @@ local function boat(kit: any, mast: boolean)
 end
 
 Land.SETS = {
+	coals = { at = { -2, 20 }, draw = function(kit: any) -- "a fire of coals there, and fish laid thereon, and bread" (JHN 21:9)
+		Camp.hearth(kit, true)
+		kit.ball({ 0.3, 0.06, 0.1 }, { 0.2, 0.42, 0 }, "silver")
+		kit.add("Cylinder", { 0.06, 0.22, 0.22 }, { -0.5, 0.06, 0.6 }, "barley", { axis = { 0, 1, 0 } })
+	end },
 	catch = { at = Land.SIMON, draw = function(kit: any) -- "a great multitude of fishes" (LUK 5:6)
 		for k = 0, 23 do
 			kit.ball({ 0.5, 0.18, 0.2 }, { -3 + (k % 8) * 0.8, Land.DECK + 0.1 + (k // 8) * 0.15, -0.6 + (k % 3) * 0.5 }, if k % 2 == 0 then "silver" else "stoneDark")
