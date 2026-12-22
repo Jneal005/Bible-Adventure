@@ -245,7 +245,7 @@ Stage.SCENES = {
 			hold = true,
 			witness = "still",
 			world = "land",
-			beats = {},
+			beats = { [4] = { { kind = "pause", seconds = 1 } } },
 		},
 		s2_breath = {
 			place = "eden",

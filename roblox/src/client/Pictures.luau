@@ -52,6 +52,13 @@ end
 
 local function part(shape: Enum.PartType, size: Vector3, at: CFrame, key: string?, glow: boolean?): Part
 	local made = Instance.new("Part")
+	if shape == Enum.PartType.Ball and (size.X ~= size.Y or size.Y ~= size.Z) then
+		-- a ball is always round, so a long round shape is a block drawn as a sphere
+		local mesh = Instance.new("SpecialMesh")
+		mesh.MeshType = Enum.MeshType.Sphere
+		mesh.Parent = made
+		shape = Enum.PartType.Block
+	end
 	made.Shape = shape
 	made.Anchored, made.CanCollide, made.CanQuery, made.CanTouch, made.CastShadow = true, false, false, false, false
 	made.Size = size * S
@@ -92,8 +99,10 @@ local function motes(where: Vector3, view: any, seconds: number)
 	local anchor = part(Enum.PartType.Block, Vector3.new(view.wide or 3, 0.2, view.wide or 3), CFrame.new(where), nil, false)
 	local emitter = Instance.new("ParticleEmitter")
 	emitter.Color = ColorSequence.new(color(view.color or "white"))
-	emitter.LightEmission = if view.color == "dust" or view.dim then 0 else 0.6
-	emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, (view.mote or 0.25) * S), NumberSequenceKeypoint.new(1, 0) })
+	-- Dust and mist are soft puffs; light is small sparkles.
+	emitter.Texture = if view.dim or view.soft then "rbxasset://textures/particles/smoke_main.dds" else "rbxasset://textures/particles/sparkles_main.dds"
+	emitter.LightEmission = if view.dim then 0 else 0.6
+	emitter.Size = NumberSequence.new({ NumberSequenceKeypoint.new(0, 0), NumberSequenceKeypoint.new(0.3, (view.mote or (if view.dim or view.soft then 0.35 else 0.15)) * S), NumberSequenceKeypoint.new(1, 0) })
 	emitter.Transparency = NumberSequence.new({ NumberSequenceKeypoint.new(0, 1), NumberSequenceKeypoint.new(0.3, view.thin or 0.35), NumberSequenceKeypoint.new(1, 1) })
 	emitter.Lifetime = NumberRange.new(2.5, 4)
 	emitter.Rate = view.rate or 30
@@ -160,22 +169,38 @@ local function ripple(where: Vector3, view: any, seconds: number)
 end
 
 -- A person seen far off as a shape of soft light, the man taller and the woman
--- with long hair (GEN 1:27, 2:7, 2:22). Nothing more is drawn.
+-- with long hair (GEN 1:27). Nothing more is drawn: a soft form, a head, arms.
+-- They face the eyes that see them; "beside" stands one that far to the right.
 local function figure(where: Vector3, view: any, seconds: number)
-	local face = view.face and Pictures.point(view.land, view.face) or where + Vector3.new(0, 0, -S)
-	local turn = CFrame.lookAt(where, Vector3.new(face.X, where.Y, face.Z))
+	local camera = workspace.CurrentCamera.CFrame
+	if view.beside then
+		local right = Vector3.new(camera.RightVector.X, 0, camera.RightVector.Z)
+		if right.Magnitude > 0.01 then
+			where += right.Unit * view.beside * S
+		end
+	end
+	local eye = if view.face then Pictures.point(view.land, view.face) else camera.Position
+	local turn = CFrame.lookAt(where, Vector3.new(eye.X, where.Y, eye.Z))
 	local tall = if view.woman then 1.62 else 1.75
 	local key = view.color or "linen"
-	local body = part(Enum.PartType.Cylinder, Vector3.new(tall * 0.62, 0.42, 0.42), turn * CFrame.new(0, tall * 0.42 * S, 0) * CFrame.Angles(0, 0, math.rad(90)), key, true)
-	local head = part(Enum.PartType.Ball, Vector3.one * 0.26, turn * CFrame.new(0, (tall - 0.13) * S, 0), key, true)
-	local parts, full = { body, head }, { 0.3, 0.3 }
-	if view.woman then
-		local hair = part(Enum.PartType.Block, Vector3.new(0.34, 0.55, 0.12), turn * CFrame.new(0, (tall - 0.35) * S, 0.12 * S), key, true)
-		table.insert(parts, hair)
-		table.insert(full, 0.4)
+	local function at(x: number, y: number, z: number): CFrame
+		return turn * CFrame.new(x * S, y * S, z * S)
 	end
-	local halo = part(Enum.PartType.Ball, Vector3.new(1.4, tall * 1.4, 1.4), turn * CFrame.new(0, tall * 0.55 * S, 0), "glory", true)
-	table.insert(parts, halo)
+	local parts, full = {}, {}
+	local function add(size: Vector3, place: CFrame, see: number)
+		table.insert(parts, part(Enum.PartType.Ball, size, place, key, true))
+		table.insert(full, see)
+	end
+	add(Vector3.new(0.44, tall * 0.62, 0.32), at(0, tall * 0.31, 0), 0.32) -- a soft form to the ground
+	add(Vector3.new(if view.woman then 0.42 else 0.5, tall * 0.34, 0.3), at(0, tall * 0.66, 0), 0.32)
+	add(Vector3.one * 0.25, at(0, tall - 0.14, 0), 0.25)
+	for _, side in { -1, 1 } do
+		add(Vector3.new(0.11, tall * 0.36, 0.11), at(side * (if view.woman then 0.25 else 0.3), tall * 0.58, 0) * CFrame.Angles(0, 0, side * 0.12), 0.4)
+	end
+	if view.woman then
+		add(Vector3.new(0.3, 0.62, 0.2), at(0, tall - 0.36, 0.08), 0.3) -- long hair
+	end
+	table.insert(parts, part(Enum.PartType.Ball, Vector3.new(1.3, tall * 1.3, 1.3), at(0, tall * 0.5, 0), "glory", true))
 	table.insert(full, 0.9)
 	life(parts, full, seconds, view.fade or 3)
 end
@@ -208,9 +233,9 @@ local function guard(where: Vector3, view: any, seconds: number)
 		table.insert(parts, wing)
 		table.insert(full, 0.7)
 	end
-	local blade = part(Enum.PartType.Block, Vector3.new(0.14, 1.7, 0.05), turn * CFrame.new(0, 1.6 * S, 0), "flame", true)
+	local blade = part(Enum.PartType.Block, Vector3.new(0.26, 2.4, 0.08), turn * CFrame.new(0, 2.2 * S, 0), "flame", true)
 	local fire = Instance.new("Fire")
-	fire.Size, fire.Heat, fire.Color, fire.SecondaryColor = 3, 4, color("flame"), color("flameLight")
+	fire.Size, fire.Heat, fire.Color, fire.SecondaryColor = 5, 6, color("flame"), color("flameLight")
 	fire.Parent = blade
 	table.insert(parts, blade)
 	table.insert(full, 0.1)
@@ -223,7 +248,7 @@ local function guard(where: Vector3, view: any, seconds: number)
 			return
 		end
 		local t = os.clock() - began
-		blade.CFrame = turn * CFrame.new(0, 1.6 * S, 0) * CFrame.Angles(0, t * 2.2, math.sin(t * 1.3) * 0.6)
+		blade.CFrame = turn * CFrame.new(0, 2.2 * S, 0) * CFrame.Angles(0, t * 2.2, math.sin(t * 1.3) * 0.6)
 	end)
 end
 
@@ -260,7 +285,30 @@ function Pictures.play(view: any)
 	end
 	local seconds = view.seconds or 9
 	if view.turn and Witness.running() then
-		Witness.turn(where / S - Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2]), 3)
+		local target = where / S - Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
+		if view.come then -- the witness drifts nearer, to see it well
+			local from = Witness.at
+			local flat = Vector3.new(from.X - target.X, 0, from.Z - target.Z)
+			local stop = target + (if flat.Magnitude > 0.1 then flat.Unit else Vector3.new(0, 0, 1)) * view.come + Vector3.new(0, view.come * 0.35, 0)
+			if (stop - from).Magnitude > 2 then
+				local began, mine = os.clock(), made
+				local glide: RBXScriptConnection
+				glide = RunService.Heartbeat:Connect(function()
+					local t = math.min(1, (os.clock() - began) / 4)
+					if made ~= mine or not Witness.running() then
+						glide:Disconnect()
+						return
+					end
+					local eased = t * t * (3 - 2 * t)
+					Witness.at = from:Lerp(stop, eased)
+					Witness.turn(target, 0.2)
+					if t >= 1 then
+						glide:Disconnect()
+					end
+				end)
+			end
+		end
+		Witness.turn(target, 3)
 	end
 	if not draw then
 		return -- only a turn of the eyes

@@ -391,6 +391,12 @@ test("in Genesis 1 nothing changes before the verse that tells it", function()
 			local after = Rules.after(run)
 			if after and after.state then
 				to(after.state)
+			elseif after and after[1] then -- a list (the picture book): any change of state in it
+				for _, one in after do
+					if one.state and one.state ~= world then
+						to(one.state)
+					end
+				end
 			end
 		elseif step.cue == "world" then
 			to(step.state)

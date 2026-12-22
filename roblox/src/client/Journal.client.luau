@@ -181,6 +181,7 @@ local function writeVerses(refs: { string }, extras: boolean)
 			write(heading, 17, true, "indigo", "Chapter")
 		end
 		local line = write(at.verse .. "   " .. (Verses.find(ref) :: string), 18, false, "outline", "Verse")
+		line:SetAttribute("Ref", ref)
 		if Notes.stone(ref) then
 			line.BackgroundColor3, line.BackgroundTransparency = Ui.color("stoneDark"), 0
 		end
@@ -395,10 +396,28 @@ local function jump(by: number)
 	local to = math.clamp(page.CanvasPosition.Y + by * room * 0.85, 0, most)
 	TweenService:Create(page, TweenInfo.new(0.25, Enum.EasingStyle.Quad), { CanvasPosition = Vector2.new(0, to) }):Play()
 end
+-- The newest verse reached, near the top of the window, once the page is laid out.
+local function scrollTo(ref: string?)
+	if not ref then
+		return
+	end
+	task.defer(function()
+		for _, line in page:GetChildren() do
+			if line:IsA("GuiObject") and line:GetAttribute("Ref") == ref then
+				local room = page.AbsoluteWindowSize.Y
+				local most = math.max(0, page.AbsoluteCanvasSize.Y - room)
+				local y = line.AbsolutePosition.Y - page.AbsolutePosition.Y + page.CanvasPosition.Y - 40
+				page.CanvasPosition = Vector2.new(0, math.clamp(y, 0, most))
+				return
+			end
+		end
+	end)
+end
 local function toLatest()
 	showing = "journal"
 	local book, chapter = JournalBook.opening(met, latest)
 	go(book, chapter)
+	scrollTo(latest)
 	Device.focus(close)
 end
 upButton.Activated:Connect(function()
@@ -435,6 +454,9 @@ function show(what: string?)
 	latestButton.Visible = what == "journal"
 	Ui.fade(panel, what ~= nil)
 	Device.focus(if what then first or close else nil)
+	if what == "journal" then
+		scrollTo(latest)
+	end
 	gui.DisplayOrder = if what then 8 else 3 -- over the buttons at the side
 end
 

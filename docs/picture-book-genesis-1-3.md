@@ -4,7 +4,7 @@ What the player sees while each verse is read or narrated. Every picture is **Cr
 
 The pictures come from `roblox/src/shared/PictureBook.luau`; this table is made from that file. Each one starts a moment after its verse opens, so it runs alongside the narration, and fades out after about 10 seconds.
 
-Placement: in Genesis 1, and in Genesis 2:4-6 before the garden is planted, the view is from above the waters and the bare land. The man and the woman of 1:27 are shown on the open earth among the animals, as two far-off shapes of soft light. The garden appears only from 2:8.
+Placement: in Genesis 1, and in Genesis 2:4-6 before the garden is planted, the view is from above the waters and the bare land. The man and the woman of 1:27 are shown on the open earth among the animals, as two shapes of soft light, with no faces or detail. The garden appears only from 2:8.
 
 | Verse | What you see |
 |---|---|
@@ -34,7 +34,7 @@ Placement: in Genesis 1, and in Genesis 2:4-6 before the garden is planted, the 
 | Genesis 1:24 | Dust lifts from the earth where the cattle, creeping things and beasts will come. |
 | Genesis 1:25 | The beasts appear (already there); dust settles round them. |
 | Genesis 1:26 | The eyes turn to an open place among the living things, where a soft light gathers. |
-| Genesis 1:27 | From the light a man is formed, and then a woman beside him: two shapes of soft light, seen far off on the open earth among the animals (not in the garden, which comes in Genesis 2:8). They stay through the end of the sixth day. |
+| Genesis 1:27 | From the light a man is formed, and then a woman beside him: two shapes of soft light on the open earth among the animals; the view drifts a little nearer to see them (not in the garden, which comes in Genesis 2:8). They stay through the end of the sixth day. |
 | Genesis 1:28 | A warm light rests over the man and the woman as they are blessed. |
 | Genesis 1:29 | Seeds and green motes drift near them: every herb bearing seed and every fruit tree, given for meat. |
 | Genesis 1:30 | The eyes go to the cattle, with green motes over the grass they are given to eat. |
@@ -91,7 +91,7 @@ Placement: in Genesis 1, and in Genesis 2:4-6 before the garden is planted, the 
 
 ## Points for J to check
 
-- 1:27, 2:22: people are shown modestly. In Genesis 1 they are far-off shapes of light; in the garden the woman stands behind flowering bushes, as before.
+- 1:27, 2:22: people are shown modestly. In Genesis 1 they are soft shapes of light with no faces; in the garden the woman stands behind flowering bushes, as before.
 - 3:8-3:9: "the voice of the LORD God walking in the garden" is a soft light moving far off among the trees. No figure is drawn.
 - 3:21: only a soft light. No animal is shown being killed.
 - 3:24: the cherubims are tall shapes of light with wings, and the flaming sword turns between them. They stay at the east of the garden while you work the field.

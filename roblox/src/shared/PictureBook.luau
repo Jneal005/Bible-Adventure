@@ -35,8 +35,7 @@ local N = "newland"
 local SEA = 26.05 -- the waters before they are gathered (GEN 1:9)
 local AHEAD = { 4, -8 } -- in front of where the witness begins
 local HORIZON = { 4, -70 }
-local MAN, WOMAN = { 47, -20 }, { 48.6, -20.8 }
-local FACING = { 30, -6 }
+local MAN = { 47, -20 }
 
 local Book = {}
 
@@ -66,7 +65,7 @@ Book.PAGES = {
 		pic("ripple", { land = N, at = AHEAD, y = 32, wide = 70, color = "sky", seconds = 12 }),
 	} },
 	["GEN 1:7"] = { about = "The sky opens (already there) as mist rises from the waters below to the waters above.", cues = {
-		pic("motes", { land = N, at = AHEAD, y = SEA, wide = 24, color = "white", rise = 3, spread = 10, rate = 60, thin = 0.5, mote = 0.5, seconds = 12 }),
+		pic("motes", { land = N, at = AHEAD, y = SEA, wide = 24, color = "white", soft = true, rise = 3, spread = 10, rate = 40, thin = 0.6, mote = 0.6, seconds = 12 }),
 	} },
 	["GEN 1:8"] = { about = "A soft blue light high in the open sky: the firmament called Heaven.", cues = {
 		pic("glow", { land = N, at = { 4, -24 }, y = 44, size = 5, color = "sky", turn = true, seconds = 10 }),
@@ -127,11 +126,11 @@ Book.PAGES = {
 		pic("motes", { land = N, at = NewLand.BEASTS, high = 0.2, wide = 10, color = "leather", dim = true, rise = 0.4, rate = 20, seconds = 10 }),
 	} },
 	["GEN 1:26"] = { about = "The eyes turn to an open place among the living things, where a soft light gathers.", cues = {
-		pic("glow", { land = N, at = MAN, high = 1.4, size = 1.6, color = "glory", turn = true, seconds = 12 }),
+		pic("glow", { land = N, at = MAN, high = 1.4, size = 1.6, color = "glory", turn = true, come = 9, seconds = 12 }),
 	} },
-	["GEN 1:27"] = { about = "From the light a man is formed, and then a woman beside him: two shapes of soft light, seen far off on the open earth among the animals (not in the garden, which comes in Genesis 2:8). They stay through the end of the sixth day.", cues = {
+	["GEN 1:27"] = { about = "From the light a man is formed, and then a woman beside him: two shapes of soft light on the open earth among the animals; the view drifts a little nearer to see them (not in the garden, which comes in Genesis 2:8). They stay through the end of the sixth day.", cues = {
 		pic("motes", { land = N, at = MAN, high = 0.1, wide = 3, color = "glory", rise = 1, rate = 40, seconds = 8 }),
-		pic("figure", { land = N, at = MAN, face = FACING, seconds = 90, fade = 4, also = { { at = WOMAN, woman = true, after = 3.5 } } }),
+		pic("figure", { land = N, at = MAN, high = 0, turn = true, come = 9, seconds = 90, fade = 4, also = { { woman = true, beside = 1.3, after = 3.5, turn = false } } }),
 	} },
 	["GEN 1:28"] = { about = "A warm light rests over the man and the woman as they are blessed.", cues = {
 		pic("glow", { land = N, at = { 47.8, -20.4 }, high = 3.2, size = 2.4, color = "gold", seconds = 10 }),
@@ -165,10 +164,10 @@ Book.PAGES = {
 		pic("motes", { land = N, at = NewLand.CATTLE, high = 0.2, wide = 16, color = "leather", dim = true, rise = 0.2, spread = 70, rate = 20, turn = true, seconds = 12 }),
 	} },
 	["GEN 2:6"] = { about = "A mist rises from the earth and spreads over the whole face of the ground.", cues = {
-		pic("motes", { land = N, at = NewLand.CATTLE, high = 0, wide = 30, color = "white", rise = 0.4, spread = 40, rate = 90, thin = 0.65, mote = 0.9, seconds = 14 }),
+		pic("motes", { land = N, at = NewLand.CATTLE, high = 0, wide = 30, color = "white", soft = true, rise = 0.4, spread = 40, rate = 50, thin = 0.7, mote = 1.2, seconds = 14 }),
 	} },
 	["GEN 2:7"] = { about = "Dust of the ground lifts in front of the eyes, then a breath of light, and you wake as the man (the waking is already there).", cues = {
-		pic("motes", { near = 3, high = -1, wide = 2.5, color = "leather", dim = true, rise = 0.7, rate = 45, seconds = 12 }),
+		pic("motes", { near = 3, high = -1, wide = 2.5, color = "leather", dim = true, rise = 0.7, rate = 18, mote = 0.2, seconds = 12 }),
 		pic("motes", { near = 2.5, high = 0, wide = 1.5, color = "glory", rise = 0.4, rate = 25, wait = 3, seconds = 9 }),
 	} },
 	["GEN 2:8"] = { about = "Light falls on the garden all round you, newly planted eastward in Eden, and green motes drift among the plants.", cues = {
@@ -177,8 +176,8 @@ Book.PAGES = {
 	} },
 	["GEN 2:9"] = { about = "The eyes go to the midst of the garden, where a soft light shows the tree of life and the tree of knowledge of good and evil.", cues = {
 		look(Eden.MIDST, 2.2, 2.5),
-		pic("glow", { land = "eden", at = Eden.LIFE, high = 3, size = 1.2, color = "lifeFruit", seconds = 10 }),
-		pic("glow", { land = "eden", at = Eden.KNOWLEDGE, high = 3, size = 1.2, color = "gold", seconds = 10 }),
+		pic("glow", { land = "eden", at = Eden.LIFE, high = 6, size = 1.6, color = "lifeFruit", seconds = 10 }),
+		pic("glow", { land = "eden", at = Eden.KNOWLEDGE, high = 6, size = 1.6, color = "gold", seconds = 10 }),
 	} },
 	["GEN 2:10"] = { about = "Light ripples on the river that waters the garden and parts into four heads.", cues = {
 		pic("ripple", { near = 5, high = -1.5, wide = 8, color = "riverFoam", seconds = 10 }),
