@@ -532,6 +532,11 @@ Stage.SCENES = {
 	ep32_speak_lord = require("./Stages/Ep32") :: any,
 	ep33_give_us_a_king = require("./Stages/Ep33") :: any,
 	ep34_the_giant_of_gath = require("./Stages/Ep34") :: any,
+	ep35_fugitive_in_the_wilderness = require("./Stages/Ep35") :: any,
+	ep36_city_of_david = require("./Stages/Ep36") :: any,
+	ep37_thou_art_the_man = require("./Stages/Ep37") :: any,
+	ep38_the_wise_king = require("./Stages/Ep38") :: any,
+	ep39_a_kingdom_torn = require("./Stages/Ep39") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

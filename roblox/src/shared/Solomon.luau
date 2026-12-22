@@ -1,0 +1,218 @@
+--!strict
+-- Solomon's Jerusalem, drawn close together: the king's seat of judgment
+-- (1KI 3:16), the house of the LORD on the hill to the north with its porch, its
+-- court and the brasen altar (1KI 6-8), a quarry in the hills to the west where the
+-- stone was made ready "before it was brought thither" (6:7), and the city gate
+-- in the east for the queen of Sheba's camels (10:2). The layout is Creative
+-- reconstruction; the house follows 1KI 6:2-3 at a smaller scale. The player never
+-- goes inside the house. Pure, in metres; +X is east, +Z south.
+
+local Camp = require("./Camp")
+local EdenPlants = require("./EdenPlants")
+local Shapes = require("./Shapes")
+
+local Land = {}
+
+Land.NAME = "Solomon"
+Land.ORIGIN = { 2900, 10100 }
+Land.GROUND = 108
+Land.BLOCKS = 14
+Land.HOUSE = { 10, -30 } -- the house of the LORD, its porch facing east
+Land.PORCH = { 20, -30 }
+Land.ALTAR = { 30, -30 } -- the brasen altar in the court (8:64)
+Land.COURT = { 34, -22 }
+Land.SEAT = { 30, 20 } -- the king's seat of judgment
+Land.QUARRY = { -60, 10 }
+Land.GATE = { 66, 10 } -- the east gate of the city
+Land.STORE = { 50, 22 } -- the king's storehouse
+Land.GIBEON = { -30, 40 } -- "the great high place" at Gibeon (3:4), drawn near
+
+Land.PLACES = {
+	solcourt = { at = { 44, -20 }, face = Land.PORCH },
+	solseat = { at = { 36, 28 }, face = Land.SEAT },
+	solquarry = { at = { -50, 14 }, face = Land.QUARRY },
+	solsite = { at = { 24, -18 }, face = Land.HOUSE },
+	solgate = { at = { 58, 14 }, face = Land.GATE },
+	solfar = { at = { 70, -40 }, face = Land.HOUSE },
+	solgibeon = { at = { -22, 42 }, face = Land.GIBEON },
+}
+
+local function smooth(x: number): number
+	local c = math.clamp(x, 0, 1)
+	return c * c * (3 - 2 * c)
+end
+local function bump(x: number, z: number, at: { number }, r: number, h: number): number
+	return h * (1 - smooth(math.sqrt((x - at[1]) ^ 2 + (z - at[2]) ^ 2) / r))
+end
+local FLAT = { { Land.HOUSE, 30 }, { Land.SEAT, 16 } }
+function Land.height(x: number, z: number): number
+	local hills = bump(x, z, { -66, 6 }, 30, 10) + bump(x, z, Land.GIBEON, 18, 4)
+	local mount = 4 * (1 - smooth(math.abs(z + 26) / 30)) * smooth((x + 20) / 20)
+	local rough = 0.4 * math.sin(x * 0.1) * math.cos(z * 0.09)
+	for _, f in FLAT do
+		local d = math.sqrt((x - f[1][1]) ^ 2 + (z - f[1][2]) ^ 2)
+		rough *= smooth((d - f[2] * 0.6) / (f[2] * 0.4))
+	end
+	return math.clamp(2 + hills + mount + rough, 0.6, 13)
+end
+function Land.kind(x: number, z: number, height: number): string
+	if math.abs(x - Land.HOUSE[1] - 12) < 26 and math.abs(z - Land.HOUSE[2]) < 14 then
+		return "Limestone" -- the paved court
+	end
+	return if height > 7 then "Limestone" elseif height > 4 then "Rock" else "Grass"
+end
+
+local ADDED = "Gameplay addition"
+local function line(text: string): any
+	return { text = text, label = ADDED }
+end
+local Q = Land.QUARRY
+Land.SPOTS = {
+	{ id = "solmark", group = "quarry", at = { Q[1] + 4, Q[2] + 2 }, object = "The rock face", action = "Mark out a block", hold = 1.2, reach = 3, sound = "tap", says = line("A red line on the rock where the master hewer measured.") },
+	{ id = "solchannel", group = "quarry", after = "solmark", at = { Q[1] + 4.4, Q[2] + 2.4 }, object = "The marked line", action = "Cut a channel with the pick", strokes = 6, reach = 3, sound = "hammer" },
+	{ id = "solwedge", group = "quarry", after = "solchannel", at = { Q[1] + 5, Q[2] + 2 }, object = "The channel", action = "Drive in the wedges", strokes = 4, reach = 3, sound = "tap" },
+	{ id = "solsquare", group = "quarry", after = "solwedge", at = { Q[1] + 7, Q[2] + 4 }, object = "The split block", action = "Square its faces", strokes = 5, reach = 3, sound = "dig" },
+	{ id = "solcheck", group = "fit", at = { Q[1] + 8, Q[2] + 6 }, object = "The finished block", action = "Check it against the measure", hold = 2, reach = 3, sound = "breath", says = line("Every face true. It will go into its place up there without one blow.") },
+	{ id = "solplace", group = "place", at = { Land.HOUSE[1] + 2, Land.HOUSE[2] + 8 }, object = "The block on its rollers", action = "Ease it into place, in silence", hold = 3, reach = 3.4, sound = "breath", says = line("No hammer. No iron. Only ropes creaking and men breathing.") },
+	{ id = "solunload1", group = "sheba", at = { Land.GATE[1] - 4, Land.GATE[2] + 3 }, object = "A kneeling camel", action = "Lift down a chest", hold = 0.8, reach = 3, sound = "rustle", gives = "chest" },
+	{ id = "solstore1", group = "sheba", takes = "chest", at = { Land.STORE[1], Land.STORE[2] - 3 }, object = "The king's storehouse", action = "Set it down", hold = 0.6, reach = 3, sound = "shut" },
+	{ id = "solunload2", group = "sheba", after = "solstore1", at = { Land.GATE[1] - 6, Land.GATE[2] + 6 }, object = "Another camel", action = "Lift down the spice bags", hold = 0.8, reach = 3, sound = "rustle", gives = "bags", says = line("The smell of the spices fills the whole street.") },
+	{ id = "solstore2", group = "sheba", takes = "bags", at = { Land.STORE[1] + 2, Land.STORE[2] - 3 }, object = "The king's storehouse", action = "Set them down", hold = 0.6, reach = 3, sound = "shut" },
+	-- episode 39: the repairs of "the breaches of the city of David" (11:27)
+	{ id = "solstone", group = "walls", at = { 44, 48 }, object = "The pile of cut stone", action = "Lift a stone", hold = 0.8, reach = 3, sound = "tap", gives = "stone" },
+	{ id = "sollay", group = "walls", takes = "stone", at = { 62, 46 }, object = "The breach in the wall", action = "Set the stone in", hold = 1, reach = 3, sound = "tap", says = line("The overseer, Jeroboam, is everywhere at once. He notices who works.") },
+	{ id = "solstone2", group = "walls", after = "sollay", at = { 46, 49 }, object = "The pile of cut stone", action = "Lift another", hold = 0.8, reach = 3, sound = "tap", gives = "stone" },
+	{ id = "sollay2", group = "walls", takes = "stone", at = { 64, 47 }, object = "The breach in the wall", action = "Set it in", hold = 1, reach = 3, sound = "tap" },
+} :: { any }
+
+Land.SETS = {
+	shrines = { at = { -56, -40 }, draw = function(kit: any) -- "an high place ... in the hill that is before Jerusalem" (11:7): small altars smoking, no figures
+		for k = 0, 0 do
+			Camp.altar(kit, 2, k + 20)
+			kit.ball({ 1, 1.6, 1 }, { k * 0.1, 2.4, 0 }, "smoke")
+			kit.ball({ 0.8, 1.4, 0.8 }, { k * 0.1 + 0.3, 3.8, 0 }, "smoke")
+		end
+	end },
+	pieces = { at = { -52, 40 }, draw = function(kit: any) -- "rent it in twelve pieces" (11:30): only the pieces, on the grass
+		for k = 0, 11 do
+			local a = k * 0.52
+			kit.add("Block", { 0.7, 0.03, 0.5 }, { math.cos(a) * (0.6 + k * 0.08), 0.02, math.sin(a) * (0.6 + k * 0.08) }, if k % 2 == 0 then "woolLight" else "cloth")
+		end
+	end },
+	breach = { at = { 63, 47 }, draw = function(kit: any)
+		for k = -3, 3 do
+			if math.abs(k) > 1 then
+				kit.add("Block", { 2.4, 3, 2 }, { k * 2.4, 1.5, 0 }, "stone", { collide = true })
+			end
+		end
+	end },
+	-- "the cloud filled the house of the LORD" (8:10): a cloud, nothing more.
+	cloud = { at = Land.HOUSE, draw = function(kit: any)
+		for k = 0, 13 do
+			local a = k * 1.7
+			kit.ball({ 6 - k * 0.2, 4, 6 - k * 0.2 }, { math.cos(a) * 4, 4 + k * 0.6, math.sin(a) * 3 }, "smoke")
+		end
+	end },
+	smoke = { at = Land.ALTAR, draw = function(kit: any) -- the offerings (8:5): smoke above the court
+		for k = 0, 6 do
+			kit.ball({ 2 - k * 0.18, 1.6, 2 - k * 0.18 }, { 0.5 * math.sin(k), 2 + k * 1.6, 0 }, "smoke")
+		end
+	end },
+	sword = { at = Land.SEAT, draw = function(kit: any) -- "they brought a sword before the king" (3:24), lying on a stand
+		kit.add("Block", { 0.1, 0.04, 1 }, { 2, 0.82, -2 }, "silver")
+		kit.add("Block", { 0.6, 0.8, 0.6 }, { 2, 0.4, -2 }, "timberDark")
+	end },
+	walls = { at = Land.HOUSE, draw = function(kit: any) -- the house while it is building (6:1-6)
+		kit.add("Block", { 20, 3, 0.8 }, { 0, 1.5, -5.4 }, "plaster")
+		kit.add("Block", { 20, 3, 0.8 }, { 0, 1.5, 5.4 }, "plaster")
+		kit.add("Block", { 0.8, 3, 10 }, { -10.4, 1.5, 0 }, "plaster")
+	end },
+	house = { at = Land.HOUSE, draw = function(kit: any) -- the finished house (6:2-3, 7:21)
+		kit.add("Block", { 20, 8, 10 }, { 0, 4, 0 }, "plaster", { collide = true })
+		kit.add("Block", { 20.6, 0.5, 10.6 }, { 0, 8.25, 0 }, "timber")
+		kit.add("Block", { 21, 0.3, 11 }, { 0, 8.6, 0 }, "gold")
+		for k = 0, 5 do -- the side chambers (6:5)
+			kit.add("Block", { 3, 4, 2 }, { -7.5 + k * 3, 2, 6 }, "stone", { collide = true })
+			kit.add("Block", { 3, 4, 2 }, { -7.5 + k * 3, 2, -6 }, "stone", { collide = true })
+		end
+		kit.add("Block", { 4, 9, 10 }, { 10, 4.5, 0 }, "stone", { collide = true }) -- the porch
+		kit.add("Block", { 0.4, 6, 3 }, { 12.1, 3, 0 }, "gold")
+		for _, s in { -1, 1 } do -- the two pillars
+			kit.add("Cylinder", { 7, 1, 1 }, { 13.2, 3.5, s * 3.4 }, "brass", { axis = { 0, 1, 0 } })
+			kit.ball({ 1.5, 1.2, 1.5 }, { 13.2, 7.4, s * 3.4 }, "brass")
+		end
+	end },
+}
+
+function Land.build(): { any }
+	local kit = Shapes()
+	local ox, oz = Land.ORIGIN[1], Land.ORIGIN[2]
+	local function start(name: string, x: number, z: number, sink: number?, turned: boolean?)
+		kit.start(name, ox + x, oz + z, turned, Land.height(x, z) - (sink or 0))
+	end
+	start("Altar", Land.ALTAR[1], Land.ALTAR[2], 0.2) -- "the brasen altar" (8:64)
+	kit.add("Block", { 4, 2.2, 4 }, { 0, 1.1, 0 }, "brass", { collide = true })
+	start("Sea", Land.ALTAR[1] - 4, Land.ALTAR[2] + 7, 0.2) -- "a molten sea" (7:23)
+	kit.add("Cylinder", { 1.4, 4, 4 }, { 0, 1.6, 0 }, "brass", { axis = { 0, 1, 0 } })
+	kit.add("Cylinder", { 0.1, 3.6, 3.6 }, { 0, 2.32, 0 }, "water", { axis = { 0, 1, 0 } })
+	for k = 0, 39 do -- the court wall, with a way in on the east
+		local t = k / 40
+		local x = if t < 0.5 then -4 + t * 2 * 52 else 48 - (t - 0.5) * 2 * 52
+		local z = if t < 0.5 then -44 else -14
+		if math.abs(x - 40) > 2.4 then
+			start("CourtWall", x, z, 0.4)
+			kit.add("Block", { 2.7, 2.2, 1 }, { 0, 1.1, 0 }, "stone", { collide = true })
+		end
+	end
+	start("Seat", Land.SEAT[1], Land.SEAT[2], 0.2) -- the king's seat, under a canopy
+	kit.add("Block", { 6, 0.6, 4 }, { 0, 0.3, 0 }, "stone", { collide = true })
+	kit.add("Block", { 1.4, 1.6, 1.2 }, { 0, 1.4, -1 }, "gold")
+	kit.add("Block", { 6, 0.2, 4 }, { 0, 4.2, 0 }, "redPale")
+	for _, c in { { -2.8, -1.8 }, { 2.8, -1.8 }, { -2.8, 1.8 }, { 2.8, 1.8 } } do
+		kit.rod({ c[1], 0, c[2] }, { c[1], 4.2, c[2] }, 0.12, "timberDark")
+	end
+	start("Gibeon", Land.GIBEON[1], Land.GIBEON[2], 0.2) -- the altar on the high place (3:4)
+	Camp.altar(kit, 4, 3)
+	start("Store", Land.STORE[1], Land.STORE[2])
+	kit.add("Block", { 8, 3.4, 5 }, { 0, 1.7, 0 }, "brickFired", { collide = true })
+	kit.add("Block", { 1.6, 2.4, 0.2 }, { 0, 1.2, -2.55 }, "timberDark")
+	for _, s in { -1, 1 } do -- the east gate
+		start("Gate", Land.GATE[1], Land.GATE[2] + s * 3.2, 0.4)
+		kit.add("Block", { 3, 5, 2.4 }, { 0, 2.5, 0 }, "stoneDark", { collide = true })
+	end
+	for k = 0, 9 do -- houses of the city
+		local x, z = 14 + (k % 5) * 9, 36 + (k // 5) * 8
+		start("Homes" .. k % 3, x, z, 0.2)
+		kit.add("Block", { 5, 3, 4.6 }, { 0, 1.5, 0 }, if k % 2 == 0 then "plaster" else "brickFired", { collide = true })
+	end
+	for k = 0, 7 do -- the quarry: blocks lying ready
+		start("Quarry", Q[1] - 4 + (k % 4) * 3, Q[2] - 6 + (k // 4) * 3, 0.2)
+		kit.add("Block", { 2.4, 1.2, 1.6 }, { 0, 0.6, 0 }, if k % 2 == 0 then "stone" else "plaster", { collide = true })
+	end
+	for i = 0, 13 do
+		local x, z = -70 + i * 11, if i % 2 == 0 then 52 else -50
+		start("Olives" .. i % 3, x, z, 0.2)
+		Camp.tamarisk(kit, 0.8, i + 80)
+	end
+	for i = 1, 40 do
+		local x, z = -75 + i * 37 % 140, 30 + i * 23 % 20
+		start(EdenPlants.SOFT, x, z)
+		for k = 1, 3 do
+			local b = k * 2 + i
+			kit.rod({ 0, 0, 0 }, { math.cos(b) * 0.2, 0.3, math.sin(b) * 0.2 }, 0.022, if i % 3 == 0 then "straw" else "grass", true)
+		end
+	end
+	kit.start("Mountains", ox, oz, false, 0)
+	kit.mountain(0, 0, -240, 160, 18, 4, { "grass", "rock" })
+	kit.mountain(250, 0, 0, 150, 24, 8, { "rock", "grass" })
+
+	start("Return", 40, 30)
+	kit.add("Block", { 0.9, 1.0, 0.5 }, { 0, 0.45, 0 }, "stoneDark", { name = "LandReturn", collide = true })
+	for i, side in { { -84, 0, 1, 120 }, { 80, 0, 1, 120 }, { 0, 58, 164, 1 }, { 0, -58, 164, 1 } } do
+		kit.start("Wall", ox + side[1], oz + side[2], false, 0)
+		kit.add("Block", { side[3], 80, side[4] }, { 0, 24, 0 }, "stone", { name = "LandWall" .. i, collide = true, hidden = true })
+	end
+	return kit.specs
+end
+
+return Land

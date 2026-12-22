@@ -68,6 +68,7 @@ Animals.KINDS = {
 	wagon = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- GEN 45:19
 	wagonload = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 },
 	wagonbones = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "the bones of Joseph" (EXO 13:19)
+	wagonark = { speed = 0.7, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "a new cart" (2SA 6:3)
 	wagonkin = { speed = 0.8, room = 6, graze = 0, long = 5.4, stride = 0.95 }, -- "their little ones, and their wives" (GEN 46:5)
 	-- Job's land, and the creatures of JOB 38-39 that are not drawn already.
 	oxplough = { speed = 0.6, room = 4, graze = 0, long = 4.6, stride = 0.95 }, -- JOB 1:14
@@ -281,7 +282,7 @@ type Kit = any
 local draw: { [string]: (Kit, (string, At?) -> ()) -> () } = {}
 
 -- Beasts of burden and others that only a story brings on; none is in the garden.
-Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "serpentfiery", "arkborne", "asssaddle", "assridden", "assdown", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonbones", "wagonkin", "oxplough", "oxwild", "asswild", "ostrich", "eagle", "hawk", "horsewar", "camelraider" }
+Animals.STORY = { "raven", "dovewing", "doveleaf", "donkey", "donkeyload", "donkeywood", "donkeyfamily", "serpentrod", "serpentfiery", "arkborne", "asssaddle", "assridden", "assdown", "frog", "angel", "sheepshorn", "sheepbrown", "goatspeck", "wolf", "camel", "camelload", "camelkneel", "camelkneelload", "camelrebekah", "cameldamsel", "camelrachel", "camelleah", "sheaf", "dreamsun", "dreammoon", "dreamstar", "oxfat", "oxlean", "horse", "chariot", "chariotjoseph", "wagon", "wagonload", "wagonbones", "wagonark", "wagonkin", "oxplough", "oxwild", "asswild", "ostrich", "eagle", "hawk", "horsewar", "camelraider" }
 
 -- Four legs. "o" holds sizes: leg (length), w, h, l (body), r (leg thickness).
 local function legs(kit: Kit, part: (string, At?) -> (), o: any)
@@ -876,6 +877,13 @@ local function cart(kit: Kit, part: (string, At?) -> (), carries: string?)
 		for k = 0, 3 do
 			kit.add("Block", { 0.83, 0.52, 0.1 }, { 0, 1.12, z - 0.78 + k * 0.52 }, if k % 2 == 0 then "turquoise" else "red")
 		end
+	elseif carries == "ark" then -- "they set the ark of God upon a new cart" (2SA 6:3), under "a cloth wholly of blue" (NUM 4:6)
+		kit.add("Block", { 0.8, 0.12, 1.8 }, { 0, 0.92, z }, "timber")
+		kit.add("Block", { 0.66, 0.6, 1.3 }, { 0, 1.3, z }, "doorBlue")
+		kit.ball({ 0.6, 0.24, 1.2 }, { 0, 1.62, z }, "doorBlue")
+		for _, side in { -1, 1 } do
+			kit.rod({ side * 0.3, 1.2, z - 0.9 }, { side * 0.3, 1.2, z + 0.9 }, 0.035, "gold")
+		end
 	elseif carries == "kin" then
 		for k, it in { { -0.36, -0.6, "yellow", "redPale", 1 }, { 0.36, -0.3, "bluePale", "cloth", 1 }, { -0.3, 0.3, "redPale", "hair", 0.7 }, { 0.34, 0.5, "yellow", "hair", 0.62 } } do
 			local x, dz, robe, shawl, size = it[1] :: number, z + (it[2] :: number), it[3] :: string, it[4] :: string, it[5] :: number
@@ -893,6 +901,9 @@ function draw.wagonload(kit, part)
 end
 function draw.wagonbones(kit, part)
 	cart(kit, part, "bones")
+end
+function draw.wagonark(kit, part)
+	cart(kit, part, "ark")
 end
 function draw.wagonkin(kit, part)
 	cart(kit, part, "kin")

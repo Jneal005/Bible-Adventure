@@ -425,6 +425,58 @@ Folk.WHO = {
 	Goliath = { tunic = "silver", skin = "skin3", beard = "hair", hair = "hair", holds = "spear", hood = true, scarf = "gold", giant = true, scale = 1.6, bands = { "gold", "silver", "gold" } }, -- "an helmet of brass", "a coat of mail" (1SA 17:5)
 	ShieldBearer = { tunic = "red", skin = "skin3", hair = "hair", holds = "stick", scarf = "yellow", bands = { "yellow" } }, -- "one bearing a shield went before him" (1SA 17:7)
 	Keeper = { tunic = "cloth", skin = "skin5", beard = "hair", holds = "staff", bands = { "indigo" } }, -- "a keeper" (1SA 17:20)
+	-- 1 Samuel 18-26 (episode 35).
+	Jonathan = { tunic = "indigo", mantle = "red", skin = "skin4", hair = "hair", beard = "hair", holds = "bow", bands = { "gold", "red" } }, -- "Saul's son" (1SA 18:1)
+	DavidYoung = { tunic = "woolLight", mantle = "red", skin = "skin3", hair = "hairRed", beard = "hairRed", bands = { "red", "yellow" } }, -- in Saul's house (1SA 18:5)
+	DavidBand = { tunic = "woolTan", mantle = "woolDark", skin = "skin3", hair = "hairRed", beard = "hairRed", holds = "sword", bands = { "red" } }, -- "about six hundred men" (1SA 23:13)
+	Abishai = { tunic = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", bands = { "indigo" } }, -- 1SA 26:6
+	Abner = { tunic = "red", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "dove", holds = "spear", bands = { "gold" } }, -- "the captain of his host" (1SA 26:5)
+	SaulAsleep = { tunic = "red", mantle = "indigo", skin = "skin4", hair = "hair", beard = "dove", bands = { "gold", "red", "gold" } }, -- 1SA 26:7
+	SingingWoman1 = { tunic = "yellow", mantle = "redPale", skin = "skin4", hair = "hair", woman = true, holds = "timbrel", bands = { "red" } }, -- "the women came out" (1SA 18:6)
+	SingingWoman2 = { tunic = "turquoise", skin = "skin5", hair = "hair", woman = true, holds = "timbrel", bands = { "gold" } },
+	BandMan1 = { tunic = "cloth", skin = "skin5", beard = "hair", holds = "spear", bands = { "red" } }, -- "every one that was in distress" (1SA 22:2)
+	BandMan2 = { tunic = "woolDark", skin = "skin4", beard = "hair", holds = "stick", bands = { "yellow" } },
+	-- 2 Samuel 5-7 (episode 36).
+	DavidCrowned = { tunic = "indigo", mantle = "red", skin = "skin3", hair = "hairRed", beard = "hairRed", scarf = "gold", bands = { "gold", "red", "gold" } }, -- king over Israel (2SA 5:3)
+	DavidEphod = { tunic = "linen", skin = "skin3", hair = "hairRed", beard = "hairRed", bands = { "linen", "white" } }, -- "girded with a linen ephod" (2SA 6:14)
+	Michal = { tunic = "redPale", mantle = "indigo", skin = "skin4", hair = "hair", woman = true, scarf = "gold", bands = { "gold" } }, -- "Saul's daughter" (2SA 6:16)
+	Nathan = { tunic = "woolDark", mantle = "wool", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "cloth" } }, -- "Nathan the prophet" (2SA 7:2)
+	Uzzah = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", holds = "stick", bands = { "red" } }, -- 2SA 6:3
+	Ahio = { tunic = "cloth", skin = "skin4", hair = "hair", beard = "hair", holds = "stick", bands = { "yellow" } }, -- "went before the ark" (2SA 6:4)
+	ObedEdom = { tunic = "wool", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "dove", bands = { "indigo" } }, -- "the Gittite" (2SA 6:10)
+	Levite1 = { tunic = "linen", skin = "skin4", hair = "hair", beard = "hair", holds = "harp", bands = { "doorBlue" } }, -- "harps, and on psalteries" (2SA 6:5)
+	Levite2 = { tunic = "linen", skin = "skin5", hair = "hair", holds = "timbrel", bands = { "doorBlue" } },
+	Levite3 = { tunic = "linen", skin = "skin3", hair = "hair", beard = "hair", holds = "horn", bands = { "doorBlue" } }, -- "with the sound of the trumpet" (2SA 6:15)
+	Jebusite = { tunic = "red", mantle = "yellow", skin = "skin3", hair = "hair", beard = "hair", holds = "spear", bands = { "turquoise" } }, -- on the walls of Jebus (2SA 5:6)
+	-- 2 Samuel 11-12 (episode 37).
+	DavidMourning = { tunic = "woolDark", skin = "skin3", hair = "hairRed", beard = "hairRed", bands = { "woolDark" } }, -- "lay all night upon the earth" (2SA 12:16)
+	NathanOld = { tunic = "woolDark", mantle = "wool", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "cloth" } },
+	RichMan = { tunic = "red", mantle = "gold", skin = "skin4", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold" } }, -- in Nathan's story (2SA 12:2)
+	PoorMan = { tunic = "cloth", skin = "skin5", hair = "hair", beard = "hair", bands = { "woolDark" } }, -- 2SA 12:3
+	Elder3 = { tunic = "woolDark", mantle = "wool", skin = "skin5", hair = "white", beard = "white", holds = "staff", bands = { "red" } }, -- "the elders of his house" (2SA 12:17)
+	PalaceServant = { tunic = "linen", skin = "skin4", hair = "hair", beard = "hair", bands = { "indigo" } }, -- "his servants" (2SA 12:18)
+	-- 1 Kings 3-10 (episode 38).
+	Solomon = { tunic = "indigo", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "indigo", "gold" } }, -- 1KI 3:1
+	SolomonYoung = { tunic = "woolLight", mantle = "indigo", skin = "skin3", hair = "hair", beard = "hair", bands = { "gold" } }, -- "I am but a little child" (1KI 3:7)
+	Mother1 = { tunic = "cloth", mantle = "woolDark", skin = "skin4", hair = "hair", woman = true, holds = "baby", bands = { "red" } }, -- 1KI 3:16
+	Mother1Empty = { tunic = "cloth", mantle = "woolDark", skin = "skin4", hair = "hair", woman = true, bands = { "red" } },
+	Mother2 = { tunic = "redPale", skin = "skin5", hair = "hair", woman = true, bands = { "yellow" } },
+	KingsGuard = { tunic = "red", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", scarf = "gold", bands = { "gold" } },
+	Hewer1 = { tunic = "woolTan", skin = "skin5", hair = "hair", beard = "hair", holds = "stick", bands = { "cloth" } }, -- "hewers in the mountains" (1KI 5:15)
+	Hewer2 = { tunic = "cloth", skin = "skin4", hair = "hair", beard = "dove", bands = { "woolDark" } },
+	TemplePriest = { tunic = "linen", skin = "skin4", hair = "hair", beard = "hair", bands = { "doorBlue", "linen" } }, -- 1KI 8:3
+	QueenSheba = { tunic = "turquoise", mantle = "gold", skin = "skin6", hair = "hair", woman = true, scarf = "gold", bands = { "gold", "red", "gold" } }, -- 1KI 10:1
+	ShebaServant = { tunic = "yellow", skin = "skin7", hair = "hair", beard = "hair", bands = { "turquoise" } },
+	-- 1 Kings 11-12 (episode 39).
+	SolomonOld = { tunic = "indigo", mantle = "gold", skin = "skin3", hair = "white", beard = "white", scarf = "gold", bands = { "gold", "indigo", "gold" } }, -- "when Solomon was old" (1KI 11:4)
+	Jeroboam = { tunic = "woolTan", mantle = "red", skin = "skin4", hair = "hair", beard = "hair", holds = "stick", bands = { "red", "yellow" } }, -- "a mighty man of valour" (1KI 11:28)
+	JeroboamKing = { tunic = "red", mantle = "gold", skin = "skin4", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "red" } }, -- 1KI 12:20
+	Ahijah = { tunic = "woolDark", mantle = "turquoise", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "cloth" } }, -- "clad himself with a new garment" (1KI 11:29)
+	Rehoboam = { tunic = "gold", mantle = "indigo", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "redPale" } }, -- 1KI 12:1
+	OldCounsellor1 = { tunic = "wool", mantle = "woolDark", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "cloth" } }, -- "the old men" (1KI 12:6)
+	OldCounsellor2 = { tunic = "woolTan", skin = "skin5", hair = "white", beard = "white", bands = { "woolDark" } },
+	YoungCounsellor1 = { tunic = "turquoise", mantle = "gold", skin = "skin3", hair = "hair", scarf = "red", bands = { "gold" } }, -- "the young men that were grown up with him" (1KI 12:8)
+	YoungCounsellor2 = { tunic = "redPale", mantle = "indigo", skin = "skin4", hair = "hair", scarf = "yellow", bands = { "gold" } },
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
@@ -538,6 +590,10 @@ function Folk.draw(kit: any, who: string)
 		for k = 0, 4 do
 			rod({ 0.25 + k * 0.05, 0.68, 0.24 }, { 0.25 + k * 0.05, 1.07, 0.26 }, 0.004, "straw", true)
 		end
+	elseif it.holds == "bow" then -- Jonathan's bow (1SA 18:4, 20:20)
+		part("legA", { 0.25, 1.28, 0 })
+		kit.chain({ { 0.3, 0.4, 0.1 }, { 0.36, 0.7, 0.18 }, { 0.36, 1.0, 0.18 }, { 0.3, 1.3, 0.1 } }, 0.022, { "timberDark" })
+		rod({ 0.3, 0.4, 0.1 }, { 0.3, 1.3, 0.1 }, 0.005, "straw", true)
 	elseif it.holds == "sling" then -- "his sling was in his hand" (1SA 17:40)
 		part("legA", { 0.25, 1.28, 0 })
 		rod({ 0.3, 1.0, 0.1 }, { 0.32, 0.7, 0.12 }, 0.012, "leather", true)

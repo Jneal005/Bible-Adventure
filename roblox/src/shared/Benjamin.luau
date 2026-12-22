@@ -27,6 +27,7 @@ Land.HILL = { 22, 8 } -- "the hill of God" (10:5)
 Land.MIZPEH = { 26, 44 }
 Land.BAGGAGE = { 40, 52 } -- "among the stuff" (10:22)
 Land.GILGAL = { 58, -34 }
+Land.FIELD = { -62, 8 } -- the field by the stone Ezel, west of the farm (1SA 20:19, 35)
 -- Kish's asses went this way (9:4): prints, then nothing.
 Land.TRAIL = { { -44, 30 }, { -30, 18 }, { -36, 2 }, { -20, -8 } }
 
@@ -81,6 +82,9 @@ Land.SPOTS = {
 	{ id = "benheap2", group = "search", at = { Land.BAGGAGE[1] + 3, Land.BAGGAGE[2] - 3 }, object = "Sacks and bundles", action = "Search them", hold = 0.8, reach = 3, sound = "rustle", says = line("Grain. Blankets. Nobody.") },
 	{ id = "benheap3", group = "search", at = { Land.BAGGAGE[1] + 2, Land.BAGGAGE[2] + 4 }, object = "The biggest heap", action = "Search it", hold = 1, reach = 3, sound = "rustle", says = line("A foot, under the blankets. A very large foot.") },
 	{ id = "benharp", group = "harp", at = { Land.FARM[1] + 5, Land.FARM[2] - 3 }, object = "The harp", action = "Play", strokes = 10, beat = 1.2, reach = 30, sound = "tap" },
+	{ id = "benarrow1", group = "arrows", at = { Land.FIELD[1] + 6, Land.FIELD[2] }, object = "An arrow in the grass", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle" },
+	{ id = "benarrow2", group = "arrows", at = { Land.FIELD[1] + 14, Land.FIELD[2] + 3 }, object = "Another, further off", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle" },
+	{ id = "benarrow3", group = "arrows", at = { Land.FIELD[1] + 22, Land.FIELD[2] - 1 }, object = "The last arrow, far out", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle", says = line("Far beyond you. Why so far? You run back with it anyway.") },
 	{ id = "bencount", group = "count", at = { Land.GILGAL[1] - 6, Land.GILGAL[2] + 6 }, object = "The tents", action = "Count the empty ones", hold = 1.2, reach = 4, sound = "breath", says = line("Fewer every morning. You stop counting the empty ones and count the full ones instead.") },
 } :: { any }
 
@@ -105,6 +109,10 @@ Land.SETS = {
 		for k = 0, 4 do
 			kit.ball({ 1.4 + k * 0.5, 1.2, 1.4 + k * 0.5 }, { 0.3 * k, 1.6 + k * 1.5, 0.2 * k }, "smoke")
 		end
+	end },
+	ezel = { at = { -64, 4 }, draw = function(kit: any) -- "the stone Ezel" (20:19)
+		kit.ball({ 3, 2.2, 2.4 }, { 0, 0.9, 0 }, "rock")
+		kit.ball({ 1.6, 1.2, 1.4 }, { 1.6, 0.5, 0.8 }, "stoneDark")
 	end },
 	signs = { at = Land.TOMB, draw = function(kit: any) -- what the three men carry (10:3)
 		kit.ball({ 0.6, 0.3, 0.6 }, { 12, 0.15, 3 }, "barkDark")
@@ -134,7 +142,7 @@ function Land.build(): { any }
 	Camp.well(kit)
 	start("HighPlace", Land.HIGH[1], Land.HIGH[2]) -- an open place with an altar, and a hall for the feast (9:22)
 	Camp.altar(kit, 3, 7)
-	start("Parlour", Land.HIGH[1] + 4, Land.HIGH[2] + 2, 0.2)
+	start("Parlour", Land.HIGH[1] + 4, Land.HIGH[2] - 5.5, 0.2) -- the feast is laid out in front of it
 	Houses.house(kit, 7, 5, 3, "timber", 61)
 	start("Tomb", Land.TOMB[1], Land.TOMB[2]) -- a heap of stones over a pillar
 	kit.add("Block", { 0.7, 2.2, 0.7 }, { 0, 1.1, 0 }, "stone")

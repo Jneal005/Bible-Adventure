@@ -128,6 +128,7 @@ local Palette = {
 	timber = "#b58353",
 	timberDark = "#93663c",
 	gold = "#e6b53c",
+	brass = "#b8823a", -- "the brasen altar", "two pillars of brass" (1KI 7:15, 8:64)
 	hairRed = "#8f4526", -- Esau, "red, all over like an hairy garment" (GEN 25:25)
 	camel = "#c99a62",
 	camelDark = "#a87a48",

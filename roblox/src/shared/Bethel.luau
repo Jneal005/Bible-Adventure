@@ -6,6 +6,7 @@
 -- metres; +X is east, +Z south.
 
 local EdenPlants = require("./EdenPlants")
+local Sinai = require("./Sinai")
 local Shapes = require("./Shapes")
 
 local Land = {}
@@ -84,6 +85,10 @@ local function up(t: number, side: number): { number }
 	return { side * (3.4 - 1.6 * t), L[2] * t, L[3] * t }
 end
 Land.SETS = {
+	-- Jeroboam's calf at Beth-el (1KI 12:29), seen from the road as the calf of EXO 32 was.
+	calf = { at = { 9, -38 }, draw = function(kit: any)
+		Sinai.SETS.calf.draw(kit)
+	end },
 	ladder = { at = Land.FOOT, draw = function(kit: any)
 		for _, side in { -1, 1 } do
 			for k = 0, 5 do

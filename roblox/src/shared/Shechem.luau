@@ -47,7 +47,13 @@ local ADDED = "Gameplay addition"
 local function voice(id: string, group: string): any -- the people's own words are in the verse that follows
 	return { id = id, group = group, at = { -3, 4 }, object = "All the people, answering", action = "Say it with them", hold = 1, reach = 60, sound = "shout" }
 end
+local function talk(id: string, at: { number }, object: string, text: string): any -- episode 39
+	return { id = id, group = "talk", at = at, object = object, action = "Listen", hold = 1, reach = 3.4, sound = "breath", says = { text = text, label = ADDED } }
+end
 Land.SPOTS = {
+	talk("shetalk1", { 30, 10 }, "Two men from Ephraim", "Every third month at the king's works, and the harvest rotting at home."),
+	talk("shetalk2", { 22, 22 }, "A woman with a basket", "They took my two sons for the levy. One came back."),
+	talk("shetalk3", { 38, 20 }, "An old farmer", "Taxes in grain, taxes in oil, taxes in men. We will see what the son says."),
 	voice("sheone", "answerone"),
 	voice("shetwo", "answertwo"),
 	voice("shethree", "answerthree"),
