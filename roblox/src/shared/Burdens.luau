@@ -127,6 +127,11 @@ Burdens.draw = {
 			kit.ball({ 0.66, 0.12, 0.42 }, { 0.02 * k, k * 0.09 - 0.06, 0 }, if k == 1 then "redPale" else "red")
 		end
 	end,
+	pitcher = function(kit) -- the lamp is inside it, and does not show
+		jar(kit, "brickFired", "abyss")
+		kit.add("Cylinder", { 0.07, 0.56, 0.07 }, { 0.26, 0.04, 0 }, "horn", { axis = { 0.3, 0.95, 0 } })
+		kit.ball({ 0.13, 0.13, 0.13 }, { 0.33, 0.3, 0 }, "horn")
+	end,
 	chest = function(kit)
 		kit.add("Block", { 0.5, 0.28, 0.32 }, { 0, 0, 0 }, "timberDark")
 		kit.add("Block", { 0.54, 0.07, 0.36 }, { 0, 0.16, 0 }, "timber")

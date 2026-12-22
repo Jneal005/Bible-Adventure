@@ -9,7 +9,7 @@ local NAME = "King James Version" -- and its name
 
 export type Place = { book: string, chapter: number, verse: number }
 
--- Books the data covers so far, in Bible order.
+-- The books of the Bible, in order.
 local BOOKS: { [string]: { name: string, order: number } } = {
 	GEN = { name = "Genesis", order = 1 },
 	EXO = { name = "Exodus", order = 2 },
@@ -17,7 +17,66 @@ local BOOKS: { [string]: { name: string, order: number } } = {
 	NUM = { name = "Numbers", order = 4 },
 	DEU = { name = "Deuteronomy", order = 5 },
 	JOS = { name = "Joshua", order = 6 },
+	JDG = { name = "Judges", order = 7 },
+	RUT = { name = "Ruth", order = 8 },
+	["1SA"] = { name = "1 Samuel", order = 9 },
+	["2SA"] = { name = "2 Samuel", order = 10 },
+	["1KI"] = { name = "1 Kings", order = 11 },
+	["2KI"] = { name = "2 Kings", order = 12 },
+	["1CH"] = { name = "1 Chronicles", order = 13 },
+	["2CH"] = { name = "2 Chronicles", order = 14 },
+	EZR = { name = "Ezra", order = 15 },
+	NEH = { name = "Nehemiah", order = 16 },
+	EST = { name = "Esther", order = 17 },
 	JOB = { name = "Job", order = 18 },
+	PSA = { name = "Psalms", order = 19 },
+	PRO = { name = "Proverbs", order = 20 },
+	ECC = { name = "Ecclesiastes", order = 21 },
+	SNG = { name = "Song of Solomon", order = 22 },
+	ISA = { name = "Isaiah", order = 23 },
+	JER = { name = "Jeremiah", order = 24 },
+	LAM = { name = "Lamentations", order = 25 },
+	EZK = { name = "Ezekiel", order = 26 },
+	DAN = { name = "Daniel", order = 27 },
+	HOS = { name = "Hosea", order = 28 },
+	JOL = { name = "Joel", order = 29 },
+	AMO = { name = "Amos", order = 30 },
+	OBA = { name = "Obadiah", order = 31 },
+	JON = { name = "Jonah", order = 32 },
+	MIC = { name = "Micah", order = 33 },
+	NAM = { name = "Nahum", order = 34 },
+	HAB = { name = "Habakkuk", order = 35 },
+	ZEP = { name = "Zephaniah", order = 36 },
+	HAG = { name = "Haggai", order = 37 },
+	ZEC = { name = "Zechariah", order = 38 },
+	MAL = { name = "Malachi", order = 39 },
+	MAT = { name = "Matthew", order = 40 },
+	MRK = { name = "Mark", order = 41 },
+	LUK = { name = "Luke", order = 42 },
+	JHN = { name = "John", order = 43 },
+	ACT = { name = "Acts", order = 44 },
+	ROM = { name = "Romans", order = 45 },
+	["1CO"] = { name = "1 Corinthians", order = 46 },
+	["2CO"] = { name = "2 Corinthians", order = 47 },
+	GAL = { name = "Galatians", order = 48 },
+	EPH = { name = "Ephesians", order = 49 },
+	PHP = { name = "Philippians", order = 50 },
+	COL = { name = "Colossians", order = 51 },
+	["1TH"] = { name = "1 Thessalonians", order = 52 },
+	["2TH"] = { name = "2 Thessalonians", order = 53 },
+	["1TI"] = { name = "1 Timothy", order = 54 },
+	["2TI"] = { name = "2 Timothy", order = 55 },
+	TIT = { name = "Titus", order = 56 },
+	PHM = { name = "Philemon", order = 57 },
+	HEB = { name = "Hebrews", order = 58 },
+	JAS = { name = "James", order = 59 },
+	["1PE"] = { name = "1 Peter", order = 60 },
+	["2PE"] = { name = "2 Peter", order = 61 },
+	["1JN"] = { name = "1 John", order = 62 },
+	["2JN"] = { name = "2 John", order = 63 },
+	["3JN"] = { name = "3 John", order = 64 },
+	JUD = { name = "Jude", order = 65 },
+	REV = { name = "Revelation", order = 66 },
 }
 
 local Verses = {}
@@ -169,9 +228,12 @@ end
 -- The references a text gives, such as "GEN 3:8" or "Genesis 1:26-30".
 local function cited(text: string): { [string]: boolean }
 	local found = {}
-	for book, chapter, first, rest in string.gmatch(text, "(%a+) (%d+):(%d+)(%-?%d*)") do
+	for book, chapter, first, rest in string.gmatch(text, "(%d? ?%a+) (%d+):(%d+)(%-?%d*)") do
+		local said = string.upper((string.gsub(book, " ", "")))
 		for id, info in BOOKS do
-			if string.upper(string.sub(book, 1, 3)) == string.upper(string.sub(info.name, 1, 3)) then
+			local name = string.upper((string.gsub(info.name, " ", "")))
+			-- "RUT 1:16", "Ruth 1:16", "1 Samuel 17:45", "1SA 17:45", or "Gen 1:1"
+			if said == id or said == name or (#said >= 3 and string.find(name, "^%a") ~= nil and string.sub(said, 1, 3) == string.sub(name, 1, 3) and string.sub(name, 1, #said) == said) then
 				local last = tonumber((string.gsub(rest, "%-", ""))) or tonumber(first) :: number
 				for verse = tonumber(first) :: number, math.min(last, 200) do
 					found[id .. " " .. chapter .. ":" .. verse] = true

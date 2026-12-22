@@ -1,5 +1,13 @@
 # Changelog
 
+## Judges and Ruth (in progress, 2026-12-22; not in the live game)
+- Brought in the Judges and Ruth text and episodes 28-31 from the planning branch. Re-checked the KJV word for word against 3 public copies: no differences.
+- The game now knows all 66 books of the Bible by name and order, and finds references like "1 Samuel 17:45" in text.
+- Episode 31, Ruth: the player is a young gleaner of Bethlehem. Moab is told over three small stones (no deaths shown); the well, the barley field (gleaning, the meal, the dropped handfuls, beating and winnowing), the threshing floor seen only from far off at night, the gate with the shoe and the ten elders (you say it with all the people), and Obed. New land: Bethlehem. Played start to finish by autopilot: 220/220 steps.
+- Episode 28, Deborah: the player is a young runner. The palm of Deborah, the run north to Kedesh, Mount Tabor with water skins, the storm and the Kishon flood with empty chariots left in the mud, Jael's tent seen only from far outside with JDG 4:21 read on a dark screen, and the song with hand drums. New lands: Ephraim, Tabor.
+- Episode 29, Gideon: the player is a young man of Abi-ezer. Grain to the caves before the camels come, the winepress watched from far off (the angel only a faceless shape), the altar of Baal pulled down by night, the fleece, drinking at Harod, and the trumpets, pitchers and lamps round the camp of Midian; the three hundred stand in place and do not fight. New lands: Ophrah, Harod.
+- Simplified for now (marked for J): Gideon's night work has no night-watch timing yet; the song is one drum goal, not a full rhythm game.
+
 ## Fix for the live game (2026-12-21, put into J's open Studio; J publishes)
 - Fixed: the Genesis 1 "find" goals (grass, herb, fruit tree, fallen fruit, hill, cattle, creeping things, beasts) only counted at one small spot. They count from a wider area now, and after 20 s the name of the nearest one shows over it, or at the edge of the screen pointing the way.
 - Fixed: the field message said "Hold E" on every device; it now names the right button (X on a controller), and says strength comes back after a moment, as it does.

@@ -326,6 +326,47 @@ Folk.WHO = {
 	MoabPrince2 = { tunic = "flameDeep", mantle = "woolLight", skin = "skin6", beard = "hairLight", bands = { "yellow", "indigo" }, collar = { "gold" }, scarf = "cloth" },
 	MidianElder = { tunic = "indigo", mantle = "woolDark", skin = "skin6", hair = "white", beard = "white", holds = "staff", bands = { "yellow" }, scarf = "woolLight" },
 	BalaamMan = { tunic = "woolTan", skin = "skin5", beard = "hair", bands = { "doorBlue", "yellow" }, scarf = "doorBlue" }, -- the other of "his two servants" (NUM 22:22)
+	-- Ruth. How any of them looked is not told.
+	Naomi = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", hair = "dove", woman = true, bands = { "cloth" } }, -- "call me Mara" (RUT 1:20)
+	NaomiBaby = { tunic = "woolTan", mantle = "bluePale", skin = "skin5", hair = "dove", woman = true, holds = "baby", bands = { "red", "cloth" } }, -- RUT 4:16
+	Ruth = { tunic = "redPale", mantle = "indigoLight", skin = "skin6", woman = true, bands = { "yellow", "red" } }, -- "Ruth the Moabitess" (RUT 2:2)
+	RuthGleaning = { tunic = "redPale", mantle = "indigoLight", skin = "skin6", woman = true, holds = "basket", bands = { "yellow", "red" } },
+	Orpah = { tunic = "doorBlue", mantle = "woolLight", skin = "skin6", woman = true, bands = { "red" } },
+	Boaz = { tunic = "cloth", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "yellow", "red", "yellow" }, scarf = "yellow" }, -- "a mighty man of wealth" (RUT 2:1)
+	Kinsman = { tunic = "woolLight", mantle = "grapeFruit", skin = "skin5", beard = "hair", bands = { "indigo" }, scarf = "woolTan" }, -- "such a one" (RUT 4:1); his name is not told
+	Overseer = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", beard = "hairLight", holds = "stick", bands = { "red" }, scarf = "cloth" }, -- RUT 2:5
+	Reaper1 = { tunic = "cloth", skin = "skin5", beard = "hair", holds = "sickle", bands = { "red" }, scarf = "woolLight" },
+	Reaper2 = { tunic = "woolTan", skin = "skin4", beard = "hair", holds = "sickle", bands = { "indigo" }, scarf = "cloth" },
+	Reaper3 = { tunic = "woolLight", skin = "skin5", holds = "sickle", bands = { "yellow" }, scarf = "redPale" },
+	Maiden1 = { tunic = "bluePale", mantle = "cloth", skin = "skin4", woman = true, holds = "basket", bands = { "red" } }, -- "my maidens" (RUT 2:8)
+	Maiden2 = { tunic = "yellow", mantle = "woolLight", skin = "skin5", woman = true, bands = { "indigo" } },
+	Elder1 = { tunic = "wool", mantle = "indigoLight", skin = "skin4", hair = "white", beard = "white", holds = "stick", bands = { "woolTan" }, scarf = "woolLight" }, -- "ten men of the elders" (RUT 4:2)
+	Elder2 = { tunic = "woolLight", mantle = "woolDark", skin = "skin5", hair = "dove", beard = "white", bands = { "red" }, scarf = "cloth" },
+	-- Judges 4-5 (episode 28). Sisera and Jael are only ever seen from far off.
+	Deborah = { tunic = "indigo", mantle = "woolLight", skin = "skin4", hair = "hair", woman = true, bands = { "yellow", "red", "yellow" }, scarf = "yellow" }, -- "a prophetess" (JDG 4:4)
+	DeborahSong = { tunic = "indigo", mantle = "woolLight", skin = "skin4", hair = "hair", woman = true, holds = "timbrel", bands = { "yellow", "red", "yellow" }, scarf = "yellow" }, -- JDG 5:1
+	Barak = { tunic = "red", mantle = "woolDark", skin = "skin5", beard = "hair", bands = { "cloth", "indigo", "cloth" }, scarf = "indigo" }, -- "the son of Abinoam out of Kedeshnaphtali" (JDG 4:6)
+	BarakSpear = { tunic = "red", mantle = "woolDark", skin = "skin5", beard = "hair", holds = "spear", bands = { "cloth", "indigo", "cloth" }, scarf = "indigo" },
+	Sisera = { tunic = "flameDeep", mantle = "gold", skin = "skin4", beard = "hair", bands = { "gold" }, scarf = "gold" }, -- seen far off, on foot (JDG 4:15)
+	Jael = { tunic = "woolTan", mantle = "doorBlue", skin = "skin5", hair = "hair", woman = true, bands = { "red" } }, -- at her tent door, far off (JDG 4:18, 22)
+	NaphMan1 = { tunic = "woolTan", skin = "skin5", beard = "hair", holds = "spear", bands = { "indigo" }, scarf = "woolLight" },
+	NaphMan2 = { tunic = "cloth", mantle = "woolDark", skin = "skin4", beard = "dove", holds = "staff", bands = { "red" } },
+	ZebMan1 = { tunic = "doorBlue", skin = "skin5", beard = "hair", holds = "spear", bands = { "yellow" } },
+	ZebMan2 = { tunic = "woolLight", skin = "skin4", hair = "hair", scale = 0.92, bands = { "indigo" } },
+	Traveller = { tunic = "woolDark", mantle = "woolTan", skin = "skin4", beard = "dove", holds = "staff", bands = { "cloth" } },
+	Petitioner = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", hair = "dove", woman = true, bands = { "cloth" } },
+	-- Judges 6-8 (episode 29).
+	Gideon = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", beard = "hair", bands = { "red", "cloth" }, scarf = "red" }, -- "the son of Joash the Abi-ezrite" (JDG 6:11)
+	GideonHorn = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", beard = "hair", holds = "horn", bands = { "red", "cloth" }, scarf = "red" }, -- JDG 6:34, 7:18
+	GideonTorch = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", beard = "hair", holds = "firepot", bands = { "red", "cloth" }, scarf = "red" }, -- JDG 7:20
+	Joash = { tunic = "cloth", mantle = "woolLight", skin = "skin5", hair = "dove", beard = "dove", holds = "staff", bands = { "red" } }, -- JDG 6:29-31
+	Phurah = { tunic = "cloth", skin = "skin4", beard = "hair", bands = { "indigo" } }, -- "his servant" (JDG 7:10)
+	OakStranger = { tunic = "white", skin = "skin4", holds = "staff", scale = 1.04, dark = true }, -- JDG 6:11; only a shape, and no face
+	AbiMan1 = { tunic = "woolTan", skin = "skin5", beard = "hair", holds = "horn", bands = { "red" } },
+	AbiMan2 = { tunic = "cloth", skin = "skin4", beard = "hair", holds = "pitcher", bands = { "indigo" } },
+	AbiMan3 = { tunic = "woolDark", skin = "skin5", hair = "hair", holds = "firepot", bands = { "yellow" } },
+	OphWoman = { tunic = "woolTan", mantle = "redPale", skin = "skin5", hair = "hair", woman = true, bands = { "cloth" } },
+	OphMan = { tunic = "cloth", mantle = "woolDark", skin = "skin4", beard = "hair", holds = "stick", bands = { "red" } },
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
@@ -400,6 +441,9 @@ function Folk.draw(kit: any, who: string)
 			add("Block", { 0.05, 0.03, 0.8 }, { 0.3, 0.82, 0.62 }, "silver")
 		elseif side == 1 and it.holds == "stick" then
 			rod({ 0.3, 0.3, 0.2 }, { 0.3, 1.2, 0.08 }, 0.026, "bark", true)
+		elseif side == 1 and it.holds == "sickle" then -- "the reapers" (RUT 2:3): a short handle and a curved blade
+			rod({ 0.3, 0.8, 0.14 }, { 0.3, 0.84, 0.36 }, 0.026, "wood", true)
+			kit.chain({ { 0.3, 0.84, 0.36 }, { 0.3, 0.96, 0.46 }, { 0.3, 1.08, 0.42 }, { 0.3, 1.12, 0.3 } }, 0.018, { "silver" })
 		end
 	end
 	if it.fleece then

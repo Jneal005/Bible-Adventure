@@ -23,6 +23,9 @@ Land.PLACES = {
 	roadstart = { at = { -68, 1 }, face = { -40, 0 } },
 	roadwalls = { at = { -5, 0.6 }, face = { 14, 0 } },
 	roadnarrow = { at = { 39.4, 0.4 }, face = { 51, 0 } },
+	-- Ruth 1, years later: Naomi's home in Moab, and the road west to Judah.
+	moabmark = { at = { -52, 12 }, face = { -60, 9 } },
+	moabway = { at = { -30, 3.4 }, face = { -40, 0 } },
 }
 
 local function smooth(x: number): number
@@ -63,7 +66,19 @@ local function glint(at: { number }): any
 		kit.add("Ball", { 0.9, 2, 0.9 }, { 0, 1.7, 0 }, "glory", { name = "Halo" })
 	end }
 end
+-- RUT 1:3-5: three small stone markers. Nobody's death is shown.
+local function markers(count: number): any
+	return { at = { -60, 9 }, draw = function(kit: any)
+		for k = 0, count - 1 do
+			local x = (k - 1) * 1.6 + (if count == 1 then 1.6 else 0)
+			kit.ball({ 0.7, 0.9 - k * 0.08, 0.45 }, { x, 0.35, 0 }, if k % 2 == 0 then "stone" else "stoneDark")
+			kit.ball({ 0.9, 0.22, 0.6 }, { x, 0.05, 0.1 }, "rock")
+		end
+	end }
+end
 Land.SETS = {
+	markerone = markers(1),
+	markerthree = markers(3),
 	glintone = glint({ -17.6, 0 }),
 	glinttwo = glint({ 19, 0 }),
 	glintthree = glint({ 56, 0 }),

@@ -35,6 +35,9 @@ Rules.EPISODES = {
 	require("./Episodes/Ep25") :: any,
 	require("./Episodes/Ep26") :: any,
 	require("./Episodes/Ep27") :: any,
+	require("./Episodes/Ep28") :: any,
+	require("./Episodes/Ep29") :: any,
+	require("./Episodes/Ep31") :: any, -- Ruth; Samson (30) goes between once built
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, order = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
 

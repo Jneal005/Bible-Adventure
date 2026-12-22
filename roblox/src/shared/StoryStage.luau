@@ -525,6 +525,9 @@ Stage.SCENES = {
 	ep26_the_scarlet_line = require("./Stages/Ep26") :: any,
 	ep27_as_for_me_and_my_house = require("./Stages/Ep27") :: any,
 	ep15_job = require("./Stages/Ep15") :: any,
+	ep28_under_the_palm_tree = require("./Stages/Ep28") :: any,
+	ep29_three_hundred_trumpets = require("./Stages/Ep29") :: any,
+	ep31_whither_thou_goest = require("./Stages/Ep31") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

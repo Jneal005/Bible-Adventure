@@ -62,6 +62,7 @@ Rules.BURDENS = {
 	meat = "a basket of dried meat",
 	bracelets = "gold bracelets",
 	ramskin = "rams' skins dyed red",
+	pitcher = "a trumpet, and a lamp inside an empty pitcher", -- JDG 7:16
 } :: { [string]: string }
 
 function Rules.new(groups: { string }): State

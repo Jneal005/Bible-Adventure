@@ -53,6 +53,11 @@ Lands.ALL = {
 	inheritance = require("./Inheritance") :: any,
 	uz = require("./Uz") :: any,
 	wilds = require("./Wilds") :: any,
+	ephraim = require("./Ephraim") :: any,
+	tabor = require("./Tabor") :: any,
+	ophrah = require("./Ophrah") :: any,
+	harod = require("./Harod") :: any,
+	bethlehem = require("./Bethlehem") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.
