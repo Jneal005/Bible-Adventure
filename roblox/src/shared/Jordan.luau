@@ -66,6 +66,9 @@ local function line(text: string): any
 	return { text = text, label = ADDED }
 end
 Land.SPOTS = {
+	-- episode 41: "dipped himself seven times in Jordan" (2KI 5:14)
+	{ id = "jorsay", group = "plead", at = { 24, 10 }, object = "Naaman's servants, pleading with him", action = "Say it with them", hold = 1, reach = 8, sound = "breath" },
+	{ id = "jordip", group = "dips", at = { 18, 6 }, object = "Naaman, in the river", action = "Count the dip", strokes = 7, beat = 1.4, reach = 6, sound = "rustle" },
 	{ id = "jorears", group = "newcorn", at = { -62, 34 }, object = "Standing barley, ripe and pale", action = "Gather the ears", hold = 0.5, strokes = 3, gives = "sheaf", reach = 3.6, sound = "rustle" },
 	{ id = "jorroast", group = "newcorn", at = { -59, 14.6 }, object = "The hearth, burned down to coals", action = "Roast the ears", hold = 1, takes = "sheaf", reach = 3, sound = "tap", says = line("They pop and blacken. Your sister burns her fingers and does not care. It tastes of smoke and of a field.") },
 	{ id = "jorground", group = "noman", at = { -54, 21 }, object = "The ground round the tent, where it has always lain", action = "Look for it", hold = 0.8, reach = 3.4, says = line("Dew, and then dry earth. You have never in your life seen the ground bare in the morning.") },

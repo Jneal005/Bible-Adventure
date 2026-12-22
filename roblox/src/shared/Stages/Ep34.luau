@@ -116,9 +116,8 @@ return {
 				one(BE, "donkeyload", "ass", { HOME[1] + 7, HOME[2] + 6 }, { face = { 30, 0 } })
 			), "bethhome", true, "day", "city"),
 			["1SA 16:21"] = cut(with(
-				one(BN, "SaulKing", "saul", { FARM[1] + 2, FARM[2] - 3 }, { face = { FARM[1] + 5, FARM[2] - 3 } }),
-				one(BN, "DavidHarp", "david", { FARM[1] + 5, FARM[2] - 3 }, { face = { FARM[1] + 2, FARM[2] - 3 } })
-			), "benfarm", false, "dim", "inside"),
+				one(BN, "SaulKing", "saul", { FARM[1] + 2, FARM[2] - 3 }, { face = { FARM[1] + 5, FARM[2] - 3 } })
+			), "benfarm", true, "dim", "inside"),
 		},
 		beats = {
 			[4] = steps(

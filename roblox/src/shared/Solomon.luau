@@ -83,9 +83,24 @@ Land.SPOTS = {
 	{ id = "sollay", group = "walls", takes = "stone", at = { 62, 46 }, object = "The breach in the wall", action = "Set the stone in", hold = 1, reach = 3, sound = "tap", says = line("The overseer, Jeroboam, is everywhere at once. He notices who works.") },
 	{ id = "solstone2", group = "walls", after = "sollay", at = { 46, 49 }, object = "The pile of cut stone", action = "Lift another", hold = 0.8, reach = 3, sound = "tap", gives = "stone" },
 	{ id = "sollay2", group = "walls", takes = "stone", at = { 64, 47 }, object = "The breach in the wall", action = "Set it in", hold = 1, reach = 3, sound = "tap" },
+	-- episode 43: the watch on the wall
+	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
+	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
+	{ id = "solwatch3", group = "rampart", after = "solwatch2", at = { 63, -14 }, object = "The north corner", action = "Watch, and wait", hold = 2, reach = 3, sound = "breath" },
+	{ id = "solduty", group = "duty", at = { Land.COURT[1] + 8, Land.COURT[2] + 4 }, object = "The gate of the court", action = "Stand your watch", hold = 2, reach = 3, sound = "breath" },
 } :: { any }
 
 Land.SETS = {
+	assyria = { at = { 76, 20 }, draw = function(kit: any) -- the camp before the walls (2KI 18:17), seen from the wall
+		for k = 0, 11 do
+			kit.add("Block", { 2.4, 1.4, 2 }, { (k % 2) * 2.6 - 1.3, 0.7, -60 + k * 9 }, if k % 3 == 0 then "pitch" else "tent")
+		end
+	end },
+	fires = { at = { 76, 20 }, draw = function(kit: any)
+		for k = 0, 11 do
+			kit.ball({ 0.5, 0.7, 0.5 }, { 1.6, 0.35, -56 + k * 9 }, "flame")
+		end
+	end },
 	shrines = { at = { -56, -40 }, draw = function(kit: any) -- "an high place ... in the hill that is before Jerusalem" (11:7): small altars smoking, no figures
 		for k = 0, 0 do
 			Camp.altar(kit, 2, k + 20)

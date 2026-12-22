@@ -477,6 +477,49 @@ Folk.WHO = {
 	OldCounsellor2 = { tunic = "woolTan", skin = "skin5", hair = "white", beard = "white", bands = { "woolDark" } },
 	YoungCounsellor1 = { tunic = "turquoise", mantle = "gold", skin = "skin3", hair = "hair", scarf = "red", bands = { "gold" } }, -- "the young men that were grown up with him" (1KI 12:8)
 	YoungCounsellor2 = { tunic = "redPale", mantle = "indigo", skin = "skin4", hair = "hair", scarf = "yellow", bands = { "gold" } },
+	-- 1 Kings 17-19 (episode 40).
+	Elijah = { tunic = "woolDark", mantle = "woolTan", skin = "skin5", hair = "hair", beard = "dove", holds = "staff", bands = { "leather" } }, -- "an hairy man, and girt with a girdle of leather" (2KI 1:8)
+	Ahab = { tunic = "red", mantle = "indigo", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "red", "gold" } }, -- 1KI 16:30
+	Obadiah = { tunic = "turquoise", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "dove", bands = { "gold", "cloth" } }, -- "the governor of his house" (1KI 18:3)
+	WidowZarephath = { tunic = "woolDark", skin = "skin4", hair = "hair", woman = true, holds = "stick", bands = { "woolDark" } }, -- "gathering of sticks" (1KI 17:10)
+	WidowSon = { tunic = "cloth", skin = "skin4", hair = "hair", scale = 0.7, bands = { "red" } }, -- 1KI 17:17
+	BaalProphet1 = { tunic = "yellow", mantle = "red", skin = "skin3", hair = "hair", beard = "hair", scarf = "red", bands = { "red", "yellow" } }, -- "the prophets of Baal" (1KI 18:19)
+	BaalProphet2 = { tunic = "red", mantle = "yellow", skin = "skin4", hair = "hair", beard = "hair", scarf = "yellow", bands = { "yellow" } },
+	-- 2 Kings 2-5 (episode 41).
+	Elisha = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- 1KI 19:19
+	ProphetSon1 = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "doorBlue" } }, -- "the sons of the prophets" (2KI 2:3)
+	ProphetSon2 = { tunic = "cloth", skin = "skin5", hair = "hair", beard = "hair", bands = { "woolDark" } },
+	ProphetWidow = { tunic = "woolDark", skin = "skin4", hair = "hair", woman = true, bands = { "woolDark" } }, -- 2KI 4:1
+	WidowBoy1 = { tunic = "cloth", skin = "skin4", hair = "hair", scale = 0.8, bands = { "red" } },
+	WidowBoy2 = { tunic = "woolTan", skin = "skin4", hair = "hair", scale = 0.74, bands = { "yellow" } },
+	Shunammite = { tunic = "turquoise", mantle = "woolDark", skin = "skin4", hair = "hair", woman = true, scarf = "gold", bands = { "gold" } }, -- "a great woman" (2KI 4:8)
+	Gehazi = { tunic = "cloth", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "red" } }, -- 2KI 4:12
+	LittleMaid = { tunic = "woolLight", mantle = "redPale", skin = "skin4", hair = "hair", woman = true, scale = 0.82, bands = { "red" } }, -- "a little maid" (2KI 5:2)
+	Naaman = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", holds = "sword", scarf = "gold", bands = { "gold", "red" } }, -- "captain of the host" (2KI 5:1)
+	NaamanWife = { tunic = "indigo", mantle = "gold", skin = "skin3", hair = "hair", woman = true, scarf = "gold", bands = { "gold" } },
+	SyrianServant1 = { tunic = "yellow", skin = "skin3", hair = "hair", beard = "hair", bands = { "red" } }, -- "his servants" (2KI 5:13)
+	KingOfIsrael = { tunic = "indigo", mantle = "red", skin = "skin4", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "indigo" } }, -- "the king of Israel" (2KI 5:7), not named there
+	SyrianServant2 = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "yellow" } },
+	-- Jonah (episode 42).
+	Jonah = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "the son of Amittai" (JON 1:1)
+	Shipmaster = { tunic = "turquoise", mantle = "woolDark", skin = "skin3", hair = "hair", beard = "dove", scarf = "red", bands = { "red" } }, -- JON 1:6
+	Mariner1 = { tunic = "cloth", skin = "skin5", hair = "hair", beard = "hair", scarf = "yellow", bands = { "yellow" } }, -- "the mariners" (JON 1:5)
+	Mariner2 = { tunic = "woolTan", skin = "skin3", hair = "hair", beard = "hair", scarf = "red", bands = { "red" } },
+	Mariner3 = { tunic = "indigoLight", skin = "skin6", hair = "hair", bands = { "cloth" } },
+	KingNineveh = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "red", "gold" } }, -- JON 3:6
+	KingSackcloth = { tunic = "woolDark", skin = "skin3", hair = "hair", beard = "hair", bands = { "woolDark" } }, -- "covered him with sackcloth" (JON 3:6)
+	Ninevite1 = { tunic = "yellow", mantle = "red", skin = "skin3", hair = "hair", beard = "hair", bands = { "turquoise" } },
+	Ninevite2 = { tunic = "turquoise", skin = "skin4", hair = "hair", woman = true, bands = { "gold" } },
+	-- Hezekiah and Isaiah (episode 43).
+	Hezekiah = { tunic = "indigo", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "indigo", "gold" } }, -- 2KI 18:1
+	HezekiahSackcloth = { tunic = "woolDark", skin = "skin3", hair = "hair", beard = "hair", bands = { "woolDark" } }, -- "covered himself with sackcloth" (2KI 19:1)
+	Isaiah = { tunic = "woolLight", mantle = "turquoise", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- "the son of Amoz" (ISA 1:1)
+	IsaiahYoung = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- ISA 6:1
+	Rabshakeh = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "red" } }, -- 2KI 18:17
+	AssyrianSoldier = { tunic = "red", skin = "skin3", hair = "hair", beard = "hair", holds = "spear", hood = true, bands = { "gold" } },
+	Eliakim = { tunic = "turquoise", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "dove", bands = { "gold" } }, -- "which was over the household" (2KI 18:18)
+	Shebna = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "indigo" } }, -- "the scribe" (2KI 18:18)
+	Wallman = { tunic = "cloth", skin = "skin5", hair = "hair", beard = "hair", holds = "spear", bands = { "red" } }, -- "the people that are on the wall" (2KI 18:26)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

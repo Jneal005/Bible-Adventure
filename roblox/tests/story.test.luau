@@ -71,6 +71,9 @@ test("every beat of every staged episode is acted out, and every goal can be don
 	end
 end)
 
+-- Where an episode's plan goes back on purpose: episode 43 shows the water works'
+-- summary (2KI 20:20) with the tunnel, before the siege of 2KI 18.
+local STEP_BACK = { ["2KI 18:13"] = true }
 test("each verse is shown once, in order, or read out in the world", function()
 	for _, episode in Rules.playable() do
 		local shown = {}
@@ -82,7 +85,7 @@ test("each verse is shown once, in order, or read out in the world", function()
 		for i = 2, #shown do
 			-- in order within each book; a parallel account (1CH 15 inside 2SA 6) may step aside
 			local same = shown[i - 1]:match("^(%d? ?%a+)") == shown[i]:match("^(%d? ?%a+)")
-			assert(not same or Verses.before(shown[i - 1], shown[i]), shown[i])
+			assert(not same or Verses.before(shown[i - 1], shown[i]) or STEP_BACK[shown[i]], shown[i])
 		end
 		for id, scene in Stage.SCENES[episode.id] do
 			local goalReads = {}
@@ -226,7 +229,7 @@ test("the story goes on where it was left, then to the next part", function()
 		local words = Rules.farewell(done)
 		assert(if ready[i + 1] then string.find(words, ready[i + 1].title, 1, true) ~= nil else string.find(words, "so far") ~= nil)
 	end
-	assert(#ready == 39) -- episodes 1-39
+	assert(#ready == 43) -- episodes 1-43
 	assert(Rules.next({ episode = "ep02_the_garden", scene = "gone" }, {}).id == ready[1].id)
 end)
 

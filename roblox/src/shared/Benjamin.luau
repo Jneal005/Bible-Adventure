@@ -81,7 +81,7 @@ Land.SPOTS = {
 	{ id = "benheap1", group = "search", at = { Land.BAGGAGE[1] - 4, Land.BAGGAGE[2] }, object = "A heap of baggage", action = "Search it", hold = 0.8, reach = 3, sound = "rustle", says = line("Saddles and water skins. Nobody.") },
 	{ id = "benheap2", group = "search", at = { Land.BAGGAGE[1] + 3, Land.BAGGAGE[2] - 3 }, object = "Sacks and bundles", action = "Search them", hold = 0.8, reach = 3, sound = "rustle", says = line("Grain. Blankets. Nobody.") },
 	{ id = "benheap3", group = "search", at = { Land.BAGGAGE[1] + 2, Land.BAGGAGE[2] + 4 }, object = "The biggest heap", action = "Search it", hold = 1, reach = 3, sound = "rustle", says = line("A foot, under the blankets. A very large foot.") },
-	{ id = "benharp", group = "harp", at = { Land.FARM[1] + 5, Land.FARM[2] - 3 }, object = "The harp", action = "Play", strokes = 10, beat = 1.2, reach = 30, sound = "tap" },
+	{ id = "benharp", group = "harp", at = { Land.FARM[1] + 3, Land.FARM[2] - 6 }, object = "The harp", action = "Play", strokes = 10, beat = 1.2, reach = 30, sound = "tap" },
 	{ id = "benarrow1", group = "arrows", at = { Land.FIELD[1] + 6, Land.FIELD[2] }, object = "An arrow in the grass", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle" },
 	{ id = "benarrow2", group = "arrows", at = { Land.FIELD[1] + 14, Land.FIELD[2] + 3 }, object = "Another, further off", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle" },
 	{ id = "benarrow3", group = "arrows", at = { Land.FIELD[1] + 22, Land.FIELD[2] - 1 }, object = "The last arrow, far out", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle", says = line("Far beyond you. Why so far? You run back with it anyway.") },

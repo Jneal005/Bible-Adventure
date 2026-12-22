@@ -82,6 +82,10 @@ Land.SPOTS = {
 	{ id = "ziontray", group = "tray", at = { Land.PALACE[1] - 1, Land.PALACE[2] - 4.8 }, object = "The tray of bread", action = "Set it down beside him, again", strokes = 7, beat = 1.6, reach = 3, sound = "sigh", says = line("Every day the tray comes back untouched.") },
 	{ id = "zionbread", group = "bread", at = { Land.PALACE[1] - 1.4, Land.PALACE[2] - 4.8 }, object = "The table", action = "Set bread before him", hold = 1, reach = 3, sound = "rustle" },
 	{ id = "ziongifts", group = "gifts", at = { Land.PALACE[1] + 4, Land.PALACE[2] - 4.6 }, object = "The house of the new mother", action = "Bring the basket of gifts", hold = 1, reach = 3.4, sound = "rustle", says = line("Someone is laughing inside, and a baby is crying the good kind of crying.") },
+	-- episode 43: Hezekiah's water works (2CH 32:3-4, 30)
+	{ id = "zionstop1", group = "stop", at = { Land.SPRING[1] - 14, Land.SPRING[2] + 6 }, object = "A spring outside the walls", action = "Fill it with stones and earth", strokes = 5, reach = 3, sound = "dig" },
+	{ id = "zionstop2", group = "stop", at = { Land.SPRING[1] + 16, Land.SPRING[2] + 8 }, object = "The brook", action = "Dam it and cover it", strokes = 5, reach = 3, sound = "dig", says = line("When the Assyrians come, let them find nothing to drink.") },
+	{ id = "ziontunnel", group = "tunnel", at = { Land.SPRING[1], Land.SPRING[2] - 2 }, object = "The rock face, by lamplight", action = "Chip forward, and listen", strokes = 12, beat = 1.1, reach = 3, sound = "hammer", says = line("Tap. Tap. Then, faint through the rock ahead, another pick answering.") },
 	{ id = "ziontune", group = "tune", at = { Land.TENT[1] + 4, Land.TENT[2] + 4 }, object = "Your cymbals", action = "Tune them in the dusk", hold = 2, reach = 3, sound = "clap" },
 } :: { any }
 

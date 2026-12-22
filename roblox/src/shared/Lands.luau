@@ -66,6 +66,11 @@ Lands.ALL = {
 	engedi = require("./Engedi") :: any,
 	zion = require("./Zion") :: any,
 	solomon = require("./Solomon") :: any,
+	samaria = require("./Samaria") :: any,
+	carmel = require("./Carmel") :: any,
+	damascus = require("./Damascus") :: any,
+	joppa = require("./Joppa") :: any,
+	nineveh = require("./Nineveh") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.
