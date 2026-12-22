@@ -146,12 +146,17 @@ function Verses.before(a: string, b: string): boolean
 end
 
 -- The references in a set, in Bible order.
+-- Each reference is read once into a number, so a long list sorts quickly.
 function Verses.sorted(set: { [string]: any }): { string }
-	local refs = {}
+	local refs, keys = {}, {}
 	for ref in set do
+		local at = parse(ref) :: Place
 		table.insert(refs, ref)
+		keys[ref] = (BOOKS[at.book].order * 1000 + at.chapter) * 1000 + at.verse
 	end
-	table.sort(refs, Verses.before)
+	table.sort(refs, function(a: string, b: string): boolean
+		return keys[a] < keys[b]
+	end)
 	return refs
 end
 
