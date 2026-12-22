@@ -107,7 +107,7 @@ Land.SPOTS = {
 	{ id = "solroast", group = "passover", at = { 22.6, 39.8 }, object = "The fire", action = "Turn the roast", strokes = 4, reach = 3, sound = "breath", says = line("Your father says this is how it was done the night they left Egypt.") },
 	-- episode 45
 	{ id = "solfire", group = "hearth", at = { Land.SEAT[1] + 3, Land.SEAT[2] - 3 }, object = "The hearth in the winterhouse", action = "Keep the fire going", strokes = 6, beat = 1.4, reach = 3, sound = "breath", says = line("Cold. The ninth month. The king holds his hands to the coals.") },
-	{ id = "solrags", group = "rags", at = { Land.STORE[1] - 3, Land.STORE[2] - 3 }, object = "The storeroom under the treasury", action = "Gather old rags and worn clothes", hold = 1, reach = 3, sound = "rustle", gives = "cloth" },
+	{ id = "solrags", group = "rags", at = { Land.STORE[1] - 4, Land.STORE[2] - 5.4 }, object = "The storeroom under the treasury", action = "Gather old rags and worn clothes", hold = 1, reach = 3, sound = "rustle", gives = "cloth" },
 	{ id = "solcistern", group = "rags", takes = "cloth", at = { -14, 22 }, object = "The mouth of the cistern", action = "Let the rags down on the cords", hold = 1, reach = 3, sound = "rustle" },
 	{ id = "solpull", group = "pull", at = { -13, 20.6 }, object = "The cords, with the others", action = "Pull, steadily", strokes = 8, beat = 1.3, reach = 3, sound = "groan", says = line("Slow. Steady. Out of the mire, an inch at a time.") },
 	-- episode 49: Nehemiah's wall, along the east side of the city
