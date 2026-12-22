@@ -584,6 +584,14 @@ Folk.WHO = {
 	Sage = { tunic = "indigo", mantle = "yellow", skin = "skin5", hair = "dove", beard = "dove", hood = true, scarf = "gold", bands = { "gold" } }, -- "wise men from the east" (MAT 2:1)
 	SageYoung = { tunic = "turquoise", mantle = "red", skin = "skin6", hair = "hair", beard = "hair", hood = true, scarf = "gold", bands = { "yellow" } },
 	Townswoman = { tunic = "woolLight", skin = "skin4", hair = "hair", woman = true, bands = { "red" } },
+	-- Jesus (episodes 51-57) is an ordinary man of Galilee in plain wool; he says only the words of the Gospels.
+	JesusBoy = { tunic = "woolLight", mantle = "woolTan", skin = "skin4", hair = "hair", scale = 0.8, bands = { "cloth" } }, -- "twelve years old" (LUK 2:42)
+	Jesus = { tunic = "woolLight", mantle = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth", "doorBlue" } }, -- "about thirty years of age" (LUK 3:23)
+	JesusWet = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- MAT 3:16
+	JohnBaptist = { tunic = "woolDark", mantle = "woolTan", skin = "skin5", hair = "hair", beard = "hair", bands = { "bark" } }, -- "raiment of camel's hair, and a leathern girdle" (MAT 3:4)
+	Teacher = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", hood = true, bands = { "doorBlue" } }, -- "the doctors" (LUK 2:46)
+	Pharisee = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "hair", beard = "hair", hood = true, bands = { "doorBlue", "white" } }, -- MAT 3:7
+	Pilgrim = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "red" } },
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

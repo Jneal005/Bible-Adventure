@@ -548,6 +548,7 @@ Stage.SCENES = {
 	ep48_for_such_a_time_as_this = require("./Stages/Ep48") :: any,
 	ep49_rebuilding_the_walls = require("./Stages/Ep49") :: any,
 	ep50_no_room_in_the_inn = require("./Stages/Ep50") :: any,
+	ep51_my_fathers_business = require("./Stages/Ep51") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

@@ -75,7 +75,7 @@ Land.SPOTS = {
 	{ id = "zionshare3", group = "share", takes = "bread", at = { Land.TENT[1] - 6, Land.TENT[2] + 14 }, object = "Some children", action = "Give the last of it", hold = 0.8, reach = 3, sound = "rustle" },
 	-- episode 37, in David's house
 	{ id = "zionwater", group = "chores", at = { Land.PALACE[1] - 7, Land.PALACE[2] - 6.4 }, object = "The cistern in the court", action = "Draw water for the palace", hold = 0.8, reach = 3, sound = "rustle", gives = "water" },
-	{ id = "zionjar", group = "chores", takes = "water", at = { Land.PALACE[1] + 3, Land.PALACE[2] - 4.4 }, object = "The palace water jars", action = "Pour it in", hold = 0.8, reach = 3, sound = "rustle" },
+	{ id = "zionjar", group = "chores", takes = "water", at = { Land.PALACE[1] + 3, Land.PALACE[2] - 6.2 }, object = "The palace water jars", action = "Pour it in", hold = 0.8, reach = 3, sound = "rustle" },
 	{ id = "zionsweep", group = "chores", at = { Land.PALACE[1] - 3, Land.PALACE[2] - 5 }, object = "The court", action = "Sweep", strokes = 5, reach = 3, sound = "rustle", says = line("They say the army is still at Rabbah. The court is very quiet with them gone.") },
 	{ id = "ziongatemsg", group = "chores", at = { Land.GATE[1] + 2, Land.GATE[2] }, object = "The gate", action = "Take the message to the gatekeeper", hold = 0.8, reach = 3, sound = "rustle" },
 	{ id = "ziondoor", group = "nathan", at = { Land.PALACE[1] + 1, Land.PALACE[2] - 4.6 }, object = "The door of the hall", action = "Show the prophet in", hold = 1, reach = 3, sound = "shut" },

@@ -76,9 +76,9 @@ Land.SPOTS = {
 	{ id = "solcheck", group = "fit", at = { Q[1] + 8, Q[2] + 6 }, object = "The finished block", action = "Check it against the measure", hold = 2, reach = 3, sound = "breath", says = line("Every face true. It will go into its place up there without one blow.") },
 	{ id = "solplace", group = "place", at = { Land.HOUSE[1] + 2, Land.HOUSE[2] + 8 }, object = "The block on its rollers", action = "Ease it into place, in silence", hold = 3, reach = 3.4, sound = "breath", says = line("No hammer. No iron. Only ropes creaking and men breathing.") },
 	{ id = "solunload1", group = "sheba", at = { Land.GATE[1] - 4, Land.GATE[2] + 3 }, object = "A kneeling camel", action = "Lift down a chest", hold = 0.8, reach = 3, sound = "rustle", gives = "chest" },
-	{ id = "solstore1", group = "sheba", takes = "chest", at = { Land.STORE[1], Land.STORE[2] - 3 }, object = "The king's storehouse", action = "Set it down", hold = 0.6, reach = 3, sound = "shut" },
+	{ id = "solstore1", group = "sheba", takes = "chest", at = { Land.STORE[1] - 1, Land.STORE[2] - 5 }, object = "The king's storehouse", action = "Set it down", hold = 0.6, reach = 3, sound = "shut" },
 	{ id = "solunload2", group = "sheba", after = "solstore1", at = { Land.GATE[1] - 6, Land.GATE[2] + 6 }, object = "Another camel", action = "Lift down the spice bags", hold = 0.8, reach = 3, sound = "rustle", gives = "bags", says = line("The smell of the spices fills the whole street.") },
-	{ id = "solstore2", group = "sheba", takes = "bags", at = { Land.STORE[1] + 2, Land.STORE[2] - 3 }, object = "The king's storehouse", action = "Set them down", hold = 0.6, reach = 3, sound = "shut" },
+	{ id = "solstore2", group = "sheba", takes = "bags", at = { Land.STORE[1] + 2, Land.STORE[2] - 5 }, object = "The king's storehouse", action = "Set them down", hold = 0.6, reach = 3, sound = "shut" },
 	-- episode 39: the repairs of "the breaches of the city of David" (11:27)
 	{ id = "solstone", group = "walls", at = { 44, 48 }, object = "The pile of cut stone", action = "Lift a stone", hold = 0.8, reach = 3, sound = "tap", gives = "stone" },
 	{ id = "sollay", group = "walls", takes = "stone", at = { 62, 46 }, object = "The breach in the wall", action = "Set the stone in", hold = 1, reach = 3, sound = "tap", says = line("The overseer, Jeroboam, is everywhere at once. He notices who works.") },
@@ -113,6 +113,14 @@ Land.SPOTS = {
 	{ id = "solstandup", group = "reading", at = { 44, 4 }, object = "The book, opened", action = "Stand up with all the people", hold = 1, reach = 3, sound = "breath" },
 	{ id = "solportion", group = "portions", at = { 40, 8 }, object = "A share of the feast", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "bread" },
 	{ id = "solfamily", group = "portions", takes = "bread", at = { 20, 32 }, object = "A family with nothing prepared", action = "Give them the portion", hold = 0.8, reach = 3, sound = "breath", says = line("They had nothing ready. Now there is enough for all of them.") },
+	-- episode 51: the Passover pilgrims camp outside the city, and the three days' search
+	{ id = "solskin", group = "camp", at = { -26, 32 }, object = "The water skins on the donkey", action = "Lift one down", hold = 0.6, reach = 3, sound = "rustle", gives = "water" },
+	{ id = "solpot", group = "camp", takes = "water", at = { -20, 34 }, object = "The cooking pot", action = "Pour the water in", hold = 0.6, reach = 3, sound = "rustle" },
+	{ id = "soltentup", group = "camp", at = { -24, 28 }, object = "The rolled tent", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "tent" },
+	{ id = "solpitch", group = "camp", takes = "tent", at = { -16, 28 }, object = "A flat place for the tent", action = "Pitch it", strokes = 3, reach = 3, sound = "hammer" },
+	{ id = "solask1", group = "search", at = { 46, 26 }, object = "A seller in the market", action = "Ask about the boy", hold = 1, reach = 3, sound = "breath", says = line("He shrugs. So many boys in town for the feast.") },
+	{ id = "solask2", group = "search", after = "solask1", at = { 33, 32 }, object = "A lodging place", action = "Ask at the door", hold = 1, reach = 3, sound = "breath", says = line("No one of that name here. Try the temple: they say a boy is asking the teachers questions.") },
+	{ id = "solask3", group = "search", after = "solask2", at = { 40, -20 }, object = "The colonnades of the temple courts", action = "Look among the teachers", hold = 1, reach = 3, sound = "breath" },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
