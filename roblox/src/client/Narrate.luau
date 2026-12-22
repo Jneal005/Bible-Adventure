@@ -14,6 +14,7 @@ local player = Players.LocalPlayer
 local Narrate = {}
 
 local speech: AudioTextToSpeech? = nil
+local chapter: string? = nil -- the chapter last read from
 local reading = 0 -- counts readings, so an old one stops when a new one starts
 
 local function make(): AudioTextToSpeech?
@@ -37,7 +38,7 @@ local function make(): AudioTextToSpeech?
 end
 
 function Narrate.choice(): Voice.Choice
-	return Voice.clean({ on = player:GetAttribute("VoiceOn"), id = player:GetAttribute("VoiceId") })
+	return Voice.clean({ on = player:GetAttribute("VoiceOn"), id = player:GetAttribute("VoiceId"), speed = player:GetAttribute("VoiceSpeed") })
 end
 
 function Narrate.stop()
@@ -49,7 +50,7 @@ function Narrate.stop()
 	end
 end
 
--- Reads the words, and then the place in the Bible if there is one.
+-- Reads the words; first "Genesis, chapter 2" when a new chapter begins.
 function Narrate.say(text: string, citation: string?)
 	Narrate.stop()
 	local choice = Narrate.choice()
@@ -57,9 +58,10 @@ function Narrate.say(text: string, citation: string?)
 		return
 	end
 	local pieces = Voice.pieces(text)
-	local place = Voice.citation(citation)
-	if place then
-		table.insert(pieces, place)
+	local heading
+	heading, chapter = Voice.heading(citation, chapter)
+	if heading then
+		table.insert(pieces, 1, heading)
 	end
 	local mine = reading
 	task.spawn(function()
@@ -73,6 +75,7 @@ function Narrate.say(text: string, citation: string?)
 			end
 			local ok = pcall(function()
 				voice.VoiceId = choice.id
+				voice.Speed = Voice.rate(choice)
 				voice.Text = piece
 				voice.TimePosition = 0
 				if voice:LoadAsync() ~= Enum.AssetFetchStatus.Success then

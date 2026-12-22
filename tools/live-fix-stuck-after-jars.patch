@@ -117,10 +117,10 @@ index 9f4a834..4d1a947 100644
  	for i, step in view.goals.steps do
 diff --git a/b/release/client/Narrate.luau b/b/release/client/Narrate.luau
 new file mode 100644
-index 0000000..183a8dc
+index 0000000..3bd810b
 --- /dev/null
 +++ b/b/release/client/Narrate.luau
-@@ -0,0 +1,97 @@
+@@ -0,0 +1,100 @@
 +--!strict
 +-- Reads the words of a window aloud, on this player's own computer only, in the
 +-- voice they chose (shared/Voice). A new window, or the window going away, stops
@@ -137,6 +137,7 @@ index 0000000..183a8dc
 +local Narrate = {}
 +
 +local speech: AudioTextToSpeech? = nil
++local chapter: string? = nil -- the chapter last read from
 +local reading = 0 -- counts readings, so an old one stops when a new one starts
 +
 +local function make(): AudioTextToSpeech?
@@ -160,7 +161,7 @@ index 0000000..183a8dc
 +end
 +
 +function Narrate.choice(): Voice.Choice
-+	return Voice.clean({ on = player:GetAttribute("VoiceOn"), id = player:GetAttribute("VoiceId") })
++	return Voice.clean({ on = player:GetAttribute("VoiceOn"), id = player:GetAttribute("VoiceId"), speed = player:GetAttribute("VoiceSpeed") })
 +end
 +
 +function Narrate.stop()
@@ -172,7 +173,7 @@ index 0000000..183a8dc
 +	end
 +end
 +
-+-- Reads the words, and then the place in the Bible if there is one.
++-- Reads the words; first "Genesis, chapter 2" when a new chapter begins.
 +function Narrate.say(text: string, citation: string?)
 +	Narrate.stop()
 +	local choice = Narrate.choice()
@@ -180,9 +181,10 @@ index 0000000..183a8dc
 +		return
 +	end
 +	local pieces = Voice.pieces(text)
-+	local place = Voice.citation(citation)
-+	if place then
-+		table.insert(pieces, place)
++	local heading
++	heading, chapter = Voice.heading(citation, chapter)
++	if heading then
++		table.insert(pieces, 1, heading)
 +	end
 +	local mine = reading
 +	task.spawn(function()
@@ -196,6 +198,7 @@ index 0000000..183a8dc
 +			end
 +			local ok = pcall(function()
 +				voice.VoiceId = choice.id
++				voice.Speed = Voice.rate(choice)
 +				voice.Text = piece
 +				voice.TimePosition = 0
 +				if voice:LoadAsync() ~= Enum.AssetFetchStatus.Success then
@@ -319,14 +322,15 @@ index a7ee9a2..d4e0c92 100644
 +end)
 diff --git a/b/release/client/Voice.client.luau b/b/release/client/Voice.client.luau
 new file mode 100644
-index 0000000..be5083e
+index 0000000..e21ff8c
 --- /dev/null
 +++ b/b/release/client/Voice.client.luau
-@@ -0,0 +1,62 @@
+@@ -0,0 +1,168 @@
 +--!strict
-+-- The reading-aloud button (Gameplay addition): N, pressing the left stick, or a
-+-- tap goes round off, each voice, and off again (shared/Voice). The choice is
-+-- kept with the player's progress; client/Narrate does the reading.
++-- The Narration button and menu (Gameplay addition): N, pressing the left stick,
++-- or a tap opens a small menu to turn reading aloud on or off and to choose the
++-- voice and the speed (shared/Voice). A picks, B closes. The choice is kept with
++-- the player's progress; client/Narrate does the reading.
 +
 +local Players = game:GetService("Players")
 +local ReplicatedStorage = game:GetService("ReplicatedStorage")
@@ -358,33 +362,138 @@ index 0000000..be5083e
 +button.Parent = gui
 +Ui.fit(button)
 +
-+local function write()
-+	button.Text = Keys.label("voice", "Voice: " .. Voice.name(Narrate.choice()), Device.kind())
-+end
 +Device.watch(function(kind)
 +	local touch = kind == "touch" -- the bottom of the screen is for the thumbs
 +	button.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
 +	button.Position = if touch then UDim2.new(0, 16, 0, 96) else UDim2.new(0, 16, 1, -16 - 84 * Ui.grow()) -- above the journal
++end)
++
++local panel = Instance.new("Frame")
++panel.Name = "Menu"
++panel.AnchorPoint = Vector2.new(0.5, 0.5)
++panel.Position = UDim2.fromScale(0.5, 0.5)
++panel.Size = UDim2.fromOffset(360, 0)
++panel.AutomaticSize = Enum.AutomaticSize.Y
++panel.Visible = false
++Ui.style(panel, 14)
++local list = Instance.new("UIListLayout")
++list.Padding = UDim.new(0, 8)
++list.SortOrder = Enum.SortOrder.LayoutOrder
++list.Parent = panel
++panel.Parent = gui
++Ui.fit(panel, true)
++
++local order = 0
++local function label(text: string)
++	order += 1
++	local made = Ui.text(panel, order, if order == 1 then 22 else 16, true, if order == 1 then "red" else "outline")
++	made.Text = text
++end
++local function row(): Frame
++	order += 1
++	local made = Instance.new("Frame")
++	made.BackgroundTransparency = 1
++	made.Size = UDim2.new(1, 0, 0, 0)
++	made.AutomaticSize = Enum.AutomaticSize.Y
++	made.LayoutOrder = order
++	local across = Instance.new("UIListLayout")
++	across.FillDirection = Enum.FillDirection.Horizontal
++	across.Padding = UDim.new(0, 8)
++	across.Wraps = true
++	across.Parent = made
++	made.Parent = panel
++	return made
++end
++local function choice(parent: Instance, text: string): TextButton
++	local made = Instance.new("TextButton")
++	made.Size = UDim2.fromOffset(0, 36)
++	made.AutomaticSize = Enum.AutomaticSize.X
++	made.Font = Enum.Font.GothamBold
++	made.TextSize = Ui.size(16)
++	made.Text = text
++	Ui.style(made, 8)
++	made.Parent = parent
++	return made
++end
++
++-- Each button with what it sets; the one in use is marked in red.
++local picks: { { button: TextButton, key: string, value: any } } = {}
++label("Narration")
++label("Read the words aloud")
++local onRow = row()
++table.insert(picks, { button = choice(onRow, "On"), key = "on", value = true })
++table.insert(picks, { button = choice(onRow, "Off"), key = "on", value = false })
++label("Voice")
++local voiceRow = row()
++for _, voice in Voice.VOICES do
++	table.insert(picks, { button = choice(voiceRow, voice.name), key = "id", value = voice.id })
++end
++label("Speed")
++local speedRow = row()
++for _, speed in Voice.SPEEDS do
++	table.insert(picks, { button = choice(speedRow, speed.name), key = "speed", value = speed.id })
++end
++local closeRow = row()
++local close = choice(closeRow, "Close")
++
++local function write()
++	local now = Narrate.choice()
++	button.Text = Keys.label("voice", "Narration: " .. (if now.on then "On" else "Off"), Device.kind())
++	for _, pick in picks do
++		local used = (now :: any)[pick.key] == pick.value
++		pick.button.TextColor3 = Ui.color(if used then "red" else "outline")
++		pick.button.Text = (if used then "• " else "") .. string.gsub(pick.button.Text, "^• ", "")
++	end
++end
++Device.watch(function()
 +	write()
 +end)
 +player:GetAttributeChangedSignal("VoiceOn"):Connect(write)
 +player:GetAttributeChangedSignal("VoiceId"):Connect(write)
++player:GetAttributeChangedSignal("VoiceSpeed"):Connect(write)
 +write()
 +
-+local function change()
-+	local choice = Voice.next(Narrate.choice())
++local function set(key: string, value: any)
++	local now = Narrate.choice() :: any
++	now[key] = value
++	local chosen = Voice.clean(now)
 +	-- Shown at once; the server keeps it and says the same back.
-+	player:SetAttribute("VoiceOn", choice.on)
-+	player:SetAttribute("VoiceId", choice.id)
-+	remote:FireServer(choice)
-+	if choice.on then
++	player:SetAttribute("VoiceOn", chosen.on)
++	player:SetAttribute("VoiceId", chosen.id)
++	player:SetAttribute("VoiceSpeed", chosen.speed)
++	remote:FireServer(chosen)
++	if chosen.on then
 +		Narrate.say("This voice will read the words aloud.")
 +	else
 +		Narrate.stop()
 +	end
 +end
-+Device.on("voice", change)
-+button.Activated:Connect(change)
++for _, pick in picks do
++	pick.button.Activated:Connect(function()
++		set(pick.key, pick.value)
++	end)
++end
++
++local showing = false
++local function show(on: boolean)
++	showing = on
++	Ui.fade(panel, on)
++	Device.focus(if on then picks[1].button else nil)
++	gui.DisplayOrder = if on then 9 else 3 -- over the other windows while open
++end
++local function toggle()
++	show(not showing)
++end
++button.Activated:Connect(toggle)
++close.Activated:Connect(function()
++	show(false)
++end)
++Device.on("voice", toggle)
++Device.on("back", function()
++	if showing then
++		show(false)
++	end
++end)
 diff --git a/a/release/client/World.luau b/b/release/client/World.luau
 index bcb589a..384281d 100644
 --- a/a/release/client/World.luau
@@ -746,10 +855,10 @@ index c8e8ec5..5e26775 100644
  	going[player] = nil
 diff --git a/b/release/server/Voice.server.luau b/b/release/server/Voice.server.luau
 new file mode 100644
-index 0000000..eba8f0d
+index 0000000..704fba1
 --- /dev/null
 +++ b/b/release/server/Voice.server.luau
-@@ -0,0 +1,29 @@
+@@ -0,0 +1,30 @@
 +--!strict
 +-- Keeps each player's reading-aloud choice (shared/Voice) with their progress, and
 +-- shows it to their own computer as attributes (client/Narrate reads them).
@@ -764,6 +873,7 @@ index 0000000..eba8f0d
 +local function show(player: Player, choice: Voice.Choice)
 +	player:SetAttribute("VoiceOn", choice.on)
 +	player:SetAttribute("VoiceId", choice.id)
++	player:SetAttribute("VoiceSpeed", choice.speed)
 +end
 +
 +Remotes.event("Voice").OnServerEvent:Connect(function(player, raw)
@@ -824,7 +934,7 @@ index f5477aa..3def805 100644
  	},
  }
 diff --git a/a/release/shared/Keys.luau b/b/release/shared/Keys.luau
-index 81fc35c..f49cfef 100644
+index 81fc35c..b05460f 100644
 --- a/a/release/shared/Keys.luau
 +++ b/b/release/shared/Keys.luau
 @@ -13,6 +13,7 @@ Keys.ACTIONS = {
@@ -839,7 +949,7 @@ index 81fc35c..f49cfef 100644
  	{ "Hold / put away", "R", "D-pad right", "Hold button" },
  	{ "Change your look", "C", "D-pad left", "Tap it" },
  	{ "Journal", "J", "Y", "Tap it" },
-+	{ "Reading aloud", "N", "Press left stick", "Voice button" },
++	{ "Narration menu", "N", "Press left stick", "Narration button" },
  	{ "Hide help", "H", "D-pad up", "Tap here" },
  }
  local COLUMN = { keys = 2, pad = 3, touch = 4 }
@@ -976,89 +1086,86 @@ index 2c60317..3e36ad2 100644
  						title = "Till the ground",
 diff --git a/b/release/shared/Voice.luau b/b/release/shared/Voice.luau
 new file mode 100644
-index 0000000..6629903
+index 0000000..25465c4
 --- /dev/null
 +++ b/b/release/shared/Voice.luau
-@@ -0,0 +1,118 @@
+@@ -0,0 +1,115 @@
 +--!strict
-+-- Reading aloud (Gameplay addition): Roblox's own free text-to-speech voices read
-+-- the words in the story windows, for anybody who turns it on. Off at first. One
-+-- button goes round: off, then each voice, then off again. Pure, so tests can
-+-- check it; the sound itself is made in client/Narrate.
++-- Reading aloud (Gameplay addition): Roblox's own free text-to-speech voice reads
++-- the words in the story windows, for anybody who turns it on. Off at first. The
++-- Narration menu (client/Voice.client) turns it on or off and picks the voice and
++-- the speed. Pure, so tests can check it; the sound is made in client/Narrate.
 +
 +local Voice = {}
 +
-+-- Roblox's English voices (AudioTextToSpeech.VoiceId). A woman's voice first.
++-- Roblox's voices (AudioTextToSpeech.VoiceId). Only the British woman is kept:
++-- J found the others too machine-like. Add one here to offer it in the menu.
 +Voice.VOICES = {
 +	{ id = "2", name = "British woman" },
-+	{ id = "1", name = "British man" },
-+	{ id = "4", name = "American woman" },
-+	{ id = "3", name = "American man" },
-+	{ id = "8", name = "Australian woman" },
-+	{ id = "7", name = "Australian man" },
++}
++Voice.NORMAL = "normal"
++Voice.SPEEDS = {
++	{ id = "slow", name = "Slow", rate = 0.8 },
++	{ id = "normal", name = "Normal", rate = 1 }, -- what everyone starts with
++	{ id = "fast", name = "Fast", rate = 1.2 },
++	{ id = "faster", name = "Faster", rate = 1.4 },
 +}
 +Voice.LIMIT = 300 -- characters Roblox reads at a time
 +
-+export type Choice = { on: boolean, id: string }
++export type Choice = { on: boolean, id: string, speed: string }
 +
 +function Voice.off(): Choice
-+	return { on = false, id = Voice.VOICES[1].id }
++	return { on = false, id = Voice.VOICES[1].id, speed = Voice.NORMAL }
 +end
 +
-+local function known(id: any): boolean
-+	for _, voice in Voice.VOICES do
-+		if voice.id == id then
-+			return true
++local function find(list: { any }, id: any): any
++	for _, one in list do
++		if one.id == id then
++			return one
 +		end
 +	end
-+	return false
++	return nil
 +end
 +
-+-- A saved or sent choice, made safe: anything odd is "off".
++-- A saved or sent choice, made safe. A voice no longer offered becomes the first
++-- one, so someone who had reading on still hears it; anything odd is "off".
 +function Voice.clean(raw: any): Choice
-+	if type(raw) ~= "table" or not known(raw.id) then
++	if type(raw) ~= "table" then
 +		return Voice.off()
 +	end
-+	return { on = raw.on == true, id = raw.id }
-+end
-+
-+-- What one press of the voice button gives: off, each voice in turn, off.
-+function Voice.next(choice: Choice): Choice
-+	if not choice.on then
-+		return { on = true, id = Voice.VOICES[1].id }
-+	end
-+	for i, voice in Voice.VOICES do
-+		if voice.id == choice.id then
-+			local after = Voice.VOICES[i + 1]
-+			return if after then { on = true, id = after.id } else { on = false, id = Voice.VOICES[1].id }
-+		end
-+	end
-+	return Voice.off()
++	return {
++		on = raw.on == true,
++		id = if find(Voice.VOICES, raw.id) then raw.id else Voice.VOICES[1].id,
++		speed = if find(Voice.SPEEDS, raw.speed) then raw.speed else Voice.NORMAL,
++	}
 +end
 +
 +function Voice.name(choice: Choice): string
-+	if choice.on then
-+		for _, voice in Voice.VOICES do
-+			if voice.id == choice.id then
-+				return voice.name
-+			end
-+		end
-+	end
-+	return "Off"
++	return if choice.on then find(Voice.VOICES, choice.id).name else "Off"
 +end
 +
-+-- "Numbers 22:31, King James Version" is read "Numbers 22, verse 31"; lists of
-+-- several places, and anything that is not a place in the Bible, are not read.
-+function Voice.citation(text: string?): string?
-+	if not text then
-+		return nil
++function Voice.rate(choice: Choice): number
++	return find(Voice.SPEEDS, choice.speed).rate
++end
++
++-- Only the start of a new chapter is read aloud, as "Numbers, chapter 22", before
++-- its words; a verse from the chapter already being read gets no heading (J asked
++-- not to hear the place after every verse). The place still shows on screen.
++-- Gives what to say (or nil) and the chapter to remember. Lists of several
++-- places, and anything that is not a place in the Bible, are not read.
++function Voice.heading(text: string?, last: string?): (string?, string?)
++	if not text or string.find(text, ";") or string.find(text, "Read again") then
++		return nil, last
 +	end
-+	local book, chapter, verse = string.match(text, "^(%d? ?[%a ]-) (%d+):(%d+)")
-+	if not book or string.find(text, ";") or string.find(text, "Read again") then
-+		return nil
++	local book, chapter = string.match(text, "^(%d? ?[%a ]-) (%d+):%d+")
++	if not book then
++		return nil, last
 +	end
-+	local last = string.match(text, "^[^,]-%d+:%d+%-(%d+)")
-+	return book .. " " .. chapter .. (if last then ", verses " .. verse .. " to " .. last else ", verse " .. verse)
++	local here = book .. " " .. chapter
++	if here == last then
++		return nil, last
++	end
++	return book .. ", chapter " .. chapter, here
 +end
 +
 +-- The words as they are to be heard: no markup, no button names in braces, and

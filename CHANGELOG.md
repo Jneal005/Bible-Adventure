@@ -13,6 +13,9 @@
 - Changed (J's request): the second day's goal is now "Rise up through the clouds" and is done once you are above them. The three cloud openings, which were too hard to hit, are no longer a goal. After 20 s a hint names the button to rise.
 - Fixed: the controller highlight no longer covers the verse reference.
 
+- Narration menu (J's choice, 2026-12-22): N, pressing the left stick, or tapping "Narration" opens a small menu: reading On/Off, the voice, and the speed (Slow, Normal, Fast, Faster). Only the British woman voice is kept; J found the others too machine-like. Saved with each player's progress.
+- Narration reads the place in the Bible only when a new chapter begins, as "Genesis, chapter 2", before the words; the verse number is no longer read after each verse. The place still shows on screen.
+
 ## Xbox and TV (ready for J to publish, with Genesis 1-3 only)
 - New: the whole game can be played with an Xbox controller: walking, looking, talking, signs, the journal and its notes, the character maker, and naming the animals (a ready name, or one you type).
 - New: on a TV the words and buttons are bigger, stay inside the edges a TV may cut off, and the chat window is hidden.

@@ -1,82 +1,79 @@
 --!strict
--- Reading aloud (Gameplay addition): Roblox's own free text-to-speech voices read
--- the words in the story windows, for anybody who turns it on. Off at first. One
--- button goes round: off, then each voice, then off again. Pure, so tests can
--- check it; the sound itself is made in client/Narrate.
+-- Reading aloud (Gameplay addition): Roblox's own free text-to-speech voice reads
+-- the words in the story windows, for anybody who turns it on. Off at first. The
+-- Narration menu (client/Voice.client) turns it on or off and picks the voice and
+-- the speed. Pure, so tests can check it; the sound is made in client/Narrate.
 
 local Voice = {}
 
--- Roblox's English voices (AudioTextToSpeech.VoiceId). A woman's voice first.
+-- Roblox's voices (AudioTextToSpeech.VoiceId). Only the British woman is kept:
+-- J found the others too machine-like. Add one here to offer it in the menu.
 Voice.VOICES = {
 	{ id = "2", name = "British woman" },
-	{ id = "1", name = "British man" },
-	{ id = "4", name = "American woman" },
-	{ id = "3", name = "American man" },
-	{ id = "8", name = "Australian woman" },
-	{ id = "7", name = "Australian man" },
+}
+Voice.NORMAL = "normal"
+Voice.SPEEDS = {
+	{ id = "slow", name = "Slow", rate = 0.8 },
+	{ id = "normal", name = "Normal", rate = 1 }, -- what everyone starts with
+	{ id = "fast", name = "Fast", rate = 1.2 },
+	{ id = "faster", name = "Faster", rate = 1.4 },
 }
 Voice.LIMIT = 300 -- characters Roblox reads at a time
 
-export type Choice = { on: boolean, id: string }
+export type Choice = { on: boolean, id: string, speed: string }
 
 function Voice.off(): Choice
-	return { on = false, id = Voice.VOICES[1].id }
+	return { on = false, id = Voice.VOICES[1].id, speed = Voice.NORMAL }
 end
 
-local function known(id: any): boolean
-	for _, voice in Voice.VOICES do
-		if voice.id == id then
-			return true
+local function find(list: { any }, id: any): any
+	for _, one in list do
+		if one.id == id then
+			return one
 		end
 	end
-	return false
+	return nil
 end
 
--- A saved or sent choice, made safe: anything odd is "off".
+-- A saved or sent choice, made safe. A voice no longer offered becomes the first
+-- one, so someone who had reading on still hears it; anything odd is "off".
 function Voice.clean(raw: any): Choice
-	if type(raw) ~= "table" or not known(raw.id) then
+	if type(raw) ~= "table" then
 		return Voice.off()
 	end
-	return { on = raw.on == true, id = raw.id }
-end
-
--- What one press of the voice button gives: off, each voice in turn, off.
-function Voice.next(choice: Choice): Choice
-	if not choice.on then
-		return { on = true, id = Voice.VOICES[1].id }
-	end
-	for i, voice in Voice.VOICES do
-		if voice.id == choice.id then
-			local after = Voice.VOICES[i + 1]
-			return if after then { on = true, id = after.id } else { on = false, id = Voice.VOICES[1].id }
-		end
-	end
-	return Voice.off()
+	return {
+		on = raw.on == true,
+		id = if find(Voice.VOICES, raw.id) then raw.id else Voice.VOICES[1].id,
+		speed = if find(Voice.SPEEDS, raw.speed) then raw.speed else Voice.NORMAL,
+	}
 end
 
 function Voice.name(choice: Choice): string
-	if choice.on then
-		for _, voice in Voice.VOICES do
-			if voice.id == choice.id then
-				return voice.name
-			end
-		end
-	end
-	return "Off"
+	return if choice.on then find(Voice.VOICES, choice.id).name else "Off"
 end
 
--- "Numbers 22:31, King James Version" is read "Numbers 22, verse 31"; lists of
--- several places, and anything that is not a place in the Bible, are not read.
-function Voice.citation(text: string?): string?
-	if not text then
-		return nil
+function Voice.rate(choice: Choice): number
+	return find(Voice.SPEEDS, choice.speed).rate
+end
+
+-- Only the start of a new chapter is read aloud, as "Numbers, chapter 22", before
+-- its words; a verse from the chapter already being read gets no heading (J asked
+-- not to hear the place after every verse). The place still shows on screen.
+-- Gives what to say (or nil) and the chapter to remember. Lists of several
+-- places, and anything that is not a place in the Bible, are not read.
+function Voice.heading(text: string?, last: string?): (string?, string?)
+	if not text or string.find(text, ";") or string.find(text, "Read again") then
+		return nil, last
 	end
-	local book, chapter, verse = string.match(text, "^(%d? ?[%a ]-) (%d+):(%d+)")
-	if not book or string.find(text, ";") or string.find(text, "Read again") then
-		return nil
+	local book, chapter = string.match(text, "^(%d? ?[%a ]-) (%d+):%d+")
+	if not book then
+		return nil, last
 	end
-	local last = string.match(text, "^[^,]-%d+:%d+%-(%d+)")
-	return book .. " " .. chapter .. (if last then ", verses " .. verse .. " to " .. last else ", verse " .. verse)
+	local here = book .. " " .. chapter
+	if here == last then
+		return nil, last
+	end
+	return book .. ", chapter " .. chapter, here
 end
 
 -- The words as they are to be heard: no markup, no button names in braces, and

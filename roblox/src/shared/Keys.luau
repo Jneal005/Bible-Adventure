@@ -50,7 +50,7 @@ Keys.HELP = {
 	{ "Hold / put away", "R", "D-pad right", "Hold button" },
 	{ "Change your look", "C", "D-pad left", "Tap it" },
 	{ "Journal", "J", "Y", "Tap it" },
-	{ "Reading aloud", "N", "Press left stick", "Voice button" },
+	{ "Narration menu", "N", "Press left stick", "Narration button" },
 	{ "Hide help", "H", "D-pad up", "Tap here" },
 }
 local COLUMN = { keys = 2, pad = 3, touch = 4 }

@@ -1,5 +1,5 @@
 --!strict
--- Reading aloud: the voice button goes round, odd choices are off, and long
+-- Reading aloud: the menu's choices are kept, odd choices are made safe, and long
 -- words are cut where Roblox can read them, losing nothing.
 
 local Voice = require("../src/shared/Voice")
@@ -17,26 +17,22 @@ local function test(name: string, run: () -> ())
 	end
 end
 
-test("the button goes off, each voice, and off again", function()
+test("the menu's choices are kept, and only offered voices and speeds", function()
 	local choice = Voice.off()
-	assert(Voice.name(choice) == "Off")
-	local seen = {}
-	for _ = 1, #Voice.VOICES do
-		choice = Voice.next(choice)
-		assert(choice.on, "on")
-		assert(not seen[choice.id], "each voice once")
-		seen[choice.id] = true
-	end
-	assert(not Voice.next(choice).on, "then off")
-	assert(Voice.name({ on = true, id = "2" }) == "British woman")
+	assert(Voice.name(choice) == "Off" and choice.speed == "normal")
+	assert(Voice.name({ on = true, id = "2", speed = "normal" }) == "British woman")
+	local slow = Voice.clean({ on = true, id = "2", speed = "slow" })
+	assert(slow.on and slow.speed == "slow" and Voice.rate(slow) < 1)
+	assert(Voice.rate(Voice.clean({ on = true, id = "2" })) == 1, "normal at first")
 end)
 
-test("anything odd is off", function()
-	for _, raw in { nil, "x", 5, { on = true }, { on = true, id = 2 }, { on = true, id = "99" } } :: { any } do
+test("anything odd is off, and a voice no longer offered becomes the British woman", function()
+	for _, raw in { nil, "x", 5, { on = "yes", id = "2" } } :: { any } do
 		assert(not Voice.clean(raw).on)
 	end
-	assert(Voice.clean({ on = true, id = "4" }).on)
-	assert(not Voice.clean({ on = "yes", id = "4" }).on)
+	assert(Voice.rate(Voice.clean({ on = true, id = "2", speed = "faster" })) > Voice.rate(Voice.clean({ on = true, id = "2", speed = "fast" })), "four speeds, in order")
+	local old = Voice.clean({ on = true, id = "4", speed = "racing" })
+	assert(old.on and old.id == "2" and old.speed == "normal")
 end)
 
 test("long words are cut at sentence ends, under the limit, with nothing lost", function()
@@ -55,19 +51,23 @@ test("long words are cut at sentence ends, under the limit, with nothing lost", 
 	assert(#long == 3 and #long[1] == 300)
 end)
 
-test("places in the Bible are read as words", function()
-	assert(Voice.citation("Numbers 22:31, King James Version") == "Numbers 22, verse 31")
-	assert(Voice.citation("1 Samuel 3:10, King James Version") == "1 Samuel 3, verse 10")
-	assert(Voice.citation("Deuteronomy 6:4-5, King James Version") == "Deuteronomy 6, verses 4 to 5")
-	assert(Voice.citation("Read again: Genesis 1:1, John 1:1") == nil)
-	assert(Voice.citation(nil) == nil and Voice.citation("A great household") == nil)
+test("only the start of a new chapter is read aloud, never the verse", function()
+	local said, last = Voice.heading("Genesis 2:3, King James Version", nil)
+	assert(said == "Genesis, chapter 2" and last == "Genesis 2", "a new chapter is named, book and chapter only")
+	said, last = Voice.heading("Genesis 2:4-5, King James Version", last)
+	assert(said == nil and last == "Genesis 2", "the same chapter again: no place read")
+	said, last = Voice.heading("Genesis 3:1, King James Version", last)
+	assert(said == "Genesis, chapter 3")
+	assert(Voice.heading("1 Samuel 3:10, King James Version", nil) == "1 Samuel, chapter 3")
+	assert(Voice.heading("Read again: Genesis 1:1, John 1:1", "Genesis 3") == nil)
+	assert(Voice.heading(nil, nil) == nil and Voice.heading("A great household", nil) == nil)
 end)
 
 test("the voice button has a key, a pad button and a help row", function()
 	assert(Keys.ACTIONS.voice and Keys.ACTIONS.voice.pad == "ButtonL3")
 	local found = false
 	for _, row in Keys.HELP do
-		found = found or row[1] == "Reading aloud"
+		found = found or row[1] == "Narration menu"
 	end
 	assert(found)
 end)

@@ -12,6 +12,7 @@ local Session = require(script.Parent:WaitForChild("Session"))
 local function show(player: Player, choice: Voice.Choice)
 	player:SetAttribute("VoiceOn", choice.on)
 	player:SetAttribute("VoiceId", choice.id)
+	player:SetAttribute("VoiceSpeed", choice.speed)
 end
 
 Remotes.event("Voice").OnServerEvent:Connect(function(player, raw)
