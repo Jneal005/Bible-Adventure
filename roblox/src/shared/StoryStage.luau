@@ -541,6 +541,8 @@ Stage.SCENES = {
 	ep41_double_portion = require("./Stages/Ep41") :: any,
 	ep42_the_runaway_prophet = require("./Stages/Ep42") :: any,
 	ep43_the_king_who_prayed = require("./Stages/Ep43") :: any,
+	ep44_the_lost_book = require("./Stages/Ep44") :: any,
+	ep45_weeping_prophet = require("./Stages/Ep45") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

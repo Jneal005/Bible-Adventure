@@ -83,6 +83,26 @@ Land.SPOTS = {
 	{ id = "sollay", group = "walls", takes = "stone", at = { 62, 46 }, object = "The breach in the wall", action = "Set the stone in", hold = 1, reach = 3, sound = "tap", says = line("The overseer, Jeroboam, is everywhere at once. He notices who works.") },
 	{ id = "solstone2", group = "walls", after = "sollay", at = { 46, 49 }, object = "The pile of cut stone", action = "Lift another", hold = 0.8, reach = 3, sound = "tap", gives = "stone" },
 	{ id = "sollay2", group = "walls", takes = "stone", at = { 64, 47 }, object = "The breach in the wall", action = "Set it in", hold = 1, reach = 3, sound = "tap" },
+	-- episode 44: repairing the house (2KI 22:5-6) and the storeroom
+	{ id = "solhewn", group = "repair", at = { Q[1] + 8, Q[2] - 4 }, object = "Hewn stone, bought for the repairs", action = "Lift a block", hold = 0.8, reach = 3, sound = "tap", gives = "stone" },
+	{ id = "solbreach", group = "repair", takes = "stone", at = { Land.HOUSE[1] - 4, Land.HOUSE[2] + 8 }, object = "A breach in the chamber wall", action = "Set the stone in it", hold = 1, reach = 3, sound = "tap" },
+	{ id = "soltimber", group = "repair", after = "solbreach", at = { Q[1] + 10, Q[2] - 6 }, object = "The stack of timber", action = "Shoulder a beam", hold = 0.8, reach = 3, sound = "rustle", gives = "wood" },
+	{ id = "solbeam", group = "repair", takes = "wood", at = { Land.HOUSE[1] + 4, Land.HOUSE[2] + 8 }, object = "The rotten beam", action = "Fit the new beam", hold = 1, reach = 3, sound = "hammer" },
+	{ id = "solsweep", group = "repair", at = { Land.HOUSE[1] - 8, Land.HOUSE[2] + 8 }, object = "Years of dust and broken pots", action = "Clear them out", strokes = 5, reach = 3, sound = "rustle", says = line("Dust thick as a blanket, and pots nobody has touched since your grandfather's day.") },
+	{ id = "solchest1", group = "storeroom", at = { Land.HOUSE[1] - 2, Land.HOUSE[2] + 7.4 }, object = "A heavy chest", action = "Drag it aside", strokes = 3, reach = 2.6, sound = "groan" },
+	{ id = "solchest2", group = "storeroom", after = "solchest1", at = { Land.HOUSE[1], Land.HOUSE[2] + 7.4 }, object = "A pile of rubble", action = "Clear it", strokes = 4, reach = 2.6, sound = "dig" },
+	{ id = "solchest3", group = "storeroom", after = "solchest2", at = { Land.HOUSE[1] + 2, Land.HOUSE[2] + 7.4 }, object = "Another chest", action = "Drag it clear of the way", strokes = 3, reach = 2.6, sound = "groan", says = line("The way is open. The high priest steps past you with a lamp.") },
+	{ id = "soltorch", group = "huldah", at = { Land.SEAT[1] - 4, Land.SEAT[2] - 2 }, object = "A lamp", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "torch" },
+	{ id = "solcollege", group = "huldah", takes = "torch", at = { 45, 40 }, object = "A doorway in the new quarter", action = "Light the way in", hold = 1, reach = 3, sound = "shut" },
+	{ id = "solstand", group = "covenant", at = { Land.COURT[1] + 12, Land.COURT[2] + 4 }, object = "All the people", action = "Stand to the covenant", hold = 1, reach = 60, sound = "breath" },
+	{ id = "solunleaven", group = "passover", at = { 18, 40 }, object = "The dough, with no leaven", action = "Knead it", strokes = 5, reach = 3, sound = "rustle" },
+	{ id = "solherbs", group = "passover", at = { 20.4, 40.2 }, object = "The bitter herbs", action = "Gather them", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "solroast", group = "passover", at = { 22.6, 39.8 }, object = "The fire", action = "Turn the roast", strokes = 4, reach = 3, sound = "breath", says = line("Your father says this is how it was done the night they left Egypt.") },
+	-- episode 45
+	{ id = "solfire", group = "hearth", at = { Land.SEAT[1] + 3, Land.SEAT[2] - 3 }, object = "The hearth in the winterhouse", action = "Keep the fire going", strokes = 6, beat = 1.4, reach = 3, sound = "breath", says = line("Cold. The ninth month. The king holds his hands to the coals.") },
+	{ id = "solrags", group = "rags", at = { Land.STORE[1] - 3, Land.STORE[2] - 3 }, object = "The storeroom under the treasury", action = "Gather old rags and worn clothes", hold = 1, reach = 3, sound = "rustle", gives = "cloth" },
+	{ id = "solcistern", group = "rags", takes = "cloth", at = { -14, 22 }, object = "The mouth of the cistern", action = "Let the rags down on the cords", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "solpull", group = "pull", at = { -13, 20.6 }, object = "The cords, with the others", action = "Pull, steadily", strokes = 8, beat = 1.3, reach = 3, sound = "groan", says = line("Slow. Steady. Out of the mire, an inch at a time.") },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
@@ -91,6 +111,21 @@ Land.SPOTS = {
 } :: { any }
 
 Land.SETS = {
+	cistern = { at = { -14, 22 }, draw = function(kit: any) -- the dungeon "wherein there was no water, but mire" (JER 38:6)
+		kit.add("Cylinder", { 0.4, 3.4, 3.4 }, { 0, 0.2, 0 }, "stone", { axis = { 0, 1, 0 } })
+		kit.add("Cylinder", { 0.42, 2.6, 2.6 }, { 0, 0.22, 0 }, "abyss", { axis = { 0, 1, 0 } })
+	end },
+	hearth = { at = { Land.SEAT[1] + 3, Land.SEAT[2] - 4 }, draw = function(kit: any) -- "a fire on the hearth burning before him" (JER 36:22)
+		kit.add("Cylinder", { 0.5, 1.4, 1.4 }, { 0, 0.25, 0 }, "brickFired", { axis = { 0, 1, 0 } })
+		kit.ball({ 0.7, 0.5, 0.7 }, { 0, 0.6, 0 }, "flame")
+	end },
+	burning = { at = { 30, 30 }, draw = function(kit: any) -- the city burning (JER 39:8): fire and smoke, no one shown hurt
+		for k = 0, 13 do
+			local x, z = -20 + (k % 7) * 7, -6 + (k // 7) * 14
+			kit.ball({ 2.6, 2, 2.6 }, { x, 3.4, z }, if k % 2 == 0 then "flame" else "flameLight")
+			kit.ball({ 3, 5, 3 }, { x + 0.6, 7, z }, "smoke")
+		end
+	end },
 	assyria = { at = { 76, 20 }, draw = function(kit: any) -- the camp before the walls (2KI 18:17), seen from the wall
 		for k = 0, 11 do
 			kit.add("Block", { 2.4, 1.4, 2 }, { (k % 2) * 2.6 - 1.3, 0.7, -60 + k * 9 }, if k % 3 == 0 then "pitch" else "tent")

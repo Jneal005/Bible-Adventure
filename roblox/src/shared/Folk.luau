@@ -520,6 +520,20 @@ Folk.WHO = {
 	Eliakim = { tunic = "turquoise", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "dove", bands = { "gold" } }, -- "which was over the household" (2KI 18:18)
 	Shebna = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "indigo" } }, -- "the scribe" (2KI 18:18)
 	Wallman = { tunic = "cloth", skin = "skin5", hair = "hair", beard = "hair", holds = "spear", bands = { "red" } }, -- "the people that are on the wall" (2KI 18:26)
+	-- Josiah and Jeremiah (episodes 44-45).
+	Josiah = { tunic = "indigo", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "indigo", "gold" } }, -- 2KI 22:1
+	JosiahRent = { tunic = "indigo", mantle = "woolDark", skin = "skin3", hair = "hair", beard = "hair", bands = { "woolDark", "indigo" } }, -- "he rent his clothes" (2KI 22:11)
+	Hilkiah = { tunic = "linen", mantle = "doorBlue", skin = "skin4", hair = "white", beard = "white", bands = { "doorBlue", "gold" } }, -- "the high priest" (2KI 22:4)
+	Shaphan = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "dove", bands = { "indigo" } }, -- "the scribe" (2KI 22:3)
+	Huldah = { tunic = "turquoise", mantle = "woolDark", skin = "skin4", hair = "dove", woman = true, bands = { "cloth" } }, -- "the prophetess" (2KI 22:14)
+	Jeremiah = { tunic = "woolDark", mantle = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- JER 1:1
+	JeremiahYoung = { tunic = "woolTan", skin = "skin4", hair = "hair", bands = { "cloth" } }, -- "I am a child" (JER 1:6)
+	Baruch = { tunic = "woolLight", skin = "skin3", hair = "hair", beard = "hair", holds = "roll", bands = { "indigo" } }, -- "the scribe" (JER 36:26)
+	Jehoiakim = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "red" } }, -- JER 36:22
+	Zedekiah = { tunic = "indigo", mantle = "red", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold" } }, -- JER 38:5
+	EbedMelech = { tunic = "woolLight", mantle = "turquoise", skin = "skin7", hair = "hair", beard = "hair", bands = { "gold" } }, -- "the Ethiopian" (JER 38:7)
+	Chaldean = { tunic = "red", skin = "skin3", hair = "hair", beard = "hair", holds = "spear", hood = true, bands = { "yellow" } }, -- JER 39:9
+	OldWoman = { tunic = "woolDark", skin = "skin4", hair = "white", woman = true, holds = "stick", bands = { "woolDark" } },
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
@@ -633,6 +647,11 @@ function Folk.draw(kit: any, who: string)
 		for k = 0, 4 do
 			rod({ 0.25 + k * 0.05, 0.68, 0.24 }, { 0.25 + k * 0.05, 1.07, 0.26 }, 0.004, "straw", true)
 		end
+	elseif it.holds == "roll" then -- "a roll of a book" (JER 36:2), held in both hands
+		part("legA", { 0.25, 1.28, 0 })
+		add("Cylinder", { 0.46, 0.1, 0.1 }, { 0.16, 0.95, 0.3 }, "woolTan", { axis = { 0, 1, 0 } })
+		add("Cylinder", { 0.46, 0.1, 0.1 }, { -0.16, 0.95, 0.3 }, "woolTan", { axis = { 0, 1, 0 } })
+		add("Block", { 0.3, 0.42, 0.01 }, { 0, 0.95, 0.32 }, "woolLight")
 	elseif it.holds == "bow" then -- Jonathan's bow (1SA 18:4, 20:20)
 		part("legA", { 0.25, 1.28, 0 })
 		kit.chain({ { 0.3, 0.4, 0.1 }, { 0.36, 0.7, 0.18 }, { 0.36, 1.0, 0.18 }, { 0.3, 1.3, 0.1 } }, 0.022, { "timberDark" })
