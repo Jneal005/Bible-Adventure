@@ -66,6 +66,8 @@ for name, draw in {
 	Whale = NewLand.drawWhale,
 	Fish = NewLand.drawFish,
 	Lizard = NewLand.drawLizard,
+	SeaTurtle = NewLand.drawTurtle,
+	Crab = NewLand.drawCrab,
 } do
 	make(name, function(kit)
 		kit.start(name, 0, 0)

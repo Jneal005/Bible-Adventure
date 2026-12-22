@@ -6,6 +6,7 @@
 local Lighting = game:GetService("Lighting")
 local Players = game:GetService("Players")
 local ReplicatedStorage = game:GetService("ReplicatedStorage")
+local TweenService = game:GetService("TweenService")
 local RunService = game:GetService("RunService")
 
 local Shared = ReplicatedStorage:WaitForChild("Shared")
@@ -310,7 +311,25 @@ local function draw(dt: number)
 	notice(dt, t)
 end
 
-local function animal(kind: string, move: (number) -> (number, number, number, number), how: { swing: number?, pace: number?, graze: number?, flap: boolean? })
+-- A creature that is made comes into sight gently, whole, after the verse.
+local function appear(model: Model, after: number)
+	local parts = {}
+	for _, part in model:GetChildren() do
+		if part:IsA("BasePart") then
+			parts[part] = part.Transparency
+			part.Transparency = 1
+		end
+	end
+	task.delay(after, function()
+		for part, was in parts do
+			if part.Parent then
+				TweenService:Create(part, TweenInfo.new(1.4, Enum.EasingStyle.Sine), { Transparency = was }):Play()
+			end
+		end
+	end)
+end
+
+local function animal(kind: string, move: (number) -> (number, number, number, number), how: { swing: number?, pace: number?, graze: number?, flap: boolean?, after: number? })
 	local model = ReplicatedStorage:WaitForChild("Cast"):WaitForChild(kind):Clone() :: Model
 	local creature = Creature.new(CFrame.new())
 	for _, part in model:GetChildren() do
@@ -319,6 +338,9 @@ local function animal(kind: string, move: (number) -> (number, number, number, n
 		end
 	end
 	table.insert(animals, { creature = creature, move = move, swing = how.swing or 0, pace = how.pace or 0, graze = how.graze or 0, flap = how.flap == true, seed = #animals * 1.3 })
+	if how.after then
+		appear(model, how.after)
+	end
 	model.Parent = (folder :: Folder):FindFirstChild(if kind == "flying" then "Flying" else "Living")
 end
 
@@ -371,31 +393,46 @@ function become.lights()
 	sky.CelestialBodiesShown = true
 	sky.StarCount = 4000
 end
-function become.life()
-	for i = 1, 9 do
-		animal("flying", function(t)
-			local x, y, z, yaw = NewLand.flock(t - math.abs(i - 5) * 0.32)
-			return x + math.cos(yaw) * (i - 5) * 1.3, y + 0.2 * math.sin(t + i), z - math.sin(yaw) * (i - 5) * 1.3, yaw
-		end, { flap = true, pace = 1 })
-	end
-	for i = 1, 2 do
-		animal("Whale", function(t)
-			return NewLand.whale(i, t)
-		end, { swing = 0.6, pace = 1.6 })
+function become.life(seconds)
+	-- After GEN 1:21 the waters fill first, then the shore, then the sky; all at
+	-- once when a scene begins already there.
+	local function at(n: number): number?
+		return if seconds > 0 then n else nil
 	end
 	for i = 0, 17 do
 		animal("Fish", function(t)
 			return NewLand.fish(i, t)
-		end, { pace = 1 })
+		end, { pace = 1, after = at(i * 0.12) })
+	end
+	for i = 1, 2 do
+		animal("Whale", function(t)
+			return NewLand.whale(i, t)
+		end, { swing = 0.6, pace = 1.6, after = at(1 + i) })
+	end
+	for i, wader in NewLand.WADERS do
+		animal(wader.kind, function(t)
+			return NewLand.wade(wader, t)
+		end, { swing = if wader.kind == "Crab" then 0.5 else 0.4, pace = if wader.kind == "Crab" then 5 else 2, after = at(2.5 + i * 0.3) })
+	end
+	for i = 1, 9 do
+		animal("flying", function(t)
+			local x, y, z, yaw = NewLand.flock(t - math.abs(i - 5) * 0.32)
+			return x + math.cos(yaw) * (i - 5) * 1.3, y + 0.2 * math.sin(t + i), z - math.sin(yaw) * (i - 5) * 1.3, yaw
+		end, { flap = true, pace = 1, after = at(4 + i * 0.15) })
+	end
+	for i = 1, NewLand.BIRDS do
+		animal("flying", function(t)
+			return NewLand.bird(i, t)
+		end, { flap = true, pace = 1, after = at(5 + i * 0.3) })
 	end
 end
-function become.beasts()
-	for _, beast in NewLand.HERD do
+function become.beasts(seconds)
+	for n, beast in NewLand.HERD do
 		local x, z = beast.at[1], beast.at[2]
 		local y = NewLand.height(x, z)
 		animal(beast.kind, function()
 			return x, y, z, beast.yaw
-		end, { graze = if beast.kind == "Lizard" then 0 else 0.7 })
+		end, { graze = if beast.kind == "Lizard" then 0 else 0.7, after = if seconds > 0 then n * 0.25 else nil })
 	end
 end
 

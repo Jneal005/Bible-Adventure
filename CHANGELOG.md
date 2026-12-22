@@ -15,6 +15,7 @@
 
 - Narration menu (J's choice, 2026-12-22): N, pressing the left stick, or tapping "Narration" opens a small menu: reading On/Off, the voice, and the speed (Slow, Normal, Fast, Faster). Only the British woman voice is kept; J found the others too machine-like. Saved with each player's progress.
 - Narration reads the place in the Bible only when a new chapter begins, as "Genesis, chapter 2", before the words; the verse number is no longer read after each verse. The place still shows on screen.
+- Genesis 1, fifth day (J's request, 2026-12-22): right after GEN 1:21 the sea fills (fish, then the great whales), sea turtles and crabs come up out of the waves onto the shore and go back in, and the flock plus six more birds fly over the land, each fading in whole. On the sixth day the animals fade in after GEN 1:25 the same way; land animals still come only then. The kinds chosen are Creative reconstruction; no verse changed.
 
 ## Xbox and TV (ready for J to publish, with Genesis 1-3 only)
 - New: the whole game can be played with an Xbox controller: walking, looking, talking, signs, the journal and its notes, the character maker, and naming the animals (a ready name, or one you type).

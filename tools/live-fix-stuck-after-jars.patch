@@ -495,10 +495,18 @@ index 0000000..e21ff8c
 +	end
 +end)
 diff --git a/a/release/client/World.luau b/b/release/client/World.luau
-index bcb589a..384281d 100644
+index bcb589a..1be853c 100644
 --- a/a/release/client/World.luau
 +++ b/b/release/client/World.luau
-@@ -16,6 +16,8 @@ local hear = require(script.Parent:WaitForChild("Hear"))
+@@ -6,6 +6,7 @@
+ local Lighting = game:GetService("Lighting")
+ local Players = game:GetService("Players")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local TweenService = game:GetService("TweenService")
+ local RunService = game:GetService("RunService")
+ 
+ local Shared = ReplicatedStorage:WaitForChild("Shared")
+@@ -16,6 +17,8 @@ local hear = require(script.Parent:WaitForChild("Hear"))
  local Creature = require(script.Parent:WaitForChild("Creature"))
  local Ui = require(script.Parent:WaitForChild("Ui"))
  local Witness = require(script.Parent:WaitForChild("Witness"))
@@ -507,7 +515,7 @@ index bcb589a..384281d 100644
  
  local S = Layout.STUDS_PER_METRE
  local CENTRE = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
-@@ -58,6 +60,24 @@ local animals: { Animal } = {}
+@@ -58,6 +61,24 @@ local animals: { Animal } = {}
  local sent: { [string]: boolean } = {}
  local sang = 0 -- when a whale was last heard
  local near = 0 -- seconds spent close to the flock
@@ -532,7 +540,7 @@ index bcb589a..384281d 100644
  
  local function found(event: string)
  	if not sent[event] then
-@@ -92,19 +112,73 @@ local function bounds(): (number, number)
+@@ -92,19 +113,73 @@ local function bounds(): (number, number)
  end
  
  -- The things the goals ask for, noticed by where the witness is or looks.
@@ -608,7 +616,105 @@ index bcb589a..384281d 100644
  	if lights then
  		local eye = Witness.look()
  		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()
-@@ -415,6 +489,9 @@ end
+@@ -236,7 +311,25 @@ local function draw(dt: number)
+ 	notice(dt, t)
+ end
+ 
+-local function animal(kind: string, move: (number) -> (number, number, number, number), how: { swing: number?, pace: number?, graze: number?, flap: boolean? })
++-- A creature that is made comes into sight gently, whole, after the verse.
++local function appear(model: Model, after: number)
++	local parts = {}
++	for _, part in model:GetChildren() do
++		if part:IsA("BasePart") then
++			parts[part] = part.Transparency
++			part.Transparency = 1
++		end
++	end
++	task.delay(after, function()
++		for part, was in parts do
++			if part.Parent then
++				TweenService:Create(part, TweenInfo.new(1.4, Enum.EasingStyle.Sine), { Transparency = was }):Play()
++			end
++		end
++	end)
++end
++
++local function animal(kind: string, move: (number) -> (number, number, number, number), how: { swing: number?, pace: number?, graze: number?, flap: boolean?, after: number? })
+ 	local model = ReplicatedStorage:WaitForChild("Cast"):WaitForChild(kind):Clone() :: Model
+ 	local creature = Creature.new(CFrame.new())
+ 	for _, part in model:GetChildren() do
+@@ -245,6 +338,9 @@ local function animal(kind: string, move: (number) -> (number, number, number, n
+ 		end
+ 	end
+ 	table.insert(animals, { creature = creature, move = move, swing = how.swing or 0, pace = how.pace or 0, graze = how.graze or 0, flap = how.flap == true, seed = #animals * 1.3 })
++	if how.after then
++		appear(model, how.after)
++	end
+ 	model.Parent = (folder :: Folder):FindFirstChild(if kind == "flying" then "Flying" else "Living")
+ end
+ 
+@@ -297,31 +393,46 @@ function become.lights()
+ 	sky.CelestialBodiesShown = true
+ 	sky.StarCount = 4000
+ end
+-function become.life()
+-	for i = 1, 9 do
+-		animal("flying", function(t)
+-			local x, y, z, yaw = NewLand.flock(t - math.abs(i - 5) * 0.32)
+-			return x + math.cos(yaw) * (i - 5) * 1.3, y + 0.2 * math.sin(t + i), z - math.sin(yaw) * (i - 5) * 1.3, yaw
+-		end, { flap = true, pace = 1 })
++function become.life(seconds)
++	-- After GEN 1:21 the waters fill first, then the shore, then the sky; all at
++	-- once when a scene begins already there.
++	local function at(n: number): number?
++		return if seconds > 0 then n else nil
++	end
++	for i = 0, 17 do
++		animal("Fish", function(t)
++			return NewLand.fish(i, t)
++		end, { pace = 1, after = at(i * 0.12) })
+ 	end
+ 	for i = 1, 2 do
+ 		animal("Whale", function(t)
+ 			return NewLand.whale(i, t)
+-		end, { swing = 0.6, pace = 1.6 })
++		end, { swing = 0.6, pace = 1.6, after = at(1 + i) })
+ 	end
+-	for i = 0, 17 do
+-		animal("Fish", function(t)
+-			return NewLand.fish(i, t)
+-		end, { pace = 1 })
++	for i, wader in NewLand.WADERS do
++		animal(wader.kind, function(t)
++			return NewLand.wade(wader, t)
++		end, { swing = if wader.kind == "Crab" then 0.5 else 0.4, pace = if wader.kind == "Crab" then 5 else 2, after = at(2.5 + i * 0.3) })
++	end
++	for i = 1, 9 do
++		animal("flying", function(t)
++			local x, y, z, yaw = NewLand.flock(t - math.abs(i - 5) * 0.32)
++			return x + math.cos(yaw) * (i - 5) * 1.3, y + 0.2 * math.sin(t + i), z - math.sin(yaw) * (i - 5) * 1.3, yaw
++		end, { flap = true, pace = 1, after = at(4 + i * 0.15) })
++	end
++	for i = 1, NewLand.BIRDS do
++		animal("flying", function(t)
++			return NewLand.bird(i, t)
++		end, { flap = true, pace = 1, after = at(5 + i * 0.3) })
+ 	end
+ end
+-function become.beasts()
+-	for _, beast in NewLand.HERD do
++function become.beasts(seconds)
++	for n, beast in NewLand.HERD do
+ 		local x, z = beast.at[1], beast.at[2]
+ 		local y = NewLand.height(x, z)
+ 		animal(beast.kind, function()
+ 			return x, y, z, beast.yaw
+-		end, { graze = if beast.kind == "Lizard" then 0 else 0.7 })
++		end, { graze = if beast.kind == "Lizard" then 0 else 0.7, after = if seconds > 0 then n * 0.25 else nil })
+ 	end
+ end
+ 
+@@ -415,6 +526,9 @@ end
  
  function World.stop()
  	if folder then
@@ -619,7 +725,7 @@ index bcb589a..384281d 100644
  		Witness.stop()
  		player:SetAttribute("World", nil)
 diff --git a/a/release/server/BuildCast.server.luau b/b/release/server/BuildCast.server.luau
-index 1dcc0ab..76b569c 100644
+index 1dcc0ab..0915f49 100644
 --- a/a/release/server/BuildCast.server.luau
 +++ b/b/release/server/BuildCast.server.luau
 @@ -23,7 +23,12 @@ local SHADOW = 0.45 -- metres
@@ -635,6 +741,15 @@ index 1dcc0ab..76b569c 100644
  	local kit = Shapes()
  	draw(kit)
  	local built, model = Instance.new("Model"), Instance.new("Model")
+@@ -61,6 +66,8 @@ for name, draw in {
+ 	Whale = NewLand.drawWhale,
+ 	Fish = NewLand.drawFish,
+ 	Lizard = NewLand.drawLizard,
++	SeaTurtle = NewLand.drawTurtle,
++	Crab = NewLand.drawCrab,
+ } do
+ 	make(name, function(kit)
+ 		kit.start(name, 0, 0)
 diff --git a/a/release/server/Session.luau b/b/release/server/Session.luau
 index f8da636..4f606f5 100644
 --- a/a/release/server/Session.luau
@@ -962,7 +1077,7 @@ index 81fc35c..b05460f 100644
  function Keys.words(text: string, kind: Kind): string
  	return (string.gsub(text, "{(%a+)}", function(name)
 diff --git a/a/release/shared/NewLand.luau b/b/release/shared/NewLand.luau
-index 903ea5c..258acfe 100644
+index 903ea5c..8584a5c 100644
 --- a/a/release/shared/NewLand.luau
 +++ b/b/release/shared/NewLand.luau
 @@ -77,6 +77,8 @@ Land.EVENTS = {} :: { [string]: boolean }
@@ -974,6 +1089,119 @@ index 903ea5c..258acfe 100644
  for _, event in Land.MOVING do
  	Land.EVENTS[event] = true
  end
+@@ -121,6 +123,70 @@ function Land.fish(i: number, t: number): (number, number, number, number)
+ 	return x, -2.6 - shoal * 0.8 + 0.5 * math.sin(i * 1.7), z, math.atan2(math.cos(a), -math.sin(a))
+ end
+ 
++-- GEN 1:20-21, "every living creature that moveth, which the waters brought forth
++-- abundantly": sea turtles and crabs that come up out of the waves onto the
++-- shore, rest, and go back again. The kinds are Creative reconstruction; the
++-- beasts of the land still come only on the sixth day (GEN 1:24-25).
++export type Wader = { kind: string, x: number, seed: number }
++Land.WADERS = {
++	{ kind = "SeaTurtle", x = -14, seed = 0 },
++	{ kind = "SeaTurtle", x = 3, seed = 17 },
++	{ kind = "SeaTurtle", x = 19, seed = 31 },
++	{ kind = "Crab", x = -6, seed = 8 },
++	{ kind = "Crab", x = -4.8, seed = 23 },
++	{ kind = "Crab", x = 10, seed = 5 },
++	{ kind = "Crab", x = 11.3, seed = 36 },
++} :: { Wader }
++Land.WADE = 40 -- seconds for one trip out of the sea and back
++-- Where the water meets the land, going north from the sea at this x.
++local coasts: { [number]: number } = {}
++function Land.coast(x: number): number
++	if coasts[x] then
++		return coasts[x]
++	end
++	local z = 20
++	while z > -40 and Land.shore(x, z) > 0 do
++		z -= 0.25
++	end
++	coasts[x] = z
++	return z
++end
++function Land.wade(wader: Wader, t: number): (number, number, number, number)
++	local edge = Land.coast(wader.x)
++	local phase = ((t + wader.seed) % Land.WADE) / Land.WADE
++	local u -- 0 out in the water, 1 up on the shore
++	if phase < 0.3 then
++		u = smooth(phase / 0.3)
++	elseif phase < 0.5 then
++		u = 1
++	elseif phase < 0.8 then
++		u = 1 - smooth((phase - 0.5) / 0.3)
++	else
++		u = 0
++	end
++	local wander = if phase > 0.8 then math.sin((phase - 0.8) * math.pi * 10) * 1.2 else 0 -- swims about a little
++	local x = wader.x + wander + 0.6 * math.sin(wader.seed)
++	local z = edge + 5 - u * 7.5
++	local ground = Land.height(x, z)
++	local y = if wader.kind == "SeaTurtle" then math.max(ground, -0.35) else ground
++	local going = if phase < 0.3 then math.pi elseif phase < 0.8 and phase >= 0.5 then 0 else (if u == 1 then math.pi * 0.85 else 0.4)
++	if wader.kind == "Crab" then
++		going += math.pi / 2 -- a crab goes sideways
++	end
++	return x, y, z, going
++end
++-- More birds: "fowl that may fly above the earth in the open firmament of heaven"
++-- (GEN 1:20), in wide rings over the coast and the land.
++Land.BIRDS = 6
++function Land.bird(i: number, t: number): (number, number, number, number)
++	local r = 9 + (i % 3) * 6
++	local speed = 0.16 - (i % 3) * 0.03
++	local a = t * speed + i * 1.05
++	local cx, cz = -10 + (i % 2) * 22, -6 + (i % 3) * 4
++	local x, z = cx + math.cos(a) * r, cz + math.sin(a) * r
++	return x, 5 + (i % 4) * 1.6 + 0.4 * math.sin(t * 0.5 + i), z, math.atan2(-math.sin(a), math.cos(a))
++end
++
+ -- Drawing --------------------------------------------------------------------
+ type Kit = any
+ 
+@@ -205,6 +271,41 @@ function Land.drawLizard(kit: Kit)
+ 	kit.move, kit.pivot = nil, nil
+ end
+ 
++function Land.drawTurtle(kit: Kit)
++	kit.move, kit.pivot = "body", { 0, 0, 0 }
++	kit.ball({ 0.5, 0.16, 0.62 }, { 0, 0.1, 0 }, "shell")
++	kit.ball({ 0.4, 0.07, 0.5 }, { 0, 0.17, 0 }, "shellLight")
++	kit.ball({ 0.44, 0.06, 0.56 }, { 0, 0.04, 0 }, "lifeLeaf")
++	for i, z in { 0.18, -0.2 } do
++		for _, x in { -1, 1 } do
++			kit.move, kit.pivot = if (i == 1) == (x == 1) then "legA" else "legB", { x * 0.2, 0.06, z }
++			kit.ball({ if i == 1 then 0.3 else 0.18, 0.035, 0.11 }, { x * 0.32, 0.05, z }, "tortoise")
++		end
++	end
++	kit.move, kit.pivot = "head", { 0, 0.1, 0.3 }
++	kit.ball({ 0.13, 0.1, 0.17 }, { 0, 0.11, 0.38 }, "tortoise")
++	for _, x in { -1, 1 } do
++		kit.ball({ 0.025, 0.03, 0.03 }, { x * 0.05, 0.14, 0.42 }, "hoof")
++	end
++	kit.move, kit.pivot = nil, nil
++end
++
++function Land.drawCrab(kit: Kit)
++	kit.move, kit.pivot = "body", { 0, 0, 0 }
++	kit.ball({ 0.28, 0.1, 0.2 }, { 0, 0.09, 0 }, "fish")
++	kit.ball({ 0.2, 0.05, 0.14 }, { 0, 0.13, 0 }, "redPale")
++	for _, x in { -1, 1 } do
++		kit.ball({ 0.025, 0.04, 0.025 }, { x * 0.04, 0.16, 0.09 }, "hoof")
++		kit.ball({ 0.09, 0.06, 0.08 }, { x * 0.13, 0.1, 0.16 }, "fish") -- the claws
++		for n, z in { 0.05, -0.01, -0.07 } do
++			kit.move, kit.pivot = if (n % 2 == 1) == (x == 1) then "legA" else "legB", { x * 0.1, 0.08, z }
++			kit.rod({ x * 0.1, 0.08, z }, { x * 0.23, 0.01, z * 1.4 }, 0.014, "fish")
++		end
++		kit.move, kit.pivot = "body", { 0, 0, 0 }
++	end
++	kit.move, kit.pivot = nil, nil
++end
++
+ -- Everything that grows on the third day. Each is drawn by itself, about its own
+ -- foot, so it can spring up.
+ export type Growth = { kind: string, at: At, draw: (Kit) -> () }
 diff --git a/a/release/shared/SaveRules.luau b/b/release/shared/SaveRules.luau
 index 626e68e..cce78e2 100644
 --- a/a/release/shared/SaveRules.luau

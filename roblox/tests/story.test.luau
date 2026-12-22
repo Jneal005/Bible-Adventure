@@ -425,6 +425,29 @@ test("the new land lies under the first sea, and stands above the second", funct
 	end
 end)
 
+test("the creatures of the waters come up on the shore and go back; birds fly above the land", function()
+	for _, wader in NewLand.WADERS do
+		local wet, dry = false, false
+		for t = 0, NewLand.WADE, 0.5 do
+			local x, y, z = NewLand.wade(wader, t)
+			local ground = NewLand.height(x, z)
+			assert(y >= ground - 0.01 and y < 2, wader.kind .. " at " .. t)
+			assert(math.sqrt(x * x + z * z) < NewLand.REACH)
+			wet = wet or NewLand.shore(x, z) > 2
+			dry = dry or NewLand.shore(x, z) < -1
+			local x2, _, z2 = NewLand.wade(wader, t + 0.1)
+			assert(math.sqrt((x2 - x) ^ 2 + (z2 - z) ^ 2) < 0.5, "no jumps: " .. wader.kind .. " at " .. t)
+		end
+		assert(wet and dry, wader.kind .. " goes into the water and out onto the land")
+	end
+	for i = 1, NewLand.BIRDS do
+		for t = 0, 120, 4 do
+			local x, y, z = NewLand.bird(i, t)
+			assert(y > NewLand.height(x, z) + 2 and y < NewLand.CLOUDS, "bird " .. i)
+		end
+	end
+end)
+
 test("what grows is light enough, and each creature can be drawn", function()
 	local total, kinds = 0, {}
 	for _, plant in NewLand.growth() do
@@ -440,7 +463,7 @@ test("what grows is light enough, and each creature can be drawn", function()
 	assert(total > 400 and total < 2600, tostring(total))
 	assert(kinds.Grass > 10 and kinds.Herb > 8 and kinds.Tree > 8 and kinds.Seed == 1)
 	assert(#NewLand.clouds() > 80)
-	for _, draw in { NewLand.drawWhale, NewLand.drawFish, NewLand.drawLizard } do
+	for _, draw in { NewLand.drawWhale, NewLand.drawFish, NewLand.drawLizard, NewLand.drawTurtle, NewLand.drawCrab } do
 		local kit = Shapes()
 		kit.start("X", 0, 0)
 		draw(kit)

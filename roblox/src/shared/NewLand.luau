@@ -123,6 +123,70 @@ function Land.fish(i: number, t: number): (number, number, number, number)
 	return x, -2.6 - shoal * 0.8 + 0.5 * math.sin(i * 1.7), z, math.atan2(math.cos(a), -math.sin(a))
 end
 
+-- GEN 1:20-21, "every living creature that moveth, which the waters brought forth
+-- abundantly": sea turtles and crabs that come up out of the waves onto the
+-- shore, rest, and go back again. The kinds are Creative reconstruction; the
+-- beasts of the land still come only on the sixth day (GEN 1:24-25).
+export type Wader = { kind: string, x: number, seed: number }
+Land.WADERS = {
+	{ kind = "SeaTurtle", x = -14, seed = 0 },
+	{ kind = "SeaTurtle", x = 3, seed = 17 },
+	{ kind = "SeaTurtle", x = 19, seed = 31 },
+	{ kind = "Crab", x = -6, seed = 8 },
+	{ kind = "Crab", x = -4.8, seed = 23 },
+	{ kind = "Crab", x = 10, seed = 5 },
+	{ kind = "Crab", x = 11.3, seed = 36 },
+} :: { Wader }
+Land.WADE = 40 -- seconds for one trip out of the sea and back
+-- Where the water meets the land, going north from the sea at this x.
+local coasts: { [number]: number } = {}
+function Land.coast(x: number): number
+	if coasts[x] then
+		return coasts[x]
+	end
+	local z = 20
+	while z > -40 and Land.shore(x, z) > 0 do
+		z -= 0.25
+	end
+	coasts[x] = z
+	return z
+end
+function Land.wade(wader: Wader, t: number): (number, number, number, number)
+	local edge = Land.coast(wader.x)
+	local phase = ((t + wader.seed) % Land.WADE) / Land.WADE
+	local u -- 0 out in the water, 1 up on the shore
+	if phase < 0.3 then
+		u = smooth(phase / 0.3)
+	elseif phase < 0.5 then
+		u = 1
+	elseif phase < 0.8 then
+		u = 1 - smooth((phase - 0.5) / 0.3)
+	else
+		u = 0
+	end
+	local wander = if phase > 0.8 then math.sin((phase - 0.8) * math.pi * 10) * 1.2 else 0 -- swims about a little
+	local x = wader.x + wander + 0.6 * math.sin(wader.seed)
+	local z = edge + 5 - u * 7.5
+	local ground = Land.height(x, z)
+	local y = if wader.kind == "SeaTurtle" then math.max(ground, -0.35) else ground
+	local going = if phase < 0.3 then math.pi elseif phase < 0.8 and phase >= 0.5 then 0 else (if u == 1 then math.pi * 0.85 else 0.4)
+	if wader.kind == "Crab" then
+		going += math.pi / 2 -- a crab goes sideways
+	end
+	return x, y, z, going
+end
+-- More birds: "fowl that may fly above the earth in the open firmament of heaven"
+-- (GEN 1:20), in wide rings over the coast and the land.
+Land.BIRDS = 6
+function Land.bird(i: number, t: number): (number, number, number, number)
+	local r = 9 + (i % 3) * 6
+	local speed = 0.16 - (i % 3) * 0.03
+	local a = t * speed + i * 1.05
+	local cx, cz = -10 + (i % 2) * 22, -6 + (i % 3) * 4
+	local x, z = cx + math.cos(a) * r, cz + math.sin(a) * r
+	return x, 5 + (i % 4) * 1.6 + 0.4 * math.sin(t * 0.5 + i), z, math.atan2(-math.sin(a), math.cos(a))
+end
+
 -- Drawing --------------------------------------------------------------------
 type Kit = any
 
@@ -203,6 +267,41 @@ function Land.drawLizard(kit: Kit)
 	kit.ball({ 0.1, 0.08, 0.16 }, { 0, 0.12, 0.22 }, "tortoise")
 	for _, x in { -1, 1 } do
 		kit.ball({ 0.025, 0.03, 0.03 }, { x * 0.045, 0.145, 0.24 }, "hoof")
+	end
+	kit.move, kit.pivot = nil, nil
+end
+
+function Land.drawTurtle(kit: Kit)
+	kit.move, kit.pivot = "body", { 0, 0, 0 }
+	kit.ball({ 0.5, 0.16, 0.62 }, { 0, 0.1, 0 }, "shell")
+	kit.ball({ 0.4, 0.07, 0.5 }, { 0, 0.17, 0 }, "shellLight")
+	kit.ball({ 0.44, 0.06, 0.56 }, { 0, 0.04, 0 }, "lifeLeaf")
+	for i, z in { 0.18, -0.2 } do
+		for _, x in { -1, 1 } do
+			kit.move, kit.pivot = if (i == 1) == (x == 1) then "legA" else "legB", { x * 0.2, 0.06, z }
+			kit.ball({ if i == 1 then 0.3 else 0.18, 0.035, 0.11 }, { x * 0.32, 0.05, z }, "tortoise")
+		end
+	end
+	kit.move, kit.pivot = "head", { 0, 0.1, 0.3 }
+	kit.ball({ 0.13, 0.1, 0.17 }, { 0, 0.11, 0.38 }, "tortoise")
+	for _, x in { -1, 1 } do
+		kit.ball({ 0.025, 0.03, 0.03 }, { x * 0.05, 0.14, 0.42 }, "hoof")
+	end
+	kit.move, kit.pivot = nil, nil
+end
+
+function Land.drawCrab(kit: Kit)
+	kit.move, kit.pivot = "body", { 0, 0, 0 }
+	kit.ball({ 0.28, 0.1, 0.2 }, { 0, 0.09, 0 }, "fish")
+	kit.ball({ 0.2, 0.05, 0.14 }, { 0, 0.13, 0 }, "redPale")
+	for _, x in { -1, 1 } do
+		kit.ball({ 0.025, 0.04, 0.025 }, { x * 0.04, 0.16, 0.09 }, "hoof")
+		kit.ball({ 0.09, 0.06, 0.08 }, { x * 0.13, 0.1, 0.16 }, "fish") -- the claws
+		for n, z in { 0.05, -0.01, -0.07 } do
+			kit.move, kit.pivot = if (n % 2 == 1) == (x == 1) then "legA" else "legB", { x * 0.1, 0.08, z }
+			kit.rod({ x * 0.1, 0.08, z }, { x * 0.23, 0.01, z * 1.4 }, 0.014, "fish")
+		end
+		kit.move, kit.pivot = "body", { 0, 0, 0 }
 	end
 	kit.move, kit.pivot = nil, nil
 end
