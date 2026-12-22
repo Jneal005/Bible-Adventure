@@ -534,6 +534,25 @@ Folk.WHO = {
 	EbedMelech = { tunic = "woolLight", mantle = "turquoise", skin = "skin7", hair = "hair", beard = "hair", bands = { "gold" } }, -- "the Ethiopian" (JER 38:7)
 	Chaldean = { tunic = "red", skin = "skin3", hair = "hair", beard = "hair", holds = "spear", hood = true, bands = { "yellow" } }, -- JER 39:9
 	OldWoman = { tunic = "woolDark", skin = "skin4", hair = "white", woman = true, holds = "stick", bands = { "woolDark" } },
+	-- Daniel (episodes 46-47).
+	Daniel = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "hair", bands = { "red", "cloth" } }, -- "children in whom was no blemish" (DAN 1:4)
+	Hananiah = { tunic = "woolTan", skin = "skin4", hair = "hair", bands = { "yellow" } }, -- Shadrach (DAN 1:7)
+	Mishael = { tunic = "cloth", skin = "skin3", hair = "hair", bands = { "turquoise" } }, -- Meshach
+	Azariah = { tunic = "woolLight", skin = "skin5", hair = "hair", bands = { "red" } }, -- Abed-nego
+	HananiahCoat = { tunic = "turquoise", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", hood = true, bands = { "yellow" } }, -- "their coats, their hosen, and their hats" (DAN 3:21)
+	MishaelCoat = { tunic = "red", mantle = "woolDark", skin = "skin3", hair = "hair", beard = "hair", hood = true, bands = { "turquoise" } },
+	AzariahCoat = { tunic = "yellow", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "hair", hood = true, bands = { "red" } },
+	Fourth = { tunic = "white", skin = "skin4", dark = true, scale = 1.04 }, -- "the form of the fourth" (DAN 3:25): only a shape in the fire, and no face
+	DanielOld = { tunic = "indigo", mantle = "woolLight", skin = "skin4", hair = "white", beard = "white", bands = { "gold", "cloth" } }, -- DAN 5:13, 6:10
+	Nebuchadnezzar = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", hood = true, bands = { "gold", "red", "gold" } }, -- DAN 1:1
+	Ashpenaz = { tunic = "turquoise", mantle = "yellow", skin = "skin3", hair = "hair", scarf = "gold", bands = { "gold" } }, -- "the master of his eunuchs" (DAN 1:3)
+	Melzar = { tunic = "woolTan", mantle = "turquoise", skin = "skin3", hair = "hair", beard = "hair", bands = { "yellow" } }, -- DAN 1:11
+	Arioch = { tunic = "red", skin = "skin3", hair = "hair", beard = "hair", holds = "sword", hood = true, scarf = "gold", bands = { "gold" } }, -- "the captain of the king's guard" (DAN 2:14)
+	WiseMan = { tunic = "indigo", mantle = "yellow", skin = "skin3", hair = "dove", beard = "dove", hood = true, bands = { "gold" } }, -- "the Chaldeans" (DAN 2:2)
+	Belshazzar = { tunic = "gold", mantle = "red", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", hood = true, bands = { "gold", "red" } }, -- DAN 5:1
+	QueenMother = { tunic = "turquoise", mantle = "gold", skin = "skin3", hair = "white", woman = true, scarf = "gold", bands = { "gold" } }, -- "the queen" (DAN 5:10)
+	Darius = { tunic = "doorBlue", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "doorBlue" } }, -- "Darius the Median" (DAN 5:31)
+	President = { tunic = "red", mantle = "doorBlue", skin = "skin3", hair = "hair", beard = "hair", scarf = "yellow", bands = { "gold" } }, -- "the presidents and princes" (DAN 6:4)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
