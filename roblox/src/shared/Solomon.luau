@@ -137,6 +137,15 @@ Land.SPOTS = {
 	{ id = "solspice", group = "spices", at = { 20.4, 30.6 }, object = "The spices the women prepared", action = "Take them up, and a lamp", hold = 0.8, reach = 3, sound = "rustle" },
 	{ id = "solbar", group = "door", at = { 3.4, 45 }, object = "The door", action = "Bar it", hold = 1, reach = 3, sound = "shut", says = line("Shut tight, for fear. Nobody goes out after dark.") },
 	{ id = "sollamps2", group = "door", at = { -3, 45 }, object = "The lamps", action = "Light them", strokes = 3, beat = 1.2, reach = 3, sound = "breath" },
+	-- episode 58
+	{ id = "solinn", group = "lodging", at = { 34, 30 }, object = "A householder's door", action = "Ask for lodging", hold = 0.8, reach = 3, sound = "tap", says = line("He answers in Aramaic. You catch one word in three, but the hand on your shoulder means yes.") },
+	{ id = "solbread2", group = "lodging", after = "solinn", at = { 48, 16 }, object = "A bread seller's basket", action = "Buy a loaf", hold = 0.8, reach = 3, sound = "tap", says = line("New wheat, from the harvest just in. You point and hold up a coin, and that is enough.") },
+	{ id = "solbreak", group = "common", at = { 18, 40 }, object = "Bread on the table", action = "Break bread with them", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "solfood", group = "common", at = { 22.6, 39.8 }, object = "A basket of food", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "bread" },
+	{ id = "solwidow", group = "common", takes = "bread", at = { -24, 28 }, object = "A widow's door", action = "Leave the food with her", hold = 0.8, reach = 3, sound = "tap", says = line("She has no one to bring her anything. Now there is a whole house that will.") },
+	{ id = "solsell", group = "common", at = { 46, 26 }, object = "A cloth merchant", action = "Sell your good cloak", hold = 1, reach = 3, sound = "tap" },
+	{ id = "solshare", group = "common", after = "solsell", at = { 2, 46 }, object = "The money that is shared", action = "Lay yours with the rest", hold = 0.8, reach = 3, sound = "tap" },
+	{ id = "solhour", group = "common", at = { 38, -26 }, object = "The court, at the hour of prayer", action = "Pray", hold = 2, reach = 4, sound = "breath" },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
@@ -191,6 +200,12 @@ Land.SETS = {
 		end
 		for k = 0, 17 do
 			kit.ball({ 0.14, 0.04, 0.14 }, { -7 + k * 0.8, 0.03, -0.8 + (k % 4) * 0.6 }, if k % 2 == 0 then "gold" else "silver")
+		end
+	end },
+	tongues = { at = { 0, 40 }, draw = function(kit: any) -- "cloven tongues like as of fire, and it sat upon each of them" (ACT 2:3)
+		for k = 0, 11 do
+			local x, z = -3 + (k % 6) * 1.2, -1.6 + (k // 6) * 2.4
+			kit.ball({ 0.18, 0.34, 0.18 }, { x, 2.5, z }, if k % 2 == 0 then "flame" else "flameLight")
 		end
 	end },
 	upper = { at = { 0, 40 }, draw = function(kit: any) -- the room, shown as a story picture: low tables, cushions, lamps

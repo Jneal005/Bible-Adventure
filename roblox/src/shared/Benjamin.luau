@@ -86,6 +86,10 @@ Land.SPOTS = {
 	{ id = "benarrow2", group = "arrows", at = { Land.FIELD[1] + 14, Land.FIELD[2] + 3 }, object = "Another, further off", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle" },
 	{ id = "benarrow3", group = "arrows", at = { Land.FIELD[1] + 22, Land.FIELD[2] - 1 }, object = "The last arrow, far out", action = "Pick it up", hold = 0.5, reach = 2.6, sound = "rustle", says = line("Far beyond you. Why so far? You run back with it anyway.") },
 	{ id = "bencount", group = "count", at = { Land.GILGAL[1] - 6, Land.GILGAL[2] + 6 }, object = "The tents", action = "Count the empty ones", hold = 1.2, reach = 4, sound = "breath", says = line("Fewer every morning. You stop counting the empty ones and count the full ones instead.") },
+	-- episode 59: "they that were scattered abroad went every where preaching the word" (ACT 8:4)
+	{ id = "benword1", group = "word", at = { -15, -22 }, object = "Women at the well", action = "Tell them the news", hold = 1.2, reach = 3, sound = "breath", says = line("They had heard there was trouble in Jerusalem. Not this.") },
+	{ id = "benword2", group = "word", after = "benword1", at = { 20, 40 }, object = "An old man at the gate", action = "Tell him the news", hold = 1.2, reach = 3, sound = "breath", says = line("He asks you to say it again, slowly, so he can tell his sons.") },
+	{ id = "benword3", group = "word", after = "benword2", at = { 50, -30 }, object = "Shepherds by their fire", action = "Tell them the news", hold = 1.2, reach = 3, sound = "breath", says = line("They make room for you at the fire and ask for the whole story.") },
 } :: { any }
 
 local function tents(kit: any, count: number, seed: number)

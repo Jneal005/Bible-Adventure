@@ -638,6 +638,17 @@ Folk.WHO = {
 	JosephArimathaea = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", bands = { "gold" } }, -- "a rich man of Arimathaea" (MAT 27:57)
 	Cleopas = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- LUK 24:18
 	Nathanael = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "turquoise" } }, -- "Nathanael of Cana in Galilee" (JHN 21:2)
+	-- The first church (episodes 58-59).
+	PilgrimCrete = { tunic = "woolLight", mantle = "doorBlue", skin = "skin3", hair = "hair", bands = { "turquoise" } }, -- "Cretes" (ACT 2:11)
+	PilgrimEast = { tunic = "indigo", mantle = "gold", skin = "skin5", hair = "hair", beard = "hair", hood = true, bands = { "red", "gold" } }, -- "Parthians, and Medes" (ACT 2:9)
+	PilgrimAfric = { tunic = "white", mantle = "red", skin = "skin6", hair = "hair", beard = "hair", bands = { "gold" } }, -- "Libya about Cyrene" (ACT 2:10)
+	Widow = { tunic = "woolDark", mantle = "woolDark", skin = "skin4", hair = "dove", woman = true, hood = true, bands = { "cloth" } }, -- ACT 6:1
+	LameMan = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "lame from his mother's womb" (ACT 3:2)
+	Stephen = { tunic = "woolLight", mantle = "turquoise", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- ACT 6:5
+	SaulYoung = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "hair", bands = { "doorBlue" } }, -- "a young man's feet, whose name was Saul" (ACT 7:58)
+	Philip = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- ACT 8:5
+	Treasurer = { tunic = "white", mantle = "gold", skin = "skin7", hair = "hair", hood = true, holds = "roll", bands = { "gold", "turquoise" } }, -- "a man of Ethiopia, an eunuch of great authority" (ACT 8:27)
+	HighPriest = { tunic = "linen", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", hood = true, bands = { "gold", "red" } }, -- "Annas the high priest" (ACT 4:6)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

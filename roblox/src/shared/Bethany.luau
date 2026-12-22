@@ -87,6 +87,11 @@ Land.SETS = {
 	moved = { at = T, draw = function(kit: any)
 		kit.add("Cylinder", { 0.6, 2.6, 2.6 }, { -0.6, 1.3, 2.6 }, "stoneDark", { axis = { 1, 0, 0 }, collide = true })
 	end },
+	cloud = { at = Land.RIDGE, draw = function(kit: any) -- "a cloud received him out of their sight" (ACT 1:9)
+		for k = 0, 6 do
+			kit.ball({ 3 + k % 3, 1.4, 2.6 }, { -4 + k * 1.4, 7 + (k % 2) * 0.8, (k % 3) - 1 }, "white")
+		end
+	end },
 	moon = { at = Land.GARDEN, draw = function(kit: any) -- the Passover moon is full
 		kit.ball({ 6, 6, 6 }, { -60, 50, -30 }, "glory")
 	end },
