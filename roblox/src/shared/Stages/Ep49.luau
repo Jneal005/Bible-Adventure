@@ -169,6 +169,10 @@ return {
 		},
 		before = {
 			["NEH 4:1"] = cut(with(one(SO, "Sanballat", "sanballat", { 72, -30 }, { face = { 62, -14 } })), "solfar", false, "day", "far"),
+			["NEH 4:4"] = cut(with( -- back on the wall, free to work again
+				one(SO, "BuilderGuard", "brother", { WALL[1] - 2, WALL[2] - 4 }, { face = { 70, WALL[2] } }),
+				one(SO, "Nehemiah", "nehemiah", { WALL[1] - 6, WALL[2] + 6 }, { face = { 62, WALL[2] } })
+			), "solwall", true, "day", "work"),
 			["NEH 4:13"] = steps(cue("crowd", crowd("guards", SO, { WALL[1] - 6, WALL[2] }, { 62, WALL[2] }, 24, 7))),
 		},
 		beats = {

@@ -159,6 +159,20 @@ function act.verse(player, live, step)
 end
 
 function act.goal(player, live, step)
+	-- A goal that needs the player to walk somewhere frees them, even after a
+	-- scene that was only to be watched.
+	if live.hold then
+		for _, part in step.parts or {} do
+			for _, event in part.events or {} do
+				if string.sub(event, 1, 3) == "do:" or string.sub(event, 1, 5) == "near:" then
+					live.hold = false
+				end
+			end
+		end
+		if not live.hold then
+			hold(player, false)
+		end
+	end
 	if step.fresh and not Rules.goalDone(live.run, step) then
 		Signals.fire("fresh:" .. step.fresh, player)
 	end
