@@ -46,7 +46,7 @@ local panel = Instance.new("Frame")
 panel.Name = "Menu"
 panel.AnchorPoint = Vector2.new(0.5, 0.5)
 panel.Position = UDim2.fromScale(0.5, 0.5)
-panel.Size = UDim2.fromOffset(360, 0)
+panel.Size = UDim2.fromOffset(470, 0)
 panel.AutomaticSize = Enum.AutomaticSize.Y
 panel.Visible = false
 Ui.style(panel, 14)
@@ -74,6 +74,8 @@ local function row(): Frame
 	across.FillDirection = Enum.FillDirection.Horizontal
 	across.Padding = UDim.new(0, 8)
 	across.Wraps = true
+	across.SortOrder = Enum.SortOrder.LayoutOrder
+	across.VerticalAlignment = Enum.VerticalAlignment.Center
 	across.Parent = made
 	made.Parent = panel
 	return made
@@ -97,10 +99,45 @@ label("Read the words aloud")
 local onRow = row()
 table.insert(picks, { button = choice(onRow, "On"), key = "on", value = true })
 table.insert(picks, { button = choice(onRow, "Off"), key = "on", value = false })
-label("Voice")
-local voiceRow = row()
-for _, voice in Voice.VOICES do
-	table.insert(picks, { button = choice(voiceRow, voice.name), key = "id", value = voice.id })
+label("Choose a voice")
+-- The library: every voice on its own line, with what it reads and a sample.
+-- One not yet ready is shown faded, as "Coming soon", and cannot be chosen.
+local samples: { TextButton } = {}
+for _, voice in Voice.LIBRARY do
+	local line = row()
+	line.Name = "Voice_" .. voice.id
+	local pick = choice(line, voice.name)
+	pick.Name = "Pick"
+	pick.Size = UDim2.fromOffset(160, 36)
+	pick.AutomaticSize = Enum.AutomaticSize.None
+	pick.LayoutOrder = 1
+	if voice.ready then
+		table.insert(picks, { button = pick, key = "id", value = voice.id })
+		local listen = choice(line, "▶ Listen")
+		listen.Name = "Listen"
+		listen.LayoutOrder = 2
+		listen.Activated:Connect(function()
+			Narrate.sample(voice.id, Narrate.choice().speed)
+		end)
+		table.insert(samples, listen)
+	else
+		pick.Selectable = false
+		pick.AutoButtonColor = false
+		pick.TextTransparency = 0.5
+		pick.BackgroundTransparency = 0.5
+	end
+	local note = Instance.new("TextLabel")
+	note.Name = "About"
+	note.BackgroundTransparency = 1
+	note.LayoutOrder = 3
+	note.Size = UDim2.fromOffset(if voice.ready then 150 else 260, 36)
+	note.TextWrapped = true
+	note.TextXAlignment = Enum.TextXAlignment.Left
+	note.Font = Enum.Font.Gotham
+	note.TextSize = Ui.size(14)
+	note.TextColor3 = Ui.color(if voice.ready then "outline" else "leather")
+	note.Text = if voice.ready then voice.about else voice.about .. " · Coming soon"
+	note.Parent = line
 end
 label("Speed")
 local speedRow = row()

@@ -72,6 +72,25 @@ test("the voice button has a key, a pad button and a help row", function()
 	assert(found)
 end)
 
+test("the menu lists every voice, and only ready ones can be chosen", function()
+	local seen = {}
+	for _, voice in Voice.LIBRARY do
+		seen[voice.id] = true
+		assert(type(voice.about) == "string" and voice.about ~= "", voice.id)
+		local offered = false
+		for _, one in Voice.VOICES do
+			offered = offered or one.id == voice.id
+		end
+		assert(offered == voice.ready, voice.id)
+	end
+	for _, reader in Voice.READERS do
+		assert(seen[reader.id], reader.id)
+	end
+	for _, spoken in Voice.SPOKEN do
+		assert(seen[spoken.id], spoken.id)
+	end
+end)
+
 print(passed .. " passed, " .. failed .. " failed")
 if failed > 0 then
 	error("tests failed")

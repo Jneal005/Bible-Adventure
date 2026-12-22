@@ -20,7 +20,7 @@ end
 -- Roblox's voices (AudioTextToSpeech.VoiceId). Only the British woman is kept:
 -- J found the others too machine-like. Add one here to offer it in the menu.
 Voice.SPOKEN = {
-	{ id = "2", name = "British woman" },
+	{ id = "2", name = "British woman", about = "Reads everything" },
 }
 -- People reading the KJV aloud (Readings, from LibriVox). A reader is offered
 -- once at least one of their recordings has been uploaded. Where a reader has
@@ -28,9 +28,9 @@ Voice.SPOKEN = {
 -- FALLBACK reader, so the voice never changes in the middle; failing that, by
 -- the British woman. Words added by the game are always read by her.
 Voice.READERS = {
-	{ id = "joy-chan", name = "Joy Chan" },
-	{ id = "susan-denney", name = "Susan Denney" },
-	{ id = "michael-armenta", name = "Michael Armenta" },
+	{ id = "michael-armenta", name = "Michael Armenta", about = "Reads Genesis 1-3" },
+	{ id = "joy-chan", name = "Joy Chan", about = "Reads Joshua to 1 Chronicles" },
+	{ id = "susan-denney", name = "Susan Denney", about = "Reads Luke" },
 }
 Voice.FALLBACK = "michael-armenta"
 
@@ -51,15 +51,21 @@ local function uploaded(reader: string): boolean
 	return false
 end
 
--- What the menu offers: readers with recordings first, then Roblox's voice.
+-- What can be chosen: readers with recordings first, then Roblox's voice.
+-- LIBRARY is every voice the menu lists, those not yet ready marked "Coming soon".
 Voice.VOICES = {}
+Voice.LIBRARY = {}
 for _, reader in Voice.READERS do
-	if uploaded(reader.id) then
-		table.insert(Voice.VOICES, { id = reader.id, name = reader.name, reader = true })
+	local ready = uploaded(reader.id)
+	local entry = { id = reader.id, name = reader.name, about = reader.about, reader = true, ready = ready }
+	if ready then
+		table.insert(Voice.VOICES, entry)
 	end
+	table.insert(Voice.LIBRARY, entry)
 end
 for _, voice in Voice.SPOKEN do
 	table.insert(Voice.VOICES, voice)
+	table.insert(Voice.LIBRARY, { id = voice.id, name = voice.name, about = voice.about, ready = true })
 end
 
 -- Whether an id is one of Roblox's own voices (not a reader).

@@ -9,6 +9,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SoundService = game:GetService("SoundService")
 
 local Voice = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Voice"))
+local Readings = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Readings"))
 
 local player = Players.LocalPlayer
 local Narrate = {}
@@ -93,6 +94,46 @@ local function play(clips: { Voice.Clip }, rate: number, mine: number)
 		end
 		reader:Stop()
 	end
+end
+
+-- A few seconds of a voice, to hear it before choosing it: a reader's first
+-- recorded verse, or a short line in Roblox's voice. Plays whether reading is on or not.
+local SAMPLES = { "GEN 1:1", "JOS 1:1", "LUK 2:1", "1SA 3:4" }
+function Narrate.sample(id: string, speed: string)
+	Narrate.stop()
+	local mine = reading
+	local rate = Voice.rate({ on = true, id = id, speed = speed })
+	if not Voice.spoken(id) then
+		local verses = Readings.VERSES[id]
+		for _, ref in SAMPLES do
+			local clip = verses and verses[ref]
+			local asset = clip and Readings.ASSETS[clip[1]] or ""
+			if asset ~= "" then
+				local stop = math.min(clip[3], clip[2] + 7)
+				task.spawn(play, { { asset = "rbxassetid://" .. asset, from = clip[2], to = stop } }, rate, mine)
+				return
+			end
+		end
+		return
+	end
+	task.spawn(function()
+		local voice = make()
+		if not voice then
+			return
+		end
+		local ok = pcall(function()
+			voice.VoiceId = id
+			voice.Speed = rate
+			voice.Text = "This voice will read the words aloud."
+			voice.TimePosition = 0
+			if voice:LoadAsync() ~= Enum.AssetFetchStatus.Success then
+				error("not loaded")
+			end
+		end)
+		if ok and reading == mine then
+			voice:Play()
+		end
+	end)
 end
 
 -- Reads the words; first "Genesis, chapter 2" when a new chapter begins. "refs"
