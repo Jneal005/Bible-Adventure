@@ -649,6 +649,13 @@ Folk.WHO = {
 	Philip = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- ACT 8:5
 	Treasurer = { tunic = "white", mantle = "gold", skin = "skin7", hair = "hair", hood = true, holds = "roll", bands = { "gold", "turquoise" } }, -- "a man of Ethiopia, an eunuch of great authority" (ACT 8:27)
 	HighPriest = { tunic = "linen", mantle = "doorBlue", skin = "skin4", hair = "dove", beard = "dove", hood = true, bands = { "gold", "red" } }, -- "Annas the high priest" (ACT 4:6)
+	-- Saul, Cornelius and Peter (episodes 60-61).
+	Saul = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "hair", beard = "hair", hood = true, bands = { "doorBlue", "gold" } }, -- ACT 9:1
+	Ananias = { tunic = "woolLight", mantle = "woolTan", skin = "skin4", hair = "dove", beard = "dove", bands = { "cloth" } }, -- "a certain disciple at Damascus" (ACT 9:10)
+	Barnabas = { tunic = "woolLight", mantle = "turquoise", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- ACT 9:27
+	Cornelius = { tunic = "red", mantle = "white", skin = "skin3", hair = "dove", bands = { "brass", "red" } }, -- "a centurion of the band called the Italian band" (ACT 10:1)
+	Rhoda = { tunic = "woolLight", skin = "skin4", hair = "hair", woman = true, scale = 0.86, bands = { "turquoise" } }, -- "a damsel ... named Rhoda" (ACT 12:13)
+	MaryMark = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", woman = true, hood = true, bands = { "gold" } }, -- "Mary the mother of John" (ACT 12:12)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

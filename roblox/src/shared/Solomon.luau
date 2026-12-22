@@ -146,6 +146,13 @@ Land.SPOTS = {
 	{ id = "solsell", group = "common", at = { 46, 26 }, object = "A cloth merchant", action = "Sell your good cloak", hold = 1, reach = 3, sound = "tap" },
 	{ id = "solshare", group = "common", after = "solsell", at = { 2, 46 }, object = "The money that is shared", action = "Lay yours with the rest", hold = 0.8, reach = 3, sound = "tap" },
 	{ id = "solhour", group = "common", at = { 38, -26 }, object = "The court, at the hour of prayer", action = "Pray", hold = 2, reach = 4, sound = "breath" },
+	-- episode 60
+	{ id = "solletters", group = "letters", at = { 34, 24 }, object = "A leather case of sealed letters", action = "Take it", hold = 0.8, reach = 3, sound = "rustle", gives = "roll" },
+	{ id = "solmules", group = "letters", takes = "roll", at = { 58, 6 }, object = "The mules for the road", action = "Pack the case and load up", hold = 1.4, reach = 3, sound = "rustle", says = line("A week's journey north, through Galilee and over the hills. Saul is already at the gate.") },
+	-- episode 61
+	{ id = "solvigil", group = "vigil", at = { 27, 31.2 }, object = "The lamps", action = "Keep them filled", strokes = 4, beat = 1.6, reach = 3, sound = "breath" },
+	{ id = "solprayer", group = "vigil", at = { 20.6, 31.2 }, object = "Among those praying", action = "Pray with them", hold = 2.4, reach = 3, sound = "breath", says = line("All night. Nobody goes home.") },
+	{ id = "solgatebar", group = "bar", at = { 22, 25.4 }, object = "The bar of the gate", action = "Lift it", hold = 1.2, reach = 3, sound = "shut" },
 	-- episode 43: the watch on the wall
 	{ id = "solwatch1", group = "rampart", at = { 63, 4 }, object = "The rampart by the gate", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath" },
 	{ id = "solwatch2", group = "rampart", after = "solwatch1", at = { 63, 24 }, object = "The south corner of the wall", action = "Watch the camp", hold = 1.4, reach = 3, sound = "breath", says = line("Campfires from one end of the valley to the other.") },
