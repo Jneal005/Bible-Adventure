@@ -130,6 +130,11 @@ function Rules.validate(spots: { Spot }): { string }
 		if spot.after and not seen[spot.after] then
 			table.insert(problems, spot.id .. " waits for " .. spot.after .. ", which is not there")
 		end
+		for _, other in spots do -- a spot that gives is never finished, so nothing can wait for it
+			if spot.after == other.id and other.gives then
+				table.insert(problems, spot.id .. " waits for " .. other.id .. ", which gives and so is never done")
+			end
+		end
 		if spot.needs and not (seen[spot.needs] and spot.early) then
 			table.insert(problems, spot.id .. " comes after " .. spot.needs .. ", and must say so")
 		end

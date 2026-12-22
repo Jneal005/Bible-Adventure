@@ -68,7 +68,7 @@ local function barrel(i: number): any
 	return first
 end
 local function pour(i: number): any
-	return { id = "carpour" .. i, group = "barrels", after = "carfill" .. i, takes = "water", at = { A[1] + 1.6, A[2] + 1.6 }, object = "The altar", action = "Pour it on the wood", hold = 1, reach = 3, sound = "rustle", says = if i == 3 then line("Water running off the wood, filling the trench all the way round.") else nil }
+	return { id = "carpour" .. i, group = "barrels", takes = "water", at = { A[1] + 1.6, A[2] + 1.6 }, object = "The altar", action = "Pour it on the wood", hold = 1, reach = 3, sound = "rustle", says = if i == 3 then line("Water running off the wood, filling the trench all the way round.") else nil }
 end
 Land.SPOTS = {
 	stone(1), stone(2), stone(3), stone(4), stone(5), stone(6),
