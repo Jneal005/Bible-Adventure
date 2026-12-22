@@ -39,6 +39,8 @@ Land.PLACES = {
 	colwall = { at = { -46, -20 }, face = Land.WINDOW },
 	coloutside = { at = { -64, -16 }, face = { -58, -24 } },
 	colprison = { at = { -6, -38 }, face = { -6, -44 } },
+	colathens = { at = { -34, 1 }, face = { -34, 8 } },
+	collydia = { at = { 16, 6 }, face = { 16, 13 } },
 	coltanner = { at = { -14, 22 }, face = Land.TANNER },
 	colroof = { at = { -24, 18 }, face = { -24, 25 } },
 	colcornelius = { at = { 34, -6 }, face = Land.CORNELIUS },
@@ -82,6 +84,16 @@ Land.SPOTS = {
 	{ id = "colpoor", group = "household", takes = "bread", at = { C[1] + 10, C[2] + 12 }, object = "The poor at the gate", action = "Give out the bread", hold = 1, reach = 3, sound = "rustle", says = line("He gives much alms to the people, every day, and the household with him.") },
 	{ id = "colmats", group = "household", after = "colpoor", at = { C[1], C[2] + 5 }, object = "The courtyard", action = "Set it ready for the hour of prayer", strokes = 4, reach = 3, sound = "rustle" },
 	{ id = "colknock2", group = "gate", at = { T[1] + 7, T[2] - 4 }, object = "The gate of the tanner's house", action = "Knock and call out", strokes = 3, beat = 1, reach = 3, sound = "tap" },
+	-- episode 62: Philippi
+	{ id = "colforum", group = "errands", at = { -21, 5.6 }, object = "An oil seller in the forum", action = "Buy oil for the jail lamps", hold = 0.8, reach = 3, sound = "tap", gives = "oil" },
+	{ id = "coljailoil", group = "errands", takes = "oil", at = { 0, -34 }, object = "The jail's lamp store", action = "Fill the lamps", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "collamp", group = "round", at = { 2, -36 }, object = "The jailer's lamp", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "torch" },
+	{ id = "colround", group = "round", takes = "torch", at = { -12, -40 }, object = "The cell doors", action = "Hold up the lamp while he checks them", hold = 1.4, reach = 3, sound = "shut", says = line("From the inner prison, at midnight: singing.") },
+	{ id = "collight", group = "light", at = { 8, -34 }, object = "A lamp in the house", action = "Run and fetch it", hold = 0.5, reach = 3, sound = "rustle", gives = "torch" },
+	{ id = "colbring", group = "light", takes = "torch", at = { -3, -38 }, object = "The keeper of the prison", action = "Bring him the light", hold = 0.6, reach = 3, sound = "breath" },
+	{ id = "colwater3", group = "care", at = { 6, -38 }, object = "The water jar", action = "Fill a basin", hold = 0.6, reach = 3, sound = "rustle", gives = "water" },
+	{ id = "colwash3", group = "care", takes = "water", at = { -9, -36 }, object = "Paul and Silas", action = "Wash them", hold = 1.4, reach = 3, sound = "rustle" },
+	{ id = "coltable", group = "care", after = "colwash3", at = { 10, -32 }, object = "The table in the house", action = "Set food on it", hold = 1, reach = 3, sound = "tap", says = line("At this hour of the night, the whole house is up, and glad.") },
 }
 
 Land.SETS = {
@@ -103,6 +115,12 @@ Land.SETS = {
 	basket = { at = { Land.WALL - 2, Land.WINDOW[2] }, draw = function(kit: any) -- let down by the wall
 		kit.add("Cylinder", { 1, 1.2, 1.2 }, { 0, 2.6, 0 }, "barley", { axis = { 0, 1, 0 } })
 		kit.rod({ 0, 3.1, 0 }, { 1.6, 6.2, 0 }, 0.03, "barley")
+	end },
+	altars = { at = { -34, 7 }, draw = function(kit: any) -- "I found an altar with this inscription" (ACT 17:23): one among many
+		for k = 0, 6 do
+			kit.add("Block", { 0.8, 1, 0.8 }, { -6 + k * 2, 0.5, (k % 2) * 0.8 }, if k == 4 then "stone" else "plaster", { collide = true })
+		end
+		kit.add("Block", { 0.7, 0.3, 0.05 }, { 2, 0.6, -0.42 }, "stoneDark") -- the plaque
 	end },
 	prison = { at = { -6, -44 }, draw = function(kit: any) -- an inner prison, shown as a story picture (ACT 16:24)
 		kit.add("Block", { 6, 0.2, 5 }, { 0, 0.1, 0 }, "stoneDark")

@@ -83,6 +83,28 @@ Land.SPOTS = {
 	{ id = "joplines", group = "lighten", at = { S[1] - 1, S[2] - 1.4 }, object = "The sail lines, snapping", action = "Hold them", strokes = 5, reach = 3, sound = "breath" },
 	throw(1), throw(2), throw(3),
 	{ id = "joprow", group = "row", at = { S[1] - 2, S[2] + 1.2 }, object = "An oar", action = "Row for land", strokes = 12, beat = 0.9, reach = 3, sound = "breath", says = line("Every stroke, and the shore is no nearer.") },
+	-- episode 63: the grain ship (ACT 27-28)
+	{ id = "jopspring", group = "learn", at = { -12, 6 }, object = "A spring by the harbour", action = "Fill a water skin", hold = 0.8, reach = 3, sound = "rustle", gives = "water" },
+	{ id = "jopcask", group = "learn", takes = "water", at = { 6, 1 }, object = "The water casks on deck", action = "Pour it in", hold = 0.8, reach = 3, sound = "rustle" },
+	{ id = "jopcoil", group = "learn", at = { 9, -1 }, object = "A loose rope on deck", action = "Coil it", strokes = 4, reach = 2.6, sound = "rustle" },
+	{ id = "joptrim", group = "learn", at = { 13, -1.2 }, object = "The mainsail sheet", action = "Trim the sail", strokes = 5, reach = 2.6, sound = "groan" },
+	{ id = "jopsteer", group = "learn", at = { 3, 1 }, object = "The steering oars", action = "Take a turn at them", hold = 2, reach = 2.6, sound = "groan", says = line("Two great oars, one on each side. The ship answers slowly.") },
+	{ id = "jopboat", group = "storm", at = { S[1] - 6, S[2] - 1 }, object = "The ship's boat, towing behind", action = "Haul it in", strokes = 8, beat = 0.9, reach = 2.6, sound = "groan" },
+	{ id = "jopgird", group = "storm", after = "jopboat", at = { S[1] - 2, S[2] + 1.4 }, object = "Cables", action = "Pass them under the hull", strokes = 8, beat = 0.9, reach = 2.6, sound = "groan" },
+	{ id = "jopstrike", group = "storm", after = "jopgird", at = { S[1] + 2, S[2] - 1.4 }, object = "The sail", action = "Strike it", strokes = 6, beat = 0.9, reach = 2.6, sound = "groan" },
+	{ id = "jopsound1", group = "sound", at = { S[1] + 5, S[2] - 1 }, object = "The lead line", action = "Cast it and read the depth", strokes = 4, reach = 2.6, sound = "rustle", says = line("Twenty fathoms.") },
+	{ id = "jopsound2", group = "sound", after = "jopsound1", at = { S[1] + 5, S[2] + 1 }, object = "The lead line", action = "Cast it again", strokes = 4, reach = 2.6, sound = "rustle", says = line("Fifteen fathoms. Land is close, and you cannot see it.") },
+	{ id = "jopanchor1", group = "anchors", at = { S[1] - 6, S[2] + 1.2 }, object = "An anchor at the stern", action = "Heave it over", hold = 1, reach = 2.6, sound = "groan" },
+	{ id = "jopanchor2", group = "anchors", after = "jopanchor1", at = { S[1] - 4.4, S[2] - 1.2 }, object = "The second anchor", action = "Heave it over", hold = 1, reach = 2.6, sound = "groan" },
+	{ id = "jopanchor3", group = "anchors", after = "jopanchor2", at = { S[1] - 6, S[2] - 1.2 }, object = "The third anchor", action = "Heave it over", hold = 1, reach = 2.6, sound = "groan" },
+	{ id = "jopanchor4", group = "anchors", after = "jopanchor3", at = { S[1] - 4.4, S[2] + 1.2 }, object = "The fourth anchor", action = "Heave it over", hold = 1, reach = 2.6, sound = "groan", says = line("All four anchors are down at the back of the ship. Now there is nothing to do but wait for the day.") },
+	{ id = "jopbread", group = "dawn", at = { S[1], S[2] + 0.6 }, object = "Bread, broken for everyone", action = "Eat", hold = 1.4, reach = 3, sound = "rustle" },
+	{ id = "jopwheat", group = "dawn", after = "jopbread", at = { S[1] + 3, S[2] - 1.2 }, object = "The wheat in the hold", action = "Throw it into the sea", strokes = 6, beat = 0.9, reach = 2.6, sound = "rustle" },
+	{ id = "jopsticks", group = "fire", at = { -8, 10 }, object = "Driftwood and sticks", action = "Gather an armful", hold = 0.8, reach = 3, sound = "rustle", gives = "wood" },
+	{ id = "jopfire", group = "fire", takes = "wood", at = { -3, 8 }, object = "The fire on the beach", action = "Lay the sticks on", hold = 0.8, reach = 3, sound = "rustle" },
+	{ id = "jopmend", group = "winter", at = { -2, -6 }, object = "An islander's torn net", action = "Help mend it", strokes = 6, reach = 3, sound = "rustle" },
+	{ id = "jopgift", group = "winter", at = { -14, -8 }, object = "Food the islanders bring for the voyage", action = "Take it up", hold = 0.6, reach = 3, sound = "rustle", gives = "bags" },
+	{ id = "jopstow", group = "winter", takes = "bags", at = { 6, -1.2 }, object = "The hold of the next ship", action = "Stow it", hold = 0.8, reach = 3, sound = "tap" },
 } :: { any }
 
 local function hull(kit: any, y: number, mast: boolean)
@@ -109,6 +131,10 @@ end
 
 Land.SETS = {
 	-- the ship's sail, torn loose in the storm
+	beachfire = { at = { -3, 8 }, draw = function(kit: any) -- "they kindled a fire" (ACT 28:2)
+		kit.ball({ 0.7, 0.4, 0.7 }, { 0, 0.3, 0 }, "flame")
+		kit.ball({ 0.4, 0.6, 0.4 }, { 0, 0.6, 0 }, "flameLight")
+	end },
 	torn = { at = S, draw = function(kit: any)
 		kit.add("Block", { 0.1, 2, 4 }, { 1.4, 3.4, 1 }, "tent")
 	end },

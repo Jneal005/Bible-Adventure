@@ -656,6 +656,18 @@ Folk.WHO = {
 	Cornelius = { tunic = "red", mantle = "white", skin = "skin3", hair = "dove", bands = { "brass", "red" } }, -- "a centurion of the band called the Italian band" (ACT 10:1)
 	Rhoda = { tunic = "woolLight", skin = "skin4", hair = "hair", woman = true, scale = 0.86, bands = { "turquoise" } }, -- "a damsel ... named Rhoda" (ACT 12:13)
 	MaryMark = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", woman = true, hood = true, bands = { "gold" } }, -- "Mary the mother of John" (ACT 12:12)
+	-- Paul's journeys (episodes 62-63).
+	Paul = { tunic = "woolLight", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "Saul, (who also is called Paul,)" (ACT 13:9)
+	Silas = { tunic = "woolTan", mantle = "doorBlue", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- ACT 15:40
+	Lydia = { tunic = "linen", mantle = "indigo", skin = "skin3", hair = "hair", woman = true, hood = true, bands = { "red", "gold" } }, -- "a seller of purple" (ACT 16:14)
+	Damsel = { tunic = "woolLight", skin = "skin4", hair = "hair", woman = true, scale = 0.86, bands = { "red" } }, -- ACT 16:16
+	Jailer = { tunic = "woolDark", skin = "skin3", hair = "hair", beard = "hair", bands = { "brass" } }, -- "the keeper of the prison" (ACT 16:27)
+	Magistrate = { tunic = "white", mantle = "red", skin = "skin3", hair = "dove", bands = { "red", "gold" } }, -- ACT 16:20
+	Philosopher = { tunic = "white", mantle = "woolLight", skin = "skin3", hair = "dove", beard = "dove", bands = { "linen" } }, -- "philosophers of the Epicureans, and of the Stoicks" (ACT 17:18)
+	Shipmaster = { tunic = "woolTan", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "dove", hood = true, bands = { "turquoise" } }, -- "the master and the owner of the ship" (ACT 27:11)
+	Sailor = { tunic = "woolTan", skin = "skin5", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "the shipmen" (ACT 27:27)
+	Islander = { tunic = "woolDark", mantle = "woolTan", skin = "skin5", hair = "hair", beard = "hair", bands = { "red" } }, -- "the barbarous people" (ACT 28:2)
+	Publius = { tunic = "white", mantle = "doorBlue", skin = "skin5", hair = "dove", beard = "dove", bands = { "gold" } }, -- "the chief man of the island" (ACT 28:7)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
