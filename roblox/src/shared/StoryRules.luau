@@ -57,6 +57,7 @@ Rules.EPISODES = {
 	require("./Episodes/Ep47") :: any,
 	require("./Episodes/Ep48") :: any,
 	require("./Episodes/Ep49") :: any,
+	require("./Episodes/Ep50") :: any,
 }
 Rules.KINDS = { verse = true, goal = true, cue = true, message = true, pause = true, naming = true, choice = true, order = true, wear = true, travel = true, hold = true, raid = true, bound = true, reflection = true }
 

@@ -573,6 +573,17 @@ Folk.WHO = {
 	Sanballat = { tunic = "yellow", mantle = "woolDark", skin = "skin3", hair = "hair", beard = "hair", bands = { "red" } }, -- "the Horonite" (NEH 2:10)
 	Ezra = { tunic = "linen", mantle = "woolLight", skin = "skin4", hair = "white", beard = "white", holds = "roll", bands = { "doorBlue" } }, -- "the scribe" (NEH 8:1)
 	BuilderGuard = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", bands = { "cloth" } }, -- NEH 4:17
+	-- The birth of Jesus (episode 50). The baby is only a bundle in the manger or in Mary's arms.
+	Zacharias = { tunic = "linen", mantle = "doorBlue", skin = "skin4", hair = "white", beard = "white", bands = { "doorBlue", "gold" } }, -- "a certain priest" (LUK 1:5)
+	Mary = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", hair = "hair", woman = true, bands = { "cloth" } }, -- LUK 1:27
+	MaryBaby = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", hair = "hair", woman = true, holds = "baby", bands = { "cloth" } }, -- "the young child with Mary his mother" (MAT 2:11)
+	JosephCarpenter = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "Joseph her husband" (MAT 1:19)
+	ShepherdFather = { tunic = "woolDark", mantle = "woolTan", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "cloth" } },
+	ShepherdMan = { tunic = "woolTan", skin = "skin5", hair = "hair", beard = "hair", holds = "staff", bands = { "woolDark" } },
+	Herod = { tunic = "red", mantle = "gold", skin = "skin3", hair = "hair", beard = "hair", scarf = "gold", bands = { "gold", "red" } }, -- "Herod the king" (MAT 2:1)
+	Sage = { tunic = "indigo", mantle = "yellow", skin = "skin5", hair = "dove", beard = "dove", hood = true, scarf = "gold", bands = { "gold" } }, -- "wise men from the east" (MAT 2:1)
+	SageYoung = { tunic = "turquoise", mantle = "red", skin = "skin6", hair = "hair", beard = "hair", hood = true, scarf = "gold", bands = { "yellow" } },
+	Townswoman = { tunic = "woolLight", skin = "skin4", hair = "hair", woman = true, bands = { "red" } },
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

@@ -33,6 +33,9 @@ Land.PLACES = {
 	bethhome = { at = { -22, -11 }, face = { -27, -15 } },
 	bethgate = { at = { -24, 4 }, face = { -34, 0 } },
 	bethfar = { at = { 18, -6 }, face = { 34, -24 } },
+	bethhill = { at = { 22, -10 }, face = { 32, -12 } }, -- the shepherds' hill
+	bethstable = { at = { -10, -4 }, face = { -12, -10 } },
+	bethhouse = { at = { -20, 15 }, face = { -20, 22 } },
 }
 
 local function smooth(x: number): number
@@ -79,6 +82,18 @@ Land.SPOTS = {
 	{ id = "bethwitness", group = "witness", at = { -30, 1 }, object = "All the people in the gate, answering", action = "Say it with them", hold = 1, reach = 40, sound = "shout" },
 	{ id = "bethfill", group = "cup", at = { -24, 10.6 }, object = "The well", action = "Fill a cup", hold = 0.8, reach = 3.2, sound = "rustle", gives = "water" },
 	{ id = "bethnaomi", group = "cup", takes = "water", at = { -25.6, -12.4 }, object = "Naomi, in the sun, with the baby", action = "Give her the water", hold = 0.8, reach = 3.2, sound = "tap", says = line("She drinks, and then she turns the baby so that you can see his face. He is asleep, and frowning.") },
+	-- episode 50: shepherds of Bethlehem
+	{ id = "bethwater", group = "flock", at = { -22, 7.4 }, object = "The well", action = "Fill the skin for the flock", hold = 0.8, reach = 3.2, sound = "rustle", gives = "water" },
+	{ id = "bethtrough", group = "flock", takes = "water", at = { -16, 12 }, object = "The trough", action = "Pour it in for the sheep", hold = 0.8, reach = 3, sound = "rustle", says = line("Families with bundles keep coming up the road. Every house in town will be full tonight.") },
+	{ id = "bethcount", group = "watch", at = { 28, -9 }, object = "The sheep going into the fold", action = "Count them in, one by one", strokes = 6, beat = 0.8, reach = 3, sound = "bleat" },
+	{ id = "bethjackal", group = "watch", after = "bethcount", at = { 40, -6 }, object = "A jackal at the edge of the firelight", action = "Shout and whirl the sling to chase it off", hold = 1.2, reach = 4, sound = "shout", says = line("It slinks away into the dark. Nothing is hurt.") },
+	{ id = "bethfire", group = "watch", after = "bethjackal", at = { 26, -15 }, object = "The fire", action = "Feed it and keep it going", strokes = 4, beat = 1.4, reach = 3, sound = "rustle" },
+	{ id = "bethlane1", group = "search", at = { -24, -22.4 }, object = "A courtyard full of sleepers", action = "Look in quietly", hold = 0.8, reach = 3, sound = "breath", says = line("Travellers asleep on every mat. No baby here.") },
+	{ id = "bethlane2", group = "search", after = "bethlane1", at = { -20, 18.6 }, object = "A lamp in a window", action = "Look in", hold = 0.8, reach = 3, sound = "breath", says = line("An old man mending a sandal. He shakes his head.") },
+	{ id = "bethlane3", group = "search", after = "bethlane2", at = { -10, -7 }, object = "Light in the room under a house, where the animals are kept", action = "Look in", hold = 1, reach = 3, sound = "breath" },
+	{ id = "bethtell1", group = "tell", at = { -24, 12.4 }, object = "A woman at the well, up early", action = "Tell her what you saw", hold = 1, reach = 3, sound = "breath", says = line("She stares at you, and puts her hand to her mouth.") },
+	{ id = "bethtell2", group = "tell", at = { -30, 4 }, object = "The old men by the gate", action = "Tell them", hold = 1, reach = 3, sound = "breath", says = line("They look at one another. One of them starts to laugh, then stops.") },
+	{ id = "bethtell3", group = "tell", at = { -16, -27 }, object = "A family waking in a courtyard", action = "Tell them", hold = 1, reach = 3, sound = "breath", says = line("Even the children sit up and listen.") },
 } :: { any }
 
 -- Barley rows: standing, cut short, and the same field later at wheat harvest
@@ -97,6 +112,36 @@ local function rows(kit: any, color: string, tall: number, every: number)
 	end
 end
 Land.SETS = {
+	fold = { at = { 32, -12 }, draw = function(kit: any) -- a stone sheepfold on the hill east of the town
+		Camp.fold(kit, 4)
+	end },
+	fire = { at = { 26, -17 }, draw = function(kit: any)
+		Camp.hearth(kit, true)
+	end },
+	stable = { at = { -12, -10 }, draw = function(kit: any) -- "laid him in a manger" (LUK 2:7): a stone trough in the room where the animals are kept
+		kit.add("Block", { 6, 2.6, 0.4 }, { 0, 1.3, -2.6 }, "stone", { collide = true })
+		kit.add("Block", { 0.4, 2.6, 5 }, { -3, 1.3, 0 }, "stone", { collide = true })
+		kit.add("Block", { 6.4, 0.3, 5.6 }, { 0, 2.75, -0.4 }, "timberDark")
+		kit.add("Block", { 1.4, 0.6, 0.7 }, { 0.4, 0.3, -1.4 }, "stone")
+		kit.add("Block", { 1.1, 0.12, 0.5 }, { 0.4, 0.62, -1.4 }, "straw")
+		kit.ball({ 0.42, 0.22, 0.24 }, { 0.4, 0.74, -1.4 }, "woolLight") -- "wrapped in swaddling clothes"
+		kit.ball({ 0.12, 0.16, 0.12 }, { -2.2, 2.2, -2.3 }, "flame") -- a lamp on a ledge
+	end },
+	host = { at = { 30, -12 }, draw = function(kit: any) -- the heavenly host (LUK 2:13): lights filling the sky, no faces
+		for k = 0, 39 do
+			local a = k * 2.399
+			local r = 4 + (k % 10) * 3
+			kit.ball({ 1, 1.6, 1 }, { math.cos(a) * r, 18 + (k % 7) * 2.4, math.sin(a) * r }, "glory")
+		end
+	end },
+	star = { at = { -20, 22 }, draw = function(kit: any) -- "the star, which they saw in the east, went before them" (MAT 2:9)
+		kit.ball({ 1.4, 1.4, 1.4 }, { 0, 40, 0 }, "glory")
+	end },
+	gifts = { at = { -20, 19 }, draw = function(kit: any) -- "gold, and frankincense, and myrrh" (MAT 2:11)
+		kit.add("Block", { 0.5, 0.36, 0.36 }, { -0.8, 0.18, 0 }, "gold")
+		kit.add("Cylinder", { 0.5, 0.3, 0.3 }, { 0, 0.25, 0 }, "plaster", { axis = { 0, 1, 0 } })
+		kit.add("Cylinder", { 0.44, 0.26, 0.26 }, { 0.7, 0.22, 0 }, "brass", { axis = { 0, 1, 0 } })
+	end },
 	barley = { at = Land.FIELD, draw = function(kit: any)
 		rows(kit, "barley", 0.95, 1)
 	end },
