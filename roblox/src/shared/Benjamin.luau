@@ -90,6 +90,14 @@ Land.SPOTS = {
 	{ id = "benword1", group = "word", at = { -15, -22 }, object = "Women at the well", action = "Tell them the news", hold = 1.2, reach = 3, sound = "breath", says = line("They had heard there was trouble in Jerusalem. Not this.") },
 	{ id = "benword2", group = "word", after = "benword1", at = { 20, 40 }, object = "An old man at the gate", action = "Tell him the news", hold = 1.2, reach = 3, sound = "breath", says = line("He asks you to say it again, slowly, so he can tell his sons.") },
 	{ id = "benword3", group = "word", after = "benword2", at = { 50, -30 }, object = "Shepherds by their fire", action = "Tell them the news", hold = 1.2, reach = 3, sound = "breath", says = line("They make room for you at the fire and ask for the whole story.") },
+	-- episode 64: the roads of Asia, and the scrolls on the way home
+	{ id = "bencase", group = "road", at = { 9, -1 }, object = "The leather case of letters", action = "Wrap it against the weather", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "benfill", group = "road", at = { -18, -29 }, object = "A well by the road", action = "Draw water for the three of you", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "beninn", group = "road", after = "benfill", at = { 22, 38 }, object = "An inn by the road", action = "Lodge here for the night", hold = 2, reach = 3, sound = "shut", says = line("Bread, a lamp, a corner by the wall. The letter case under your head.") },
+	{ id = "benscroll1", group = "scrolls", at = { Land.HIGH[1] + 6, Land.HIGH[2] + 6 }, object = "A hilltop under the stars", action = "Stop and look up", hold = 1.4, reach = 3, sound = "breath" },
+	{ id = "benscroll2", group = "scrolls", after = "benscroll1", at = { Land.FARM[1] + 6, Land.FARM[2] - 4 }, object = "A family at their meal", action = "Sit down with them", hold = 1.4, reach = 3, sound = "rustle" },
+	{ id = "benscroll3", group = "scrolls", after = "benscroll2", at = { 24, 40 }, object = "A quiet inn", action = "Rest a while", hold = 1.4, reach = 3, sound = "breath" },
+	{ id = "benscroll4", group = "scrolls", after = "benscroll3", at = { Land.CITY[1] + 8, Land.CITY[2] + 8 }, object = "A crowded market", action = "Push through it", hold = 1.4, reach = 3, sound = "rustle" },
 } :: { any }
 
 local function tents(kit: any, count: number, seed: number)

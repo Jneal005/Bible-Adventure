@@ -668,6 +668,14 @@ Folk.WHO = {
 	Sailor = { tunic = "woolTan", skin = "skin5", hair = "hair", beard = "hair", bands = { "cloth" } }, -- "the shipmen" (ACT 27:27)
 	Islander = { tunic = "woolDark", mantle = "woolTan", skin = "skin5", hair = "hair", beard = "hair", bands = { "red" } }, -- "the barbarous people" (ACT 28:2)
 	Publius = { tunic = "white", mantle = "doorBlue", skin = "skin5", hair = "dove", beard = "dove", bands = { "gold" } }, -- "the chief man of the island" (ACT 28:7)
+	-- The letters and the seven churches (episodes 64-65).
+	Tychicus = { tunic = "woolTan", mantle = "doorBlue", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "cloth" } }, -- COL 4:7
+	Onesimus = { tunic = "woolTan", skin = "skin5", hair = "hair", bands = { "cloth" } }, -- COL 4:9
+	Philemon = { tunic = "white", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", bands = { "gold" } }, -- PHM 1:1
+	Apphia = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "gold" } }, -- PHM 1:2
+	Bandit = { tunic = "woolDark", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "hair", hood = true, holds = "stick", bands = { "leather" } }, -- the hill roads
+	Elder = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", holds = "roll", bands = { "cloth" } }, -- the one who reads the book to each church (REV 1:3)
+	JohnOld = { tunic = "woolLight", mantle = "woolDark", skin = "skin4", hair = "dove", beard = "dove", bands = { "cloth" } }, -- "I John" (REV 1:9)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 

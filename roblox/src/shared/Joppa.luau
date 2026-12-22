@@ -27,6 +27,7 @@ Land.PLACES = {
 	jopdeck = { at = { Land.SEA[1] - 3, Land.SEA[2] + 0.6 }, face = { Land.SEA[1] + 6, Land.SEA[2] } },
 	joprail = { at = { Land.SEA[1], Land.SEA[2] + 1.4 }, face = { Land.SEA[1], Land.SEA[2] + 20 } },
 	jopstern = { at = { Land.SEA[1] - 6, Land.SEA[2] }, face = { Land.SEA[1] + 6, Land.SEA[2] } },
+	jophill = { at = { -8, -16 }, face = { -14, -20 } }, -- a hillside above the sea
 }
 
 local function smooth(x: number): number
@@ -131,6 +132,17 @@ end
 
 Land.SETS = {
 	-- the ship's sail, torn loose in the storm
+	lampstands = { at = { -14, -21 }, draw = function(kit: any) -- "seven golden candlesticks" (REV 1:12), in a half circle
+		for k = 0, 6 do
+			local a = math.pi * (k / 6)
+			local x, z = math.cos(a) * 3, -math.sin(a) * 2.4
+			kit.rod({ x, 0, z }, { x, 1.4, z }, 0.06, "gold")
+			kit.ball({ 0.16, 0.24, 0.16 }, { x, 1.56, z }, "flame")
+		end
+	end },
+	glory = { at = { -14, -21 }, draw = function(kit: any) -- the light John saw, with no figure drawn
+		kit.ball({ 3, 4, 3 }, { 0, 2.4, -1 }, "glory")
+	end },
 	beachfire = { at = { -3, 8 }, draw = function(kit: any) -- "they kindled a fire" (ACT 28:2)
 		kit.ball({ 0.7, 0.4, 0.7 }, { 0, 0.3, 0 }, "flame")
 		kit.ball({ 0.4, 0.6, 0.4 }, { 0, 0.6, 0 }, "flameLight")

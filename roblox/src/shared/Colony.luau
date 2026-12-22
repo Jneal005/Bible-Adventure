@@ -94,6 +94,14 @@ Land.SPOTS = {
 	{ id = "colwater3", group = "care", at = { 6, -38 }, object = "The water jar", action = "Fill a basin", hold = 0.6, reach = 3, sound = "rustle", gives = "water" },
 	{ id = "colwash3", group = "care", takes = "water", at = { -9, -36 }, object = "Paul and Silas", action = "Wash them", hold = 1.4, reach = 3, sound = "rustle" },
 	{ id = "coltable", group = "care", after = "colwash3", at = { 10, -32 }, object = "The table in the house", action = "Set food on it", hold = 1, reach = 3, sound = "tap", says = line("At this hour of the night, the whole house is up, and glad.") },
+	-- episode 64: Philemon's house at Colossae
+	{ id = "colletter", group = "letter", at = { 36, -14.6 }, object = "Philemon, in his courtyard", action = "Hand him the small letter", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "colchurch1", group = "church", at = { 31, -15 }, object = "The lamps", action = "Light them", strokes = 3, beat = 1.2, reach = 3, sound = "breath" },
+	{ id = "colchurch2", group = "church", after = "colchurch1", at = { 37, -15.4 }, object = "The benches", action = "Set them out", strokes = 4, reach = 3, sound = "tap" },
+	{ id = "colchurch3", group = "church", after = "colchurch2", at = { 34, -14 }, object = "The bread and water", action = "Set them ready", hold = 1, reach = 3, sound = "rustle" },
+	{ id = "colcopy", group = "copy", at = { 30, -8 }, object = "A scribe's table", action = "Copy the letter, line by line", strokes = 8, beat = 1.4, reach = 3, sound = "rustle", says = line("Line by line, checked against the first. A copy for Laodicea.") },
+	-- episode 65: the seven churches
+	{ id = "colknock3", group = "door", at = { J[1] - 2.6, J[2] + 5.2 }, object = "A closed door", action = "Knock", strokes = 3, beat = 1, reach = 3, sound = "tap", says = line("Footsteps inside. The bar lifts, and the door opens.") },
 }
 
 Land.SETS = {
