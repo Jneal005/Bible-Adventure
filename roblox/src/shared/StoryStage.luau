@@ -527,7 +527,11 @@ Stage.SCENES = {
 	ep15_job = require("./Stages/Ep15") :: any,
 	ep28_under_the_palm_tree = require("./Stages/Ep28") :: any,
 	ep29_three_hundred_trumpets = require("./Stages/Ep29") :: any,
+	ep30_the_strong_man = require("./Stages/Ep30") :: any,
 	ep31_whither_thou_goest = require("./Stages/Ep31") :: any,
+	ep32_speak_lord = require("./Stages/Ep32") :: any,
+	ep33_give_us_a_king = require("./Stages/Ep33") :: any,
+	ep34_the_giant_of_gath = require("./Stages/Ep34") :: any,
 } :: { [string]: { [string]: Scene } }
 
 return Stage

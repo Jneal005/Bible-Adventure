@@ -29,7 +29,7 @@ LABELS = {"Scripture", "Historical context", "Creative reconstruction", "Gamepla
 BEAT_TYPES = {"scripture", "setting", "action", "objective", "puzzle", "note"}
 REF_RE = re.compile(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)$")
 RANGE_RE = re.compile(r"^([1-3]?[A-Z]{2,3}) (\d+):(\d+)-(\d+):(\d+)$")
-BOOK_NAMES = {"GEN": "Genesis", "EXO": "Exodus", "LEV": "Leviticus", "NUM": "Numbers", "DEU": "Deuteronomy", "JOS": "Joshua", "JDG": "Judges", "RUT": "Ruth", "JOB": "Job"}
+BOOK_NAMES = {"GEN": "Genesis", "EXO": "Exodus", "LEV": "Leviticus", "NUM": "Numbers", "DEU": "Deuteronomy", "JOS": "Joshua", "JDG": "Judges", "RUT": "Ruth", "1SA": "1 Samuel", "2SA": "2 Samuel", "1KI": "1 Kings", "2KI": "2 Kings", "1CH": "1 Chronicles", "2CH": "2 Chronicles", "EZR": "Ezra", "NEH": "Nehemiah", "EST": "Esther", "DAN": "Daniel", "PSA": "Psalms", "ISA": "Isaiah", "JER": "Jeremiah", "LAM": "Lamentations", "JON": "Jonah", "MAT": "Matthew", "MRK": "Mark", "LUK": "Luke", "JHN": "John", "ACT": "Acts", "ROM": "Romans", "1CO": "1 Corinthians", "GAL": "Galatians", "EPH": "Ephesians", "COL": "Colossians", "PHM": "Philemon", "REV": "Revelation", "JOB": "Job"}
 
 
 def book_names(text):
@@ -65,12 +65,25 @@ def verses_in_range(rng, verses):
     if not m:
         raise ValueError(f"bad range {rng!r}")
     book, c1, v1, c2, v2 = m.group(1), *map(int, m.groups()[1:])
-    keys = []
-    for key in verses:
-        b, c, v = parse_ref(key)
-        if b == book and (c1, v1) <= (c, v) <= (c2, v2):
-            keys.append(key)
-    return sorted(keys, key=lambda k: parse_ref(k)[1:])
+    return [key for (c, v), key in book_index(verses).get(book, []) if (c1, v1) <= (c, v) <= (c2, v2)]
+
+
+_INDEX = {}
+
+
+def book_index(verses):
+    """Each book's verses in order, as ((chapter, verse), key); built once for each verse table."""
+    found = _INDEX.get(id(verses))
+    if found is None or found[0] is not verses or found[1] != len(verses):
+        books = {}
+        for key in verses:
+            b, c, v = parse_ref(key)
+            books.setdefault(b, []).append(((c, v), key))
+        for rows in books.values():
+            rows.sort()
+        found = (verses, len(verses), books)
+        _INDEX[id(verses)] = found
+    return found[2]
 
 
 def human_ref(ref):

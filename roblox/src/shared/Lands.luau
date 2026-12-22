@@ -57,7 +57,12 @@ Lands.ALL = {
 	tabor = require("./Tabor") :: any,
 	ophrah = require("./Ophrah") :: any,
 	harod = require("./Harod") :: any,
+	sorek = require("./Sorek") :: any,
+	lehi = require("./Lehi") :: any,
 	bethlehem = require("./Bethlehem") :: any,
+	shiloh = require("./Shiloh") :: any,
+	benjamin = require("./Benjamin") :: any,
+	elah = require("./Elah") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.

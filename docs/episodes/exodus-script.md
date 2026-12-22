@@ -411,7 +411,7 @@ Covers Exodus 5:1-23; Exodus 6:1-13; Exodus 7:1-25; Exodus 8:1-32; Exodus 9:1-35
 
 **Player's role** **GUESS** (*Creative reconstruction*): The player is the same Hebrew child from episode 16, now older, in a family in Goshen. Unnamed, never receives revelation, never causes any plague. Scenes at Pharaoh's court play as cutaways with no player control, because the child is not there.
 
-**How God is shown** **GUESS** (*Gameplay addition*): God speaks to Moses in KJV text only. The plagues come when the text says, by the word of the LORD through Moses and Aaron, never by the player. The final night (EXO 12:29) is never shown as a figure or a creature: the game shows the blood on the doorposts, a long silence, and then the cry from Egypt as text and sound (EXO 12:30).
+**How God is shown** **GUESS** (*Gameplay addition*): God speaks to Moses in KJV text only. The plagues come when the text says, as the LORD commands through Moses and Aaron, never by the player. The final night (EXO 12:29) is never shown as a figure or a creature: the game shows the blood on the doorposts, a long silence, and then the cry from Egypt as text and sound (EXO 12:30).
 
 ### Ye shall no more give the people straw
 

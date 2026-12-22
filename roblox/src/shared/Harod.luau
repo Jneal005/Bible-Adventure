@@ -64,7 +64,7 @@ local function line(text: string): any
 end
 Land.SPOTS = {
 	{ id = "harlap", group = "drink", at = { -22, Land.stream(-22) + 1.4 }, object = "The water", action = "Scoop it up in your hand, and lap it", hold = 1.2, reach = 3, sound = "rustle", says = line("You drink from your hand, standing, watching the hills. You did not think about it.") },
-	{ id = "hargear", group = "gear", at = { Land.CAMP[1] + 3, Land.CAMP[2] - 1 }, object = "A trumpet, an empty pitcher, and a lamp", action = "Take them, the lamp inside the pitcher", hold = 1, reach = 3, sound = "tap", gives = "pitcher" },
+	{ id = "hargear", group = "gear", at = { Land.CAMP[1] + 12, Land.CAMP[2] - 9 }, object = "A trumpet, an empty pitcher, and a lamp", action = "Take them, the lamp inside the pitcher", hold = 1, reach = 3, sound = "tap", gives = "pitcher" },
 	{ id = "harstand", group = "gear", takes = "pitcher", at = Land.PLACE, object = "Your place on the hill", action = "Kneel here, and keep the lamp hidden", hold = 1.4, reach = 3.4, sound = "breath", says = line("Below, the whole valley is tents. Somebody is snoring.") },
 	{ id = "harbreak", group = "signal", at = { Land.PLACE[1] + 1, Land.PLACE[2] - 1 }, object = "Your pitcher", action = "Break it, hold up the lamp, blow the trumpet", strokes = 3, reach = 30, sound = "trumpetmid" },
 } :: { any }

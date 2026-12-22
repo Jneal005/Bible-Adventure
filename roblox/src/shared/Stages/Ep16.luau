@@ -255,7 +255,7 @@ return {
 			[4] = steps(
 				message("Word in the village", "Soldiers are coming down the lane tonight. There are three houses with a new baby in them."),
 				pause(4),
-				goal("Before they come", { "warnings" }, { all("Warn the three houses on the east side of the lane", { "do:doorwarn1", "do:doorwarn2", "do:doorwarn3" }) }),
+				goal("Before they come", { "warnings" }, { all("Warn the three houses at the east end of the lane", { "do:doorwarn1", "do:doorwarn2", "do:doorwarn3" }) }),
 				message("Footsteps", "You can hear them at the far end, all in step. Home, now."),
 				goal("Home", nil, { walkTo("Get back to your own doorway", "homedoor", B, { -12, 16 }, 2.6) }),
 				cue("people", { cast = with(soldiers(false), one(B, "HebWoman1", "mother", { -9.4, 15.4 }, { face = { 4, 20 } })), afresh = true }),

@@ -5,14 +5,14 @@ translation can be swapped later and the Roblox build can load them.
 
 | Path | What it is |
 | --- | --- |
-| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JOB.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py JDG`. A verse the three copies can't agree on (only `JOS 19:2` so far) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
-| `episodes/ep01.json` ... `ep27.json` | Episodes 1-27 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
+| `scripture/kjv/GEN.json`, `EXO.json`, `LEV.json`, `NUM.json`, `DEU.json`, `JOS.json`, `JDG.json`, `RUT.json`, `1SA.json`, `2SA.json`, `1CH.json`, `2CH.json`, `1KI.json`, `2KI.json`, `JOB.json`, `PSA.json`, `ISA.json`, `JER.json`, `LAM.json`, `JON.json`, `DAN.json`, `EST.json`, `EZR.json`, `NEH.json`, `MAT.json`, `MRK.json`, `LUK.json`, `JHN.json`, `ACT.json`, `ROM.json`, `1CO.json`, `GAL.json`, `EPH.json`, `COL.json`, `PHM.json`, `REV.json` | KJV text of whole books, keyed `"GEN 1:1"`, `"EXO 3:14"`, with sources. Add a book with `python3 tools/content/import_kjv.py HEB` (add the code to BOOKS first). A verse the three copies can't agree on (`JOS 19:2`, `ROM 16:5` and ten Psalm verse-1 texts where one copy glues on the psalm title) is kept under `unresolvedVerses` and the checker refuses to let an episode use it |
+| `episodes/ep01.json` ... `ep67.json` | Episodes 1-67 (15, Job, is a side episode): scenes, beats, player role, reflection, verses left out on purpose. Scripture beats hold only a ref (one verse) or refs (a passage), never words |
 | `../tools/content/build.py` | Checks everything and generates the files below |
 | `../roblox/src/shared/Scripture/KJV.luau` | Generated: text of the verses the episodes use, for Roblox (ReplicatedStorage.Shared.Scripture.KJV) |
 | `../roblox/src/shared/Episodes/EpNN.luau` | Generated: each episode as Luau data |
-| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md` | Generated: readable scripts with the KJV words filled in, for review |
-| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md` | Period-accuracy guides, with sources |
-| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md` | What the Roblox build needs for each group of episodes |
+| `../docs/episodes/genesis-1-3-script.md`, `genesis-4-11-script.md`, `genesis-12-50-script.md`, `exodus-script.md`, `job-numbers-joshua-script.md`, `judges-ruth-script.md`, `samuel-script.md`, `kings-prophets-script.md`, `exile-return-script.md`, `gospels-script.md`, `acts-revelation-script.md` | Generated: readable scripts with the KJV words filled in, for review |
+| `../docs/research/genesis-period-guide.md`, `exodus-period-guide.md`, `job-numbers-joshua-period-guide.md`, `judges-ruth-period-guide.md`, `samuel-period-guide.md`, `kings-prophets-period-guide.md`, `exile-return-period-guide.md`, `gospels-period-guide.md`, `acts-revelation-period-guide.md` | Period-accuracy guides, with sources |
+| `../docs/episodes/genesis-1-3-build-list.md`, `genesis-4-11-build-list.md`, `genesis-12-50-build-list.md`, `exodus-build-list.md`, `job-numbers-joshua-build-list.md`, `judges-ruth-build-list.md`, `samuel-build-list.md`, `kings-prophets-build-list.md`, `exile-return-build-list.md`, `gospels-build-list.md`, `acts-revelation-build-list.md` | What the Roblox build needs for each group of episodes |
 
 ## Rules the checker enforces
 - Every scripture beat points to a verse that exists in the data, and carries no words of its own.
@@ -68,6 +68,46 @@ episode files until J reviews them.
 18. Job 39:9-10 "unicorn" is drawn as a wild ox (a marked guess).
 19. Third combat: Gibeon and Beth-horon (Josh 10), shield and staff, with a water-carrier option. The sun standing still (Josh 10:12-13) is shown plainly with no explanation of how.
 20. Never shown: the angel of the LORD (ep24, only the ass sees him) or the face of the captain of the LORD's host (Josh 5:13-15); Moses' death or burial; the killing and burning at Jericho (Josh 6:21, 6:24), which are text only.
+
+## Judges and Ruth episodes 28-31 working defaults (2026-12-21, for J's review)
+21. Players (all added, unnamed): ep28 Deborah's runner; ep29 a young man of Abi-ezer, one of Gideon's ten servants and then one of the 300; ep30 a young Danite cousin of Samson; ep31 a young gleaner in Boaz's field.
+22. Left out for all ages: Judg 1-3 (incl. Ehud and Eglon), 7:24-8:27, 8:29-12:15 (incl. Jephthah's vow), 16:1-3 (Gaza), 17-21. Listed in the episode files and summarised in the journal.
+23. No player combat in episodes 28-31. Gideon's 300 only stand and blow trumpets (Judg 7:21). Jael's act, Samson's killings and his blinding are text only.
+24. Ruth 3 (the threshing floor) is a quiet cutaway from a distance; the game adds no explanation of the custom.
+
+## 1 and 2 Samuel episodes 32-37 working defaults (2026-12-21, for J's review)
+25. Players: ep32 an added Levite child at Shiloh; ep33 Saul's servant (1 Sam 9:3); ep34 David; ep35 Jonathan's lad (1 Sam 20:35), later in David's band, then David for the night in Saul's camp; ep36 an added Levite musician; ep37 an added palace servant.
+26. David and Bathsheba (2 Sam 11:2-25) is not shown: a one-line journal card states the sin, and Nathan's words in 2 Sam 12:9 name it. 2 Sam 12:11-12 and 12:26-31 are left out. Psalm 51 is placed after the child's death because its KJV title ties it to Nathan's visit (placement marked as added).
+27. The Goliath episode ends at 1 Sam 17:50, before the beheading. The duel's outcome is fixed.
+28. Left out for all ages or scope: 1 Sam 2:22-25, 4-7, 11-12, 13:16-14:52, 15:32-33, 18:17-30, 19, 21-23, 25, 27-2 Sam 4, 2 Sam 5:11-25. All listed in the files.
+
+## Kings and prophets episodes 38-45 working defaults (2026-12-21, for J's review)
+29. Players (all added): ep38 stonecutter; ep39 labourer of Ephraim who goes to Jerusalem with those who 'set their hearts to seek the LORD' (2 Chr 11:16); ep40 Obadiah's servant; ep41 a village girl who becomes Naaman's little maid (the link is a guess), then Naaman's servant; ep42 mariner, then a Ninevite; ep43 watchman; ep44 temple repair worker (Hilkiah finds the book, not the player); ep45 palace servant who tends the hearth when the roll is burned, helps pull Jeremiah out, and is carried to Babylon.
+30. Left out for all ages: 1 Ki 18:28 (the prophets cutting themselves), 2 Ki 21 (child sacrifice), 2 Ki 23:4-20 (the purge), Jer 39:6-7 (Zedekiah's sons and eyes); the rest are scope gaps listed in the files.
+31. Isaiah 6: the Lord on the throne is shown only as light, smoke and shaking doorposts; seraphims as winged light.
+32. Lamentations 3:22-26 closes episode 45 without saying who wrote the book.
+
+## Exile and return episodes 46-49 working defaults (2026-12-21, for J's review)
+33. Players (all added): ep46 a captive student who watches Dura from the wall (he neither bows nor refuses, since the text records only the three); ep47 a palace scribe; ep48 one of Esther's chamberlains; ep49 a returning child, then a builder of the same family ninety years on.
+34. The fourth figure in the furnace (Dan 3:25) is a shape of light, never named. The dream image's kingdoms (Dan 2) are not identified. Daniel 7-12 is not staged, because its meaning is disputed.
+35. Esther: God is never named in the book, so ep48 shows no sign of him; the reflection points this out. Est 2:12-14 and 9:1-19 are left out.
+
+## Gospels episodes 50-57 working defaults (2026-12-21, for J's review)
+36. Jesus is shown as a person and speaks only Gospel words. J decided this on 2026-12-21 (decision card).
+37. Players (all added except ep53): a Bethlehem shepherd boy; a Nazareth boy, later in the Jordan crowd; a hired servant of Zebedee (Mrk 1:20) in one of the "other little ships" (Mrk 4:36); the lad with the loaves (Jhn 6:9), who never speaks; a Bethany neighbour among the comforters (Jhn 11:19); a servant in the house of the upper room; an onlooker at the cross (Luk 23:48); a companion with the women at dawn.
+38. Where the text names who was present (Zacharias, Gabriel, the temptation, the confession, the Transfiguration, the upper room, Emmaus, Jhn 21, the mountain in Galilee), the scene is a story picture, not a place the player walks into.
+39. Parallel accounts are not merged: the cross follows Matthew, Luke and John in turn, and Easter morning is played twice ("As John tells it"). Verses that retell the same moment are listed under "omitted" as parallels, in the journal.
+40. Left out: Mat 2:16-18 (the children of Bethlehem) for all ages; parts of the Sermon on the Mount and Luk 1:39-80 for length only. The scourging and mocking (Mat 27:26-31) are text over a closed gate; the cross is seen from far off with no blood or wounds.
+41. Shown as written with no explanation, because churches differ: the rock and the keys (Mat 16:18-19), the bread and cup (Mat 26:26-28), the baptism, and the opened graves (Mat 27:52-53). The number of wise men and the time of their visit are not given.
+42. Mat 27:25 is shown as the words of the crowd in that courtyard, with no comment, and never applied to a people.
+43. The devil in the temptation is a voice and a shadow, never a figure.
+
+## Acts to Revelation episodes 58-67 working defaults (2026-12-21, for J's review)
+44. Players (all added): a pilgrim from Crete (the land is a guess); a Jerusalem believer scattered in Acts 8; one of Saul's companions (Acts 9:7), who hears but sees no one, and whose own faith the game leaves unsaid; one of Cornelius's two household servants (Acts 10:7); a member of the jailer's household (Acts 16:33); a sailor; a companion of Tychicus; an attendant who carries John's book to the seven churches; John's view in Revelation 4-22.
+45. Left out for length only: Acts 3:11-26, 7:1-53, 13:5-16:8, 28:12-15, 28:17-29, and most of the letters. Rev 19:17-20:10 is not staged, because Christians read its order and meaning very differently and the battle is not for all ages; Rev 21:8 and 22:15 stay in the journal.
+46. Revelation follows the text's order with no end-times timeline; measurements and numbers are given as written, with no conversion or meaning added.
+47. Scrolls in ep64 come from Romans, 1 Corinthians, Ephesians and Galatians, marked as a Gameplay addition; the game does not claim those letters were in Colossae.
+48. Acts 8:37 is shown as printed in the KJV, with no comment. ROM 16:5 is held back (no two copies agree) and not used.
 
 ## Decisions taken in this draft (for J's review)
 | Decision | Why |

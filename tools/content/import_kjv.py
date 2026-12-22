@@ -25,15 +25,51 @@ BOOKS = {  # code: (index in the 66-book order, file name used by aruljohn/Bible
     "JOS": (5, "Joshua", "Joshua"),
     "JDG": (6, "Judges", "Judges"),
     "RUT": (7, "Ruth", "Ruth"),
+    "1SA": (8, "1Samuel", "1 Samuel"),
+    "2SA": (9, "2Samuel", "2 Samuel"),
+    "1KI": (10, "1Kings", "1 Kings"),
+    "2KI": (11, "2Kings", "2 Kings"),
+    "1CH": (12, "1Chronicles", "1 Chronicles"),
+    "2CH": (13, "2Chronicles", "2 Chronicles"),
+    "EZR": (14, "Ezra", "Ezra"),
+    "NEH": (15, "Nehemiah", "Nehemiah"),
+    "EST": (16, "Esther", "Esther"),
+    "PSA": (18, "Psalms", "Psalms"),
+    "ISA": (22, "Isaiah", "Isaiah"),
+    "JER": (23, "Jeremiah", "Jeremiah"),
+    "LAM": (24, "Lamentations", "Lamentations"),
+    "DAN": (26, "Daniel", "Daniel"),
+    "JON": (31, "Jonah", "Jonah"),
+    "MAT": (39, "Matthew", "Matthew"),
+    "MRK": (40, "Mark", "Mark"),
+    "LUK": (41, "Luke", "Luke"),
+    "JHN": (42, "John", "John"),
+    "ACT": (43, "Acts", "Acts"),
+    "ROM": (44, "Romans", "Romans"),
+    "1CO": (45, "1Corinthians", "1 Corinthians"),
+    "GAL": (47, "Galatians", "Galatians"),
+    "EPH": (48, "Ephesians", "Ephesians"),
+    "COL": (50, "Colossians", "Colossians"),
+    "PHM": (56, "Philemon", "Philemon"),
+    "REV": (65, "Revelation", "Revelation"),
     "JOB": (17, "Job", "Job"),
 }
 URL_B = "https://raw.githubusercontent.com/thiagobodruk/bible/master/json/en_kjv.json"
 URL_C = "https://raw.githubusercontent.com/scrollmapper/bible_databases/master/formats/json/KJV.json"
 URL_A = "https://raw.githubusercontent.com/aruljohn/Bible-kjv/master/{}.json"
 CACHE = Path("/tmp/kjv-sources")
+
+
+def lig(t):
+    """The primary copy prints the 1769 ligatures (Cæsar); copy A spells them out (Caesar). Same words."""
+    return t.replace("\u00e6", "ae").replace("\u00c6", "Ae").replace("\u0153", "oe").replace("\u0152", "Oe")
 # Verses where no two copies agree and no episode needs them yet: keep the primary text, but mark it unresolved.
 # build.py refuses any episode that uses an unresolved verse, so a person must settle it first.
-UNRESOLVED_OK = {"JOS 19:2"}
+# PSA: one copy glues the psalm title onto verse 1 and another prints it in capitals, so these ten
+# verse-1 texts get no two-of-three agreement. Held back until checked against a printed KJV.
+UNRESOLVED_OK = {"JOS 19:2", "PSA 3:1", "PSA 8:1", "PSA 15:1", "PSA 70:1", "PSA 79:1", "PSA 85:1", "PSA 92:1",
+                 "PSA 131:1", "PSA 132:1", "PSA 141:1",
+                 "ROM 16:5"}  # ROM 16:5: Epaenetus / Epenetus / well-beloved, no two copies agree
 
 
 def fetch(url, name):
@@ -57,7 +93,8 @@ def main():
     idx, a_name, english = BOOKS[code]
     b = fetch(URL_B, "b.json")[idx]["chapters"]
     c = fetch(URL_C, "c.json")["books"][idx]
-    assert c["name"] == english, c["name"]
+    roman = re.sub(r"^(I{1,3}) ", lambda m: f"{len(m.group(1))} ", c["name"])  # "I Samuel" -> "1 Samuel"
+    assert roman in (english, {"Revelation": "Revelation of John"}.get(english)), c["name"]
     a = fetch(URL_A.format(a_name), f"a-{a_name}.json")
 
     B = {f"{code} {ci + 1}:{vi + 1}": clean(t) for ci, ch in enumerate(b) for vi, t in enumerate(ch)}
@@ -67,7 +104,7 @@ def main():
         sys.exit(f"verse lists differ: B-C={set(B) ^ set(C)} B-A={set(B) ^ set(A)}")
     text, notes, bad, unresolved = {}, [], [], []
     for k in B:
-        if B[k].lower() == C[k].lower() or B[k] == A[k]:
+        if B[k].lower() == C[k].lower() or B[k] == A[k] or lig(B[k]) == A[k]:
             text[k] = B[k]  # primary agrees with at least one other copy
         elif A[k].lower() == C[k].lower():
             text[k] = A[k]  # the other two agree against the primary

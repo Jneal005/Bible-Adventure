@@ -145,7 +145,7 @@ test("people are drawn whole, dressed, and can walk", function()
 			high = math.max(high, s.position[2] + s.size[2] / 2)
 		end
 		assert(moves.legA and moves.legB and moves.head and moves.body, who)
-		assert(low > -0.05 and low < 0.06 and high > 0.8 and high < (if Folk.WHO[who].arms then 2.6 else 2), who .. " " .. low .. " to " .. high)
+		assert(low > -0.05 and low < 0.06 and high > 0.8 and high < (if Folk.WHO[who].giant then 3.8 elseif Folk.WHO[who].arms then 2.6 else 2), who .. " " .. low .. " to " .. high)
 		assert(#kit.specs < 130, who .. " has " .. #kit.specs)
 	end
 end)

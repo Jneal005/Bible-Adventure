@@ -1,0 +1,96 @@
+{
+  "episode": 39,
+  "id": "ep39_a_kingdom_torn",
+  "title": "A kingdom torn",
+  "range": ["1KI 11:1-13", "1KI 11:26-43", "1KI 12:1-33", "2CH 11:13-17"],
+  "scriptDoc": "kings-prophets-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "1KI 11:14-25", "reason": "Solomon's adversaries Hadad and Rezon. Scope; listed in the journal." },
+    { "refs": "1KI 13:1-14:31", "reason": "The man of God from Judah and the lion, Ahijah's word against Jeroboam's house, and Rehoboam's reign. Scope; possible side episode." }
+  ],
+  "playerRole": {
+    "text": "The player is an added young man of Ephraim, a builder's labourer on Jeroboam's work crews in Jerusalem (1KI 11:28). He is at Shechem when all Israel gathers (1KI 12:1). Afterwards he is one of 'such as set their hearts to seek the LORD God of Israel' who go up to Jerusalem to worship (2CH 11:16). Nothing in the text changes: the player follows a path the text records some people took.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. His words to Solomon (1KI 11:11-13) are KJV text over the aging king alone. Ahijah's message to Jeroboam is given in a field where 'they two were alone' (1KI 11:29), so the player sees it only as a cutaway. The word of God to Shemaiah (1KI 12:22-24) is text over the prophet.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_heart",
+      "title": "His wives turned away his heart",
+      "beats": [
+        { "type": "scripture", "refs": "1KI 11:1-4" },
+        { "type": "scripture", "refs": "1KI 11:5-8" },
+        { "type": "note", "label": "Gameplay addition", "text": "1KI 11:5-8 shows altars on the hill facing Jerusalem (1KI 11:7) as small smoking shrines at sunset. No idol figures are drawn in detail." },
+        { "type": "scripture", "refs": "1KI 11:9-13" }
+      ]
+    },
+    {
+      "id": "s2_garment",
+      "title": "Take thee ten pieces",
+      "beats": [
+        { "type": "scripture", "refs": "1KI 11:26-28" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Work on the walls of the city of David (1KI 11:27) under Jeroboam, who is in charge of the labour of the house of Joseph. Carry stones and watch the young overseer at work." },
+        { "type": "scripture", "refs": "1KI 11:29-30" },
+        { "type": "note", "label": "Gameplay addition", "text": "Cutaway: in an empty field, the prophet tears his new garment into twelve pieces. The player sees only the pieces lying on the grass afterwards." },
+        { "type": "scripture", "refs": "1KI 11:31-36", "speaker": "Ahijah" },
+        { "type": "scripture", "refs": "1KI 11:37-39", "speaker": "Ahijah" },
+        { "type": "scripture", "ref": "1KI 11:40" },
+        { "type": "scripture", "refs": "1KI 11:41-43" }
+      ]
+    },
+    {
+      "id": "s3_shechem",
+      "title": "My little finger shall be thicker",
+      "beats": [
+        { "type": "setting", "label": "Historical context", "text": "Shechem, between Mount Ebal and Mount Gerizim, the same valley as Joshua's covenant (Episode 27). A huge crowd of all the tribes." },
+        { "type": "scripture", "refs": "1KI 12:1-3" },
+        { "type": "scripture", "refs": "1KI 12:4-5", "speaker": ["The people", "Rehoboam"] },
+        { "type": "objective", "label": "Gameplay addition", "text": "Three days of waiting (1KI 12:5). Walk through the crowd and hear what people say about the heavy yoke: forced work, taxes, the levy." },
+        { "type": "scripture", "refs": "1KI 12:6-7", "speaker": ["Rehoboam", "The old men"] },
+        { "type": "scripture", "refs": "1KI 12:8-11", "speaker": ["Rehoboam", "The young men"] },
+        { "type": "note", "label": "Gameplay addition", "text": "The two councils (1KI 12:6-11) are cutaways: old men in plain robes, young men in fine clothes." },
+        { "type": "scripture", "refs": "1KI 12:12-15", "speaker": "Rehoboam" },
+        { "type": "scripture", "ref": "1KI 12:16", "speaker": "All Israel" },
+        { "type": "scripture", "refs": "1KI 12:17-19" },
+        { "type": "note", "label": "Gameplay addition", "text": "Adoram's death (1KI 12:18) is KJV text only; the player sees the king's chariot racing away." },
+        { "type": "scripture", "ref": "1KI 12:20" },
+        { "type": "scripture", "refs": "1KI 12:21-24" }
+      ]
+    },
+    {
+      "id": "s4_calves",
+      "title": "Behold thy gods, O Israel",
+      "beats": [
+        { "type": "scripture", "refs": "1KI 12:25-27" },
+        { "type": "scripture", "refs": "1KI 12:28-30" },
+        { "type": "note", "label": "Gameplay addition", "text": "The golden calf at Beth-el is shown on a pedestal with a crowd around it, as in Episode 22, from a distance." },
+        { "type": "scripture", "refs": "1KI 12:31-33" },
+        { "type": "objective", "label": "Gameplay addition", "text": "On the road south, pass the new shrine at Beth-el where crowds have gathered, and keep walking toward Jerusalem with a small group of families and Levites." }
+      ]
+    },
+    {
+      "id": "s5_jerusalem",
+      "title": "Such as set their hearts to seek the LORD",
+      "beats": [
+        { "type": "scripture", "refs": "2CH 11:13-15" },
+        { "type": "scripture", "refs": "2CH 11:16-17" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Arrive at the temple built in Episode 38 and see it again, now with fewer pilgrims from the north. The episode ends looking back north toward the hills of Ephraim." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["1KI 11:4", "1KI 12:8", "1KI 12:28", "2CH 11:16"],
+    "text": "Even wise Solomon let his heart be turned 'after other gods' (1 Kings 11:4). His son would not listen to good advice (1 Kings 12:8), and the kingdom split in two. Then Jeroboam made golden calves so his people would not go to Jerusalem (1 Kings 12:28). But some 'set their hearts to seek the LORD God of Israel' and went anyway (2 Chronicles 11:16). Think about it: what does it look like to keep seeking God when the people around you are going another way?"
+  },
+  "addedDetail": [
+    "The young labourer of Ephraim, wall work under Jeroboam, the torn garment pieces in the grass, walking through the crowd at Shechem, the councils' clothes, the journey past Beth-el to Jerusalem: Creative reconstruction and Gameplay addition.",
+    "The Millo and walls of the city of David, Shechem's valley, the shrines at Beth-el and Dan: Historical context (period guide, Kings and prophets)."
+  ]
+}

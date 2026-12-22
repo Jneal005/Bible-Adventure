@@ -34,7 +34,7 @@ local Episode = {
 		guess = true,
 	},
 	howGodIsShown = {
-		text = "God speaks to Moses in KJV text only. The plagues come when the text says, by the word of the LORD through Moses and Aaron, never by the player. The final night (EXO 12:29) is never shown as a figure or a creature: the game shows the blood on the doorposts, a long silence, and then the cry from Egypt as text and sound (EXO 12:30).",
+		text = "God speaks to Moses in KJV text only. The plagues come when the text says, as the LORD commands through Moses and Aaron, never by the player. The final night (EXO 12:29) is never shown as a figure or a creature: the game shows the blood on the doorposts, a long silence, and then the cry from Egypt as text and sound (EXO 12:30).",
 		label = "Gameplay addition",
 		guess = true,
 	},

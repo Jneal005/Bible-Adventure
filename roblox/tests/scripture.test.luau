@@ -65,9 +65,112 @@ end
 for verse = 11, 26 do
 	LEFT_OUT["EXO 34:" .. verse] = true
 end
+-- And whatever an episode leaves out on purpose, with its reason (its "omitted" list).
+local EPISODES = {
+	require("../src/shared/Episodes/Ep01"),
+	require("../src/shared/Episodes/Ep02"),
+	require("../src/shared/Episodes/Ep03"),
+	require("../src/shared/Episodes/Ep04"),
+	require("../src/shared/Episodes/Ep05"),
+	require("../src/shared/Episodes/Ep06"),
+	require("../src/shared/Episodes/Ep07"),
+	require("../src/shared/Episodes/Ep08"),
+	require("../src/shared/Episodes/Ep09"),
+	require("../src/shared/Episodes/Ep10"),
+	require("../src/shared/Episodes/Ep11"),
+	require("../src/shared/Episodes/Ep12"),
+	require("../src/shared/Episodes/Ep13"),
+	require("../src/shared/Episodes/Ep14"),
+	require("../src/shared/Episodes/Ep15"),
+	require("../src/shared/Episodes/Ep16"),
+	require("../src/shared/Episodes/Ep17"),
+	require("../src/shared/Episodes/Ep18"),
+	require("../src/shared/Episodes/Ep19"),
+	require("../src/shared/Episodes/Ep20"),
+	require("../src/shared/Episodes/Ep21"),
+	require("../src/shared/Episodes/Ep22"),
+	require("../src/shared/Episodes/Ep23"),
+	require("../src/shared/Episodes/Ep24"),
+	require("../src/shared/Episodes/Ep25"),
+	require("../src/shared/Episodes/Ep26"),
+	require("../src/shared/Episodes/Ep27"),
+	require("../src/shared/Episodes/Ep28"),
+	require("../src/shared/Episodes/Ep29"),
+	require("../src/shared/Episodes/Ep30"),
+	require("../src/shared/Episodes/Ep31"),
+	require("../src/shared/Episodes/Ep32"),
+	require("../src/shared/Episodes/Ep33"),
+	require("../src/shared/Episodes/Ep34"),
+	require("../src/shared/Episodes/Ep35"),
+	require("../src/shared/Episodes/Ep36"),
+	require("../src/shared/Episodes/Ep37"),
+	require("../src/shared/Episodes/Ep38"),
+	require("../src/shared/Episodes/Ep39"),
+	require("../src/shared/Episodes/Ep40"),
+	require("../src/shared/Episodes/Ep41"),
+	require("../src/shared/Episodes/Ep42"),
+	require("../src/shared/Episodes/Ep43"),
+	require("../src/shared/Episodes/Ep44"),
+	require("../src/shared/Episodes/Ep45"),
+	require("../src/shared/Episodes/Ep46"),
+	require("../src/shared/Episodes/Ep47"),
+	require("../src/shared/Episodes/Ep48"),
+	require("../src/shared/Episodes/Ep49"),
+	require("../src/shared/Episodes/Ep50"),
+	require("../src/shared/Episodes/Ep51"),
+	require("../src/shared/Episodes/Ep52"),
+	require("../src/shared/Episodes/Ep53"),
+	require("../src/shared/Episodes/Ep54"),
+	require("../src/shared/Episodes/Ep55"),
+	require("../src/shared/Episodes/Ep56"),
+	require("../src/shared/Episodes/Ep57"),
+	require("../src/shared/Episodes/Ep58"),
+	require("../src/shared/Episodes/Ep59"),
+	require("../src/shared/Episodes/Ep60"),
+	require("../src/shared/Episodes/Ep61"),
+	require("../src/shared/Episodes/Ep62"),
+	require("../src/shared/Episodes/Ep63"),
+	require("../src/shared/Episodes/Ep64"),
+	require("../src/shared/Episodes/Ep65"),
+	require("../src/shared/Episodes/Ep66"),
+	require("../src/shared/Episodes/Ep67"),
+}
+local function leave(refs: string)
+	local book, c1, v1, rest = string.match(refs, "^(%w+) (%d+):(%d+)(.*)$")
+	if not book then
+		return
+	end
+	local c2, v2 = string.match(rest, "^%-(%d+):(%d+)$")
+	if not c2 then
+		c2, v2 = c1, string.match(rest, "^%-(%d+)$") or v1
+	end
+	for chapter = tonumber(c1) :: number, tonumber(c2) :: number do
+		local first = if chapter == tonumber(c1) then tonumber(v1) :: number else 1
+		local last = if chapter == tonumber(c2) then tonumber(v2) :: number else 200
+		for verse = first, last do
+			LEFT_OUT[book .. " " .. chapter .. ":" .. verse] = true
+		end
+	end
+end
+for _, episode in EPISODES do
+	for _, item in (episode :: any).omitted or {} do
+		for piece in string.gmatch(item.refs, "[^;,]+") do
+			leave((string.gsub(piece, "^%s+", "")))
+		end
+	end
+end
 
 test("the verse data is whole: every verse the episodes cover, no gaps, clean text", function()
-	local problems = Verses.problems(KJV, LEFT_OUT)
+	-- From Samuel on, episodes tell chosen passages, and a chapter's other verses are
+	-- not shipped; tools/content/build.py checks each episode's own ranges there.
+	local WHOLE = { GEN = true, EXO = true, LEV = true, NUM = true, DEU = true, JOS = true, JDG = true, RUT = true, JOB = true }
+	local problems = {}
+	for _, problem in Verses.problems(KJV, LEFT_OUT) do
+		local book = string.match(problem, "^missing (%w+) ")
+		if not book or WHOLE[book] then
+			table.insert(problems, problem)
+		end
+	end
 	assert(#problems == 0, table.concat(problems, "; "))
 	local count = {}
 	for ref in KJV do
@@ -91,7 +194,7 @@ test("damaged verse data is noticed", function()
 	local function broken(ref, text)
 		local copy = table.clone(KJV)
 		copy[ref] = text
-		return #Verses.problems(copy, LEFT_OUT)
+		return #Verses.problems(copy, LEFT_OUT) - #Verses.problems(KJV, LEFT_OUT) -- only what this damage adds
 	end
 	assert(broken("GEN 1:7", nil) == 1, "gap")
 	assert(broken("GEN 1:7", "") == 1, "blank")

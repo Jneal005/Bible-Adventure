@@ -28,6 +28,9 @@ export type Person = {
 	wig: boolean?, -- an Egyptian cut of black hair, with no scarf or shawl
 	nemes: boolean?, -- the striped head-cloth of a king of Egypt
 	shaven: boolean?, -- a bare head, as Egyptian priests had
+	locks: boolean?, -- "the seven locks of my head" (JDG 16:13), never cut (JDG 13:5)
+	giant: boolean?, -- "six cubits and a span" (1SA 17:4), about three metres
+	blindfold: boolean?, -- a cloth over the eyes; what was done to them is never drawn (JDG 16:21)
 	collar: { string }?, -- rows of beads round the neck
 	bands: { string }?, -- woven round the hem, as in the Beni Hasan painting (period guide)
 }
@@ -367,6 +370,61 @@ Folk.WHO = {
 	AbiMan3 = { tunic = "woolDark", skin = "skin5", hair = "hair", holds = "firepot", bands = { "yellow" } },
 	OphWoman = { tunic = "woolTan", mantle = "redPale", skin = "skin5", hair = "hair", woman = true, bands = { "cloth" } },
 	OphMan = { tunic = "cloth", mantle = "woolDark", skin = "skin4", beard = "hair", holds = "stick", bands = { "red" } },
+	-- Judges 13-16 (episode 30). Samson's hair is never cut until JDG 16:19.
+	Manoah = { tunic = "cloth", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "staff", bands = { "red", "cloth" } }, -- JDG 13:2
+	ManoahsWife = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "hair", woman = true, bands = { "red" } }, -- JDG 13:3
+	ManoahsWifeBaby = { tunic = "woolTan", mantle = "indigoLight", skin = "skin4", hair = "hair", woman = true, holds = "baby", bands = { "red" } }, -- JDG 13:24
+	SamsonBoy = { tunic = "woolLight", skin = "skin4", hair = "hair", locks = true, scale = 0.78, bands = { "red" } },
+	Samson = { tunic = "woolTan", mantle = "red", skin = "skin4", hair = "hair", beard = "hair", locks = true, scale = 1.06, bands = { "red", "yellow", "red" } },
+	SamsonShorn = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", scale = 1.06, bands = { "red", "yellow", "red" } }, -- JDG 16:19
+	SamsonMill = { tunic = "woolDark", skin = "skin4", hair = "hair", beard = "hair", blindfold = true, scale = 1.06, bands = { "cloth" } }, -- at the mill, JDG 16:21-22
+	Delilah = { tunic = "turquoise", mantle = "redPale", skin = "skin4", hair = "hair", woman = true, bands = { "gold", "red", "gold" } }, -- seen far off, JDG 16:4
+	PhilLord1 = { tunic = "flameDeep", mantle = "gold", skin = "skin3", beard = "hair", bands = { "gold" }, scarf = "gold" }, -- "the lords of the Philistines" (JDG 16:5)
+	PhilLord2 = { tunic = "indigo", mantle = "gold", skin = "skin3", beard = "hair", bands = { "gold" }, scarf = "red" },
+	PhilMan1 = { tunic = "red", skin = "skin3", hair = "hair", holds = "spear", bands = { "yellow" }, scarf = "yellow" },
+	PhilMan2 = { tunic = "yellow", skin = "skin3", beard = "hair", holds = "spear", bands = { "red" }, scarf = "red" },
+	TimnathWoman = { tunic = "redPale", mantle = "turquoise", skin = "skin3", hair = "hair", woman = true, bands = { "gold" } }, -- JDG 14:1
+	JudahMan = { tunic = "cloth", mantle = "woolDark", skin = "skin5", beard = "hair", holds = "stick", bands = { "indigo" } }, -- JDG 15:11
+	DanCousin = { tunic = "woolTan", skin = "skin5", hair = "hair", scale = 0.8, holds = "stick", bands = { "yellow" } },
+	-- 1 Samuel 1-3 (episode 32).
+	Eli = { tunic = "linen", mantle = "woolLight", skin = "skin4", hair = "dove", beard = "dove", bands = { "indigo", "red" } }, -- "the priest" (1SA 1:9)
+	EliOld = { tunic = "linen", mantle = "woolLight", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "indigo", "red" } }, -- "very old" (1SA 2:22), dim eyes (3:2)
+	Elkanah = { tunic = "cloth", mantle = "indigo", skin = "skin4", beard = "hair", bands = { "red", "cloth" } }, -- 1SA 1:1
+	Hannah = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", hair = "hair", woman = true, bands = { "yellow", "red" } }, -- 1SA 1:2
+	HannahBaby = { tunic = "woolLight", mantle = "doorBlue", skin = "skin4", hair = "hair", woman = true, holds = "baby", bands = { "yellow", "red" } },
+	Peninnah = { tunic = "redPale", mantle = "woolDark", skin = "skin4", hair = "hair", woman = true, bands = { "gold" } }, -- 1SA 1:2
+	SamuelSmall = { tunic = "woolLight", skin = "skin4", hair = "hair", scale = 0.62, bands = { "red" } }, -- "the child was young" (1SA 1:24)
+	SamuelEphod = { tunic = "linen", skin = "skin4", hair = "hair", scale = 0.72, scarf = "white", bands = { "white" } }, -- "girded with a linen ephod" (1SA 2:18)
+	SamuelYouth = { tunic = "linen", mantle = "indigoLight", skin = "skin4", hair = "hair", scale = 0.84, bands = { "indigo" } }, -- 1SA 3:1
+	Samuel = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "hair", beard = "hair", bands = { "indigo", "white" } }, -- 1SA 3:19
+	PriestServant = { tunic = "cloth", skin = "skin5", hair = "hair", holds = "stick", bands = { "red" } }, -- "the priest's servant" with his fleshhook (1SA 2:13)
+	-- 1 Samuel 8-15 (episode 33).
+	SamuelOld = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "indigo", "white" } }, -- "Samuel was old" (1SA 8:1)
+	SamuelHorn = { tunic = "linen", mantle = "indigo", skin = "skin4", hair = "white", beard = "white", holds = "horn", bands = { "indigo", "white" } }, -- "a vial of oil" (1SA 10:1)
+	Saul = { tunic = "woolTan", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", scale = 1.08, bands = { "red" } }, -- "higher than any of the people" (1SA 9:2)
+	SaulKing = { tunic = "red", mantle = "indigo", skin = "skin4", hair = "hair", beard = "hair", scale = 1.08, bands = { "gold", "red", "gold" }, scarf = "gold" }, -- 1SA 13, 15
+	Kish = { tunic = "cloth", mantle = "woolDark", skin = "skin4", hair = "dove", beard = "dove", holds = "staff", bands = { "red" } }, -- "a mighty man of power" (1SA 9:1)
+	SaulsUncle = { tunic = "woolTan", skin = "skin4", hair = "dove", beard = "dove", bands = { "indigo" } }, -- 1SA 10:14
+	Prophet1 = { tunic = "woolLight", mantle = "woolDark", skin = "skin4", beard = "hair", holds = "timbrel", bands = { "indigo" } }, -- "a company of prophets" (1SA 10:5)
+	Prophet2 = { tunic = "cloth", skin = "skin5", beard = "hair", holds = "timbrel", bands = { "red" } },
+	BethelMan1 = { tunic = "woolTan", skin = "skin4", beard = "hair", holds = "basket", bands = { "yellow" } }, -- "three loaves of bread" (1SA 10:3)
+	BethelMan2 = { tunic = "cloth", skin = "skin5", beard = "hair", holds = "pitcher", bands = { "red" } }, -- "a bottle of wine"
+	BethelMan3 = { tunic = "woolDark", skin = "skin4", hair = "hair", holds = "staff", bands = { "indigo" } }, -- "three kids"
+	-- 1 Samuel 16-17 (episode 34). David is "ruddy" (1SA 16:12).
+	Jesse = { tunic = "cloth", mantle = "woolDark", skin = "skin4", hair = "white", beard = "white", holds = "staff", bands = { "red", "cloth" } }, -- 1SA 16:1
+	Eliab = { tunic = "red", mantle = "woolDark", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", bands = { "yellow" } }, -- 1SA 16:6, 17:28
+	Abinadab = { tunic = "doorBlue", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", bands = { "red" } }, -- 1SA 16:8
+	Shammah = { tunic = "woolTan", skin = "skin4", hair = "hair", beard = "hair", holds = "spear", bands = { "indigo" } }, -- 1SA 16:9
+	JesseSon4 = { tunic = "cloth", skin = "skin4", hair = "hair", beard = "hair", bands = { "red" } },
+	JesseSon5 = { tunic = "woolLight", skin = "skin4", hair = "hair", beard = "hair", bands = { "yellow" } },
+	JesseSon6 = { tunic = "indigoLight", skin = "skin4", hair = "hair", bands = { "cloth" } },
+	JesseSon7 = { tunic = "woolTan", skin = "skin4", hair = "hair", bands = { "red" } },
+	David = { tunic = "woolTan", skin = "skin3", hair = "hairRed", holds = "staff", scale = 0.92, bands = { "red", "yellow" } }, -- "ruddy, and withal of a beautiful countenance" (1SA 16:12)
+	DavidHarp = { tunic = "woolLight", skin = "skin3", hair = "hairRed", holds = "harp", scale = 0.92, bands = { "red", "yellow" } }, -- 1SA 16:23
+	DavidSling = { tunic = "woolTan", skin = "skin3", hair = "hairRed", holds = "sling", scale = 0.92, bands = { "red", "yellow" } }, -- 1SA 17:40
+	Goliath = { tunic = "silver", skin = "skin3", beard = "hair", hair = "hair", holds = "spear", hood = true, scarf = "gold", giant = true, scale = 1.6, bands = { "gold", "silver", "gold" } }, -- "an helmet of brass", "a coat of mail" (1SA 17:5)
+	ShieldBearer = { tunic = "red", skin = "skin3", hair = "hair", holds = "stick", scarf = "yellow", bands = { "yellow" } }, -- "one bearing a shield went before him" (1SA 17:7)
+	Keeper = { tunic = "cloth", skin = "skin5", beard = "hair", holds = "staff", bands = { "indigo" } }, -- "a keeper" (1SA 17:20)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }
 
@@ -471,6 +529,19 @@ function Folk.draw(kit: any, who: string)
 		for k = 0, 4 do
 			ball({ 0.06, 0.06, 0.04 }, { 0.32 + math.cos(k * 1.26) * 0.19, 0.8 + math.sin(k * 1.26) * 0.19, 0.22 }, "gold")
 		end
+	elseif it.holds == "harp" then -- "David took an harp, and played with his hand" (1SA 16:23): a small lyre
+		part("legA", { 0.25, 1.28, 0 })
+		rod({ 0.22, 0.62, 0.22 }, { 0.2, 1.08, 0.26 }, 0.025, "timber")
+		rod({ 0.46, 0.62, 0.22 }, { 0.5, 1.08, 0.26 }, 0.025, "timber")
+		rod({ 0.18, 1.08, 0.26 }, { 0.52, 1.1, 0.26 }, 0.025, "timberDark")
+		add("Block", { 0.3, 0.16, 0.08 }, { 0.34, 0.62, 0.22 }, "timberDark")
+		for k = 0, 4 do
+			rod({ 0.25 + k * 0.05, 0.68, 0.24 }, { 0.25 + k * 0.05, 1.07, 0.26 }, 0.004, "straw", true)
+		end
+	elseif it.holds == "sling" then -- "his sling was in his hand" (1SA 17:40)
+		part("legA", { 0.25, 1.28, 0 })
+		rod({ 0.3, 1.0, 0.1 }, { 0.32, 0.7, 0.12 }, 0.012, "leather", true)
+		ball({ 0.08, 0.05, 0.06 }, { 0.32, 0.68, 0.12 }, "leather")
 	elseif it.holds == "horn" then -- "trumpets of rams' horns" (JOS 6:4), blown
 		part("body")
 		kit.chain({ { 0, 1.49, 0.2 }, { 0.06, 1.46, 0.34 }, { 0.15, 1.5, 0.47 }, { 0.2, 1.62, 0.55 } }, 0.04, { "horn" })
@@ -582,6 +653,15 @@ function Folk.draw(kit: any, who: string)
 		for _, side in { -1, 1 } do
 			ball({ 0.11, 0.44, 0.28 }, { side * 0.18, 1.52, 0.03 }, it.scarf or "cloth")
 		end
+	end
+	if it.locks then
+		for k = 0, 6 do
+			local x = (k - 3) * 0.055
+			rod({ x, 1.68, -0.15 }, { x * 1.4, 1.18 - math.abs(k - 3) * 0.03, -0.2 }, 0.032, hair)
+		end
+	end
+	if it.blindfold then
+		ball({ 0.41, 0.085, 0.4 }, { 0, 1.6, -0.01 }, "cloth")
 	end
 	if it.shines then
 		ball({ 0.39, 0.42, 0.3 }, { 0, 1.57, 0.03 }, "glory")

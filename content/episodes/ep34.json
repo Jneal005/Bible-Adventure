@@ -1,0 +1,110 @@
+{
+  "episode": 34,
+  "id": "ep34_the_giant_of_gath",
+  "title": "The giant of Gath",
+  "range": ["1SA 16:1-23", "1SA 17:1-50"],
+  "scriptDoc": "samuel-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "1SA 17:51-58", "reason": "David cuts off Goliath's head and carries it (17:51, 17:54, 17:57), then the pursuit and Saul's question. Not suitable to show for all ages; the episode ends at 17:50, 'David prevailed over the Philistine with a sling and with a stone'. The journal lists the rest by reference." }
+  ],
+  "playerRole": {
+    "text": "The player is David, a named figure, from the sheepfold onward, like Joseph in Episode 13. David speaks only his KJV lines. The duel's outcome is fixed to 1SA 17:49-50: the player aims the sling, but the stone always strikes as written. The lion and the bear (1SA 17:34-36) are a short playable memory in which David drives the lion off the lamb; the killing is text only.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. His words to Samuel are KJV text (1SA 16:1-3, 16:7, 16:12). 'The Spirit of the LORD came upon David' (1SA 16:13) is shown as a quiet gust of wind after the anointing. The 'evil spirit from the LORD' that troubles Saul (1SA 16:14-15, 16:23) is never drawn: Saul is shown restless and dark-eyed, and calm when David plays. The game does not explain what the spirit was.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_anointed",
+      "title": "The LORD looketh on the heart",
+      "beats": [
+        { "type": "scripture", "refs": "1SA 16:1-3" },
+        { "type": "scripture", "refs": "1SA 16:4-5", "speaker": ["The elders of the town", "Samuel"] },
+        { "type": "scripture", "refs": "1SA 16:6-7" },
+        { "type": "note", "label": "Gameplay addition", "text": "1SA 16:6-11 plays as a cutaway in Bethlehem while the player, as David, is out with the sheep on the hills. Jesse's seven sons pass before Samuel one by one, tallest first." },
+        { "type": "scripture", "refs": "1SA 16:8-10" },
+        { "type": "scripture", "ref": "1SA 16:11", "speaker": ["Samuel", "Jesse"] },
+        { "type": "objective", "label": "Gameplay addition", "text": "As David: move the flock to fresh grass and water, then a brother runs up the hill to fetch you home." },
+        { "type": "scripture", "refs": "1SA 16:12-13" }
+      ]
+    },
+    {
+      "id": "s2_harp",
+      "title": "David took an harp, and played",
+      "beats": [
+        { "type": "scripture", "refs": "1SA 16:14-17", "speaker": ["Saul's servants", "Saul"] },
+        { "type": "scripture", "ref": "1SA 16:18", "speaker": "One of the servants" },
+        { "type": "scripture", "refs": "1SA 16:19-20" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Load the ass with bread, a bottle of wine and a kid (1SA 16:20) and lead it to Saul at Gibeah." },
+        { "type": "scripture", "refs": "1SA 16:21-22" },
+        { "type": "scripture", "ref": "1SA 16:23" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Harp rhythm game: play to Saul. As the music goes on, the room gets lighter and Saul's hands unclench. There is no fail state." }
+      ]
+    },
+    {
+      "id": "s3_elah",
+      "title": "I defy the armies of Israel",
+      "beats": [
+        { "type": "setting", "label": "Historical context", "text": "The valley of Elah: two ridges facing each other with a valley and a stream bed between them (1SA 17:3), full of smooth stones." },
+        { "type": "scripture", "refs": "1SA 17:1-3" },
+        { "type": "scripture", "refs": "1SA 17:4-7" },
+        { "type": "note", "label": "Gameplay addition", "text": "Goliath is very tall, in a brass helmet, coat of mail, greaves and a target of brass, with a spear 'like a weaver's beam' (1SA 17:5-7), and a shield-bearer ahead of him. His size follows the KJV 'six cubits and a span' (1SA 17:4), about three metres; the game does not discuss other manuscript readings." },
+        { "type": "scripture", "refs": "1SA 17:8-10", "speaker": "Goliath" },
+        { "type": "scripture", "ref": "1SA 17:11" }
+      ]
+    },
+    {
+      "id": "s4_cheeses",
+      "title": "Is there not a cause?",
+      "beats": [
+        { "type": "scripture", "refs": "1SA 17:12-16" },
+        { "type": "scripture", "refs": "1SA 17:17-19", "speaker": "Jesse" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Leave the sheep with a keeper and carry the parched corn, ten loaves and ten cheeses (1SA 17:17-18) to the camp at Elah. Find your brothers among the lines." },
+        { "type": "scripture", "refs": "1SA 17:20-24" },
+        { "type": "scripture", "refs": "1SA 17:25-27", "speaker": ["The men of Israel", "David"] },
+        { "type": "scripture", "refs": "1SA 17:28-30", "speaker": ["Eliab", "David"] },
+        { "type": "scripture", "ref": "1SA 17:31" }
+      ]
+    },
+    {
+      "id": "s5_before_saul",
+      "title": "The LORD that delivered me",
+      "beats": [
+        { "type": "scripture", "refs": "1SA 17:32-33", "speaker": ["David", "Saul"] },
+        { "type": "scripture", "refs": "1SA 17:34-36", "speaker": "David" },
+        { "type": "action", "label": "Gameplay addition", "text": "Playable memory: a lion takes a lamb from the flock at night. Chase it with the staff and pull the lamb from its mouth (1SA 17:35). The lion turns; the screen goes to KJV text before any blow lands." },
+        { "type": "scripture", "ref": "1SA 17:37", "speaker": ["David", "Saul"] },
+        { "type": "scripture", "refs": "1SA 17:38-39", "speaker": "David" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Saul's armour is too heavy: David can barely walk in it (1SA 17:39). Take it off, then go down to the brook and pick five smooth stones (1SA 17:40). The player chooses which five; any five will do." },
+        { "type": "scripture", "ref": "1SA 17:40" }
+      ]
+    },
+    {
+      "id": "s6_duel",
+      "title": "The battle is the LORD's",
+      "beats": [
+        { "type": "scripture", "refs": "1SA 17:41-44", "speaker": "Goliath" },
+        { "type": "scripture", "refs": "1SA 17:45-47", "speaker": "David" },
+        { "type": "note", "label": "Gameplay addition", "text": "1SA 17:47 ('the battle is the LORD's') stays on screen and is saved to the journal." },
+        { "type": "scripture", "ref": "1SA 17:48" },
+        { "type": "action", "label": "Gameplay addition", "text": "Combat (fixed outcome): run toward the army and swing the sling. The player aims, but the stone always strikes the forehead as written. Goliath falls on his face (1SA 17:49), with no blood shown." },
+        { "type": "scripture", "refs": "1SA 17:49-50" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The episode ends with the armies shouting on the far ridge and David standing alone in the valley with his sling. The rest of chapter 17 is in the journal." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["1SA 16:7", "1SA 17:37", "1SA 17:45", "1SA 17:47"],
+    "text": "Samuel looked at the tall brothers, but 'the LORD looketh on the heart' (1 Samuel 16:7) and chose the youngest, out with the sheep. Facing a giant, David did not trust Saul's armour but the LORD who had delivered him before (1 Samuel 17:37). He said, 'I come to thee in the name of the LORD of hosts' (1 Samuel 17:45), 'for the battle is the LORD's' (1 Samuel 17:47). Think about it: what giant are you facing, and who is the battle really up to?"
+  },
+  "addedDetail": [
+    "David's flock work, the brother sent to fetch him, loading the ass, the harp rhythm game, finding the brothers in the lines, the playable lion memory, choosing five stones, the sling aim: Creative reconstruction and Gameplay addition.",
+    "Bethlehem hills, Gibeah, the valley of Elah with its brook and smooth stones, Philistine bronze armour, the shepherd's bag and sling: Historical context (period guide, Samuel)."
+  ]
+}

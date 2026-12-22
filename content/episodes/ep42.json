@@ -1,0 +1,97 @@
+{
+  "episode": 42,
+  "id": "ep42_the_runaway_prophet",
+  "title": "The runaway prophet",
+  "range": "JON 1:1-4:11",
+  "scriptDoc": "kings-prophets-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "playerRole": {
+    "text": "Chapters 1-2: the player is an added young mariner on the ship from Joppa to Tarshish, one of 'the mariners' (JON 1:5). The player says the mariners' words with the crew as fixed lines. Chapter 3: the player switches to an added young Ninevite who hears Jonah's cry in the streets. Chapter 4 is a cutaway of Jonah alone outside the city.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. The LORD 'sent out a great wind' (JON 1:4) and 'prepared' a great fish, a gourd, a worm and an east wind (JON 1:17, 4:6-8): each is shown as an event in the world. The fish is a huge sea creature with no species named, because the text says only 'a great fish'. The LORD's questions to Jonah (JON 4:4, 4:9-11) are KJV text over the hillside.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_joppa",
+      "title": "To flee unto Tarshish",
+      "beats": [
+        { "type": "scripture", "refs": "JON 1:1-2" },
+        { "type": "setting", "label": "Historical context", "text": "Joppa: a small harbour on a rocky coast. A wooden merchant ship with one square sail, oars, a steering oar and a hold full of cargo jars." },
+        { "type": "scripture", "ref": "JON 1:3" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Load cargo jars, take the fare from a quiet passenger, and cast off. The passenger goes below and lies down." }
+      ]
+    },
+    {
+      "id": "s2_storm",
+      "title": "A mighty tempest in the sea",
+      "beats": [
+        { "type": "scripture", "refs": "JON 1:4-5" },
+        { "type": "action", "label": "Gameplay addition", "text": "Survive on deck: hold the lines, throw cargo jars overboard to lighten the ship (JON 1:5), keep footing as waves sweep across." },
+        { "type": "scripture", "ref": "JON 1:6", "speaker": "The shipmaster" },
+        { "type": "scripture", "ref": "JON 1:7", "speaker": "The mariners" },
+        { "type": "scripture", "ref": "JON 1:8", "speaker": "The mariners" },
+        { "type": "scripture", "ref": "JON 1:9", "speaker": "Jonah" },
+        { "type": "scripture", "refs": "JON 1:10-11", "speaker": "The mariners" },
+        { "type": "scripture", "ref": "JON 1:12", "speaker": "Jonah" },
+        { "type": "scripture", "ref": "JON 1:13" },
+        { "type": "action", "label": "Gameplay addition", "text": "Row hard for land (JON 1:13). The shore never gets closer however fast the player rows." },
+        { "type": "scripture", "ref": "JON 1:14", "speaker": "The mariners" },
+        { "type": "scripture", "refs": "JON 1:15-16" },
+        { "type": "note", "label": "Gameplay addition", "text": "After JON 1:15 the sea goes calm at once. The crew stand silent. Their offering (JON 1:16) is a small fire on deck." }
+      ]
+    },
+    {
+      "id": "s3_fish",
+      "title": "Out of the belly of hell cried I",
+      "beats": [
+        { "type": "scripture", "ref": "JON 1:17" },
+        { "type": "note", "label": "Gameplay addition", "text": "From the ship's rail the player sees a huge dark shape pass under the water where Jonah went down. Chapter 2 is then a cutaway in darkness with only Jonah's voice." },
+        { "type": "scripture", "refs": "JON 2:1-4", "speaker": "Jonah" },
+        { "type": "scripture", "refs": "JON 2:5-9", "speaker": "Jonah" },
+        { "type": "scripture", "ref": "JON 2:10" }
+      ]
+    },
+    {
+      "id": "s4_nineveh",
+      "title": "Yet forty days",
+      "beats": [
+        { "type": "scripture", "refs": "JON 3:1-3" },
+        { "type": "setting", "label": "Historical context", "text": "Nineveh: a huge walled city by the Tigris with great gates, palaces with carved stone reliefs, markets and crowds. The player is a Ninevite youth carrying goods through the market." },
+        { "type": "scripture", "ref": "JON 3:4", "speaker": "Jonah" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Follow the stranger through the streets as he cries his message. People stop, whisper and begin to take off fine clothes." },
+        { "type": "scripture", "ref": "JON 3:5" },
+        { "type": "scripture", "refs": "JON 3:6-9", "speaker": "The king of Nineveh" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Put sackcloth on the family's animals too, as the decree says (JON 3:8), and sit in the quiet street with everyone, fasting." },
+        { "type": "scripture", "ref": "JON 3:10" }
+      ]
+    },
+    {
+      "id": "s5_gourd",
+      "title": "Should not I spare Nineveh?",
+      "beats": [
+        { "type": "scripture", "refs": "JON 4:1-3", "speaker": "Jonah" },
+        { "type": "scripture", "ref": "JON 4:4" },
+        { "type": "scripture", "ref": "JON 4:5" },
+        { "type": "scripture", "refs": "JON 4:6-8" },
+        { "type": "note", "label": "Gameplay addition", "text": "Time-lapse on the hillside east of the city: a booth, a leafy plant shooting up over it, a worm, the plant withering, a hot east wind." },
+        { "type": "scripture", "ref": "JON 4:9", "speaker": "Jonah" },
+        { "type": "scripture", "refs": "JON 4:10-11" },
+        { "type": "note", "label": "Gameplay addition", "text": "The book ends with God's question, and so does the episode: the camera pulls back over Nineveh's streets full of people and cattle (JON 4:11), with no answer from Jonah." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["JON 2:9", "JON 3:10", "JON 4:2", "JON 4:11"],
+    "text": "Jonah ran from God because he knew God was 'gracious... and merciful, slow to anger, and of great kindness' (Jonah 4:2), and he did not want that mercy for his enemies. Yet in the deep he said, 'Salvation is of the LORD' (Jonah 2:9), and when Nineveh turned from evil, God spared it (Jonah 3:10). The book ends with God asking, 'should not I spare Nineveh?' (Jonah 4:11). Think about it: is there anyone you would not want God to forgive? How does God see them?"
+  },
+  "addedDetail": [
+    "The young mariner and the Ninevite youth, loading cargo and taking the fare, deck survival, rowing that never reaches shore, the shape in the water, following Jonah through the streets, sackcloth on the animals, the hillside time-lapse: Creative reconstruction and Gameplay addition.",
+    "Joppa harbour, a wooden merchant ship, Nineveh on the Tigris with walls, gates and stone reliefs: Historical context (period guide, Kings and prophets)."
+  ]
+}
