@@ -229,7 +229,7 @@ test("the story goes on where it was left, then to the next part", function()
 		local words = Rules.farewell(done)
 		assert(if ready[i + 1] then string.find(words, ready[i + 1].title, 1, true) ~= nil else string.find(words, "so far") ~= nil)
 	end
-	assert(#ready == 65) -- episodes 1-65
+	assert(#ready == 67) -- episodes 1-67
 	assert(Rules.next({ episode = "ep02_the_garden", scene = "gone" }, {}).id == ready[1].id)
 end)
 

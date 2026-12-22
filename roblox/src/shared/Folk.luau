@@ -675,6 +675,8 @@ Folk.WHO = {
 	Apphia = { tunic = "woolLight", mantle = "red", skin = "skin4", hair = "hair", woman = true, hood = true, bands = { "gold" } }, -- PHM 1:2
 	Bandit = { tunic = "woolDark", mantle = "woolDark", skin = "skin5", hair = "hair", beard = "hair", hood = true, holds = "stick", bands = { "leather" } }, -- the hill roads
 	Elder = { tunic = "woolLight", mantle = "indigo", skin = "skin4", hair = "dove", beard = "dove", holds = "roll", bands = { "cloth" } }, -- the one who reads the book to each church (REV 1:3)
+	ElderWhite = { tunic = "white", mantle = "white", skin = "skin4", hair = "dove", beard = "dove", bands = { "gold" } }, -- "clothed in white raiment; and they had on their heads crowns of gold" (REV 4:4)
+	Robed = { tunic = "white", mantle = "white", skin = "skin5", hair = "hair", bands = { "palmLeaf" } }, -- "clothed with white robes, and palms in their hands" (REV 7:9)
 	JohnOld = { tunic = "woolLight", mantle = "woolDark", skin = "skin4", hair = "dove", beard = "dove", bands = { "cloth" } }, -- "I John" (REV 1:9)
 	BenjaminRaiment = { tunic = "linen", mantle = "turquoise", skin = "skin3", scale = 0.9, bands = { "gold", "red", "gold" } }, -- GEN 45:22
 } :: { [string]: Person }

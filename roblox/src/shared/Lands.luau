@@ -77,6 +77,7 @@ Lands.ALL = {
 	galilee = require("./Galilee") :: any,
 	bethany = require("./Bethany") :: any,
 	colony = require("./Colony") :: any,
+	vision = require("./Vision") :: any,
 } :: { [string]: any }
 
 -- The middle of the garden when no land is named.
