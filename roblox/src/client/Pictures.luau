@@ -168,6 +168,57 @@ local function ripple(where: Vector3, view: any, seconds: number)
 	life({ ring }, { 0.75 }, seconds, 2)
 end
 
+-- Drifting nearer to see something (GEN 1:27), and back again: the eyes go down
+-- to it for a short while, then return to the height they were at, so the wide
+-- view over the land and the sea is kept for the rest of the day.
+local NEAR_FOR = 14 -- seconds spent near before going back
+local away: { home: Vector3, began: number, from: Vector3, stop: Vector3, target: Vector3 }? = nil
+local drifting: RBXScriptConnection? = nil
+local function nearer(target: Vector3, distance: number)
+	local here = Witness.at
+	local home = if away then away.home else here
+	local flat = Vector3.new(home.X - target.X, 0, home.Z - target.Z)
+	local stop = target + (if flat.Magnitude > 0.1 then flat.Unit else Vector3.new(0, 0, 1)) * distance + Vector3.new(0, distance * 0.5, 0)
+	away = { home = home, began = os.clock(), from = here, stop = stop, target = target }
+	if drifting then
+		return
+	end
+	drifting = RunService.Heartbeat:Connect(function()
+		local now = away
+		if not now or not Witness.running() then
+			if drifting then
+				drifting:Disconnect()
+				drifting = nil
+			end
+			away = nil
+			return
+		end
+		local since = os.clock() - now.began
+		local function ease(t: number): number
+			t = math.clamp(t, 0, 1)
+			return t * t * (3 - 2 * t)
+		end
+		if since < 4 then
+			Witness.at = now.from:Lerp(now.stop, ease(since / 4))
+			Witness.turn(now.target, 0.2)
+		elseif since < NEAR_FOR then
+			Witness.at = now.stop
+		else
+			local t = ease((since - NEAR_FOR) / 5)
+			Witness.at = now.stop:Lerp(now.home, t)
+			if t >= 1 then
+				(drifting :: RBXScriptConnection):Disconnect()
+				drifting = nil
+				away = nil
+				local ahead = Vector3.new(now.target.X - now.home.X, 0, now.target.Z - now.home.Z)
+				if ahead.Magnitude > 0.1 then -- level again, the sea's edge across the middle
+					Witness.turn(now.home + ahead.Unit * 400, 2)
+				end
+			end
+		end
+	end)
+end
+
 -- A person seen far off as a shape of soft light, the man taller and the woman
 -- with long hair (GEN 1:27). Nothing more is drawn: a soft form, a head, arms.
 -- They face the eyes that see them; "beside" stands one that far to the right.
@@ -286,27 +337,8 @@ function Pictures.play(view: any)
 	local seconds = view.seconds or 9
 	if view.turn and Witness.running() then
 		local target = where / S - Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
-		if view.come then -- the witness drifts nearer, to see it well
-			local from = Witness.at
-			local flat = Vector3.new(from.X - target.X, 0, from.Z - target.Z)
-			local stop = target + (if flat.Magnitude > 0.1 then flat.Unit else Vector3.new(0, 0, 1)) * view.come + Vector3.new(0, view.come * 0.35, 0)
-			if (stop - from).Magnitude > 2 then
-				local began, mine = os.clock(), made
-				local glide: RBXScriptConnection
-				glide = RunService.Heartbeat:Connect(function()
-					local t = math.min(1, (os.clock() - began) / 4)
-					if made ~= mine or not Witness.running() then
-						glide:Disconnect()
-						return
-					end
-					local eased = t * t * (3 - 2 * t)
-					Witness.at = from:Lerp(stop, eased)
-					Witness.turn(target, 0.2)
-					if t >= 1 then
-						glide:Disconnect()
-					end
-				end)
-			end
+		if view.come then -- the witness drifts nearer for a while, then back up to where it was
+			nearer(target, view.come)
 		end
 		Witness.turn(target, 3)
 	end
@@ -331,6 +363,7 @@ end
 -- Everything on show goes, as a new scene begins.
 function Pictures.clear()
 	made += 1
+	away = nil -- a new scene puts the eyes where it wants them
 	local now = holder
 	if now then
 		now:Destroy()
