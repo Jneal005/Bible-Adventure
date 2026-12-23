@@ -1,0 +1,115 @@
+{
+  "episode": 18,
+  "id": "ep18_let_my_people_go",
+  "title": "Let my people go",
+  "range": ["EXO 5:1-23", "EXO 6:1-13", "EXO 7:1-25", "EXO 8:1-32", "EXO 9:1-35", "EXO 10:1-29", "EXO 11:1-10", "EXO 12:1-42"],
+  "scriptDoc": "exodus-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "EXO 6:14-30", "reason": "The family lines of Reuben, Simeon and Levi, and a repeat of Moses' commission. Shown later as a journal page rather than played." },
+    { "refs": "EXO 12:43-51", "reason": "Further rules for who may eat the passover. Can be added to the journal later." }
+  ],
+  "playerRole": {
+    "text": "The player is the same Hebrew child from episode 16, now older, in a family in Goshen. Unnamed, never receives revelation, never causes any plague. Scenes at Pharaoh's court play as cutaways with no player control, because the child is not there.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God speaks to Moses in KJV text only. The plagues come when the text says, as the LORD commands through Moses and Aaron, never by the player. The final night (EXO 12:29) is never shown as a figure or a creature: the game shows the blood on the doorposts, a long silence, and then the cry from Egypt as text and sound (EXO 12:30).",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_straw",
+      "title": "Ye shall no more give the people straw",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 5:1-5" },
+        { "type": "note", "label": "Gameplay addition", "text": "EXO 5:1-5 is a cutaway to Pharaoh's court." },
+        { "type": "scripture", "refs": "EXO 5:6-14" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Bricks without straw: the same brick-yard loop as episode 16, but now the player must first search the fields for stubble (EXO 5:12) before making bricks, and the count does not drop. The count cannot be met; the day ends with the Hebrew officers beaten (shown only as a crowd closing round, no blows seen)." },
+        { "type": "scripture", "refs": "EXO 5:15-21" },
+        { "type": "scripture", "refs": "EXO 5:22-23" },
+        { "type": "scripture", "refs": "EXO 6:1-8", "speaker": "The LORD" },
+        { "type": "scripture", "refs": "EXO 6:9-13" }
+      ]
+    },
+    {
+      "id": "s2_court",
+      "title": "Aaron's rod",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 7:1-13" },
+        { "type": "note", "label": "Gameplay addition", "text": "EXO 7:1-13 is a cutaway to the court: rods become serpents, and Aaron's rod swallows the others. The magicians' rods are shown changing too, as the text says (EXO 7:11-12)." }
+      ]
+    },
+    {
+      "id": "s3_blood",
+      "title": "Blood, frogs and lice",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 7:14-25" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The river is red and stinks. Dig in the sand near the river for drinkable water, as the Egyptians did (EXO 7:24), and carry jars home." },
+        { "type": "scripture", "refs": "EXO 8:1-15" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Frogs everywhere: chase them out of the oven, the bed and the kneading trough (EXO 8:3), then help pile the dead frogs in heaps when they die (EXO 8:14), shown as cartoon heaps, not gore." },
+        { "type": "scripture", "refs": "EXO 8:16-19" },
+        { "type": "note", "label": "Gameplay addition", "text": "Lice: the screen has a light itching effect, and the player must keep scratching to keep moving. No close-up of insects on people." }
+      ]
+    },
+    {
+      "id": "s4_goshen",
+      "title": "A division between my people and thy people",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 8:20-32" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Take a message to the edge of Goshen: beyond the boundary stones the air is black with flies; inside Goshen there are none (EXO 8:22). Get back without being swarmed." },
+        { "type": "scripture", "refs": "EXO 9:1-7" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Count your family's animals: all alive (EXO 9:6). Across the boundary, Egyptian fields are silent and empty; no dead animals are shown close up." },
+        { "type": "scripture", "refs": "EXO 9:8-12" },
+        { "type": "note", "label": "Gameplay addition", "text": "Boils are text only; the magicians 'could not stand before Moses' (EXO 9:11), shown as a cutaway of them leaving the court." },
+        { "type": "scripture", "refs": "EXO 9:13-35" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The hail: help an Egyptian neighbour who 'feared the word of the LORD' bring his animals in from the field before the storm (EXO 9:20). From the edge of Goshen, watch the storm of hail and fire stop at the boundary (EXO 9:26)." }
+      ]
+    },
+    {
+      "id": "s5_locusts",
+      "title": "Locusts and darkness",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 10:1-20" },
+        { "type": "action", "label": "Gameplay addition", "text": "An east wind blows all day and night (EXO 10:13); in the morning the sky is brown with locusts and every green thing in the land of Egypt is eaten. A west wind sweeps them into the sea." },
+        { "type": "scripture", "refs": "EXO 10:21-29" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Three days of darkness. Inside Goshen the houses have light (EXO 10:23). Walk to the boundary: past it the screen goes completely black and the player can only turn back." }
+      ]
+    },
+    {
+      "id": "s6_passover",
+      "title": "When I see the blood",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 11:1-10" },
+        { "type": "scripture", "refs": "EXO 12:1-14", "speaker": "The LORD" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Prepare the passover step by step, following the journal page made from EXO 12:3-11: choose a lamb without blemish, a male of the first year (12:5); keep it until the fourteenth day (12:6); mark the two side posts and the upper door post (12:7); roast it with fire (12:8-9); unleavened bread and bitter herbs (12:8); eat dressed for travel, shoes on, staff in hand, in haste (12:11). The lamb is never shown being killed; the bowl of blood and the hyssop bunch are shown only at the doorway." },
+        { "type": "scripture", "refs": "EXO 12:15-20" },
+        { "type": "scripture", "refs": "EXO 12:21-28" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Strike the doorposts with hyssop dipped in the blood (EXO 12:22), go inside, shut the door, and do not go out until morning." }
+      ]
+    },
+    {
+      "id": "s7_midnight",
+      "title": "At midnight",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 12:29-30" },
+        { "type": "note", "label": "Gameplay addition", "text": "Inside the house, the family eats in silence. The screen stays on the family and the marked door. A great cry is heard from far off. Nothing else is shown." },
+        { "type": "scripture", "refs": "EXO 12:31-36" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Leave at once: pack the unleavened dough in its kneading trough wrapped in clothes on your shoulders (EXO 12:34), load the animals, and ask Egyptian neighbours for jewels and clothing as Moses said (EXO 12:35-36). Egyptians press gifts into the player's hands." },
+        { "type": "scripture", "refs": "EXO 12:37-42" },
+        { "type": "action", "label": "Gameplay addition", "text": "A huge night march out of Rameses: families, flocks and herds in a river of torches. The episode ends at Succoth (EXO 12:37)." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["EXO 5:2", "EXO 6:6", "EXO 12:13", "EXO 12:41"],
+    "text": "Pharaoh asked, 'Who is the LORD, that I should obey his voice?' (Exodus 5:2). Plague by plague, Egypt found out. God kept a division between his people and Egypt, and on the last night he gave one way to be safe: the blood of a lamb on the door. 'When I see the blood, I will pass over you' (Exodus 12:13). And on that very day all the hosts of the LORD went out of Egypt (Exodus 12:41). Think about it: what did the people have to do to be safe that night, and who saved them?"
+  },
+  "addedDetail": [
+    "The child's family, stubble gathering, digging for water, frog chasing, itching effect, boundary errands, animal counting, bringing in animals before the hail, the darkness boundary, passover steps as a journal checklist, packing and leaving: Creative reconstruction and Gameplay addition.",
+    "Goshen pastures, mud-brick villages, the Nile: Historical context (period guide, Exodus)."
+  ]
+}

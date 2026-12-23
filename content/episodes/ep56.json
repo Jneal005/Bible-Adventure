@@ -1,0 +1,368 @@
+{
+  "episode": 56,
+  "id": "ep56_the_cross",
+  "title": "The cross",
+  "range": [
+    "MAT 27:11-31",
+    "LUK 23:26-43",
+    "JHN 19:25-27",
+    "MAT 27:45-47",
+    "JHN 19:28-30",
+    "MAT 27:51-54",
+    "LUK 23:48-49",
+    "MAT 27:57-61",
+    "JHN 3:16"
+  ],
+  "scriptDoc": "gospels-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    {
+      "refs": "MAT 27:32-44, MAT 27:48-50, MAT 27:55-56, LUK 23:44-47",
+      "reason": "Parallel accounts of moments already told in this episode from another Gospel (Simon carrying the cross, the mocking at the cross, the vinegar, the darkness, the women watching). Not left out for content; the journal holds them."
+    }
+  ],
+  "playerRole": {
+    "text": "The player is an added onlooker in the crowd, one of 'all the people that came together to that sight' (LUK 23:48). There is no puzzle and no fight: the episode is a quiet, witnessed walk through the day. The account follows the Gospels in turn (Matthew, then Luke, John and Matthew again) without changing their words; parallel verses that tell the same moment again are in the journal.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. The darkness from the sixth to the ninth hour (MAT 27:45), the earthquake and the veil of the temple torn 'from the top to the bottom' (MAT 27:51) are shown as events. The cross is shown with great care: the camera stays at a distance or on the faces of the watchers, and there is no blood, no wounds and no close view of suffering. The scourging and the mocking (MAT 27:26-31) are text only over a closed gate. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). J decided this on 2026-12-21.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_pilate",
+      "title": "What shall I do then with Jesus",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "Early morning in Jerusalem outside the governor's residence: a paved courtyard, a raised judgment seat, Roman soldiers, a growing crowd."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:11",
+          "speaker": [
+            "Pilate",
+            "Jesus"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:12"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:13",
+          "speaker": "Pilate"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:14"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 27:15-16"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:17",
+          "speaker": "Pilate"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:18"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:19",
+          "speaker": "Pilate's wife"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:20"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:21",
+          "speaker": [
+            "Pilate",
+            "The people"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:22",
+          "speaker": [
+            "Pilate",
+            "The people"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:23",
+          "speaker": [
+            "Pilate",
+            "The people"
+          ]
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:24",
+          "speaker": "Pilate"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:25",
+          "speaker": "The people"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The crowd is shown as the people in that courtyard on that morning, as the text describes, and no further. The game adds no comment on the words."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:26"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The gate closes. Verses 27-31 appear as text only, and the player waits outside with the crowd."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 27:27-31"
+        }
+      ]
+    },
+    {
+      "id": "s2_road",
+      "title": "Daughters of Jerusalem",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "The road out of the city gate, narrow and crowded, to a place outside the walls by a road (JHN 19:20, in the journal)."
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:26"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "A man coming in from the country is stopped by soldiers and made to carry the cross beam. The player walks behind him."
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:27"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 23:28-31",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:32"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "The player walks with the great company of people. There is no objective: the player can only follow or stop, and the scene waits."
+        }
+      ]
+    },
+    {
+      "id": "s3_calvary",
+      "title": "Father, forgive them",
+      "beats": [
+        {
+          "type": "scripture",
+          "ref": "LUK 23:33"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The camera stays far back on the hill. Three crosses stand against the sky, seen from the crowd. Nothing is shown close."
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:34",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:35",
+          "speaker": "The rulers"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 23:36-37",
+          "speaker": "The soldiers"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:38"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:39",
+          "speaker": "One of the malefactors"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 23:40-41",
+          "speaker": "The other malefactor"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:42",
+          "speaker": "The other malefactor"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 23:43",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 19:25"
+        },
+        {
+          "type": "scripture",
+          "refs": "JHN 19:26-27",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Mary, the other women and the disciple whom Jesus loved stand near the cross. The player watches John lead Mary away."
+        }
+      ]
+    },
+    {
+      "id": "s4_darkness",
+      "title": "It is finished",
+      "beats": [
+        {
+          "type": "scripture",
+          "ref": "MAT 27:45"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The daylight fades to dark at midday and stays dark. The crowd goes quiet."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:46",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:47",
+          "speaker": "Some of them that stood there"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 19:28",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 19:29"
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 19:30",
+          "speaker": "Jesus"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Only the words are shown, over the dark hill seen from far off. Then a long silence."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 27:51-53"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The ground shakes and rocks split. In the city, the great veil of the temple tears from the top to the bottom. The game shows these as the text says and does not explain them."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:54",
+          "speaker": "The centurion"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 23:48-49"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "The player walks back towards the city with the crowd, beating their breast with the others (LUK 23:48)."
+        }
+      ]
+    },
+    {
+      "id": "s5_tomb",
+      "title": "A new tomb hewn out in the rock",
+      "beats": [
+        {
+          "type": "scripture",
+          "refs": "MAT 27:57-60"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Evening. A linen cloth and a new tomb in a garden. The player sees the great stone rolled to the door from a distance."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 27:61"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The two Marys sit opposite the tomb as the light goes. The player sits a little way off, and the episode moves to the reflection."
+        }
+      ]
+    },
+    {
+      "id": "s6_reflection",
+      "title": "God so loved the world",
+      "beats": [
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The reflection opens on the closed tomb at dusk, with these words Jesus spoke earlier to Nicodemus (JHN 3:16)."
+        },
+        {
+          "type": "scripture",
+          "ref": "JHN 3:16",
+          "speaker": "Jesus"
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": [
+      "JHN 3:16",
+      "LUK 23:34",
+      "MAT 27:54"
+    ],
+    "text": "Jesus had said, 'For God so loved the world, that he gave his only begotten Son, that whosoever believeth in him should not perish, but have everlasting life' (John 3:16). On the cross he prayed for the people around him, 'Father, forgive them; for they know not what they do' (Luke 23:34), and a Roman centurion said, 'Truly this was the Son of God' (Matthew 27:54). Think about it: what does the cross tell you about how much God loves the world?"
+  },
+  "addedDetail": [
+    "The onlooker, walking behind Simon, the camera's distance, the closed gate, the long silence, sitting near the tomb: Creative reconstruction and Gameplay addition.",
+    "The governor's courtyard and judgment seat, Roman soldiers of the period, a place of execution outside the city walls by a road, rock-cut tombs with a rolling stone in a garden, linen burial cloths: Historical context (period guide, the Gospels)."
+  ]
+}

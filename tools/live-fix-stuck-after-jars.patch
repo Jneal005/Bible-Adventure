@@ -1,0 +1,1435 @@
+diff --git a/a/release/client/Device.luau b/b/release/client/Device.luau
+index 5c3cb45..e6d0634 100644
+--- a/a/release/client/Device.luau
++++ b/b/release/client/Device.luau
+@@ -230,10 +230,9 @@ end)
+ local edge = Instance.new("Frame")
+ edge.Name = "Chosen"
+ edge.BackgroundTransparency = 1
+-edge.Position = UDim2.fromOffset(-5, -5)
+-edge.Size = UDim2.new(1, 10, 1, 10)
++edge.Size = UDim2.fromScale(1, 1)
+ local round = Instance.new("UICorner")
+-round.CornerRadius = UDim.new(0, 12)
++round.CornerRadius = UDim.new(0, 10)
+ round.Parent = edge
+ local line = Instance.new("UIStroke")
+ line.Thickness = 5
+diff --git a/a/release/client/DialogueBox.client.luau b/b/release/client/DialogueBox.client.luau
+index 57180b0..78d0505 100644
+--- a/a/release/client/DialogueBox.client.luau
++++ b/b/release/client/DialogueBox.client.luau
+@@ -8,6 +8,7 @@ local UserInputService = game:GetService("UserInputService")
+ 
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Device = require(script.Parent:WaitForChild("Device"))
++local Narrate = require(script.Parent:WaitForChild("Narrate"))
+ local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
+ local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Dialogue") :: RemoteEvent
+ 
+@@ -44,6 +45,7 @@ remote.OnClientEvent:Connect(function(view: any)
+ 	if not view then
+ 		Ui.fade(panel, false)
+ 		Device.focus(nil)
++		Narrate.stop()
+ 		return
+ 	end
+ 	for _, button in buttons do
+@@ -75,6 +77,7 @@ remote.OnClientEvent:Connect(function(view: any)
+ 	words.TextTransparency = 1 -- each new line of speech fades in
+ 	Ui.fade(panel, true)
+ 	Device.focus(buttons[1])
++	Narrate.say(words.Text, view.citation)
+ end)
+ 
+ -- B goes back: the last answer is always the one that takes leave.
+diff --git a/a/release/client/Goals.client.luau b/b/release/client/Goals.client.luau
+index 9f4a834..4d1a947 100644
+--- a/a/release/client/Goals.client.luau
++++ b/b/release/client/Goals.client.luau
+@@ -3,11 +3,13 @@
+ 
+ local Players = game:GetService("Players")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local RunService = game:GetService("RunService")
+ local TweenService = game:GetService("TweenService")
+ 
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Device = require(script.Parent:WaitForChild("Device"))
+ local Keys = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Keys"))
++local Layout = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("TestAreaLayout"))
+ 
+ local gui = Instance.new("ScreenGui")
+ gui.Name = "Goals"
+@@ -36,6 +38,45 @@ local title = Ui.text(panel, 0, 16, true, "red")
+ local carried = Ui.text(panel, 100, 15, true, "indigo")
+ carried.Name = "Carried"
+ 
++-- A sign over the story stone. When the stone is out of sight the sign waits at
++-- the edge of the screen, on the side to turn to.
++local signs = Instance.new("ScreenGui")
++signs.Name = "StorySign"
++signs.ResetOnSpawn = false
++signs.Enabled = false
++local sign = Instance.new("TextLabel")
++sign.Font = Enum.Font.GothamBold
++sign.TextSize = 18
++sign.TextColor3 = Ui.color("red")
++sign.AutomaticSize = Enum.AutomaticSize.XY
++sign.AnchorPoint = Vector2.new(0.5, 1)
++Ui.style(sign, 8)
++sign.Parent = signs
++signs.Parent = Players.LocalPlayer:WaitForChild("PlayerGui")
++local STONE = Vector3.new(Layout.STORY_STONE[1], 2.1, Layout.STORY_STONE[2]) * Layout.STUDS_PER_METRE
++local VILLAGE = 60 * Layout.STUDS_PER_METRE -- farther than this, the player is somewhere else
++local EDGE = 110 -- pixels kept free at the sides
++RunService.RenderStepped:Connect(function()
++	if not signs.Enabled then
++		return
++	end
++	local camera = workspace.CurrentCamera
++	sign.Visible = (camera.CFrame.Position - STONE).Magnitude < VILLAGE
++	if not sign.Visible then
++		return
++	end
++	local wide, high = signs.AbsoluteSize.X, signs.AbsoluteSize.Y
++	local at = camera:WorldToScreenPoint(STONE)
++	if at.Z > 0 and at.X > EDGE and at.X < wide - EDGE then
++		sign.Text = "The story"
++		sign.Position = UDim2.fromOffset(at.X, math.clamp(at.Y, 60, high - 60))
++	else
++		local right = camera.CFrame:PointToObjectSpace(STONE).X > 0
++		sign.Text = if right then "The story  >" else "<  The story"
++		sign.Position = UDim2.fromOffset(if right then wide - EDGE else EDGE, high * 0.5)
++	end
++end)
++
+ local rows: { Frame } = {}
+ local known: { [number]: boolean } = {} -- which steps were done last time
+ local SOFT = TweenInfo.new(0.6, Enum.EasingStyle.Sine, Enum.EasingDirection.Out)
+@@ -46,6 +87,7 @@ progress.OnClientEvent:Connect(function(view: any)
+ 		row:Destroy()
+ 	end
+ 	table.clear(rows)
++	signs.Enabled = view.goals.stone == true
+ 	title.Text = view.goals.title .. (if view.goals.allDone then ": all done" else "")
+ 	local newly = false
+ 	for i, step in view.goals.steps do
+diff --git a/b/release/client/Narrate.luau b/b/release/client/Narrate.luau
+new file mode 100644
+index 0000000..3bd810b
+--- /dev/null
++++ b/b/release/client/Narrate.luau
+@@ -0,0 +1,100 @@
++--!strict
++-- Reads the words of a window aloud, on this player's own computer only, in the
++-- voice they chose (shared/Voice). A new window, or the window going away, stops
++-- the reading. If the voice cannot be had, nothing is heard and the words still
++-- show.
++
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local SoundService = game:GetService("SoundService")
++
++local Voice = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Voice"))
++
++local player = Players.LocalPlayer
++local Narrate = {}
++
++local speech: AudioTextToSpeech? = nil
++local chapter: string? = nil -- the chapter last read from
++local reading = 0 -- counts readings, so an old one stops when a new one starts
++
++local function make(): AudioTextToSpeech?
++	if speech then
++		return speech
++	end
++	local ok = pcall(function()
++		local voice = Instance.new("AudioTextToSpeech")
++		voice.Name = "Narrator"
++		voice.AutoLocalize = false -- the words exactly as written, never translated
++		voice.Volume = 1.6
++		local out = Instance.new("AudioDeviceOutput")
++		out.Name = "NarratorOut"
++		out.Player = player
++		local wire = Instance.new("Wire")
++		wire.SourceInstance, wire.TargetInstance = voice, out
++		wire.Parent, out.Parent, voice.Parent = voice, voice, SoundService
++		speech = voice
++	end)
++	return if ok then speech else nil
++end
++
++function Narrate.choice(): Voice.Choice
++	return Voice.clean({ on = player:GetAttribute("VoiceOn"), id = player:GetAttribute("VoiceId"), speed = player:GetAttribute("VoiceSpeed") })
++end
++
++function Narrate.stop()
++	reading += 1
++	if speech then
++		pcall(function()
++			(speech :: AudioTextToSpeech):Pause()
++		end)
++	end
++end
++
++-- Reads the words; first "Genesis, chapter 2" when a new chapter begins.
++function Narrate.say(text: string, citation: string?)
++	Narrate.stop()
++	local choice = Narrate.choice()
++	if not choice.on then
++		return
++	end
++	local pieces = Voice.pieces(text)
++	local heading
++	heading, chapter = Voice.heading(citation, chapter)
++	if heading then
++		table.insert(pieces, 1, heading)
++	end
++	local mine = reading
++	task.spawn(function()
++		local voice = make()
++		if not voice then
++			return
++		end
++		for _, piece in pieces do
++			if reading ~= mine then
++				return
++			end
++			local ok = pcall(function()
++				voice.VoiceId = choice.id
++				voice.Speed = Voice.rate(choice)
++				voice.Text = piece
++				voice.TimePosition = 0
++				if voice:LoadAsync() ~= Enum.AssetFetchStatus.Success then
++					error("not loaded")
++				end
++			end)
++			if not ok or reading ~= mine then
++				return
++			end
++			voice:Play()
++			local began = os.clock()
++			while reading == mine and not voice.IsPlaying and os.clock() - began < 2 do
++				task.wait(0.05) -- it may take a moment to begin
++			end
++			while reading == mine and voice.IsPlaying and os.clock() - began < 60 do
++				task.wait(0.1)
++			end
++		end
++	end)
++end
++
++return Narrate
+diff --git a/a/release/client/Story.client.luau b/b/release/client/Story.client.luau
+index a7ee9a2..d4e0c92 100644
+--- a/a/release/client/Story.client.luau
++++ b/b/release/client/Story.client.luau
+@@ -19,6 +19,7 @@ local Verses = require(Shared:WaitForChild("Verses"))
+ local Act = require(script.Parent:WaitForChild("Act"))
+ local Cast = require(script.Parent:WaitForChild("Cast"))
+ local Mood = require(script.Parent:WaitForChild("Mood"))
++local Narrate = require(script.Parent:WaitForChild("Narrate"))
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Device = require(script.Parent:WaitForChild("Device"))
+ local hear = require(script.Parent:WaitForChild("Hear"))
+@@ -99,6 +100,7 @@ local made: { GuiObject } = {} -- buttons and boxes of the window showing now
+ local answer: ((number) -> ())? = nil -- what choosing button n does
+ local openedAt = 0
+ local turn = 0 -- goes up with every new window
++local offering = false -- the window is an offer, and the key for using things does not answer it
+ 
+ local function addButton(n: number, text: string, alone: boolean)
+ 	local button = Instance.new("TextButton")
+@@ -133,15 +135,23 @@ local function shut()
+ 	ProximityPromptService.Enabled = true
+ 	Ui.fade(window, false)
+ 	Device.focus(nil)
++	Narrate.stop()
+ end
+ 
+--- Someone reading their journal or a scroll is not interrupted.
++-- Someone reading their journal or a scroll, choosing how they look or talking to
++-- somebody is not interrupted.
+ local function reading(): boolean
+-	local journal = playerGui:FindFirstChild("Journal")
+-	local page = journal and journal:FindFirstChild("Panel") :: Frame?
+-	return page ~= nil and page.Visible
++	for _, name in { "Journal", "Maker", "Dialogue" } do
++		local its = playerGui:FindFirstChild(name)
++		local page = its and (its:FindFirstChild("Panel") or its:FindFirstChildOfClass("Frame")) :: Frame?
++		if page ~= nil and page.Visible then
++			return true
++		end
++	end
++	return false
+ end
+ 
++local PLAIN = { ["Go on"] = true, ["Finish"] = true, ["Begin"] = true, ["Continue"] = true, ["OK"] = true }
+ local function open(title: string, text: string, citation: string?, buttons: { string }, chosen: (number) -> (), extra: GuiObject?)
+ 	turn += 1
+ 	local mine = turn
+@@ -166,12 +176,17 @@ local function open(title: string, text: string, citation: string?, buttons: { s
+ 		table.insert(made, extra)
+ 	end
+ 	openedAt = os.clock()
++	offering = false
+ 	answer = chosen
+ 	ProximityPromptService.Enabled = false -- E moves the story on
+ 	words:SetAttribute("FullTextTransparency", 0)
+ 	words.TextTransparency = 1
+ 	Ui.fade(window, true, 0.45)
+ 	Device.focus(made[1])
++	-- Read aloud, for those who asked: the words, the player's own words on a
++	-- single button, and the place in the Bible.
++	local own = if #buttons == 1 and not PLAIN[buttons[1]] then buttons[1] else nil
++	Narrate.say(if own then (if text == "" then own else text .. " " .. own) else text, citation)
+ end
+ 
+ local KEYS = { [Enum.KeyCode.One] = 1, [Enum.KeyCode.Two] = 2, [Enum.KeyCode.Three] = 3 }
+@@ -180,7 +195,7 @@ UserInputService.InputBegan:Connect(function(input, processed)
+ 		return
+ 	end
+ 	local n = KEYS[input.KeyCode]
+-	if input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.Return or input.KeyCode == Enum.KeyCode.ButtonX then
++	if input.KeyCode == Enum.KeyCode.Return or not offering and (input.KeyCode == Enum.KeyCode.E or input.KeyCode == Enum.KeyCode.ButtonX) then
+ 		n = 1
+ 	end
+ 	if n and window:FindFirstChild("Choice" .. n) then
+@@ -471,6 +486,16 @@ function show.unnamed(view)
+ 	askName(view.animal, true)
+ end
+ 
++-- Outside the story: what can be done next.
++function show.offer(view)
++	local function chosen(n: number)
++		shut()
++		remote:FireServer("offer", n)
++	end
++	open(view.title, view.text, nil, view.options, chosen)
++	offering = answer == chosen -- not when another window came first
++end
++
+ function show.over()
+ 	scenes += 1
+ 	if waiting then
+@@ -490,3 +515,6 @@ end
+ remote.OnClientEvent:Connect(function(view: any)
+ 	show[view.kind](view)
+ end)
++task.delay(3, function() -- once the world is there to look at
++	remote:FireServer("ready")
++end)
+diff --git a/b/release/client/Voice.client.luau b/b/release/client/Voice.client.luau
+new file mode 100644
+index 0000000..e21ff8c
+--- /dev/null
++++ b/b/release/client/Voice.client.luau
+@@ -0,0 +1,168 @@
++--!strict
++-- The Narration button and menu (Gameplay addition): N, pressing the left stick,
++-- or a tap opens a small menu to turn reading aloud on or off and to choose the
++-- voice and the speed (shared/Voice). A picks, B closes. The choice is kept with
++-- the player's progress; client/Narrate does the reading.
++
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++
++local Shared = ReplicatedStorage:WaitForChild("Shared")
++local Keys = require(Shared:WaitForChild("Keys"))
++local Voice = require(Shared:WaitForChild("Voice"))
++local Device = require(script.Parent:WaitForChild("Device"))
++local Narrate = require(script.Parent:WaitForChild("Narrate"))
++local Ui = require(script.Parent:WaitForChild("Ui"))
++
++local player = Players.LocalPlayer
++local remote = ReplicatedStorage:WaitForChild("Remotes"):WaitForChild("Voice") :: RemoteEvent
++
++local gui = Instance.new("ScreenGui")
++gui.Name = "VoiceButton"
++gui.ResetOnSpawn = false
++gui.Parent = player:WaitForChild("PlayerGui")
++Ui.safe(gui)
++
++local button = Instance.new("TextButton")
++button.Name = "Voice"
++button.Size = UDim2.fromOffset(0, 32)
++button.AutomaticSize = Enum.AutomaticSize.X
++button.Font = Enum.Font.GothamBold
++button.TextSize = Ui.size(15)
++button.TextColor3 = Ui.color("outline")
++Ui.style(button, 6)
++button.Parent = gui
++Ui.fit(button)
++
++Device.watch(function(kind)
++	local touch = kind == "touch" -- the bottom of the screen is for the thumbs
++	button.AnchorPoint = Vector2.new(0, if touch then 0 else 1)
++	button.Position = if touch then UDim2.new(0, 16, 0, 96) else UDim2.new(0, 16, 1, -16 - 84 * Ui.grow()) -- above the journal
++end)
++
++local panel = Instance.new("Frame")
++panel.Name = "Menu"
++panel.AnchorPoint = Vector2.new(0.5, 0.5)
++panel.Position = UDim2.fromScale(0.5, 0.5)
++panel.Size = UDim2.fromOffset(360, 0)
++panel.AutomaticSize = Enum.AutomaticSize.Y
++panel.Visible = false
++Ui.style(panel, 14)
++local list = Instance.new("UIListLayout")
++list.Padding = UDim.new(0, 8)
++list.SortOrder = Enum.SortOrder.LayoutOrder
++list.Parent = panel
++panel.Parent = gui
++Ui.fit(panel, true)
++
++local order = 0
++local function label(text: string)
++	order += 1
++	local made = Ui.text(panel, order, if order == 1 then 22 else 16, true, if order == 1 then "red" else "outline")
++	made.Text = text
++end
++local function row(): Frame
++	order += 1
++	local made = Instance.new("Frame")
++	made.BackgroundTransparency = 1
++	made.Size = UDim2.new(1, 0, 0, 0)
++	made.AutomaticSize = Enum.AutomaticSize.Y
++	made.LayoutOrder = order
++	local across = Instance.new("UIListLayout")
++	across.FillDirection = Enum.FillDirection.Horizontal
++	across.Padding = UDim.new(0, 8)
++	across.Wraps = true
++	across.Parent = made
++	made.Parent = panel
++	return made
++end
++local function choice(parent: Instance, text: string): TextButton
++	local made = Instance.new("TextButton")
++	made.Size = UDim2.fromOffset(0, 36)
++	made.AutomaticSize = Enum.AutomaticSize.X
++	made.Font = Enum.Font.GothamBold
++	made.TextSize = Ui.size(16)
++	made.Text = text
++	Ui.style(made, 8)
++	made.Parent = parent
++	return made
++end
++
++-- Each button with what it sets; the one in use is marked in red.
++local picks: { { button: TextButton, key: string, value: any } } = {}
++label("Narration")
++label("Read the words aloud")
++local onRow = row()
++table.insert(picks, { button = choice(onRow, "On"), key = "on", value = true })
++table.insert(picks, { button = choice(onRow, "Off"), key = "on", value = false })
++label("Voice")
++local voiceRow = row()
++for _, voice in Voice.VOICES do
++	table.insert(picks, { button = choice(voiceRow, voice.name), key = "id", value = voice.id })
++end
++label("Speed")
++local speedRow = row()
++for _, speed in Voice.SPEEDS do
++	table.insert(picks, { button = choice(speedRow, speed.name), key = "speed", value = speed.id })
++end
++local closeRow = row()
++local close = choice(closeRow, "Close")
++
++local function write()
++	local now = Narrate.choice()
++	button.Text = Keys.label("voice", "Narration: " .. (if now.on then "On" else "Off"), Device.kind())
++	for _, pick in picks do
++		local used = (now :: any)[pick.key] == pick.value
++		pick.button.TextColor3 = Ui.color(if used then "red" else "outline")
++		pick.button.Text = (if used then "• " else "") .. string.gsub(pick.button.Text, "^• ", "")
++	end
++end
++Device.watch(function()
++	write()
++end)
++player:GetAttributeChangedSignal("VoiceOn"):Connect(write)
++player:GetAttributeChangedSignal("VoiceId"):Connect(write)
++player:GetAttributeChangedSignal("VoiceSpeed"):Connect(write)
++write()
++
++local function set(key: string, value: any)
++	local now = Narrate.choice() :: any
++	now[key] = value
++	local chosen = Voice.clean(now)
++	-- Shown at once; the server keeps it and says the same back.
++	player:SetAttribute("VoiceOn", chosen.on)
++	player:SetAttribute("VoiceId", chosen.id)
++	player:SetAttribute("VoiceSpeed", chosen.speed)
++	remote:FireServer(chosen)
++	if chosen.on then
++		Narrate.say("This voice will read the words aloud.")
++	else
++		Narrate.stop()
++	end
++end
++for _, pick in picks do
++	pick.button.Activated:Connect(function()
++		set(pick.key, pick.value)
++	end)
++end
++
++local showing = false
++local function show(on: boolean)
++	showing = on
++	Ui.fade(panel, on)
++	Device.focus(if on then picks[1].button else nil)
++	gui.DisplayOrder = if on then 9 else 3 -- over the other windows while open
++end
++local function toggle()
++	show(not showing)
++end
++button.Activated:Connect(toggle)
++close.Activated:Connect(function()
++	show(false)
++end)
++Device.on("voice", toggle)
++Device.on("back", function()
++	if showing then
++		show(false)
++	end
++end)
+diff --git a/a/release/client/World.luau b/b/release/client/World.luau
+index bcb589a..1be853c 100644
+--- a/a/release/client/World.luau
++++ b/b/release/client/World.luau
+@@ -6,6 +6,7 @@
+ local Lighting = game:GetService("Lighting")
+ local Players = game:GetService("Players")
+ local ReplicatedStorage = game:GetService("ReplicatedStorage")
++local TweenService = game:GetService("TweenService")
+ local RunService = game:GetService("RunService")
+ 
+ local Shared = ReplicatedStorage:WaitForChild("Shared")
+@@ -16,6 +17,8 @@ local hear = require(script.Parent:WaitForChild("Hear"))
+ local Creature = require(script.Parent:WaitForChild("Creature"))
+ local Ui = require(script.Parent:WaitForChild("Ui"))
+ local Witness = require(script.Parent:WaitForChild("Witness"))
++local Device = require(script.Parent:WaitForChild("Device"))
++local Keys = require(Shared:WaitForChild("Keys"))
+ 
+ local S = Layout.STUDS_PER_METRE
+ local CENTRE = Vector3.new(NewLand.ORIGIN[1], 0, NewLand.ORIGIN[2])
+@@ -58,6 +61,24 @@ local animals: { Animal } = {}
+ local sent: { [string]: boolean } = {}
+ local sang = 0 -- when a whale was last heard
+ local near = 0 -- seconds spent close to the flock
++-- The second day: after a while, a word telling how to rise, until the
++-- witness is above the clouds.
++local secondDay: number? = nil -- when the second day began
++local HINT_AFTER = 20 -- seconds
++local pointer = Instance.new("ScreenGui")
++pointer.Name = "RiseHint"
++pointer.ResetOnSpawn = false
++pointer.Enabled = false
++local pointing = Instance.new("TextLabel")
++pointing.Font = Enum.Font.GothamBold
++pointing.TextSize = 20
++pointing.TextColor3 = Ui.color("red")
++pointing.AutomaticSize = Enum.AutomaticSize.XY
++pointing.AnchorPoint = Vector2.new(0.5, 0.5)
++pointing.Position = UDim2.fromScale(0.5, 0.3)
++Ui.style(pointing, 10)
++pointing.Parent = pointer
++pointer.Parent = player:WaitForChild("PlayerGui")
+ 
+ local function found(event: string)
+ 	if not sent[event] then
+@@ -92,19 +113,73 @@ local function bounds(): (number, number)
+ end
+ 
+ -- The things the goals ask for, noticed by where the witness is or looks.
++-- After a while, the name of the nearest thing still to find, over it, or at the
++-- edge of the screen on the side to turn to.
++local NAMES = { ["see:grass"] = "Grass", ["see:herb"] = "Herb yielding seed", ["see:tree"] = "Fruit tree", ["see:seed"] = "Fallen fruit", ["see:hill"] = "The high hill", ["see:cattle"] = "Cattle", ["see:creeping"] = "Creeping things", ["see:beasts"] = "Beasts of the earth" }
++local shownSince: { [number]: number } = {}
++local function rising(at: Vector3)
++	local day2 = made == NewLand.order("firmament") and not sent["see:above"]
++	secondDay = if day2 then secondDay or os.clock() else nil
++	if day2 then
++		pointer.Enabled = os.clock() - (secondDay :: number) > HINT_AFTER
++		if pointer.Enabled then
++			local kind = Device.kind()
++			local button = if kind == "pad" then (if Keys.sony then "Cross" else Keys.WITNESS.rise.padName) elseif kind == "touch" then "Rise" else Keys.WITNESS.rise.name
++			pointing.Text = "Hold " .. button .. " to rise up through the clouds"
++			pointing.Position = UDim2.fromScale(0.5, 0.3)
++		end
++		return
++	end
++	local best: Vector3?, name, far = nil, "", math.huge
++	for _, sight in NewLand.SIGHTS do
++		if not sent[sight.event] and NAMES[sight.event] and made == NewLand.order(sight.after) then
++			local spot = Vector3.new(sight.at[1], NewLand.height(sight.at[1], sight.at[2]) + sight.high, sight.at[2])
++			local apart = (spot - at).Magnitude
++			if apart < far then
++				best, name, far = spot, NAMES[sight.event], apart
++			end
++		end
++	end
++	shownSince[made] = shownSince[made] or os.clock()
++	pointer.Enabled = best ~= nil and os.clock() - shownSince[made] > HINT_AFTER
++	if not pointer.Enabled then
++		return
++	end
++	local camera = workspace.CurrentCamera
++	local place = (CENTRE + (best :: Vector3) + Vector3.new(0, 1.5, 0)) * S
++	local screen = camera:WorldToViewportPoint(place)
++	local wide, high = pointer.AbsoluteSize.X, pointer.AbsoluteSize.Y
++	if screen.Z > 0 and screen.X > 120 and screen.X < wide - 120 and screen.Y > 60 and screen.Y < high - 60 then
++		pointing.Text = name
++		pointing.Position = UDim2.fromOffset(screen.X, screen.Y)
++	else
++		local right = camera.CFrame:PointToObjectSpace(place).X > 0
++		pointing.Text = if right then name .. "  >" else "<  " .. name
++		pointing.Position = UDim2.fromOffset(if right then wide - 160 else 160, high * 0.4)
++	end
++end
++
+ local function notice(dt: number, t: number)
+ 	if not Witness.free then
++		pointer.Enabled = false
+ 		return
+ 	end
+ 	local at = Witness.at
+ 	for _, sight in NewLand.SIGHTS do
+ 		if not sent[sight.event] and made >= NewLand.order(sight.after) then
+ 			local foot = if sight.high > 20 then 0 else NewLand.height(sight.at[1], sight.at[2])
+-			if (Vector3.new(sight.at[1], foot + sight.high, sight.at[2]) - at).Magnitude < sight.r then
+-				found(sight.event)
++			local spot = Vector3.new(sight.at[1], foot + sight.high, sight.at[2])
++			if sight.high > 20 then -- the cloud openings are no longer a goal
++				continue
++			elseif Vector3.new(spot.X - at.X, 0, spot.Z - at.Z).Magnitude < sight.r * 1.5 and math.abs(spot.Y - at.Y) < sight.r + 4 then
++				found(sight.event) -- near enough from above or beside it
+ 			end
+ 		end
+ 	end
++	if made >= NewLand.order("firmament") and at.Y > NewLand.ABOVE then
++		found("see:above")
++	end
++	rising(at)
+ 	if lights then
+ 		local eye = Witness.look()
+ 		local sun, moon = Lighting:GetSunDirection(), Lighting:GetMoonDirection()
+@@ -236,7 +311,25 @@ local function draw(dt: number)
+ 	notice(dt, t)
+ end
+ 
+-local function animal(kind: string, move: (number) -> (number, number, number, number), how: { swing: number?, pace: number?, graze: number?, flap: boolean? })
++-- A creature that is made comes into sight gently, whole, after the verse.
++local function appear(model: Model, after: number)
++	local parts = {}
++	for _, part in model:GetChildren() do
++		if part:IsA("BasePart") then
++			parts[part] = part.Transparency
++			part.Transparency = 1
++		end
++	end
++	task.delay(after, function()
++		for part, was in parts do
++			if part.Parent then
++				TweenService:Create(part, TweenInfo.new(1.4, Enum.EasingStyle.Sine), { Transparency = was }):Play()
++			end
++		end
++	end)
++end
++
++local function animal(kind: string, move: (number) -> (number, number, number, number), how: { swing: number?, pace: number?, graze: number?, flap: boolean?, after: number? })
+ 	local model = ReplicatedStorage:WaitForChild("Cast"):WaitForChild(kind):Clone() :: Model
+ 	local creature = Creature.new(CFrame.new())
+ 	for _, part in model:GetChildren() do
+@@ -245,6 +338,9 @@ local function animal(kind: string, move: (number) -> (number, number, number, n
+ 		end
+ 	end
+ 	table.insert(animals, { creature = creature, move = move, swing = how.swing or 0, pace = how.pace or 0, graze = how.graze or 0, flap = how.flap == true, seed = #animals * 1.3 })
++	if how.after then
++		appear(model, how.after)
++	end
+ 	model.Parent = (folder :: Folder):FindFirstChild(if kind == "flying" then "Flying" else "Living")
+ end
+ 
+@@ -297,31 +393,46 @@ function become.lights()
+ 	sky.CelestialBodiesShown = true
+ 	sky.StarCount = 4000
+ end
+-function become.life()
+-	for i = 1, 9 do
+-		animal("flying", function(t)
+-			local x, y, z, yaw = NewLand.flock(t - math.abs(i - 5) * 0.32)
+-			return x + math.cos(yaw) * (i - 5) * 1.3, y + 0.2 * math.sin(t + i), z - math.sin(yaw) * (i - 5) * 1.3, yaw
+-		end, { flap = true, pace = 1 })
++function become.life(seconds)
++	-- After GEN 1:21 the waters fill first, then the shore, then the sky; all at
++	-- once when a scene begins already there.
++	local function at(n: number): number?
++		return if seconds > 0 then n else nil
++	end
++	for i = 0, 17 do
++		animal("Fish", function(t)
++			return NewLand.fish(i, t)
++		end, { pace = 1, after = at(i * 0.12) })
+ 	end
+ 	for i = 1, 2 do
+ 		animal("Whale", function(t)
+ 			return NewLand.whale(i, t)
+-		end, { swing = 0.6, pace = 1.6 })
++		end, { swing = 0.6, pace = 1.6, after = at(1 + i) })
+ 	end
+-	for i = 0, 17 do
+-		animal("Fish", function(t)
+-			return NewLand.fish(i, t)
+-		end, { pace = 1 })
++	for i, wader in NewLand.WADERS do
++		animal(wader.kind, function(t)
++			return NewLand.wade(wader, t)
++		end, { swing = if wader.kind == "Crab" then 0.5 else 0.4, pace = if wader.kind == "Crab" then 5 else 2, after = at(2.5 + i * 0.3) })
++	end
++	for i = 1, 9 do
++		animal("flying", function(t)
++			local x, y, z, yaw = NewLand.flock(t - math.abs(i - 5) * 0.32)
++			return x + math.cos(yaw) * (i - 5) * 1.3, y + 0.2 * math.sin(t + i), z - math.sin(yaw) * (i - 5) * 1.3, yaw
++		end, { flap = true, pace = 1, after = at(4 + i * 0.15) })
++	end
++	for i = 1, NewLand.BIRDS do
++		animal("flying", function(t)
++			return NewLand.bird(i, t)
++		end, { flap = true, pace = 1, after = at(5 + i * 0.3) })
+ 	end
+ end
+-function become.beasts()
+-	for _, beast in NewLand.HERD do
++function become.beasts(seconds)
++	for n, beast in NewLand.HERD do
+ 		local x, z = beast.at[1], beast.at[2]
+ 		local y = NewLand.height(x, z)
+ 		animal(beast.kind, function()
+ 			return x, y, z, beast.yaw
+-		end, { graze = if beast.kind == "Lizard" then 0 else 0.7 })
++		end, { graze = if beast.kind == "Lizard" then 0 else 0.7, after = if seconds > 0 then n * 0.25 else nil })
+ 	end
+ end
+ 
+@@ -415,6 +526,9 @@ end
+ 
+ function World.stop()
+ 	if folder then
++		pointer.Enabled = false
++		secondDay = nil
++		table.clear(shownSince);
+ 		(drawing :: RBXScriptConnection):Disconnect()
+ 		Witness.stop()
+ 		player:SetAttribute("World", nil)
+diff --git a/a/release/server/BuildCast.server.luau b/b/release/server/BuildCast.server.luau
+index 1dcc0ab..0915f49 100644
+--- a/a/release/server/BuildCast.server.luau
++++ b/b/release/server/BuildCast.server.luau
+@@ -23,7 +23,12 @@ local SHADOW = 0.45 -- metres
+ local cast = Instance.new("Folder")
+ cast.Name = "Cast"
+ 
++local made = 0
+ local function make(name: string, draw: (any) -> (), where: Instance?): Model
++	made += 1
++	if made % 12 == 0 then
++		task.wait() -- a breath now and then, or a busy server stops the script halfway
++	end
+ 	local kit = Shapes()
+ 	draw(kit)
+ 	local built, model = Instance.new("Model"), Instance.new("Model")
+@@ -61,6 +66,8 @@ for name, draw in {
+ 	Whale = NewLand.drawWhale,
+ 	Fish = NewLand.drawFish,
+ 	Lizard = NewLand.drawLizard,
++	SeaTurtle = NewLand.drawTurtle,
++	Crab = NewLand.drawCrab,
+ } do
+ 	make(name, function(kit)
+ 		kit.start(name, 0, 0)
+diff --git a/a/release/server/Session.luau b/b/release/server/Session.luau
+index f8da636..4f606f5 100644
+--- a/a/release/server/Session.luau
++++ b/b/release/server/Session.luau
+@@ -15,6 +15,7 @@ local Interactions = require(Shared:WaitForChild("Interactions"))
+ local Layout = require(Shared:WaitForChild("TestAreaLayout"))
+ local Looks = require(Shared:WaitForChild("Looks"))
+ local SaveRules = require(Shared:WaitForChild("SaveRules"))
++local Voice = require(Shared:WaitForChild("Voice"))
+ local Verses = require(Shared:WaitForChild("Verses"))
+ local Naming = require(Shared:WaitForChild("Naming"))
+ local StoryRules = require(Shared:WaitForChild("StoryRules"))
+@@ -36,6 +37,7 @@ export type Data = {
+ 	names: { [string]: string }, -- what they called each kind of animal
+ 	story: { episode: string, scene: string }?, -- the scene they have reached
+ 	finished: { [string]: boolean }, -- episodes played to the end
++	voice: any?, -- reading aloud: { on, id } (shared/Voice); nil until they choose
+ }
+ 
+ local Session = {}
+@@ -44,7 +46,7 @@ local canSave: { [Player]: boolean } = {}
+ local loading: { [Player]: boolean } = {}
+ local saving = 0 -- saves on their way
+ 
+-local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode }
++local known: SaveRules.Known = { goals = Goals, items = Items, used = {}, checkpoints = Layout.CHECKPOINTS, look = Looks.clean, verse = Verses.find, animals = {}, scene = StoryRules.scene, episode = StoryRules.episode, voice = Voice.clean }
+ for _, creature in Naming.CREATURES do
+ 	known.animals[creature.kind] = true
+ end
+@@ -99,11 +101,32 @@ end
+ local storyGoals: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
+ local listeners: { (Player, string) -> () } = {}
+ 
++-- The first tasks, and after them the way on to the story.
++local function usualGoals(data: Data): any
++	local view = GoalRules.view(Goals, data.goals)
++	if view.allDone then
++		local ahead, steps = StoryRules.ahead(data.story, data.finished), {}
++		for i, text in ahead.steps do
++			steps[i] = { text = text, done = false }
++		end
++		view = { title = ahead.title, steps = steps, allDone = false }
++	end
++	view.stone = true -- a sign stands over the story stone
++	return view
++end
++function Session.ready(player: Player): boolean -- the first tasks are over
++	return GoalRules.view(Goals, Session.get(player).goals).allDone
++end
++local doneWith: { (Player) -> () } = {}
++function Session.onReady(fn: (Player) -> ())
++	table.insert(doneWith, fn)
++end
++
+ -- Tell the player's screen what to show.
+ function Session.push(player: Player)
+ 	local data = Session.get(player)
+ 	progressChanged:FireClient(player, {
+-		goals = storyGoals[player] or GoalRules.view(Goals, data.goals),
++		goals = storyGoals[player] or usualGoals(data),
+ 		items = if storyGoals[player] then {} else ItemRules.view(Items, data.items, data.equipped), -- not in the story
+ 		verses = Verses.sorted(data.verses), -- references only; the words are on every computer
+ 		notes = data.notes,
+@@ -143,6 +166,11 @@ function Session.record(player: Player, event: string)
+ 	end
+ 	if GoalRules.record(Goals, Session.get(player).goals, event) then
+ 		Session.push(player)
++		if Session.ready(player) then
++			for _, fn in doneWith do
++				task.spawn(fn, player)
++			end
++		end
+ 	end
+ end
+ 
+diff --git a/a/release/server/StoryRun.luau b/b/release/server/StoryRun.luau
+index cdeb59b..9ed8b74 100644
+--- a/a/release/server/StoryRun.luau
++++ b/b/release/server/StoryRun.luau
+@@ -293,6 +293,23 @@ local function finish(player: Player, live: Live)
+ 	Session.showGoals(player, nil)
+ end
+ 
++-- Outside the story, a window offers what can be done next, so that the player is
++-- never left wondering. Closing it costs nothing: the corner says the same.
++local offered: { [Player]: any } = setmetatable({}, { __mode = "k" }) :: any
++local function offer(player: Player, title: string?)
++	if lives[player] or not player.Parent or not Session.ready(player) then
++		return
++	end
++	local data = Session.get(player)
++	local ahead = Rules.ahead(data.story, data.finished)
++	offered[player] = ahead.offers
++	local options = {}
++	for i, it in ahead.offers do
++		options[i] = it.text
++	end
++	remote:FireClient(player, { kind = "offer", title = title or ahead.title, text = ahead.text, options = options })
++end
++
+ local function play(player: Player, live: Live)
+ 	local sceneId: string? = nil
+ 	quiet(player, live)
+@@ -305,7 +322,11 @@ local function play(player: Player, live: Live)
+ 			finish(player, live)
+ 			Session.save(player)
+ 			Travel.go(player, "stone") -- one key from the next part
+-			showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
++			if Session.ready(player) then
++				offer(player, live.run.episode.title)
++			else -- they came to the story before the first tasks
++				showMessage:FireClient(player, live.run.episode.title, Rules.farewell(data.finished))
++			end
+ 			return
+ 		end
+ 		if step.scene ~= sceneId then
+@@ -359,8 +380,26 @@ Session.onEvent(function(player, event)
+ 	end
+ end)
+ 
++Session.onReady(function(player)
++	task.wait(4) -- time to read what the last task said
++	offer(player)
++end)
++
+ remote.OnServerEvent:Connect(function(player, kind, a, b)
+ 	local live = lives[player]
++	if kind == "ready" then -- their screen has started: someone coming back is shown the way on
++		offer(player)
++		return
++	elseif kind == "offer" then
++		local chosen = offered[player] and offered[player][a]
++		offered[player] = nil
++		if chosen and chosen.go == "story" then
++			StoryRun.begin(player)
++		elseif chosen and chosen.go and not live then
++			task.spawn(Travel.go, player, chosen.go)
++		end
++		return
++	end
+ 	if not live then
+ 		return
+ 	elseif kind == "next" and a == live.run.at then
+diff --git a/a/release/server/Travel.luau b/b/release/server/Travel.luau
+index c8e8ec5..5e26775 100644
+--- a/a/release/server/Travel.luau
++++ b/b/release/server/Travel.luau
+@@ -75,8 +75,13 @@ local going: { [Player]: boolean } = setmetatable({}, { __mode = "k" }) :: any
+ 
+ function Travel.go(player: Player, name: string)
+ 	local place = Travel.PLACES[name]
+-	local character = player.Character
+-	if going[player] or not place or not character then
++	-- A move asked for while another is still on its way waits for it, and then
++	-- goes: skipping it would leave the player behind in the last place.
++	local waited = os.clock()
++	while going[player] and player.Parent and os.clock() - waited < PATIENCE + 15 do
++		task.wait(0.1)
++	end
++	if going[player] or not place or not player.Character then
+ 		return
+ 	end
+ 	going[player] = true
+@@ -86,19 +91,42 @@ function Travel.go(player: Player, name: string)
+ 		player:RequestStreamAroundAsync(at, 6)
+ 	end)
+ 	task.wait(0.4) -- let the cover finish fading in
+-	local humanoid = character:FindFirstChildOfClass("Humanoid")
+-	local root = character:FindFirstChild("HumanoidRootPart")
+-	if player.Character == character and humanoid and humanoid.Health > 0 and root and root:IsA("BasePart") then
+-		root.Anchored = true
+-		landed[player] = nil
+-		character:PivotTo(CFrame.lookAt(at, Vector3.new(place.facing.X, at.Y, place.facing.Z)))
+-		Travel.view(player, place.ownEyes)
+-		covered:FireClient(player, true, at, place.facing)
+-		local began = os.clock()
+-		while not landed[player] and player.Parent and os.clock() - began < PATIENCE do
+-			task.wait(0.1)
++	-- A player who dies or resets on the way comes back to life here too, not in the village.
++	for _ = 1, 3 do
++		local character = player.Character
++		if not character then
++			local began = os.clock()
++			repeat
++				task.wait(0.2)
++			until player.Character or not player.Parent or os.clock() - began > 10
++			character = player.Character
++		end
++		local humanoid = character and character:FindFirstChildOfClass("Humanoid")
++		local root = character and character:FindFirstChild("HumanoidRootPart")
++		if not (character and humanoid and root and root:IsA("BasePart")) then
++			break
++		end
++		if humanoid.Health > 0 then
++			root.Anchored = true
++			landed[player] = nil
++			character:PivotTo(CFrame.lookAt(at, Vector3.new(place.facing.X, at.Y, place.facing.Z)))
++			Travel.view(player, place.ownEyes)
++			covered:FireClient(player, true, at, place.facing)
++			local began = os.clock()
++			while not landed[player] and player.Parent and player.Character == character and os.clock() - began < PATIENCE do
++				task.wait(0.1)
++			end
++			root.Anchored = false
++			if player.Character == character then
++				break
++			end
++		else
++			local began = os.clock()
++			repeat
++				task.wait(0.2)
++			until player.Character ~= character or not player.Parent or os.clock() - began > 10
+ 		end
+-		root.Anchored = false
++		covered:FireClient(player, true)
+ 	end
+ 	covered:FireClient(player, false)
+ 	going[player] = nil
+diff --git a/b/release/server/Voice.server.luau b/b/release/server/Voice.server.luau
+new file mode 100644
+index 0000000..704fba1
+--- /dev/null
++++ b/b/release/server/Voice.server.luau
+@@ -0,0 +1,30 @@
++--!strict
++-- Keeps each player's reading-aloud choice (shared/Voice) with their progress, and
++-- shows it to their own computer as attributes (client/Narrate reads them).
++
++local Players = game:GetService("Players")
++local ReplicatedStorage = game:GetService("ReplicatedStorage")
++
++local Voice = require(ReplicatedStorage:WaitForChild("Shared"):WaitForChild("Voice"))
++local Remotes = require(script.Parent:WaitForChild("Remotes"))
++local Session = require(script.Parent:WaitForChild("Session"))
++
++local function show(player: Player, choice: Voice.Choice)
++	player:SetAttribute("VoiceOn", choice.on)
++	player:SetAttribute("VoiceId", choice.id)
++	player:SetAttribute("VoiceSpeed", choice.speed)
++end
++
++Remotes.event("Voice").OnServerEvent:Connect(function(player, raw)
++	local choice = Voice.clean(raw)
++	Session.get(player).voice = choice
++	show(player, choice)
++end)
++
++local function arrive(player: Player)
++	show(player, Voice.clean(Session.get(player).voice))
++end
++Players.PlayerAdded:Connect(arrive)
++for _, player in Players:GetPlayers() do
++	task.spawn(arrive, player)
++end
+diff --git a/a/release/server/WaterPuzzle.server.luau b/b/release/server/WaterPuzzle.server.luau
+index 8cf3fe4..fbb7637 100644
+--- a/a/release/server/WaterPuzzle.server.luau
++++ b/b/release/server/WaterPuzzle.server.luau
+@@ -120,7 +120,16 @@ local function act(player: Player, id: string)
+ 		task.wait(1.2)
+ 		local done = Puzzle.solved(state)
+ 		local words = if done then Puzzle.LINES.solved else Puzzle.LINES.grown
+-		for _, helper in nearby() do
++		local helpers = nearby()
++		if done then -- also anyone whose story is at the garden goal, wherever they stand
++			for _, player in Players:GetPlayers() do
++				local story = Session.get(player) and Session.get(player).story
++				if story and story.scene == "s5_keep" and not table.find(helpers, player) then
++					table.insert(helpers, player)
++				end
++			end
++		end
++		for _, helper in helpers do
+ 			showMessage:FireClient(helper, "The garden", words.text)
+ 			if done then
+ 				Session.met(helper, { "GEN 2:15" })
+diff --git a/a/release/shared/Episodes/Ep01.luau b/b/release/shared/Episodes/Ep01.luau
+index f5477aa..3def805 100644
+--- a/a/release/shared/Episodes/Ep01.luau
++++ b/b/release/shared/Episodes/Ep01.luau
+@@ -93,7 +93,7 @@ local Episode = {
+ 				{
+ 					type = "objective",
+ 					label = "Gameplay addition",
+-					text = "Rise up between the waters below and the clouds above. Find three openings in the cloud layer to see the open sky.",
++					text = "Rise up between the waters below and the clouds above, and go up through the clouds until you are above them.",
+ 				},
+ 				{
+ 					type = "note",
+@@ -293,7 +293,7 @@ local Episode = {
+ 		text = "Everything you watched came about because God spoke. You did not make any of it; you only saw it. Again and again God saw that it was good (Genesis 1:10, 12, 18, 21, 25), and at the end it was very good (Genesis 1:31). People were made in God's own image (Genesis 1:27). Then God rested and blessed the seventh day (Genesis 2:3). Think about it: what did you see today that was good?",
+ 	},
+ 	addedDetail = {
+-		"Witness view, journal, day/night cycle, cloud openings, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.",
++		"Witness view, journal, day/night cycle, rising through the clouds, seed journal, flock and whale search, animal groups, rest prompt: Gameplay addition.",
+ 		"Sound of deep water before light: Gameplay addition, suggested by 'the face of the deep' and 'the face of the waters' (GEN 1:2).",
+ 	},
+ }
+diff --git a/a/release/shared/Keys.luau b/b/release/shared/Keys.luau
+index 81fc35c..b05460f 100644
+--- a/a/release/shared/Keys.luau
++++ b/b/release/shared/Keys.luau
+@@ -13,6 +13,7 @@ Keys.ACTIONS = {
+ 	look = { keys = { "C" }, pad = "DPadLeft", name = "C", padName = "D-pad left" },
+ 	help = { keys = { "H" }, pad = "DPadUp", name = "H", padName = "D-pad up" },
+ 	hold = { keys = { "R" }, pad = "DPadRight", name = "R", padName = "D-pad right" },
++	voice = { keys = { "N" }, pad = "ButtonL3", name = "N", padName = "Left stick press" }, -- reading aloud: off, each voice, off
+ } :: { [string]: Key }
+ -- Only in GEN 1, where nothing can be used or picked up.
+ Keys.WITNESS = {
+@@ -40,6 +41,7 @@ Keys.HELP = {
+ 	{ "Hold / put away", "R", "D-pad right", "Hold button" },
+ 	{ "Change your look", "C", "D-pad left", "Tap it" },
+ 	{ "Journal", "J", "Y", "Tap it" },
++	{ "Narration menu", "N", "Press left stick", "Narration button" },
+ 	{ "Hide help", "H", "D-pad up", "Tap here" },
+ }
+ local COLUMN = { keys = 2, pad = 3, touch = 4 }
+@@ -72,6 +74,7 @@ Keys.WORDS = {
+ 	sink = { keys = "Q", pad = "B", touch = "Sink" },
+ 	move = { keys = "W, A, S and D", pad = "the left stick", touch = "your left thumb" },
+ 	run = { keys = "Shift", pad = "LT", touch = "Run" },
++	work = { keys = "Hold E", pad = "Hold X", touch = "Hold the sign" },
+ } :: { [string]: { [string]: string } }
+ function Keys.words(text: string, kind: Kind): string
+ 	return (string.gsub(text, "{(%a+)}", function(name)
+diff --git a/a/release/shared/NewLand.luau b/b/release/shared/NewLand.luau
+index 903ea5c..8584a5c 100644
+--- a/a/release/shared/NewLand.luau
++++ b/b/release/shared/NewLand.luau
+@@ -77,6 +77,8 @@ Land.EVENTS = {} :: { [string]: boolean }
+ for _, sight in Land.SIGHTS do
+ 	Land.EVENTS[sight.event] = true
+ end
++Land.ABOVE = Land.CLOUDS + 4 -- higher than this is above the clouds (the second day's goal)
++Land.EVENTS["see:above"] = true
+ for _, event in Land.MOVING do
+ 	Land.EVENTS[event] = true
+ end
+@@ -121,6 +123,70 @@ function Land.fish(i: number, t: number): (number, number, number, number)
+ 	return x, -2.6 - shoal * 0.8 + 0.5 * math.sin(i * 1.7), z, math.atan2(math.cos(a), -math.sin(a))
+ end
+ 
++-- GEN 1:20-21, "every living creature that moveth, which the waters brought forth
++-- abundantly": sea turtles and crabs that come up out of the waves onto the
++-- shore, rest, and go back again. The kinds are Creative reconstruction; the
++-- beasts of the land still come only on the sixth day (GEN 1:24-25).
++export type Wader = { kind: string, x: number, seed: number }
++Land.WADERS = {
++	{ kind = "SeaTurtle", x = -14, seed = 0 },
++	{ kind = "SeaTurtle", x = 3, seed = 17 },
++	{ kind = "SeaTurtle", x = 19, seed = 31 },
++	{ kind = "Crab", x = -6, seed = 8 },
++	{ kind = "Crab", x = -4.8, seed = 23 },
++	{ kind = "Crab", x = 10, seed = 5 },
++	{ kind = "Crab", x = 11.3, seed = 36 },
++} :: { Wader }
++Land.WADE = 40 -- seconds for one trip out of the sea and back
++-- Where the water meets the land, going north from the sea at this x.
++local coasts: { [number]: number } = {}
++function Land.coast(x: number): number
++	if coasts[x] then
++		return coasts[x]
++	end
++	local z = 20
++	while z > -40 and Land.shore(x, z) > 0 do
++		z -= 0.25
++	end
++	coasts[x] = z
++	return z
++end
++function Land.wade(wader: Wader, t: number): (number, number, number, number)
++	local edge = Land.coast(wader.x)
++	local phase = ((t + wader.seed) % Land.WADE) / Land.WADE
++	local u -- 0 out in the water, 1 up on the shore
++	if phase < 0.3 then
++		u = smooth(phase / 0.3)
++	elseif phase < 0.5 then
++		u = 1
++	elseif phase < 0.8 then
++		u = 1 - smooth((phase - 0.5) / 0.3)
++	else
++		u = 0
++	end
++	local wander = if phase > 0.8 then math.sin((phase - 0.8) * math.pi * 10) * 1.2 else 0 -- swims about a little
++	local x = wader.x + wander + 0.6 * math.sin(wader.seed)
++	local z = edge + 5 - u * 7.5
++	local ground = Land.height(x, z)
++	local y = if wader.kind == "SeaTurtle" then math.max(ground, -0.35) else ground
++	local going = if phase < 0.3 then math.pi elseif phase < 0.8 and phase >= 0.5 then 0 else (if u == 1 then math.pi * 0.85 else 0.4)
++	if wader.kind == "Crab" then
++		going += math.pi / 2 -- a crab goes sideways
++	end
++	return x, y, z, going
++end
++-- More birds: "fowl that may fly above the earth in the open firmament of heaven"
++-- (GEN 1:20), in wide rings over the coast and the land.
++Land.BIRDS = 6
++function Land.bird(i: number, t: number): (number, number, number, number)
++	local r = 9 + (i % 3) * 6
++	local speed = 0.16 - (i % 3) * 0.03
++	local a = t * speed + i * 1.05
++	local cx, cz = -10 + (i % 2) * 22, -6 + (i % 3) * 4
++	local x, z = cx + math.cos(a) * r, cz + math.sin(a) * r
++	return x, 5 + (i % 4) * 1.6 + 0.4 * math.sin(t * 0.5 + i), z, math.atan2(-math.sin(a), math.cos(a))
++end
++
+ -- Drawing --------------------------------------------------------------------
+ type Kit = any
+ 
+@@ -205,6 +271,41 @@ function Land.drawLizard(kit: Kit)
+ 	kit.move, kit.pivot = nil, nil
+ end
+ 
++function Land.drawTurtle(kit: Kit)
++	kit.move, kit.pivot = "body", { 0, 0, 0 }
++	kit.ball({ 0.5, 0.16, 0.62 }, { 0, 0.1, 0 }, "shell")
++	kit.ball({ 0.4, 0.07, 0.5 }, { 0, 0.17, 0 }, "shellLight")
++	kit.ball({ 0.44, 0.06, 0.56 }, { 0, 0.04, 0 }, "lifeLeaf")
++	for i, z in { 0.18, -0.2 } do
++		for _, x in { -1, 1 } do
++			kit.move, kit.pivot = if (i == 1) == (x == 1) then "legA" else "legB", { x * 0.2, 0.06, z }
++			kit.ball({ if i == 1 then 0.3 else 0.18, 0.035, 0.11 }, { x * 0.32, 0.05, z }, "tortoise")
++		end
++	end
++	kit.move, kit.pivot = "head", { 0, 0.1, 0.3 }
++	kit.ball({ 0.13, 0.1, 0.17 }, { 0, 0.11, 0.38 }, "tortoise")
++	for _, x in { -1, 1 } do
++		kit.ball({ 0.025, 0.03, 0.03 }, { x * 0.05, 0.14, 0.42 }, "hoof")
++	end
++	kit.move, kit.pivot = nil, nil
++end
++
++function Land.drawCrab(kit: Kit)
++	kit.move, kit.pivot = "body", { 0, 0, 0 }
++	kit.ball({ 0.28, 0.1, 0.2 }, { 0, 0.09, 0 }, "fish")
++	kit.ball({ 0.2, 0.05, 0.14 }, { 0, 0.13, 0 }, "redPale")
++	for _, x in { -1, 1 } do
++		kit.ball({ 0.025, 0.04, 0.025 }, { x * 0.04, 0.16, 0.09 }, "hoof")
++		kit.ball({ 0.09, 0.06, 0.08 }, { x * 0.13, 0.1, 0.16 }, "fish") -- the claws
++		for n, z in { 0.05, -0.01, -0.07 } do
++			kit.move, kit.pivot = if (n % 2 == 1) == (x == 1) then "legA" else "legB", { x * 0.1, 0.08, z }
++			kit.rod({ x * 0.1, 0.08, z }, { x * 0.23, 0.01, z * 1.4 }, 0.014, "fish")
++		end
++		kit.move, kit.pivot = "body", { 0, 0, 0 }
++	end
++	kit.move, kit.pivot = nil, nil
++end
++
+ -- Everything that grows on the third day. Each is drawn by itself, about its own
+ -- foot, so it can spring up.
+ export type Growth = { kind: string, at: At, draw: (Kit) -> () }
+diff --git a/a/release/shared/SaveRules.luau b/b/release/shared/SaveRules.luau
+index 626e68e..cce78e2 100644
+--- a/a/release/shared/SaveRules.luau
++++ b/b/release/shared/SaveRules.luau
+@@ -16,6 +16,7 @@ export type Known = {
+ 	used: { [string]: boolean }, -- ids of things that can be used
+ 	checkpoints: { any },
+ 	look: ((any) -> any)?, -- checks a saved look, or gives nil
++	voice: ((any) -> any)?, -- checks the saved reading-aloud choice
+ 	verse: ((any) -> any)?, -- gives something when this reference is real
+ 	animals: { [string]: boolean }?, -- kinds that can be named
+ 	scene: ((any, any) -> any)?, -- gives something when this episode has this scene
+@@ -23,7 +24,7 @@ export type Known = {
+ }
+ 
+ function Rules.fresh(): any
+-	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {} }
++	return { goals = {}, used = {}, items = {}, equipped = {}, checkpoint = nil, look = nil, verses = {}, notes = {}, names = {}, story = nil, finished = {}, voice = nil }
+ end
+ 
+ function Rules.encode(data: any): any
+@@ -40,6 +41,7 @@ function Rules.encode(data: any): any
+ 		names = table.clone(data.names),
+ 		story = if data.story then table.clone(data.story) else nil,
+ 		finished = table.clone(data.finished),
++		voice = if data.voice then table.clone(data.voice) else nil,
+ 	}
+ end
+ 
+@@ -116,6 +118,9 @@ function Rules.decode(raw: any, known: Known): (any, string?)
+ 	if known.look then
+ 		data.look = known.look(raw.look)
+ 	end
++	if known.voice and raw.voice ~= nil then
++		data.voice = known.voice(raw.voice)
++	end
+ 	return data, nil
+ end
+ 
+diff --git a/a/release/shared/StoryRules.luau b/b/release/shared/StoryRules.luau
+index 5947e57..431e394 100644
+--- a/a/release/shared/StoryRules.luau
++++ b/b/release/shared/StoryRules.luau
+@@ -201,6 +201,33 @@ function Rules.next(story: { episode: string, scene: string }?, finished: { [str
+ 	return ready[1], nil
+ end
+ 
++-- What can be done next, outside the story: what the corner of the screen says
++-- when the first tasks are over, and what is offered. Never empty, so that nobody
++-- is left with nothing to do. "go": "story", or a place to walk to.
++export type Ahead = { title: string, text: string, steps: { string }, offers: { { text: string, go: string? } } }
++function Rules.ahead(story: { episode: string, scene: string }?, finished: { [string]: boolean }): Ahead
++	local over = true
++	for _, episode in Rules.playable() do
++		over = over and finished[episode.id] == true
++	end
++	if over and not story then
++		return {
++			title = "The end of the story so far",
++			text = "You have finished every part that is ready. More of the story is being made.",
++			steps = { "Hear the story again, at the story stone", "Walk in the garden, from the standing stone", "Read your verses in the journal" },
++			offers = { { text = "Walk in the garden", go = "eden" }, { text = "Hear the story again from the beginning", go = "story" }, { text = "Stay here in the village" } },
++		}
++	end
++	local episode = Rules.next(story, finished)
++	local name = (if story then 'Go on with "' else 'Begin "') .. episode.title .. '"'
++	return {
++		title = "The story",
++		text = if story then "Your place in the story is kept." else "The story is ready when you are.",
++		steps = { "At the story stone: " .. string.lower(string.sub(name, 1, 1)) .. string.sub(name, 2) },
++		offers = { { text = name, go = "story" }, { text = "Not yet. I will look around first" } },
++	}
++end
++
+ -- What is said when a part ends.
+ function Rules.farewell(finished: { [string]: boolean }): string
+ 	for _, episode in Rules.playable() do
+diff --git a/a/release/shared/StoryStage.luau b/b/release/shared/StoryStage.luau
+index 2c60317..3e36ad2 100644
+--- a/a/release/shared/StoryStage.luau
++++ b/b/release/shared/StoryStage.luau
+@@ -123,7 +123,7 @@ Stage.SCENES = {
+ 						kind = "goal",
+ 						title = "The second day",
+ 						label = ADDED,
+-						parts = { { text = "Rise to the clouds and find three openings to the sky", label = ADDED, need = 3, events = { "see:opening1", "see:opening2", "see:opening3" } } },
++						parts = { { text = "Rise up through the clouds", label = ADDED, need = 1, events = { "see:above" } } },
+ 					},
+ 					{ kind = "cue", cue = "day", seconds = 10 },
+ 				},
+@@ -277,8 +277,8 @@ Stage.SCENES = {
+ 						title = "The river",
+ 						label = ADDED,
+ 						parts = {
+-							{ text = "Follow the river down to where it parts", label = ADDED, events = { "use:edenParting" } },
+-							{ text = "Stand over each of the four heads", label = ADDED, need = 4, events = { "use:edenPison", "use:edenGihon", "use:edenHiddekel", "use:edenEuphrates" } },
++							{ text = "Follow the river down to where it parts, and read the stone there", label = ADDED, events = { "use:edenParting" } },
++							{ text = "Read the stone over each of the four heads", label = ADDED, need = 4, events = { "use:edenPison", "use:edenGihon", "use:edenHiddekel", "use:edenEuphrates" } },
+ 						},
+ 					},
+ 				},
+@@ -477,7 +477,7 @@ Stage.SCENES = {
+ 					{ kind = "cue", cue = "look", at = { Field.GATE[1], -7 }, high = 2.6, land = "field", seconds = 7 },
+ 				},
+ 				[5] = {
+-					{ kind = "message", title = "Your strength", text = "Hold E to work. Each stroke is tiring. When your strength is spent, stand and rest.", label = ADDED },
++					{ kind = "message", title = "Your strength", text = "{work} to work. Each stroke is tiring. When your strength is spent, stop a moment and it comes back.", label = ADDED },
+ 					{
+ 						kind = "goal",
+ 						title = "Till the ground",
+diff --git a/b/release/shared/Voice.luau b/b/release/shared/Voice.luau
+new file mode 100644
+index 0000000..25465c4
+--- /dev/null
++++ b/b/release/shared/Voice.luau
+@@ -0,0 +1,115 @@
++--!strict
++-- Reading aloud (Gameplay addition): Roblox's own free text-to-speech voice reads
++-- the words in the story windows, for anybody who turns it on. Off at first. The
++-- Narration menu (client/Voice.client) turns it on or off and picks the voice and
++-- the speed. Pure, so tests can check it; the sound is made in client/Narrate.
++
++local Voice = {}
++
++-- Roblox's voices (AudioTextToSpeech.VoiceId). Only the British woman is kept:
++-- J found the others too machine-like. Add one here to offer it in the menu.
++Voice.VOICES = {
++	{ id = "2", name = "British woman" },
++}
++Voice.NORMAL = "normal"
++Voice.SPEEDS = {
++	{ id = "slow", name = "Slow", rate = 0.8 },
++	{ id = "normal", name = "Normal", rate = 1 }, -- what everyone starts with
++	{ id = "fast", name = "Fast", rate = 1.2 },
++	{ id = "faster", name = "Faster", rate = 1.4 },
++}
++Voice.LIMIT = 300 -- characters Roblox reads at a time
++
++export type Choice = { on: boolean, id: string, speed: string }
++
++function Voice.off(): Choice
++	return { on = false, id = Voice.VOICES[1].id, speed = Voice.NORMAL }
++end
++
++local function find(list: { any }, id: any): any
++	for _, one in list do
++		if one.id == id then
++			return one
++		end
++	end
++	return nil
++end
++
++-- A saved or sent choice, made safe. A voice no longer offered becomes the first
++-- one, so someone who had reading on still hears it; anything odd is "off".
++function Voice.clean(raw: any): Choice
++	if type(raw) ~= "table" then
++		return Voice.off()
++	end
++	return {
++		on = raw.on == true,
++		id = if find(Voice.VOICES, raw.id) then raw.id else Voice.VOICES[1].id,
++		speed = if find(Voice.SPEEDS, raw.speed) then raw.speed else Voice.NORMAL,
++	}
++end
++
++function Voice.name(choice: Choice): string
++	return if choice.on then find(Voice.VOICES, choice.id).name else "Off"
++end
++
++function Voice.rate(choice: Choice): number
++	return find(Voice.SPEEDS, choice.speed).rate
++end
++
++-- Only the start of a new chapter is read aloud, as "Numbers, chapter 22", before
++-- its words; a verse from the chapter already being read gets no heading (J asked
++-- not to hear the place after every verse). The place still shows on screen.
++-- Gives what to say (or nil) and the chapter to remember. Lists of several
++-- places, and anything that is not a place in the Bible, are not read.
++function Voice.heading(text: string?, last: string?): (string?, string?)
++	if not text or string.find(text, ";") or string.find(text, "Read again") then
++		return nil, last
++	end
++	local book, chapter = string.match(text, "^(%d? ?[%a ]-) (%d+):%d+")
++	if not book then
++		return nil, last
++	end
++	local here = book .. " " .. chapter
++	if here == last then
++		return nil, last
++	end
++	return book .. ", chapter " .. chapter, here
++end
++
++-- The words as they are to be heard: no markup, no button names in braces, and
++-- in pieces no longer than Roblox reads at once, cut where a sentence ends if it
++-- can, else at a comma or a space. Nothing is added to the words or taken out.
++function Voice.pieces(text: string): { string }
++	local plain = string.gsub(text, "<[^>]->", "")
++	plain = string.gsub(plain, "[{}]", "")
++	plain = string.gsub(plain, "%s+", " ")
++	plain = string.match(plain, "^%s*(.-)%s*$") :: string
++	local out = {}
++	while #plain > Voice.LIMIT do
++		local cut = 0
++		for _, marks in { "[%.%?!]", "[;:]", ",", " " } do
++			local at = 1
++			while true do
++				local found = string.find(plain, marks, at)
++				if not found or found > Voice.LIMIT then
++					break
++				end
++				cut, at = found, found + 1
++			end
++			if cut > Voice.LIMIT / 3 then
++				break
++			end
++		end
++		if cut == 0 then
++			cut = Voice.LIMIT
++		end
++		table.insert(out, (string.match(string.sub(plain, 1, cut), "^%s*(.-)%s*$")))
++		plain = string.match(string.sub(plain, cut + 1), "^%s*(.-)$") :: string
++	end
++	if plain ~= "" then
++		table.insert(out, plain)
++	end
++	return out
++end
++
++return Voice

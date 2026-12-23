@@ -1,0 +1,371 @@
+{
+  "episode": 50,
+  "id": "ep50_no_room_in_the_inn",
+  "title": "No room in the inn",
+  "range": [
+    "LUK 1:5-38",
+    "MAT 1:18-25",
+    "LUK 2:1-20",
+    "MAT 2:1-15"
+  ],
+  "scriptDoc": "gospels-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    {
+      "refs": "MAT 2:16-18",
+      "reason": "Herod's killing of the children of Bethlehem. Not staged in an all-ages episode; the journal lists the verses, and the flight to Egypt (MAT 2:13-15) shows the danger."
+    },
+    {
+      "refs": "LUK 1:39-80",
+      "reason": "Mary's visit to Elisabeth, Mary's song and the birth of John. Not staged here, for length; the journal holds the full chapter."
+    }
+  ],
+  "playerRole": {
+    "text": "The player is an added shepherd boy near Bethlehem, one of the 'shepherds abiding in the field' (LUK 2:8). The first three scenes (Zacharias in the temple, Gabriel at Nazareth, Joseph's dream) play as story pictures before the boy's own night begins, because the text gives no other witness there. The wise men's visit is seen as a Bethlehem neighbour's boy watching from the street; the text does not say how long after the birth it came, so the game does not say either.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. Gabriel and the angel of the Lord are tall shapes of light, as in earlier episodes; the text gives no other description, so no wings are drawn. 'The glory of the Lord shone round about them' (LUK 2:9) is a burst of light over the field. Joseph's dream is a soft-lit picture with the angel's words as KJV text. The star (MAT 2:9) is a bright light that moves ahead of the wise men; the game does not explain what it was. Jesus is shown as a person, as the Gospels describe him, and speaks only Gospel words with the citation shown. He never fights (MAT 26:52). J decided this on 2026-12-21.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_temple",
+      "title": "Thy prayer is heard",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "The temple courts in Jerusalem at the hour of incense: a crowd praying outside, and inside the holy place the golden altar of incense with smoke rising."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:5-10"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Story picture: the player watches from among 'the whole multitude of the people... praying without' (LUK 1:10) while the scene inside is shown as a picture."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:11-12"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:13-17",
+          "speaker": "Gabriel"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 1:18",
+          "speaker": "Zacharias"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:19-20",
+          "speaker": "Gabriel"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:21-22"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "The crowd waits, then Zacharias comes out making signs and cannot speak. The player stands among the people who 'perceived that he had seen a vision' (LUK 1:22)."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:23-24"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 1:25",
+          "speaker": "Elisabeth"
+        }
+      ]
+    },
+    {
+      "id": "s2_nazareth",
+      "title": "Be it unto me according to thy word",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "Nazareth: a small hill village of stone houses with flat roofs, a spring, terraces and olive trees."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:26-27"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 1:28",
+          "speaker": "Gabriel"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 1:29"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:30-33",
+          "speaker": "Gabriel"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 1:34",
+          "speaker": "Mary"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 1:35-37",
+          "speaker": "Gabriel"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 1:38",
+          "speaker": "Mary"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The scene is framed through a doorway, quiet and modest. Mary's answer stays on screen for a moment before the light fades."
+        }
+      ]
+    },
+    {
+      "id": "s3_joseph",
+      "title": "Joseph her husband",
+      "beats": [
+        {
+          "type": "scripture",
+          "refs": "MAT 1:18-19"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Joseph sleeps in a dark room; the dream is a soft-lit picture."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 1:20-21",
+          "speaker": "The angel of the Lord"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 1:22-23"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 1:24-25"
+        }
+      ]
+    },
+    {
+      "id": "s4_journey",
+      "title": "Every one into his own city",
+      "beats": [
+        {
+          "type": "scripture",
+          "refs": "LUK 2:1-3"
+        },
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "The roads into Bethlehem are full of families travelling to be taxed. Bethlehem is a small town on a ridge, with houses built over caves and a lodging place that is full."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 2:4-5"
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Before night falls, the player helps their father water the flock at a well outside town and sees a tired couple from Galilee walk up the road towards the town."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 2:6-7"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Only the verse text appears here; the birth itself is not shown. The next time the player sees the couple is at the manger."
+        }
+      ]
+    },
+    {
+      "id": "s5_field",
+      "title": "Shepherds abiding in the field",
+      "beats": [
+        {
+          "type": "setting",
+          "label": "Historical context",
+          "text": "The hills east of Bethlehem at night: a stone sheepfold, a small fire, sheep and goats, the town's lamps on the ridge."
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Keep watch over the flock by night: count the sheep into the fold, chase off a jackal with the sling and a shout, and keep the fire going."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 2:8-9"
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 2:10-12",
+          "speaker": "The angel of the Lord"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 2:13"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 2:14",
+          "speaker": "The heavenly host"
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 2:15",
+          "speaker": "The shepherds"
+        }
+      ]
+    },
+    {
+      "id": "s6_manger",
+      "title": "Ye shall find the babe",
+      "beats": [
+        {
+          "type": "puzzle",
+          "label": "Gameplay addition",
+          "text": "Find the babe by the sign (LUK 2:12): search Bethlehem's lanes and courtyards in the dark. Only one place has a baby 'wrapped in swaddling clothes, lying in a manger'."
+        },
+        {
+          "type": "scripture",
+          "ref": "LUK 2:16"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "A quiet scene by lamplight: Mary, Joseph and the baby in the manger, with animals nearby. The player kneels with the other shepherds. No one speaks."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 2:17-18"
+        },
+        {
+          "type": "objective",
+          "label": "Gameplay addition",
+          "text": "Run through the waking town with the other shepherds and tell people what you saw. Each person's surprise is shown without words (LUK 2:18)."
+        },
+        {
+          "type": "scripture",
+          "refs": "LUK 2:19-20"
+        }
+      ]
+    },
+    {
+      "id": "s7_wise_men",
+      "title": "We have seen his star",
+      "beats": [
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Some time later; the text does not say how long. The player, now a little older, is in Jerusalem with the wool at market when strangers from the east arrive."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:1"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:2",
+          "speaker": "The wise men"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 2:3-4"
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 2:5-6",
+          "speaker": "The chief priests and scribes"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:7"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:8",
+          "speaker": "Herod"
+        },
+        {
+          "type": "action",
+          "label": "Gameplay addition",
+          "text": "Walking home to Bethlehem at night, the player sees the wise men's camels on the same road and the bright light moving ahead of them."
+        },
+        {
+          "type": "scripture",
+          "refs": "MAT 2:9-10"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:11"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "The gifts are shown as the text lists them: gold, frankincense and myrrh. The number of wise men is never shown as a count, since the text does not give one."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:12"
+        }
+      ]
+    },
+    {
+      "id": "s8_egypt",
+      "title": "Out of Egypt have I called my son",
+      "beats": [
+        {
+          "type": "scripture",
+          "ref": "MAT 2:13",
+          "speaker": "The angel of the Lord"
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:14"
+        },
+        {
+          "type": "note",
+          "label": "Gameplay addition",
+          "text": "Before dawn, the player sees a donkey being led quietly out of town towards the south road and does not know why."
+        },
+        {
+          "type": "scripture",
+          "ref": "MAT 2:15"
+        }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": [
+      "LUK 2:10",
+      "LUK 2:11",
+      "LUK 2:14"
+    ],
+    "text": "The first people told were shepherds in a field at night. The angel said, 'I bring you good tidings of great joy, which shall be to all people. For unto you is born this day in the city of David a Saviour, which is Christ the Lord' (Luke 2:10-11). Think about it: why might the good news have come first to ordinary people keeping sheep?"
+  },
+  "addedDetail": [
+    "The shepherd boy, his father and flock, the jackal, searching the lanes, telling the town, the boy at market in Jerusalem, the road home and the donkey at dawn: Creative reconstruction and Gameplay addition.",
+    "The temple courts and altar of incense, Nazareth, Bethlehem's houses over caves, sheepfolds, swaddling, the manger as a stone or wooden feeding trough: Historical context (period guide, the Gospels)."
+  ]
+}

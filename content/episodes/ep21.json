@@ -1,0 +1,84 @@
+{
+  "episode": 21,
+  "id": "ep21_the_mountain_of_fire",
+  "title": "The mountain of fire",
+  "range": ["EXO 19:1-25", "EXO 20:1-26", "EXO 24:1-18"],
+  "scriptDoc": "exodus-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "EXO 21:1-23:33", "reason": "The book of the covenant: detailed laws. Outside the outline's range; summarised later as journal pages if wanted." }
+  ],
+  "playerRole": {
+    "text": "The same young Israelite from episodes 16-20, in the camp at the foot of Sinai. Unnamed, never receives revelation, never goes up the mountain: the text sets bounds that no one may cross (EXO 19:12).",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "As the text describes it: thick cloud, thunder and lightning, the sound of a trumpet growing louder, smoke 'as the smoke of a furnace', the mountain quaking (EXO 19:16-19), and 'the sight of the glory of the LORD was like devouring fire on the top of the mount' (EXO 24:17). The Ten Commandments appear as KJV text, one by one, with the speaker 'God' (EXO 20:1). In EXO 24:10 the elders 'saw the God of Israel'; the game shows only what the verse describes under his feet, a paved work like sapphire, as bright as the sky, and draws no figure.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_camp",
+      "title": "Before the mount",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 19:1-2" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Set up the family tent in the great camp on the plain before the mountain: pitch the tent, find the water, settle the animals." },
+        { "type": "scripture", "refs": "EXO 19:3-6", "speaker": "The LORD" },
+        { "type": "scripture", "refs": "EXO 19:7-8" },
+        { "type": "note", "label": "Gameplay addition", "text": "At EXO 19:8 the whole crowd answers together; the player's character joins the shout." }
+      ]
+    },
+    {
+      "id": "s2_ready",
+      "title": "Be ready against the third day",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 19:9-15" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Prepare: wash the family's clothes at the stream (EXO 19:10, 19:14), and help set up the boundary markers around the foot of the mountain (EXO 19:12). Animals that wander toward the line must be turned back before they cross." }
+      ]
+    },
+    {
+      "id": "s3_fire",
+      "title": "The mountain quaked greatly",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 19:16-19" },
+        { "type": "action", "label": "Gameplay addition", "text": "The ground shakes, the trumpet sound grows louder and louder, and the mountain is covered in smoke and fire. The player stands at the boundary with the crowd. The camera cannot move past the markers." },
+        { "type": "scripture", "refs": "EXO 19:20-25" }
+      ]
+    },
+    {
+      "id": "s4_words",
+      "title": "God spake all these words",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 20:1-17", "speaker": "God" },
+        { "type": "note", "label": "Gameplay addition", "text": "Each commandment appears large on the screen, one at a time, and goes onto two stone-coloured pages in the journal. The text is never shortened or reworded." },
+        { "type": "scripture", "refs": "EXO 20:18-21" },
+        { "type": "action", "label": "Gameplay addition", "text": "The crowd steps back from the boundary in fear (EXO 20:18). Moses alone walks toward the thick darkness." },
+        { "type": "scripture", "refs": "EXO 20:22-26", "speaker": "The LORD" }
+      ]
+    },
+    {
+      "id": "s5_covenant",
+      "title": "All that the LORD hath said will we do",
+      "beats": [
+        { "type": "scripture", "refs": "EXO 24:1-2" },
+        { "type": "scripture", "refs": "EXO 24:3-8" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Gather at the altar under the hill with its twelve pillars (EXO 24:4). Listen as Moses reads the book of the covenant, and answer with the crowd (EXO 24:7). The offerings are smoke at a distance; the sprinkling is shown as a gesture over the crowd, with no close-up." },
+        { "type": "scripture", "refs": "EXO 24:9-11" },
+        { "type": "note", "label": "Gameplay addition", "text": "EXO 24:9-11 is a cutaway up the mountain to the elders. Only the sapphire-like pavement and bright sky are shown." },
+        { "type": "scripture", "refs": "EXO 24:12-18" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The episode ends as Moses and Joshua climb into the cloud. The player watches the fire on the mountaintop from the camp at night. A counter in the journal starts: day 1 of 40." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["EXO 19:4", "EXO 19:5", "EXO 20:2", "EXO 20:3"],
+    "text": "Before God gave a single commandment, he reminded the people what he had already done: 'I bare you on eagles' wings, and brought you unto myself' (Exodus 19:4), and 'I am the LORD thy God, which have brought thee out of the land of Egypt' (Exodus 20:2). The commandments were given to people God had already rescued, so they could live as his own people (Exodus 19:5). Think about it: which of the Ten Commandments is hardest for you, and why does it matter that God rescued his people first?"
+  },
+  "addedDetail": [
+    "Setting up the tent, washing clothes, placing boundary markers, turning back animals, the camera boundary, the journal stone pages, the 40-day counter: Creative reconstruction and Gameplay addition.",
+    "The location of Sinai is debated; the mountain is a generic granite peak in a wide plain, named only as the text names it."
+  ]
+}

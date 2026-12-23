@@ -1,0 +1,110 @@
+{
+  "episode": 49,
+  "id": "ep49_rebuilding_the_walls",
+  "title": "Rebuilding the walls",
+  "range": ["EZR 1:1-11", "EZR 3:8-13", "NEH 1:1-11", "NEH 2:1-20", "NEH 4:1-23", "NEH 6:15-16", "NEH 8:1-12"],
+  "scriptDoc": "exile-return-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "EZR 2:1-3:7", "reason": "The list of those who returned, and the altar rebuilt. Lists; summarised in the journal." },
+    { "refs": "EZR 4:1-10:44", "reason": "Opposition to the temple, its completion, Ezra's journey and the matter of the foreign wives. Scope; the journal says the temple was finished (EZR 6:15, reference only)." },
+    { "refs": "NEH 3:1-32", "reason": "The list of families and the sections of wall each built. Used by the builder for the wall map." },
+    { "refs": "NEH 5:1-6:14", "reason": "The poor and the lenders, and Sanballat's plots against Nehemiah. Scope; listed in the journal." }
+  ],
+  "playerRole": {
+    "text": "Scenes 1-2 (Ezra 1, 3) are a prologue: the player is an added child among the first families to return from Babylon, and is in the crowd when the temple foundation is laid. Scenes 3-6 take place some ninety years later: the player is an added young builder, a descendant of that family, living among the remnant in Jerusalem. He is one of the 'some few men' with Nehemiah on the night ride (NEH 2:12), builds and guards his family's section of the wall, and hears Ezra read the law. Nehemiah's time at the Persian court (NEH 1:1-2:8) is a cutaway.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. 'The LORD stirred up the spirit of Cyrus' (EZR 1:1) and 'the good hand of my God upon me' (NEH 2:8) are shown only through events: a decree, a king's yes, letters and timber. Nehemiah's prayers are KJV text.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_cyrus",
+      "title": "Who is there among you of all his people?",
+      "beats": [
+        { "type": "scripture", "refs": "EZR 1:1-4", "speaker": "Cyrus" },
+        { "type": "scripture", "refs": "EZR 1:5-6" },
+        { "type": "scripture", "refs": "EZR 1:7-11" },
+        { "type": "objective", "label": "Gameplay addition", "text": "As the child: help count the gold and silver vessels from the temple as they are handed over (EZR 1:9-11). Some are the cups Belshazzar drank from in Episode 47." }
+      ]
+    },
+    {
+      "id": "s2_foundation",
+      "title": "Weeping and shouting",
+      "beats": [
+        { "type": "scripture", "refs": "EZR 3:8-9" },
+        { "type": "scripture", "refs": "EZR 3:10-11" },
+        { "type": "scripture", "refs": "EZR 3:12-13" },
+        { "type": "note", "label": "Gameplay addition", "text": "The child stands between two groups: young people shouting for joy and old men weeping, who had seen the first house (EZR 3:12). The sound mixes into one noise heard far off (EZR 3:13)." }
+      ]
+    },
+    {
+      "id": "s3_shushan",
+      "title": "Why is thy countenance sad?",
+      "beats": [
+        { "type": "note", "label": "Gameplay addition", "text": "Ninety years later. Cutaway in Shushan the palace, the same palace as Episode 48." },
+        { "type": "scripture", "refs": "NEH 1:1-4" },
+        { "type": "scripture", "refs": "NEH 1:5-11", "speaker": "Nehemiah" },
+        { "type": "scripture", "refs": "NEH 2:1-3", "speaker": ["The king", "Nehemiah"] },
+        { "type": "scripture", "refs": "NEH 2:4-8", "speaker": ["The king", "Nehemiah"] },
+        { "type": "scripture", "refs": "NEH 2:9-10" }
+      ]
+    },
+    {
+      "id": "s4_night",
+      "title": "I arose in the night",
+      "beats": [
+        { "type": "setting", "label": "Historical context", "text": "Jerusalem with broken walls and burned gates (NEH 1:3): heaps of rubble on the slopes, a small population, the rebuilt temple on the hill." },
+        { "type": "scripture", "refs": "NEH 2:11-12" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Night inspection: walk beside Nehemiah's animal out by the gate of the valley, past the dragon well and the dung port, to the gate of the fountain and the king's pool, where the rubble is so thick there is no room to pass (NEH 2:13-14). Then up by the brook (NEH 2:15). Speak to no one." },
+        { "type": "scripture", "refs": "NEH 2:13-16" },
+        { "type": "scripture", "refs": "NEH 2:17-18", "speaker": ["Nehemiah", "The people"] },
+        { "type": "scripture", "refs": "NEH 2:19-20", "speaker": ["Sanballat, Tobiah and Geshem", "Nehemiah"] }
+      ]
+    },
+    {
+      "id": "s5_wall",
+      "title": "With one of his hands he wrought, and with the other hand held a weapon",
+      "beats": [
+        { "type": "scripture", "refs": "NEH 4:1-3", "speaker": ["Sanballat", "Tobiah"] },
+        { "type": "scripture", "refs": "NEH 4:4-6", "speaker": "Nehemiah" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Build your family's section of wall (NEH 3 lists families by section): sort rubble, set stones, fill the core. A progress bar shows the wall rising to half height (NEH 4:6)." },
+        { "type": "scripture", "refs": "NEH 4:7-9" },
+        { "type": "scripture", "refs": "NEH 4:10-12", "speaker": ["Judah", "Our adversaries"] },
+        { "type": "scripture", "refs": "NEH 4:13-14", "speaker": "Nehemiah" },
+        { "type": "scripture", "refs": "NEH 4:15-18" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Build and watch: carry stones with one hand while a spear is in the other (NEH 4:17). When a trumpet sounds somewhere on the wall, run to that spot (NEH 4:20). No enemy ever attacks: the text records that their plan was brought to nought (NEH 4:15)." },
+        { "type": "scripture", "refs": "NEH 4:19-20", "speaker": "Nehemiah" },
+        { "type": "scripture", "refs": "NEH 4:21-23" },
+        { "type": "scripture", "refs": "NEH 6:15-16" },
+        { "type": "note", "label": "Gameplay addition", "text": "A 52-day counter fills as the wall closes all the way round (NEH 6:15)." }
+      ]
+    },
+    {
+      "id": "s6_reading",
+      "title": "The joy of the LORD is your strength",
+      "beats": [
+        { "type": "scripture", "refs": "NEH 8:1-3" },
+        { "type": "scripture", "refs": "NEH 8:4-6" },
+        { "type": "note", "label": "Gameplay addition", "text": "At NEH 8:5-6 the player stands when Ezra opens the book, and lifts hands and answers 'Amen, Amen' with the crowd." },
+        { "type": "scripture", "refs": "NEH 8:7-8" },
+        { "type": "scripture", "refs": "NEH 8:9-10", "speaker": ["Nehemiah", "Ezra", "The Levites"] },
+        { "type": "scripture", "refs": "NEH 8:11-12" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Carry portions of food to a family that has nothing prepared (NEH 8:10). The episode ends with feasting along the finished wall." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["EZR 3:11", "NEH 2:20", "NEH 4:6", "NEH 8:10"],
+    "text": "God brought his people home, just as he promised, and they sang, 'his mercy endureth for ever' (Ezra 3:11). Years later, with broken walls and mocking enemies, Nehemiah said, 'The God of heaven, he will prosper us' (Nehemiah 2:20), and 'the people had a mind to work' (Nehemiah 4:6). When they heard God's word they wept, but they were told, 'the joy of the LORD is your strength' (Nehemiah 8:10). Think about it: what broken thing could God help you rebuild, and who could build it with you?"
+  },
+  "addedDetail": [
+    "The returning child and the later young builder of the same family, counting the vessels, standing between the weeping and the shouting, the night walk route as a playable path, the family wall section, the build-and-watch trumpet mechanic, the 52-day counter, standing and answering Amen, carrying portions: Creative reconstruction and Gameplay addition.",
+    "Persian court at Shushan, Jerusalem's ruined walls and gates, the gates and pools named in NEH 2-3, a wooden pulpit in the street before the water gate: Historical context (period guide, exile and return)."
+  ]
+}

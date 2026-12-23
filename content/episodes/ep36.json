@@ -1,0 +1,93 @@
+{
+  "episode": 36,
+  "id": "ep36_city_of_david",
+  "title": "City of David",
+  "range": ["2SA 5:1-10", "2SA 6:1-11", "1CH 15:2", "1CH 15:15", "2SA 6:12-23", "2SA 7:1-29"],
+  "scriptDoc": "samuel-script.md",
+  "status": "DRAFT, needs J's approval (biblical content)",
+  "omitted": [
+    { "refs": "1SA 27:1-2SA 4:12", "reason": "David among the Philistines, Saul's death on Gilboa, the war between David's house and Saul's house, and the murders of Abner and Ish-bosheth. Not suitable to play for all ages or scope; summarised on a journal card, with David's lament for Saul and Jonathan (2SA 1:19-27) quoted there by reference." },
+    { "refs": "2SA 5:11-25", "reason": "Hiram's cedar, David's wives and sons, and two battles with the Philistines. Scope; listed in the journal." }
+  ],
+  "playerRole": {
+    "text": "The player is an added young Levite musician who plays cymbals in the procession. The first attempt with the new cart (2SA 6:3-7) is seen from among the musicians. Three months later the player is one of 'the children of the Levites' who carry the ark on their shoulders with the staves (1CH 15:15). The player never touches the ark itself, only the staves, as the law commands.",
+    "label": "Creative reconstruction",
+    "guess": true
+  },
+  "howGodIsShown": {
+    "text": "God is not drawn. Uzzah's death (2SA 6:7) is KJV text on screen: the music stops, the camera turns away from the cart to the shocked crowd, and no body is shown. The LORD's word to Nathan (2SA 7:4-16) is KJV text over Nathan alone at night. When David 'sat before the LORD' (2SA 7:18), he sits in the tent before the ark, and no figure is shown.",
+    "label": "Gameplay addition",
+    "guess": true
+  },
+  "scenes": [
+    {
+      "id": "s1_zion",
+      "title": "The strong hold of Zion",
+      "beats": [
+        { "type": "note", "label": "Gameplay addition", "text": "Journal card: Saul and Jonathan died in battle on mount Gilboa; David mourned them and reigned first in Hebron (1SA 31; 2SA 1-4, references only)." },
+        { "type": "scripture", "refs": "2SA 5:1-3", "speaker": "The tribes of Israel" },
+        { "type": "scripture", "refs": "2SA 5:4-5" },
+        { "type": "setting", "label": "Historical context", "text": "Jebus: a small walled town on a narrow ridge above the Gihon spring, with steep valleys on three sides. The defenders think it cannot be taken (2SA 5:6)." },
+        { "type": "scripture", "refs": "2SA 5:6-8", "speaker": ["The Jebusites", "David"] },
+        { "type": "note", "label": "Gameplay addition", "text": "How David's men got up 'the gutter' (2SA 5:8) is shown as a cutaway of men climbing up from the spring in the dark. The game does not claim which shaft it was; that is debated." },
+        { "type": "scripture", "refs": "2SA 5:9-10" }
+      ]
+    },
+    {
+      "id": "s2_cart",
+      "title": "A new cart",
+      "beats": [
+        { "type": "scripture", "refs": "2SA 6:1-2" },
+        { "type": "scripture", "refs": "2SA 6:3-5" },
+        { "type": "puzzle", "label": "Gameplay addition", "text": "Music game: keep the cymbals in time with harps, psalteries, timbrels and cornets (2SA 6:5) as the cart rolls downhill toward Jerusalem." },
+        { "type": "scripture", "refs": "2SA 6:6-7" },
+        { "type": "scripture", "refs": "2SA 6:8-9", "speaker": "David" },
+        { "type": "scripture", "refs": "2SA 6:10-11" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Three months pass. Visit the house of Obed-edom the Gittite and see how his fields and household are blessed (2SA 6:11-12)." }
+      ]
+    },
+    {
+      "id": "s3_shoulders",
+      "title": "None ought to carry the ark of God but the Levites",
+      "beats": [
+        { "type": "scripture", "ref": "1CH 15:2", "speaker": "David" },
+        { "type": "note", "label": "Gameplay addition", "text": "The game links back to Exodus: the ark was made with rings and staves so the Levites could carry it on their shoulders (Exodus 25:14, Numbers 7:9, references in the journal)." },
+        { "type": "scripture", "ref": "1CH 15:15" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Take a place at one of the staves. Walk in step with the other carriers so the ark stays level up the hill road. Stumbling only slows the march; there is no failure." },
+        { "type": "scripture", "refs": "2SA 6:12-13" },
+        { "type": "note", "label": "Gameplay addition", "text": "The sacrifices every six paces (2SA 6:13) are smoke rising beside the road; no animals are shown killed." },
+        { "type": "scripture", "refs": "2SA 6:14-15" },
+        { "type": "scripture", "ref": "2SA 6:16" },
+        { "type": "scripture", "refs": "2SA 6:17-19" },
+        { "type": "objective", "label": "Gameplay addition", "text": "Hand out the cake of bread, piece of meat and flagon of wine to each person in the crowd (2SA 6:19)." },
+        { "type": "scripture", "refs": "2SA 6:20-23", "speaker": ["Michal", "David"] },
+        { "type": "note", "label": "Gameplay addition", "text": "David's and Michal's exchange (2SA 6:20-22) is a short cutaway at the palace door. The game does not add to why Michal despised him." }
+      ]
+    },
+    {
+      "id": "s4_covenant",
+      "title": "Thine house and thy kingdom shall be established for ever",
+      "beats": [
+        { "type": "scripture", "refs": "2SA 7:1-3", "speaker": ["David", "Nathan"] },
+        { "type": "scripture", "refs": "2SA 7:4-7" },
+        { "type": "scripture", "refs": "2SA 7:8-11" },
+        { "type": "scripture", "refs": "2SA 7:12-16" },
+        { "type": "note", "label": "Gameplay addition", "text": "2SA 7:12-16 stays on screen and is saved to the journal as 'A house for ever'. The game shows it plainly and does not add a reading of who the promised son is beyond the text." },
+        { "type": "scripture", "ref": "2SA 7:17" },
+        { "type": "scripture", "refs": "2SA 7:18-21", "speaker": "David" },
+        { "type": "scripture", "refs": "2SA 7:22-24", "speaker": "David" },
+        { "type": "scripture", "refs": "2SA 7:25-29", "speaker": "David" },
+        { "type": "objective", "label": "Gameplay addition", "text": "The episode ends with the player tuning cymbals outside the tent where the ark rests, as night falls over the city of David." }
+      ]
+    }
+  ],
+  "reflection": {
+    "label": "Reflection",
+    "refs": ["2SA 6:14", "1CH 15:15", "2SA 7:16", "2SA 7:22"],
+    "text": "David wanted God at the centre of his city, but the first time they moved the ark their own way, on a new cart. The second time they carried it 'as Moses commanded according to the word of the LORD' (1 Chronicles 15:15), and David danced before the LORD with all his might (2 Samuel 6:14). Then God promised David a house and a kingdom 'established for ever' (2 Samuel 7:16). David could only say, 'there is none like thee' (2 Samuel 7:22). Think about it: why does it matter to worship God the way he asks, and not just the way we think best?"
+  },
+  "addedDetail": [
+    "The young Levite cymbal player, the music game, visiting Obed-edom's house, the stave-carry mechanic, handing out bread and meat and wine, tuning cymbals at night: Creative reconstruction and Gameplay addition.",
+    "Jebus on its ridge above the Gihon spring, ox carts, harps, psalteries, timbrels, cornets and cymbals, the linen ephod, the tent for the ark: Historical context (period guide, Samuel)."
+  ]
+}

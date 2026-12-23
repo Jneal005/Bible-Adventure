@@ -24,6 +24,7 @@ Every line of dialogue, narration, note and event carries exactly one label:
 
 ## Validation (automated from Phase 4)
 - Every dialogue/narration entry has a label; every Scripture entry has a valid reference that exists in the dataset and whose text matches exactly.
+- How it runs: `python3 tools/content/build.py --check` (also on every pull request) and `roblox/tests/scripture.test.luau`. Both cover the episodes; the second also covers every line in the game, and any six words in a row that match a verse without its reference.
 - Reports list any unlabelled or uncited content; the build fails on them.
 
 ## Human review
